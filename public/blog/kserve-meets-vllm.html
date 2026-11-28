@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="KServe is a Kubernetes-native model serving platform offering enterprise-grade capabilities for predictive and generative AI—including autoscaling,…">
+    <meta name="description" content="How KServe and vLLM split the work of serving LLMs on Kubernetes, what the 0.13 and 0.15 releases added, and how to deploy a model.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/kserve-meets-vllm">
-    <meta property="og:title" content="KServe Meets vLLM: Cloud-Native Scalable LLM Serving on K8s — Mukharbek Organokov">
-    <meta property="og:description" content="KServe is a Kubernetes-native model serving platform offering enterprise-grade capabilities for predictive and generative AI—including autoscaling,…">
+    <meta property="og:title" content="KServe Meets vLLM: Scalable LLM Serving on Kubernetes · Mukharbek Organokov">
+    <meta property="og:description" content="How KServe and vLLM split the work of serving LLMs on Kubernetes, what the 0.13 and 0.15 releases added, and how to deploy a model.">
     <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="KServe Meets vLLM: Cloud-Native Scalable LLM Serving on K8s — Mukharbek Organokov">
-    <meta name="twitter:description" content="KServe is a Kubernetes-native model serving platform offering enterprise-grade capabilities for predictive and generative AI—including autoscaling,…">
+    <meta name="twitter:title" content="KServe Meets vLLM: Scalable LLM Serving on Kubernetes · Mukharbek Organokov">
+    <meta name="twitter:description" content="How KServe and vLLM split the work of serving LLMs on Kubernetes, what the 0.13 and 0.15 releases added, and how to deploy a model.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
-    <title>KServe Meets vLLM: Cloud-Native Scalable LLM Serving on K8s - Mukharbek Organokov</title>
+    <title>KServe Meets vLLM: Scalable LLM Serving on Kubernetes - Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/kserve-meets-vllm" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" href="/assets/favicon.svg">
@@ -60,13 +60,58 @@
             <div class="blog-image post-banner blog-image--5" aria-hidden="true">
                         <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6" y1="6" y2="6"/><line x1="6" x2="6" y1="18" y2="18"/><path d="M10 6h8"/><path d="M10 18h8"/></svg>
                     </div>
-            <h1 class="post-title">KServe Meets vLLM: Cloud-Native Scalable LLM Serving on K8s</h1>
-            <div class="post-meta"><span>Aug 22, 2025</span><span>1 min read</span></div>
+            <h1 class="post-title">KServe Meets vLLM: Scalable LLM Serving on Kubernetes</h1>
+            <div class="post-meta"><span>Aug 22, 2025</span><span>Updated Nov 28, 2026</span><span>2 min read</span></div>
             <div class="post-body">
-                <p><a href="https://kserve.github.io/website/" target="_blank" rel="noopener noreferrer">KServe</a> is a Kubernetes-native model serving platform offering enterprise-grade capabilities for predictive and generative AI—including autoscaling, ModelMesh routing, and standardized APIs across Hugging Face and <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener noreferrer">vLLM</a> models. Since the <a href="https://kserve.github.io/website/blog/kserve-0.13-release" target="_blank" rel="noopener noreferrer">v0.13 release</a>, KServe officially supports vLLM as a backend runtime, enabling high-performance LLM serving within the Kubernetes ecosystem. With the <a href="https://www.cncf.io/blog/2025/06/18/announcing-kserve-v0-15-advancing-generative-ai-model-serving/" target="_blank" rel="noopener noreferrer">v0.15 release</a>, KServe added advanced LLM-specific features including distributed KV caching via <a href="https://lmcache.ai/" target="_blank" rel="noopener noreferrer">LMCache</a>, LLM-aware autoscaling using KEDA, and integration with the Envoy AI Gateway for intelligent routing and traffic management.</p>
-                <p>KServe supports a plug-and-play architecture using custom ServingRuntimes and InferenceService CRDs, enabling optimized LLM serving via vLLM backends across GPUs (NVIDIA, AMD, Intel) and CPUs. Seamless integration matters — leverage vLLM's high-efficiency engine without rebuilding your stack while KServe handles orchestration, scaling, and routing. Features like LMCache maximize GPU throughput critical for LLMs. Offloading of KV-cache layers reduces inference costs and helps meet SLOs for latency and throughput. (in progress)</p>
+                <p>A fast inference engine is only part of serving a model in production. Someone still has to schedule it on GPUs, scale it with traffic, route requests, roll out new versions and expose a stable API. On Kubernetes, <a href="https://kserve.github.io/website/" target="_blank" rel="noopener noreferrer">KServe</a> does that work, and since 2024 it can use <a href="/blog/vllm-throughput">vLLM</a> as the engine underneath. This post explains how the two fit together and how to deploy a model with them.</p>
+
+                <h2>What KServe is</h2>
+                <p>KServe is an open-source model serving platform for Kubernetes, for both predictive models (scikit-learn, XGBoost, PyTorch and others) and generative ones. You describe a model in an <code>InferenceService</code> resource, and KServe creates the deployment, the networking and the autoscaling for it. Runtimes are pluggable through <code>ServingRuntime</code> resources, so the same workflow covers many frameworks.</p>
+
+                <h2>How vLLM fits in</h2>
+                <p>The <a href="https://kserve.github.io/website/blog/kserve-0.13-release" target="_blank" rel="noopener noreferrer">0.13 release</a> (May 2024) added dedicated vLLM support to KServe's Hugging Face runtime: for tasks vLLM supports, such as text generation, the runtime uses vLLM as the backend automatically and falls back to plain Hugging Face otherwise. The runtime also exposes OpenAI-compatible endpoints, so clients do not need to know they are talking to KServe.</p>
+                <p>The <a href="https://www.cncf.io/blog/2025/06/18/announcing-kserve-v0-15-advancing-generative-ai-model-serving/" target="_blank" rel="noopener noreferrer">0.15 release</a> (June 2025) added features aimed at LLMs:</p>
+                <ul>
+                    <li><strong>Distributed KV cache</strong> through <a href="https://lmcache.ai/" target="_blank" rel="noopener noreferrer">LMCache</a>, so cached prefixes can be reused across requests and offloaded from GPU memory.</li>
+                    <li><strong>Autoscaling on LLM metrics</strong> with KEDA, for example on vLLM's queue length instead of CPU load.</li>
+                    <li><strong>Multi-node inference</strong> for models too large for one node.</li>
+                    <li><strong>Initial support for Envoy AI Gateway</strong> for routing and traffic management.</li>
+                    <li><strong>Model caching</strong> on nodes, which shortens start-up for large weights.</li>
+                </ul>
+                <p>The split of work is clean: vLLM makes each replica efficient, and KServe decides how many replicas run, where, and how traffic reaches them.</p>
+
+                <h2>When to use it</h2>
+                <ul>
+                    <li><strong>You already run Kubernetes</strong> and want LLMs served the same way as your other models, with the same tooling and access control.</li>
+                    <li><strong>Traffic varies</strong> and you want replicas to scale with load, including down to zero for rarely used models when serverless mode is enabled.</li>
+                    <li><strong>Several models or versions</strong> need canary rollouts and a single, consistent API.</li>
+                </ul>
+                <p>If you serve one model on one machine, running vLLM directly is simpler. KServe pays off when you have a cluster and more than a couple of models to run.</p>
+
+                <h2>How to use it</h2>
+                <p>With KServe installed in the cluster, an <code>InferenceService</code> for a small chat model looks like this:</p>
+<pre><code>apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: qwen-chat
+spec:
+  predictor:
+    model:
+      modelFormat:
+        name: huggingface
+      args:
+        - --model_name=qwen
+        - --model_id=Qwen/Qwen2.5-1.5B-Instruct
+      resources:
+        limits:
+          nvidia.com/gpu: "1"</code></pre>
+                <p>Apply it with <code>kubectl apply -f qwen-chat.yaml</code> and wait until <code>kubectl get inferenceservice qwen-chat</code> reports it ready. The model then answers on the OpenAI-style path:</p>
+<pre><code>curl http://${INGRESS_HOST}/openai/v1/chat/completions \
+  -H "Host: ${SERVICE_HOSTNAME}" -H "Content-Type: application/json" \
+  -d '{"model": "qwen", "messages": [{"role": "user", "content": "Hello"}]}'</code></pre>
+                <p>From there, add a KEDA scaler on vLLM metrics, LMCache for shared KV caching, or a canary for the next model version, each as a change to the same resource. The <a href="https://kserve.github.io/website/" target="_blank" rel="noopener noreferrer">KServe documentation</a> has the exact options for the version you install.</p>
             </div>
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/vllm-throughput"><span>Newer</span>Ultimate Throughput with vLLM</a><a class="post-pager-link post-pager-link--older" href="/blog/kubeflow-mlops"><span>Older</span>Kubeflow: Cloud-Native MLOps on K8s for Scalable ML Workflows</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/vllm-throughput"><span>Newer</span>Higher LLM Throughput with vLLM</a><a class="post-pager-link post-pager-link--older" href="/blog/kubeflow-mlops"><span>Older</span>Kubeflow: MLOps on Kubernetes</a></nav>
         </article>
     </section>
     </main>

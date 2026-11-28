@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover how vLLM —powered by its virtual memory-inspired PagedAttention engine — significantly reduces memory fragmentation in KV caches , enabling…">
+    <meta name="description" content="How vLLM serves large language models efficiently with PagedAttention and continuous batching, when to use it, and how to start a server.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/vllm-throughput">
-    <meta property="og:title" content="Ultimate Throughput with vLLM — Mukharbek Organokov">
-    <meta property="og:description" content="Discover how vLLM —powered by its virtual memory-inspired PagedAttention engine — significantly reduces memory fragmentation in KV caches , enabling…">
+    <meta property="og:title" content="Higher LLM Throughput with vLLM · Mukharbek Organokov">
+    <meta property="og:description" content="How vLLM serves large language models efficiently with PagedAttention and continuous batching, when to use it, and how to start a server.">
     <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ultimate Throughput with vLLM — Mukharbek Organokov">
-    <meta name="twitter:description" content="Discover how vLLM —powered by its virtual memory-inspired PagedAttention engine — significantly reduces memory fragmentation in KV caches , enabling…">
+    <meta name="twitter:title" content="Higher LLM Throughput with vLLM · Mukharbek Organokov">
+    <meta name="twitter:description" content="How vLLM serves large language models efficiently with PagedAttention and continuous batching, when to use it, and how to start a server.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
-    <title>Ultimate Throughput with vLLM - Mukharbek Organokov</title>
+    <title>Higher LLM Throughput with vLLM - Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/vllm-throughput" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" href="/assets/favicon.svg">
@@ -60,14 +60,52 @@
             <div class="blog-image post-banner blog-image--4" aria-hidden="true">
                         <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                     </div>
-            <h1 class="post-title">Ultimate Throughput with vLLM</h1>
-            <div class="post-meta"><span>Aug 25, 2025</span><span>2 min read</span></div>
+            <h1 class="post-title">Higher LLM Throughput with vLLM</h1>
+            <div class="post-meta"><span>Aug 25, 2025</span><span>Updated Nov 28, 2026</span><span>3 min read</span></div>
             <div class="post-body">
-                <p>Discover how <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener noreferrer">vLLM</a>—powered by its virtual memory-inspired <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">PagedAttention</a> engine — significantly reduces memory fragmentation in <a href="https://medium.com/%40tam.tamanna18/vllm-and-tools-for-optimizing-large-language-model-performance-c4b7a1273bee" target="_blank" rel="noopener noreferrer">KV caches</a>, enabling near-zero waste and up to a <a href="https://medium.com/%40christopher.keibel.90/why-you-might-want-to-use-vllm-for-your-open-source-llm-serving-5c2836432e81" target="_blank" rel="noopener noreferrer">2-4 times</a> throughput improvement over SOTA inference engines like <a href="https://github.com/NVIDIA/FasterTransformer" target="_blank" rel="noopener noreferrer">FasterTransformer</a>, especially with longer contexts and larger models, making it the new standard for high-performance LLM serving. vLLM inherently uses optimized CUDA-backed kernels—such as <a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener noreferrer"> FlashAttention</a> and <a href="https://arxiv.org/abs/2501.01005" target="_blank" rel="noopener noreferrer">FlashInfer</a> — to achieve top-tier <a href="https://docs.vllm.ai/en/stable/getting_started/installation/gpu.html" target="_blank" rel="noopener noreferrer">GPU</a> utilization without requiring teams to write custom kernels. FlashInfer delivers substantial latency improvements for GPU-serving LLMs—including a 29-69% reduction in inter-token latency compared to Triton backends, 28-30% lower latency for long context inference, and a 13-17% performance boost in parallel generation scenarios.</p>
-                <p>vLLM runs standard Hugging Face models, integrates seamlessly with PyTorch, and supports OpenAI-compatible APIs — so you don't need to rebuild; just swap in a better engine. <a href="https://docs.vllm.ai/en/v0.8.5/design/huggingface_integration.html" target="_blank" rel="noopener noreferrer">Hugging Face integration</a> confirms that vLLM can run standard Hugging Face models without rewriting your workflows. <a href="https://pytorch.org/blog/vllm-joins-pytorch/" target="_blank" rel="noopener noreferrer">PyTorch ecosystem integration</a> shows it fits seamlessly into the PyTorch ecosystem and supports diverse hardware backends with minimal hassle. And a built-in <a href="https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html" target="_blank" rel="noopener noreferrer">OpenAI-compatible server</a> demonstrates vLLM's ability to mimic the OpenAI API, enabling plug-and-play usage in existing setups.</p>
-                <p>In less than a year, vLLM accelerated from 30K to 50K stars on GitHub — highlighting its fast-moving momentum, robust open-source growth, and deep support from the developer community.</p>
+                <p>Serving a large language model is mostly a memory problem. Every request keeps a key-value (KV) cache of its tokens on the GPU, and that cache grows with every token generated. Most serving engines used to reserve one contiguous block per request, sized for the longest possible output. Much of that memory sat unused, so fewer requests fit on the GPU at once and throughput suffered.</p>
+                <p><a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener noreferrer">vLLM</a> is an open-source inference and serving engine built around a fix for that problem. This post covers what it does, why it is fast, where it fits, and how to start using it.</p>
+
+                <h2>What it is</h2>
+                <p>vLLM started at UC Berkeley and is now a large community project. It loads standard Hugging Face models, serves them behind an <a href="https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html" target="_blank" rel="noopener noreferrer">OpenAI-compatible API</a>, and runs on NVIDIA, AMD and Intel GPUs and on CPUs, with plugins for other accelerators such as Google TPUs. It became part of the <a href="https://pytorch.org/blog/vllm-joins-pytorch/" target="_blank" rel="noopener noreferrer">PyTorch ecosystem</a> in 2024.</p>
+
+                <h2>Why it is fast</h2>
+                <ul>
+                    <li><strong>PagedAttention.</strong> The <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">vLLM paper</a> borrows the idea of paging from operating systems. The KV cache is split into small fixed-size blocks that need not be contiguous, and a block table maps each request to its blocks. Memory is taken as tokens are produced, so almost none is wasted, and requests that share a prefix can share its blocks. The paper reports 2 to 4 times higher throughput than FasterTransformer and Orca at the same latency, with larger gains for longer sequences and larger models.</li>
+                    <li><strong>Continuous batching.</strong> New requests join the running batch as soon as others finish, instead of waiting for the whole batch to complete.</li>
+                    <li><strong>Fast kernels.</strong> vLLM uses attention kernels such as <a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener noreferrer">FlashAttention</a> and <a href="https://arxiv.org/abs/2501.01005" target="_blank" rel="noopener noreferrer">FlashInfer</a>, so teams get good GPU utilisation without writing their own. The FlashInfer paper reports a 29 to 69% reduction in inter-token latency against compiler backends on an LLM serving benchmark.</li>
+                    <li><strong>Prefix caching, chunked prefill and quantisation</strong> (FP8, INT8, INT4, GPTQ, AWQ and others) reduce memory and latency further.</li>
+                </ul>
+                <p>These figures come from the papers' own benchmarks. Your gain depends on the model, the hardware, prompt and output lengths, and the engine you compare against, so measure on your own traffic.</p>
+
+                <h2>When to use it</h2>
+                <ul>
+                    <li><strong>Self-hosting an open model</strong> behind an API that existing OpenAI client code can call by changing the base URL.</li>
+                    <li><strong>Many concurrent users.</strong> The gains from paging and batching show up under load; a single user sending one request at a time sees less difference.</li>
+                    <li><strong>Batch inference</strong> over large datasets with the offline Python API.</li>
+                    <li><strong>Behind a serving platform.</strong> vLLM is a runtime in <a href="/blog/kserve-meets-vllm">KServe</a> and other Kubernetes platforms, which add scaling and routing around it.</li>
+                </ul>
+                <p>It is less of a fit for very small models on a laptop, where lighter tools are simpler to run.</p>
+
+                <h2>How to use it</h2>
+                <p>Install it and start a server with one command:</p>
+<pre><code>pip install vllm
+vllm serve Qwen/Qwen2.5-1.5B-Instruct</code></pre>
+                <p>The server listens on port 8000 and speaks the OpenAI API:</p>
+<pre><code>curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "Qwen/Qwen2.5-1.5B-Instruct",
+       "messages": [{"role": "user", "content": "What is PagedAttention?"}]}'</code></pre>
+                <p>For offline batch work, the Python API takes a list of prompts and schedules them together:</p>
+<pre><code>from vllm import LLM, SamplingParams
+
+llm = LLM(model="Qwen/Qwen2.5-1.5B-Instruct")
+outputs = llm.generate(["Explain KV caching in one sentence."],
+                       SamplingParams(max_tokens=64))
+print(outputs[0].outputs[0].text)</code></pre>
+                <p>Useful flags to know early: <code>--max-model-len</code> to cap context length and save memory, <code>--gpu-memory-utilization</code> to leave room for other processes, and <code>--tensor-parallel-size</code> to split a large model across several GPUs.</p>
             </div>
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/circassian-dna-chatbot"><span>Newer</span>Circassian DNA Chatbot</a><a class="post-pager-link post-pager-link--older" href="/blog/kserve-meets-vllm"><span>Older</span>KServe Meets vLLM: Cloud-Native Scalable LLM Serving on K8s</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/ethical-ai-bias-detection"><span>Newer</span>Ethical AI: Detecting and Reducing Bias</a><a class="post-pager-link post-pager-link--older" href="/blog/kserve-meets-vllm"><span>Older</span>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</a></nav>
         </article>
     </section>
     </main>
