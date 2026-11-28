@@ -65,7 +65,7 @@
             <div class="post-meta"><span>Nov 28, 2026</span><span>7 min read</span></div>
             <div class="post-body">
                 <p>Universities publish a surprising amount of machine-learning teaching for free: lecture slides, notes, problem sets and, for many courses, full video recordings. The material is good. Finding it is not. A course lives on a department page, its lectures sit in a YouTube playlist somewhere else, and each year it moves to a new address. Search for a well-known course and you often land on an old edition, with no sign that a newer one exists, or that only one particular year was recorded.</p>
-                <p>I started collecting these courses in January 2021, as a plain list of links in a GitHub README. Over four years it grew to a few dozen entries grouped by university, and became hard to use: no search, no way to tell a recorded course from an unrecorded one, and dead links I only noticed by chance. This autumn I rebuilt it as a small website, <a href="/openunivcourses/">Free ML Courses</a>. This post describes what the site contains, how it is built and kept current, and how to use it well.</p>
+                <p>I started collecting these courses in January 2021, as a plain list of links in a GitHub README, grouped by university from February of that year. A hand-written HTML page with search followed in September 2025. That page still had no way to tell a recorded course from an unrecorded one, and I found dead links only by chance. In October 2026 I rebuilt it as a small website, <a href="/openunivcourses/">Free ML Courses</a>. This post describes what the site contains, how it is built and kept current, and how to use it.</p>
 
                 <h2>What it contains</h2>
                 <p>At the time of writing the site lists 58 courses from 7 universities, with 372 yearly editions from 2005 to 2026. 90 of those editions are lecture-video playlists, and 38 of the 58 courses have at least one recorded year.</p>
@@ -98,7 +98,7 @@
                 <p>Some limits are worth knowing before relying on it:</p>
                 <ul>
                     <li><strong>It is curated, not complete.</strong> A course is included when it is taught at a university, free to access without an account or payment, and about machine learning, AI or the mathematics behind them. Many good courses are not listed yet.</li>
-                    <li><strong>Recordings are uneven.</strong> 20 of the 58 courses have no recorded year at all, and many others were recorded only once.</li>
+                    <li><strong>Recordings are uneven.</strong> 20 of the 58 courses have no recorded year at all, and 14 of the 38 that do have only one.</li>
                     <li><strong>Levels and topics are my reading of each syllabus.</strong> They are a guide, not a statement from the university. "Intro" at Stanford can assume more than "Intro" elsewhere.</li>
                     <li><strong>Links decay.</strong> Universities restructure sites and delete playlists. The weekly check described below catches most of this, but a link can stay broken for up to a week.</li>
                 </ul>
@@ -133,7 +133,7 @@
                 </figure>
 
                 <h3>The data</h3>
-                <p>One course is one YAML entry. A new year of an existing course is one line under <code>editions</code>:</p>
+                <p>One course is one YAML entry, shown here in simplified form. A new year of an existing course is one line under <code>editions</code>:</p>
 <pre><code>- id: stanford-cs336
   university: stanford
   code: CS336
@@ -169,7 +169,7 @@
                 <h3>Keeping it current</h3>
                 <p>A static list goes stale quietly, so a scheduled job runs every Monday at 06:00 UTC and does two things.</p>
                 <p>First, it checks every link. Course pages are checked with <a href="https://lychee.cli.rs" target="_blank" rel="noopener noreferrer">lychee</a>. YouTube playlists need a different method: a deleted or private playlist still answers its own page with HTTP 200, so a plain status check reports it as healthy. The job asks YouTube's <a href="https://oembed.com" target="_blank" rel="noopener noreferrer">oEmbed</a> endpoint instead, which does return an error for a playlist that no longer exists. Broken links are collected into one GitHub issue that is updated each week and closes itself once everything passes.</p>
-                <p>Second, it writes a freshness report into another issue. It lists courses whose newest edition is three or more years old, and it looks for new editions by changing the year in each course's newest address: <code>/2025/</code> becomes <code>/2026/</code>, <code>fa25</code> becomes <code>fa26</code>, <code>sp26</code> becomes <code>sp27</code>. If that address answers, it is probably a new edition. Some sites answer any address with a page, so the job also tries a year fifty years ahead as a control; if that answers too, the lead is discarded. The report only suggests. I check each lead by hand before editing the data.</p>
+                <p>Second, it writes a freshness report into another issue. It lists courses whose newest edition is three or more years old, and it looks for new editions by changing the year in each course's newest address: <code>/2025/</code> becomes <code>/2026/</code>, <code>fa25</code> becomes <code>fa26</code>, <code>sp26</code> becomes <code>sp27</code>. If that address answers with a page at its own path, rather than redirecting to a home page, it is probably a new edition. Some sites answer any address with a page, so the job also tries a year fifty years ahead as a control; if that answers too, the lead is discarded. The report only suggests: I check each lead by hand before editing the data.</p>
 
                 <h2>Who it is for</h2>
                 <div class="post-table"><table>
@@ -187,14 +187,14 @@
                 <h2>How to use it</h2>
                 <h3>Search and filters</h3>
                 <ul>
-                    <li>Press <code>/</code> to jump to the search box. Search matches course codes with or without spaces (<code>cs285</code> finds CS 285), titles, descriptions, universities, topics and common abbreviations such as <code>rl</code>, <code>nlp</code>, <code>cv</code> or <code>llm</code>. The count of matching courses updates as you type.</li>
-                    <li>Combine one level, one topic and the video filter with any search. The state is kept in the address, so a view can be bookmarked or sent to someone, for example <a href="/openunivcourses/?topic=reinforcement-learning&amp;video=1">reinforcement learning courses with videos</a> or <a href="/openunivcourses/?topic=llms&amp;level=advanced">advanced courses on language models</a>.</li>
+                    <li>Press <code>/</code> to jump to the search box. Search matches course codes with or without spaces (<code>cs285</code> finds CS 285), titles, descriptions, universities, topics and common abbreviations such as <code>rl</code>, <code>nlp</code>, <code>cv</code> or <code>llm</code>. Terms of three letters or fewer match whole words only, so <code>rl</code> does not find "real-world". The count of matching courses updates as you type.</li>
+                    <li>Combine one level, one topic and the video filter with any search. The state is kept in the address, so a view can be bookmarked or sent to someone. Two examples: <a href="/openunivcourses/?topic=reinforcement-learning&amp;video=1">reinforcement learning courses with videos</a> and <a href="/openunivcourses/?topic=llms&amp;level=advanced">advanced courses on language models</a>.</li>
                     <li>Use the university links under the search bar to jump to one university's courses.</li>
                 </ul>
                 <h3>Choosing an edition</h3>
-                <p>The newest edition usually has the most current material, which matters in fast-moving areas such as language models. An older edition is sometimes the better choice: it may be the only year with recordings, or the year a particular lecturer taught it. A practical approach is to watch the most recent recorded year and work through the assignments of the newest course page.</p>
+                <p>The newest edition usually has the most current material, which matters in fast-moving areas such as language models. An older edition is sometimes the better choice: it may be the only year with recordings, or the year a particular lecturer taught it. A practical approach is to watch the most recent recorded year and do the assignments from the newest course page.</p>
                 <h3>Following new additions</h3>
-                <p>New courses carry a New badge for 60 days, and the "Recently added" block at the top lists the latest additions. To follow them without visiting, add the <a href="/openunivcourses/feed.xml">Atom feed</a> to any feed reader.</p>
+                <p>New courses carry a New badge for 60 days, and the "Recently added" block at the top lists the latest courses and editions. To follow them without visiting, add the <a href="/openunivcourses/feed.xml">Atom feed</a> to any feed reader.</p>
                 <h3>Using the data</h3>
                 <p>The <a href="/openunivcourses/courses.json">courses.json</a> export contains every university, course, edition and learning path. Its <code>schemaVersion</code> changes only when a field is renamed or removed. To list the reinforcement-learning courses with recordings, and the newest year of each:</p>
 <pre><code>import json

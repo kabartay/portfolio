@@ -65,10 +65,10 @@
             <div class="post-meta"><span>Aug 25, 2025</span><span>Updated Nov 28, 2026</span><span>9 min read</span></div>
             <div class="post-body">
                 <p>Serving an LLM is mostly a memory problem, not an arithmetic one. Each request carries a key-value (KV) cache that grows with every token, and how that cache is stored decides how many requests fit on a GPU at once. <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener noreferrer">vLLM</a> is an open-source serving engine built around that observation.</p>
-                <p>This post explains why decoding is limited by memory, how much memory the KV cache takes (with a worked example), what PagedAttention and continuous batching change, which other features matter, and how to benchmark without fooling yourself. It is written against vLLM 0.34.0, the release on PyPI on 28 November 2026. Flag names and defaults change between releases, so check them against the version you install.</p>
+                <p>This post explains why decoding is limited by memory, how much memory the KV cache takes (with a worked example), what PagedAttention and continuous batching change, which other features matter, and how to benchmark without fooling yourself. It is written against vLLM 0.34.0, the release on PyPI since 16 November 2026. Flag names and defaults change between releases, so check them against the version you install.</p>
 
                 <h2>Why decoding is memory-bound</h2>
-                <p>Generation is sequential. The model produces one token, appends it, and runs again. The <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">PagedAttention paper</a> notes that these iterations cannot be parallelised across tokens, that the work is mostly matrix-vector products, and that this makes the phase memory-bound and leaves GPU compute underused. In plain terms: every step reads all the weights and the whole KV cache from GPU memory to produce a single token, so the time per step is set by memory traffic, not by FLOPs.</p>
+                <p>Generation is sequential. The model produces one token, appends it, and runs again. The <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">PagedAttention paper</a> notes that these iterations cannot be parallelised across tokens, that the work often uses matrix-vector products, and that this makes the phase memory-bound and leaves GPU compute underused. In plain terms: every step reads all the weights and the whole KV cache from GPU memory to produce a single token, so the time per step is set by memory traffic, not by FLOPs.</p>
                 <p>The remedy for an idle GPU is batching: one read of the weights serves many requests. But the batch size is capped by how many KV caches fit in memory. The paper's Figure 1 shows a 13B-parameter model on a 40 GB A100 with roughly 65% of memory taken by weights and close to 30% by KV cache. So throughput is, to a first approximation, the number of requests you can keep resident.</p>
 
                 <h2>How big the KV cache is</h2>
@@ -131,10 +131,10 @@ KV cache        = bytes per token x tokens held</code></pre>
                     <figcaption>Figure 1. One request's logical KV blocks, its block table, and the physical blocks they point to. Only the last block can hold unused slots.</figcaption>
                 </figure>
 
-                <p>The cost is that attention kernels must follow the block table to gather keys and values instead of reading one contiguous array. The paper implements a custom kernel for this and reports the resulting attention overhead in its evaluation. The block size is a trade-off: smaller blocks waste less, larger blocks read more efficiently, and the paper found large blocks hurt when sequences are shorter than the block.</p>
+                <p>The cost is that attention kernels must follow the block table to gather keys and values instead of reading one contiguous array. The paper implements a custom kernel for this and reports 20% to 26% higher attention kernel latency than the optimised FasterTransformer kernel, which it argues is small because attention is only part of the model's work. The block size is a trade-off: smaller blocks waste less, larger blocks read more efficiently, and the paper found large blocks hurt when sequences are shorter than the block.</p>
 
                 <h3>Sharing and copy-on-write</h3>
-                <p>Because blocks are reference-counted, requests can share them. With parallel sampling (several outputs from one prompt) the prompt blocks are stored once. When a sample must write into a shared block, vLLM allocates a new block, copies the contents and decrements the old block's count. The paper measures the memory saved by sharing at 6.1% to 9.8% for parallel sampling and 37.6% to 55.2% for beam search on one dataset, with different figures on another dataset. Sharing helps most with long prompts and wide beams, and little for single-sample decoding.</p>
+                <p>Because blocks are reference-counted, requests can share them. With parallel sampling (several outputs from one prompt) the prompt blocks are stored once. When a sample must write into a shared block, vLLM allocates a new block, copies the contents and decrements the old block's count. The paper measures the memory saved by sharing at 6.1% to 9.8% for parallel sampling and 37.6% to 55.2% for beam search on the Alpaca dataset (16.2% to 30.5% and 44.3% to 66.3% on ShareGPT). Sharing helps most with long prompts and wide beams, and little for single-sample decoding.</p>
 
                 <h2>Continuous batching</h2>
                 <p>Classic static batching holds a batch until its slowest request finishes. <a href="https://www.usenix.org/conference/osdi22/presentation/yu" target="_blank" rel="noopener noreferrer">Orca</a> (OSDI 2022) schedules at the granularity of one model iteration instead of one request, so finished requests leave and new ones join after every step. The Orca abstract reports a 36.9 times throughput improvement over NVIDIA FasterTransformer at the same latency, on a GPT-3 175B model. Like every benchmark here, it is specific to its setup.</p>
@@ -150,7 +150,7 @@ KV cache        = bytes per token x tokens held</code></pre>
                 </ul>
 
                 <h2>Key flags and what they trade</h2>
-                <p>These are the flags I would look at first. Run <code>vllm serve --help</code> for the full list in your version.</p>
+                <p>These are the flags to look at first. Run <code>vllm serve --help</code> for the full list in your version.</p>
                 <div class="post-table"><table><thead><tr><th>Flag</th><th>Effect</th><th>Trade-off</th></tr></thead><tbody>
                     <tr><td data-label="Flag"><code>--max-model-len</code></td><td data-label="Effect">Caps context length per request</td><td data-label="Trade-off">Lower values leave more room for concurrent requests; longer prompts are rejected</td></tr>
                     <tr><td data-label="Flag"><code>--gpu-memory-utilization</code></td><td data-label="Effect">Share of GPU memory vLLM may use</td><td data-label="Trade-off">Docs advise leaving it unset unless other processes need headroom on CUDA and ROCm; defaults differ by platform</td></tr>
@@ -163,7 +163,7 @@ KV cache        = bytes per token x tokens held</code></pre>
                 <p>When the cache runs out, vLLM preempts requests and recomputes them later (the V1 default is recompute, not swap), which raises end-to-end latency. The docs suggest adjusting memory utilisation, lowering <code>max_num_seqs</code> or <code>max_num_batched_tokens</code>, or adding parallelism.</p>
 
                 <h2>Working examples</h2>
-                <p>Both examples follow the vLLM quickstart as of 28 November 2026 (vLLM 0.34.0 on PyPI; the quickstart installs with <code>uv pip install vllm --torch-backend=auto</code>). Start the server, which listens on <code>http://localhost:8000</code> by default:</p>
+                <p>Both examples follow the vLLM quickstart for 0.34.0, which installs with <code>uv pip install vllm --torch-backend=auto</code>. Start the server, which listens on <code>http://localhost:8000</code> by default:</p>
 <pre><code>vllm serve Qwen/Qwen2.5-1.5B-Instruct --max-model-len 8192</code></pre>
                 <p>Then call it with the OpenAI Python client. The key is a placeholder because the server was started without <code>--api-key</code>:</p>
 <pre><code>from openai import OpenAI
@@ -184,7 +184,7 @@ outputs = llm.generate(["Explain paged memory in one sentence."], params)
 print(outputs[0].outputs[0].text)</code></pre>
 
                 <h2>Benchmarking honestly</h2>
-                <p>vLLM ships benchmark commands. <code>vllm bench serve</code> drives a running server and reports request throughput, output and total token throughput, and latency in milliseconds. <code>vllm bench throughput</code> runs offline without a server and reports throughput only. The docs' example runs <code>vllm bench serve --backend vllm --model &lt;model&gt; --endpoint /v1/completions --dataset-name sharegpt --dataset-path &lt;path&gt; --num-prompts 10</code>, which is far too few prompts for a real measurement.</p>
+                <p>vLLM ships benchmark commands. <code>vllm bench serve</code> drives a running server and reports request throughput, output and total token throughput, and TTFT, TPOT and ITL in milliseconds. <code>vllm bench throughput</code> runs offline without a server and reports throughput and token counts. The docs' example runs <code>vllm bench serve --backend vllm --model &lt;model&gt; --endpoint /v1/completions --dataset-name sharegpt --dataset-path &lt;path&gt; --num-prompts 10</code>, which is far too few prompts for a real measurement.</p>
                 <div class="post-table"><table><thead><tr><th>Metric</th><th>Meaning (per the vLLM docs)</th><th>Cares about</th></tr></thead><tbody>
                     <tr><td data-label="Metric">TTFT</td><td data-label="Meaning (per the vLLM docs)">Time from sending a request to its first streamed output</td><td data-label="Cares about">Interactive responsiveness, prompt length, queueing</td></tr>
                     <tr><td data-label="Metric">TPOT</td><td data-label="Meaning (per the vLLM docs)">(end-to-end latency minus TTFT) / (output tokens minus 1), per request</td><td data-label="Cares about">Streaming speed for one user</td></tr>
@@ -217,7 +217,7 @@ print(outputs[0].outputs[0].text)</code></pre>
                     <li><a href="https://docs.vllm.ai/en/latest/features/quantization/" target="_blank" rel="noopener noreferrer">vLLM docs: Quantization</a></li>
                     <li><a href="https://docs.vllm.ai/en/latest/benchmarking/cli.html" target="_blank" rel="noopener noreferrer">vLLM docs: Benchmark CLI</a></li>
                     <li><a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/config.json" target="_blank" rel="noopener noreferrer">Qwen2.5-7B-Instruct config.json (Hugging Face)</a></li>
-                    <li><a href="https://pypi.org/project/vllm/" target="_blank" rel="noopener noreferrer">vLLM on PyPI (version 0.34.0 checked)</a></li>
+                    <li><a href="https://pypi.org/project/vllm/" target="_blank" rel="noopener noreferrer">vLLM on PyPI (version 0.34.0)</a></li>
                 </ul>
             </div>
             <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/ethical-ai-bias-detection"><span>Newer</span>Ethical AI: Detecting and Reducing Bias</a><a class="post-pager-link post-pager-link--older" href="/blog/kserve-meets-vllm"><span>Older</span>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</a></nav>
