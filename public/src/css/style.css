@@ -2304,8 +2304,19 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
     border-top: 3px solid rgba(var(--primary-rgb), 0.45);
 }
 .ach-stats--kaggle .ach-stat-value { font-size: 1.5rem; }
+/* Kaggle figures: value and short label on one line (details in the tooltip) */
+.ach-stats--kaggle .ach-stat { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 0.15rem 0.5rem; }
+.ach-stats--kaggle .ach-stat-label { font-size: 0.9rem; font-weight: 600; }
+@media (max-width: 1100px) {
+    .ach-stats--kaggle .ach-stat-value { font-size: 1.3rem; }
+    .ach-stats--kaggle .ach-stat-label { font-size: 0.82rem; }
+}
 .ach-stats--kaggle .ach-stat:last-child { grid-column: auto; }
 @media (max-width: 900px) { .ach-stats--kaggle { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {   /* one figure per row, each on a single line */
+    .ach-stats--kaggle { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .ach-stats--kaggle .ach-stat { padding: 0.6rem 0.9rem; }
+}
 [data-theme="dark"] .ach-stats--kaggle .ach-stat { background: var(--bg-secondary); }
 
 /* Courses: one topic tag per course, in its own aligned column */
