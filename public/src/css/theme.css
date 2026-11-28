@@ -92,6 +92,46 @@
     --accent-text:  #4ade80;   /* brighter label green for dark bg */
 }
 
+/* ---------------------------------------------------------------------
+   COBALT PALETTE — deep cobalt blue to cyan (science / AI / technology)
+   White text: 10.4:1 on #1e3a8a, 5.4:1 on #0e7490.
+   --------------------------------------------------------------------- */
+[data-palette="cobalt"] {
+    --primary-color:   #1e3a8a;   /* cobalt navy */
+    --primary-dark:    #172554;
+    --secondary-color: #0e7490;   /* deep cyan */
+    --accent-color:    #67e8f9;   /* light cyan highlights */
+    --accent-text:     #0369a1;   /* dates / company / institution labels */
+
+    --primary-rgb:    30,  58, 138;   /* #1e3a8a */
+    --secondary-rgb:  14, 116, 144;   /* #0e7490 */
+    --accent-rgb:      6, 182, 212;   /* #06b6d4 */
+    --mid-rgb:        37,  99, 235;   /* #2563eb */
+    --edu-start-rgb:   2, 132, 199;   /* #0284c7 */
+}
+
+/* Cobalt — matching deep-navy dark-mode backgrounds. Text accents switch to a light blue
+   (#60a5fa, 7.3:1 on the background); the fills behind white text keep deep gradients,
+   written out here because they would otherwise follow the lighter --primary-color. */
+[data-theme="dark"][data-palette="cobalt"] {
+    --bg-primary:   #0a1325;
+    --bg-secondary: #0f1b33;
+    --bg-dark:      #050b17;
+    --surface:      #13213d;
+    --nav-bg:       10, 19, 37;
+    --accent-text:  #38bdf8;
+    --primary-color: #60a5fa;
+    --primary-dark:  #3b82f6;
+    --primary-rgb:   96, 165, 250;
+    --gradient:        linear-gradient(135deg, #1e40af 0%, #0e7490 100%);
+    --gradient-warm:   linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #0e7490 100%);
+    --gradient-dot:    linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+    --gradient-blog-1: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+    --gradient-blog-2: linear-gradient(135deg, #0369a1 0%, #1e40af 100%);
+}
+/* The name in the navbar is gradient text: give it a light gradient on the dark background. */
+[data-theme="dark"][data-palette="cobalt"] .logo { background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%); -webkit-background-clip: text; background-clip: text; }
+
 /* =====================================================================
    EXPERIMENTAL EXTRA PALETTES  (selectable via the navbar swatch)
    ---------------------------------------------------------------------
@@ -211,3 +251,5 @@
     --nav-bg:       6, 16, 13;
     --accent-text:  #46c2a0;
 }
+/* "Download CV" is a light button even in dark mode: keep its label deep cobalt (8.7:1). */
+[data-theme="dark"][data-palette="cobalt"] .cta-button-secondary { color: #1e40af; }
