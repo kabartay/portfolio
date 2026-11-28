@@ -24,6 +24,9 @@ services:
         source: /blog
         destination: /blog.html
       - type: rewrite
+        source: /blog/free-ml-courses
+        destination: /blog/free-ml-courses.html
+      - type: rewrite
         source: /blog/future-of-agi
         destination: /blog/future-of-agi.html
       - type: rewrite
