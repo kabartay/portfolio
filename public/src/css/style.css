@@ -2242,21 +2242,22 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 
 /* Kaggle table: one line per competition (the row rules above are superseded here) */
 .kaggle-list .kaggle-row {
-    grid-template-columns: 5.5rem minmax(0, 1fr) 13rem 4.5rem 4.5rem;
+    grid-template-columns: 5.5rem minmax(0, 1fr) 14rem 3rem 4.5rem;
     gap: 1rem;
     padding: 0.6rem 0;
 }
 .kaggle-list .kaggle-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--text-primary); }
 .kaggle-list .kaggle-rank { font-size: 1rem; white-space: nowrap; }
 .kaggle-list .kaggle-of { display: inline; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
-.kaggle-list .kaggle-stack { font-size: 0.82rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kaggle-list .kaggle-stack { display: flex; gap: 0.3rem; font-size: 0.82rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; }
+.kaggle-stack .highlight-item { font-size: 0.72rem; padding: 0.1rem 0.55rem; white-space: nowrap; }   /* tech stack as tag pills */
 .kaggle-na { color: var(--text-light); }
 .kaggle-row--head { padding-top: 0; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
 .kaggle-row--head .kaggle-stack { font-size: 0.72rem; }
 .kaggle-row--head .kaggle-top { font-size: 0.72rem; }
 .kaggle-medal-col { justify-self: end; }
 @media (max-width: 900px) {
-    .kaggle-list .kaggle-row { grid-template-columns: 5rem minmax(0, 1fr) 10rem 4rem 4.5rem; }
+    .kaggle-list .kaggle-row { grid-template-columns: 5rem minmax(0, 1fr) 12rem 3rem 4.5rem; }
 }
 @media (max-width: 640px) {
     .kaggle-list .kaggle-row { grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem; gap: 0.6rem; }
