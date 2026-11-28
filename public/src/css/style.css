@@ -2052,40 +2052,14 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .medal--silver { background: #4b5563; color: #f3f4f6; }
 [data-theme="dark"] .medal--bronze { background: #7c4a1e; color: #fde7cf; }
 
-/* Hero: current role line and the proof strip under the social icons */
+/* Hero: current role line */
 .hero-now {
     margin: -1.25rem 0 2rem;
     font-size: 1rem;
     color: rgba(255, 255, 255, 0.78);
 }
-.hero-proof {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem 1.25rem;
-    margin-top: 1.75rem;
-    animation: fadeInUp 0.9s ease-out 0.6s both;
-}
-.hero-proof li { position: relative; }
-.hero-proof li + li::before {
-    content: '·';
-    position: absolute;
-    left: -0.8rem;
-    color: rgba(255, 255, 255, 0.5);
-}
-.hero-proof a {
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-}
-.hero-proof a:hover { color: white; border-bottom-color: white; }
 @media (max-width: 560px) {
     .hero-now { margin-top: -1rem; font-size: 0.9rem; }
-    .hero-proof { gap: 0.4rem 1rem; }
-    .hero-proof a { font-size: 0.82rem; }
 }
 
 /* =============================================
