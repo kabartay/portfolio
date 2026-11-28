@@ -253,3 +253,11 @@
 }
 /* "Download CV" is a light button even in dark mode: keep its label deep cobalt (8.7:1). */
 [data-theme="dark"][data-palette="cobalt"] .cta-button-secondary { color: #1e40af; }
+
+/* Tag text (the pills under Experience and Education), per palette, 4.5:1 or more on the tinted pill */
+:root                                      { --tag-text: #6d28d9; }   /* Indigo: violet 700 */
+[data-theme="dark"]:not([data-palette])    { --tag-text: #c4b5fd; }   /* Indigo, dark: violet 300 */
+[data-palette="cobalt"]                    { --tag-text: #0369a1; }
+[data-theme="dark"][data-palette="cobalt"] { --tag-text: #38bdf8; }
+[data-palette="alt"]                       { --tag-text: #15803d; }
+[data-theme="dark"][data-palette="alt"]    { --tag-text: #4ade80; }

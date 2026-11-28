@@ -1129,9 +1129,6 @@ section {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
-    margin-bottom: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid #e5e7eb;
 }
 
 .detail-item {
@@ -1147,35 +1144,27 @@ section {
     flex-shrink: 0;
 }
 
-.education-highlights {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid #e5e7eb;
-}
+.education-highlights { margin-top: 1.1rem; }
 
-/* Skill tags under each experience entry: the Education chips, a size smaller */
-.timeline-tags {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid #e5e7eb;
-}
-.timeline-tags .highlights-list { gap: 0.5rem; }
-.timeline-tags .highlight-item { padding: 0.35rem 0.75rem; font-size: 0.82rem; }
+/* Skill tags under each experience entry, in the same pills as Education */
+.timeline-tags { margin-top: 1.1rem; }
 
 .highlights-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.4rem;
 }
 
+/* Tags: small pills tinted with the palette colour */
 .highlight-item {
     display: inline-block;
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    background: #f1f5f9;
-    border-radius: 8px;
-    line-height: 1.4;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--tag-text);
+    background: rgba(var(--primary-rgb), 0.08);
+    border-radius: var(--radius-full);
+    line-height: 1.5;
 }
 
 /* Collapsed navigation: the nine links only fit on one row above 1024px */
@@ -1375,7 +1364,7 @@ section {
     }
 
     .highlight-item {
-        font-size: 0.875rem;
+        font-size: 0.76rem;
     }
 }
 
@@ -1666,10 +1655,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .education-info h3 { color: var(--text-primary); }
 [data-theme="dark"] .institution { color: var(--accent-text); }
 [data-theme="dark"] .education-logo { border-color: rgba(255,255,255,0.12); }
-[data-theme="dark"] .education-details { border-bottom-color: rgba(255,255,255,0.07); }
-[data-theme="dark"] .education-highlights,
-[data-theme="dark"] .timeline-tags { border-top-color: rgba(255,255,255,0.07); }
-[data-theme="dark"] .highlight-item { background: rgba(var(--primary-rgb),0.1); color: var(--text-secondary); }
+[data-theme="dark"] .highlight-item { background: rgba(var(--primary-rgb),0.14); color: var(--tag-text); }
 [data-theme="dark"] .detail-item { color: var(--text-secondary); }
 [data-theme="dark"] .section-title { color: var(--text-primary); }
 [data-theme="dark"] .loading { background: var(--bg-primary); }
