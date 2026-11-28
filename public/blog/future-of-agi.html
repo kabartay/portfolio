@@ -81,7 +81,7 @@
                 <p>Chollet (2019) argued that benchmarks measure skill, and that skill is "heavily modulated by prior knowledge and experience", so unlimited priors or training data can hide how well a system generalises. He defines intelligence as skill-acquisition efficiency over a scope of tasks, given priors, experience and generalisation difficulty, and proposed the Abstraction and Reasoning Corpus (ARC) as a test built on priors close to innate human ones (<a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener noreferrer">arXiv:1911.01547</a>). The question here is how efficiently a system learns something new.</p>
                 <p>Morris et al. (2023) from Google DeepMind take an operational route. They classify systems by depth (performance) and breadth (generality), and separately discuss autonomy and risk (<a href="https://arxiv.org/abs/2311.02462" target="_blank" rel="noopener noreferrer">arXiv:2311.02462</a>).</p>
 
-                <div class="post-table"><table><thead><tr><th>Level</th><th>Performance (skilled adults)</th><th>Narrow example (as given)</th><th>General (as given)</th></tr></thead><tbody>
+                <div class="post-table"><table><thead><tr><th>Level</th><th>Performance (skilled adults)</th><th>Narrow example (as given)</th><th>General (as given, 2023)</th></tr></thead><tbody>
                 <tr><td data-label="Level">0: No AI</td><td data-label="Performance (skilled adults)">Not applicable</td><td data-label="Narrow example (as given)">Calculator software, compilers</td><td data-label="General (as given)">Human-in-the-loop computing (e.g. Amazon Mechanical Turk)</td></tr>
                 <tr><td data-label="Level">1: Emerging</td><td data-label="Performance (skilled adults)">Equal to or somewhat better than an unskilled human</td><td data-label="Narrow example (as given)">Rule-based systems (e.g. SHRDLU)</td><td data-label="General (as given)">Chatbots and LLMs of the time (e.g. ChatGPT, Bard, Llama 2, Gemini)</td></tr>
                 <tr><td data-label="Level">2: Competent</td><td data-label="Performance (skilled adults)">At least the 50th percentile</td><td data-label="Narrow example (as given)">Toxicity detectors (e.g. Jigsaw), smart speakers (e.g. Siri, Alexa)</td><td data-label="General (as given)">Not yet achieved</td></tr>
@@ -171,10 +171,10 @@
                 <h2>What this means for practitioners</h2>
                 <p>None of this depends on which definition or forecast turns out right.</p>
                 <ul>
-                    <li><strong>Evaluate on your own distribution.</strong> Build held-out tests from real cases, slice the results, and assume public scores may be contaminated.</li>
-                    <li><strong>Plan for fixed models.</strong> Without reliable continual learning, adaptation means retrieval, fine-tuning and retraining, each with its own cost and regression risk.</li>
-                    <li><strong>Keep humans where errors are costly.</strong> Preference training improves behaviour on the prompts it covers, and need not improve the worst case.</li>
-                    <li><strong>Treat monitoring as part of the system.</strong> Distribution shift is the normal case after deployment.</li>
+                    <li><strong>Evaluate on your own distribution.</strong> Keep a held-out slice of real cases that no vendor has seen, slice the results, and compare them with the published benchmark; a large drop points to contamination or a distribution mismatch.</li>
+                    <li><strong>Plan for fixed models.</strong> Without reliable continual learning, adaptation means retrieval, fine-tuning and retraining, each with its own cost and regression risk. Re-run the held-out slice after every model or prompt change, as a regression test.</li>
+                    <li><strong>Keep humans where errors are costly.</strong> Preference training improves behaviour on the prompts it covers, and need not improve the worst case, so send the lowest-scoring outputs to review, not a random sample.</li>
+                    <li><strong>Treat monitoring as part of the system.</strong> Distribution shift is the normal case after deployment. Track the input distribution and the held-out score over time, with a threshold that triggers re-evaluation.</li>
                 </ul>
 
                 <h2>Sources</h2>

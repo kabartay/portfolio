@@ -133,14 +133,14 @@
                 </ul>
 
                 <h3>A pipeline that trains a scikit-learn model</h3>
-                <p>Written against KFP 2.18.2 (the latest on <a href="https://pypi.org/project/kfp/" target="_blank" rel="noopener noreferrer">PyPI</a> on 28 November 2026). It compiles to IR YAML with <code>sdkVersion: kfp-2.18.2</code>, and both function bodies run locally against scikit-learn. I have not run the compiled pipeline on a KFP backend. The versions pinned in <code>packages_to_install</code> are examples.</p>
+                <p>Written against KFP 2.18.2 (the latest on <a href="https://pypi.org/project/kfp/" target="_blank" rel="noopener noreferrer">PyPI</a> on 28 November 2026). It compiles to IR YAML with <code>sdkVersion: kfp-2.18.2</code>, and both function bodies run locally against scikit-learn. I have not run the compiled pipeline on a KFP backend. The pins in <code>packages_to_install</code> are the versions the function bodies were run with; scikit-learn 1.9.1 and pandas 3.1.1 need Python 3.11 or later, which matches the base image.</p>
 <pre><code>from kfp import compiler, dsl
 from kfp.dsl import Dataset, Input, Metrics, Model, Output
 
 
 @dsl.component(
     base_image="python:3.11",
-    packages_to_install=["scikit-learn==1.5.2", "pandas==2.2.3"],
+    packages_to_install=["scikit-learn==1.9.1", "pandas==3.1.1"],
 )
 def make_data(n_samples: int, data: Output[Dataset]):
     import pandas as pd
@@ -158,7 +158,7 @@ def make_data(n_samples: int, data: Output[Dataset]):
 @dsl.component(
     base_image="python:3.11",
     packages_to_install=[
-        "scikit-learn==1.5.2", "pandas==2.2.3", "joblib==1.4.2",
+        "scikit-learn==1.9.1", "pandas==3.1.1", "joblib==1.6.0",
     ],
 )
 def train(

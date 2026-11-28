@@ -94,7 +94,7 @@
                 <p>A separate LocalModel controller caches models on nodes. Within an <code>InferenceService</code>, the <code>predictor</code> section names the model format and storage location, and the docs select a runtime that matches the format.</p>
 
                 <h3>Standard or Knative</h3>
-                <p>The same page describes two deployment modes. It recommends Standard Deployment for LLMs.</p>
+                <p>The same page describes two deployment modes. It recommends Standard Deployment for LLMs. Older manifests and posts call the two modes <code>RawDeployment</code> and <code>Serverless</code>; the KServe source now marks those names as deprecated in favour of <code>Standard</code> and <code>Knative</code>.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Property</th><th>Standard Deployment</th><th>Knative</th></tr></thead>
                     <tbody>
