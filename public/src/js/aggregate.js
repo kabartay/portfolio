@@ -39,7 +39,7 @@ async function fetchSection({ id, url, title }) {
                     <div class="hero-content">
                         <h1>Mukharbek Organokov</h1>
                         <p>Senior AI Stack Engineer</p>
-                        <div class="hero-now">Currently Senior ML Engineer at Temelion · Paris, France</div>
+                        <div class="hero-now">Currently Senior ML Engineer at a stealth startup · Paris, France</div>
                         <div class="cta-buttons">
                             <a href="#projects" class="cta-button">Discover My Work</a>
                             <a href="/assets/cv.pdf" class="cta-button-secondary" download aria-label="Download CV PDF">Download CV</a>
