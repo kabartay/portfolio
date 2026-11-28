@@ -62,10 +62,10 @@
                         <span class="blog-kicker">Game development</span>
                     </div>
             <h1 class="post-title">Aava: A Godot 4 Game for My Children, Made with Claude</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>13 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>11 min read</span></div>
             <div class="post-body">
-                <p>Aava is a 3D exploration-and-building game I am writing for my children, in GDScript on Godot 4.7, with an Android build as the first target. It is unfinished and has one developer. Some things I would like to claim, such as long-session battery life, I cannot yet support with a measurement, so I mark those as I go. The code is public at <a href="https://github.com/kabartay/aava" target="_blank" rel="noopener noreferrer">github.com/kabartay/aava</a> under AGPL-3.0, while the name and the art are reserved (see NOTICE.md in the repository). There is no store listing.</p>
-                <p>The post follows four threads, each marked in its section headings: <strong>Design</strong> (what the game is for, its languages, its privacy rules), <strong>Godot</strong> (architecture, multiplayer, engine lessons), <strong>Android</strong> (build, touch input, performance) and <strong>Building with Claude</strong> (the workflow the repository records). Where an engine fact matters, I cite the "latest" pages of the Godot documentation.</p>
+                <p>Aava is a 3D exploration-and-building game I am writing for my children, in GDScript on Godot 4.7, with an Android build as the first target. It is unfinished and has one developer, and I mark the claims I cannot yet support with a measurement, such as long-session battery life. The code is public at <a href="https://github.com/kabartay/aava" target="_blank" rel="noopener noreferrer">github.com/kabartay/aava</a> under AGPL-3.0, while the name and the art are reserved (see NOTICE.md). There is no store listing.</p>
+                <p>The post follows four threads, marked in the headings: Design, Godot, Android and Building with Claude. Where an engine fact matters, I cite the "latest" pages of the Godot documentation.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -73,15 +73,15 @@
                         <li>Aava is at v0.8.0 and plays on a real tablet, and local multiplayer has been verified across three phones on Wi-Fi, but long-session frame time, thermals and battery have not been measured.</li>
                         <li>One scene and one height function, a pure function of (x, z) and the seed, produce the whole world, so nothing about the ground is saved or sent over the network.</li>
                         <li>The Android build is one command with Godot's prebuilt template, JDK 17 and a debug key; there is no release keystore yet.</li>
-                        <li>Written from a terminal with Claude Code, the project leans on a screenshot tool that prints scene statistics, a 37,672-line check file that records past bugs, and LESSONS.md and STATUS.md as the context a fresh session starts from.</li>
+                        <li>Written from a terminal with Claude Code, the project leans on a screenshot tool that prints scene statistics, a headless check file that records past bugs, and LESSONS.md and STATUS.md as the context a fresh session starts from.</li>
                     </ul>
                 </div>
 
                 <h2>Design: what the game is for</h2>
 
-                <p>My design document starts from a problem, not a feature list. The first player is a child who already plays Minecraft, and anything one developer authors by hand will be used up quickly. So the content has to come from the child. The loop in <code>docs/DESIGN.md</code> is: walk, discover, gather, build, the world wakes up, and further. The last step is the one that must always close: whatever the world gives back has to lead to more building. Plant three saplings close together and, once all three are full trees, the place counts as a grove and birds arrive. A bed in a house lets the child sleep through the night, which ends the day. That is what "comes alive as you build" means in practice: a built thing triggers a consequence, and the consequence gives back a material or a reason to build again.</p>
+                <p>The design document starts from a problem. The first player is a child who already plays Minecraft, and anything one developer authors by hand is used up quickly, so the content has to come from the child. The loop in <code>docs/DESIGN.md</code> is: walk, discover, gather, build, the world wakes up, and further. The last step must always close: whatever the world gives back has to lead to more building. Plant three saplings close together and, once all three are full trees, the place counts as a grove and birds arrive. A bed in a house lets the child sleep through the night, which ends the day. So "comes alive as you build" means a built thing triggers a consequence, and the consequence gives back a material or a reason to build again.</p>
 
-                <p>The design also lists what it leaves out, and that list matters more than the features:</p>
+                <p>The design also lists what it leaves out,:</p>
 
                 <ul>
                     <li>no combat, because nothing in the brief needs it;</li>
@@ -90,13 +90,13 @@
                     <li>no hand-authored quest chains as the main content.</li>
                 </ul>
 
-                <p>Two rules protect small hands. A stray tap destroys nothing: spending, selling, deleting, resetting and leaving are held (a ring fills while the finger stays) or are an answered question. And the controls a toddler is likely to reach are 9 mm or larger. A script, <code>src/dev/toddler_fuzz.gd</code>, boots the real game and taps at random like a toddler for a few thousand frames, then asserts that nothing was lost to a tap that was not a completed hold or an answered question.</p>
+                <p>A stray tap destroys nothing: spending, selling, deleting, resetting and leaving are held (a ring fills while the finger stays) or are an answered question. And the controls a toddler is likely to reach are 9 mm or larger. <code>src/dev/toddler_fuzz.gd</code> boots the real game, taps at random like a toddler for a few thousand frames, and asserts that nothing was lost to a tap that was not a completed hold or an answered question.</p>
 
                 <h2>Design: the Kabardian language</h2>
 
-                <p>The interface speaks English, French and Russian, and a fourth language, Circassian (Adyghe and Kabardian, which I treat as one language written the same way on either side of a border), is being written. The endonym shown to a child is "Адыгэбзэ". <code>docs/KABARDIAN.md</code> is a table of every string with the English and Russian columns filled and the Kabardian column blank. Each translation that arrives is used at once.</p>
+                <p>The interface speaks English, French and Russian, and a fourth language, Circassian (Adyghe and Kabardian, which I treat as one language written the same way on either side of a border), is being written. The endonym shown to a child is "Адыгэбзэ". <code>docs/KABARDIAN.md</code> is a table of every string with the Kabardian column blank.</p>
 
-                <p>Two decisions are written into the code comments. A missing Circassian string falls back to Russian, not English, because Russian is the language everyone in that region also reads. And nothing is guessed: a string arrives when someone who speaks the language writes it. The consequence is that the language is unfinished: the Kabardian translations for the keys added with the map, the guide, the volume, the ride sync and the café menu are still missing (<code>ROADMAP.md</code>), and the checks require only English, French and Russian to be complete (<code>FINISHED_LANGUAGES</code>).</p>
+                <p>Two decisions are in the code comments. A missing Circassian string falls back to Russian, not English, because Russian is the language everyone in that region also reads. And nothing is guessed: a string arrives when someone who speaks the language writes it. The language is therefore unfinished: the Kabardian translations for the keys added with the map, the guide, the volume, the ride sync and the café menu are still missing (<code>ROADMAP.md</code>), and the checks require only English, French and Russian to be complete (<code>FINISHED_LANGUAGES</code>).</p>
 
                 <pre><code>const FINISHED_LANGUAGES: Array[StringName] = [EN, FR, RU]
 
@@ -108,13 +108,13 @@ return entry.get(_language, entry[EN])</code></pre>
 
                 <h2>Design: privacy for a children's game</h2>
 
-                <p><code>docs/PRIVACY.md</code> opens by saying the game is built so that there is nothing to say. The game has no account, sign-in, email address, advertising, analytics, crash reporting or telemetry, and no server. Saves stay in the app's private storage.</p>
+                <p><code>docs/PRIVACY.md</code> opens by saying the game is built so that there is nothing to say: it has no account, sign-in, email address, advertising, analytics, crash reporting or telemetry, and no server. Saves stay in the app's private storage.</p>
 
-                <p>Backup is allowed on purpose so a valley survives a new phone; if it is on, Android may copy the storage to the owner's Google account, which the game neither sends nor sees. Voice is the part I took most care over. Talk is push-to-talk: the microphone is stopped, not muted, between presses. The permission is requested on the first press, not at launch. Nothing is written to disk. Speech reaches only devices in the same local session. Talking can be switched off in the menu, and then the microphone cannot start. Declining the permission shows a notice and the game works without voice.</p>
+                <p>Backup is allowed on purpose so a valley survives a new phone; if it is on, Android may copy the storage to the owner's Google account, which the game neither sends nor sees. Voice is the part I took most care over. It is push-to-talk: the microphone is stopped, not muted, between presses, and the permission is requested on the first press, not at launch. Nothing is written to disk, and speech reaches only devices in the same local session. Talking can be switched off in the menu, and declining the permission shows a notice while the game works without voice.</p>
 
                 <h2>Godot: architecture</h2>
 
-                <p>There is one scene. <code>main.tscn</code> is a single <code>Node3D</code> named Main with <code>src/main.gd</code> attached, and <code>project.godot</code> declares no autoloads. Everything else is built in code, because the world is generated and the project is written from a terminal without the editor. <code>main.gd</code> is the only place that knows about both the world and the game. It is 4,834 lines at the time of writing. <code>ROADMAP.md</code> lists it, with the 3,685-line <code>hud.gd</code>, under known debt, though with older, rounder figures.</p>
+                <p>There is one scene. <code>main.tscn</code> is a single <code>Node3D</code> named Main with <code>src/main.gd</code> attached, and <code>project.godot</code> declares no autoloads. Everything else is built in code, because the world is generated. <code>main.gd</code> is the only place that knows about both the world and the game, and <code>ROADMAP.md</code> lists it, with <code>hud.gd</code>, under known debt.</p>
 
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-aava-title">
@@ -149,14 +149,14 @@ return entry.get(_language, entry[EN])</code></pre>
                     <figcaption>Figure 1. Main wires the parts together; the world, the player and building all ask one height function where the ground is. Based on the Layers and The one rule sections of ARCHITECTURE.md.</figcaption>
                 </figure>
 
-                <p>The rule that shapes the code is that the height field is the single source of truth for where the ground is. The terrain mesh, the collision heightmap, trees, pickups, boulders, the pitch, the minimap and build placement all call it. Anything that changes the shape of the world goes inside it. The football pitch levels the ground under itself from within <code>height_at</code>, so the mesh, the collision and the planting agree without knowing football exists:</p>
+                <p>The rule that shapes the code is that the height field is the single source of truth for where the ground is. The terrain mesh, collision, trees, pickups, the minimap and build placement all call it. The football pitch levels the ground under itself from within <code>height_at</code>, so the mesh, the collision and the planting agree without knowing football exists:</p>
 
                 <pre><code>var pitch := Pitch.influence(x, z)
 if pitch &gt; 0.0:
     floor_height = lerpf(floor_height, PITCH_LEVEL, pitch)</code></pre>
                 <p><code>src/world/height_field.gd</code>, excerpted.</p>
 
-                <p>Because the valley is a pure function of one integer, nothing about the ground is saved or sent. Placement within a tile derives from a hash of the seed and the tile, so a tile that streams out and back returns identical. What is saved is what a child changed, as readable JSON split by player and world. Two devices on one network both generate the same valley from the same seed and send only positions and the few events that change the world.</p>
+                <p>Because the valley is a pure function of one integer, nothing about the ground is saved or sent. Placement within a tile derives from a hash of the seed and the tile. What is saved is what a child changed, as readable JSON. Two devices generate the same valley from the same seed and send only positions and the few events that change the world.</p>
 
                 <div class="post-table">
                     <table>
@@ -177,9 +177,9 @@ if pitch &gt; 0.0:
 
                 <h2>Godot: multiplayer on a family network</h2>
 
-                <p>The multiplayer layer is deliberately small. <code>Session</code> uses Godot's high-level multiplayer with <code>ENetMultiplayerPeer</code> on a fixed port, and is host-light: a guest places its piece immediately and reports it, because a child whose wall is refused by latency has been told the game is broken. There is no lobby, relay or server. A join code is the last number of the address, so the screen shows one number and asks for one number on a keypad, with no text entry.</p>
+                <p>The multiplayer layer is small. <code>Session</code> uses Godot's high-level multiplayer with <code>ENetMultiplayerPeer</code> on a fixed port, and is host-light: a guest places its piece immediately and reports it, because a child whose wall is refused by latency has been told the game is broken. There is no lobby, relay or server, and the join code is the last number of the address, entered on a keypad.</p>
 
-                <p>One lesson there is specific to Godot. Godot numbers rpcs by the sorted names of a build's methods, so two builds with different methods call each other's wrong methods. The fix is a plain packet, not an rpc, sent first and carrying a protocol number:</p>
+                <p>One lesson is specific to Godot. It numbers rpcs by the sorted names of a build's methods, so two builds with different methods call each other's wrong methods. The fix is a plain packet, not an rpc, sent first and carrying a protocol number:</p>
 
                 <pre><code>var packet := HELLO_MAGIC.to_ascii_buffer()
 packet.append(PROTOCOL)
@@ -189,20 +189,20 @@ scene.send_bytes(packet, id,
 
                 <h2>Godot: engine lessons</h2>
 
-                <p>Every entry in <code>docs/LESSONS.md</code> cost real time, was invisible in the code, and is now guarded by a check or a lint. The table is sorted by cost, worst first, and says "nothing" where a bug can still recur. A selection, with the symptom each presented as:</p>
+                <p>Every entry in <code>docs/LESSONS.md</code> cost real time and is now guarded by a check or a lint, or says "nothing" where a bug can still recur. A selection, by symptom:</p>
 
                 <ul>
-                    <li><strong>Inverted triangle winding.</strong> The terrain was invisible from above, which looks exactly like generation having failed. The screenshot tool's printed report (see the last section) separated the two.</li>
+                    <li><strong>Inverted triangle winding.</strong> The terrain was invisible from above, which looks exactly like generation having failed. The screenshot tool's printed report separated the two.</li>
                     <li><strong>Cyclic <code>class_name</code> dependencies.</strong> The import never finishes and gives no error. Shared constants go in a leaf script.</li>
-                    <li><strong>Resources built in <code>_ready</code>.</strong> It cost four bugs, and later the <code>Hud</code> and <code>Atmosphere</code> turned out to have the same fault. The Godot documentation says <code>_ready</code> is called when a node and its children have entered the scene tree, and that <code>Object._init()</code> may be used for earlier initialisation. The project convention is to build in <code>_init</code> and keep only tree-dependent work in <code>_ready</code>.</li>
+                    <li><strong>Resources built in <code>_ready</code>.</strong> It cost four bugs, and later the <code>Hud</code> and <code>Atmosphere</code> turned out to have the same fault. The Godot documentation says <code>_ready</code> is called once a node and its children have entered the scene tree. The project convention is to build in <code>_init</code> and keep only tree-dependent work in <code>_ready</code>.</li>
                     <li><strong>Frame time with vsync on.</strong> A confident 8.34 ms mean was the 120 Hz refresh rate. Uncapped, the same scene had a median frame of 2.51 ms.</li>
                 </ul>
 
-                <p>A recurring theme is checks that share the code's mistake. The trampoline compared heights from the wrong origin, so it never bounced anyone, and its check shared the assumption and passed. Horses grazed with their heads thrown back because the check read back the angle the code wrote, not where the nose landed. The recorded fix is a check that includes a case the wrong model cannot pass, or that reads the result through the node's transform.</p>
+                <p>A recurring theme is checks that share the code's mistake. The trampoline compared heights from the wrong origin, so it never bounced anyone, and its check shared the assumption and passed. The recorded fix is a check that includes a case the wrong model cannot pass, or that reads the result through the node's transform.</p>
 
                 <h2>Android: building and running</h2>
 
-                <p>The preset is committed, so an export is one command. It uses Godot's prebuilt template, not a Gradle build (<code>gradle_build/use_gradle_build=false</code>), so only the Android SDK and a JDK are needed. The Godot export page says Gradle builds are for custom changes and for Play Store uploads, which require an AAB, and recommends JDK 17. <code>ANDROID.md</code> says JDK 17 as well, and not 21 or 26.</p>
+                <p>The preset is committed, so an export is one command. It uses Godot's prebuilt template, not a Gradle build, so only the Android SDK and a JDK are needed. The Godot export page says Gradle builds are for custom changes and Play Store uploads, and recommends JDK 17. <code>ANDROID.md</code> says JDK 17 too, not 21 or 26.</p>
 
                 <pre><code>godot --headless --path . --export-debug "Android" \
     build/aava.apk
@@ -226,51 +226,51 @@ adb install -r build/aava.apk</code></pre>
                     </table>
                 </div>
 
-                <p>The table comes from <code>CONTROLS.md</code> and <code>project.godot</code>. The renderer is declared as Forward+ with an override for mobile:</p>
+                <p>The table comes from <code>CONTROLS.md</code> and <code>project.godot</code>, which declares Forward+ with an override for mobile:</p>
 
                 <pre><code>renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="mobile"
 rendering_device/fallback_to_opengl3=true</code></pre>
-                <p><code>project.godot</code>. A comment there notes that the second key is what the Android exporter reads to choose Vulkan. The Godot renderer page describes the Mobile renderer as the default on mobile platforms, using Vulkan, Direct3D 12 or Metal, with fewer features than Forward+.</p>
+                <p><code>project.godot</code>. A comment there notes that the second key is what the Android exporter reads to choose Vulkan. The Godot renderer page describes Mobile as the default on mobile platforms, with fewer features than Forward+.</p>
 
-                <p>Other settings: arm64-v8a only, landscape, immersive mode, and ETC2/ASTC import switched on, because the export aborts otherwise. The permissions are RECORD_AUDIO, INTERNET, ACCESS_NETWORK_STATE and ACCESS_WIFI_STATE. CI fails if INTERNET is missing from the preset, because hosting failed silently on a phone when it was.</p>
+                <p>Other settings: arm64-v8a only, landscape, immersive mode, and ETC2/ASTC import switched on, because the export aborts otherwise. The permissions are RECORD_AUDIO, INTERNET, ACCESS_NETWORK_STATE and ACCESS_WIFI_STATE; CI fails if INTERNET is missing, because hosting failed silently on a phone when it was.</p>
 
                 <h3>Touch input</h3>
 
-                <p>Two project settings carry most of the input lesson. <code>emulate_touch_from_mouse</code> is on so one code path serves a finger and a mouse. <code>emulate_mouse_from_touch</code> is off, because it defaults to true and fires a synthetic click before the real touch, so every tap arrived twice. The movement stick is Godot 4.7's native <code>VirtualJoystick</code>. The class reference describes it as "A customizable on-screen joystick control designed for touchscreen devices", with fixed, dynamic and following modes. The game uses the dynamic mode:</p>
+                <p>Two project settings carry most of the input lesson. <code>emulate_touch_from_mouse</code> is on so one code path serves a finger and a mouse. <code>emulate_mouse_from_touch</code> is off, because it defaults to true and fires a synthetic click before the real touch, so every tap arrived twice. The movement stick is Godot 4.7's native <code>VirtualJoystick</code>. The game uses its dynamic mode:</p>
 
                 <pre><code>_stick = VirtualJoystick.new()
 _stick.joystick_mode = VirtualJoystick.JOYSTICK_DYNAMIC
 _stick.action_left = InputActions.MOVE_LEFT
 _stick.action_right = InputActions.MOVE_RIGHT</code></pre>
-                <p><code>src/ui/hud.gd</code>, excerpted: the original also sets the stick size, tip size and dead zone. The actions are registered in <code>src/input_actions.gd</code> because the stick drives actions and needs them to exist before any interface is built. The same file records a limit: a finger lifted while the game is not looking never delivers its release, and the stock stick then refuses new fingers, so the game rebuilds the stick when it must let go.</p>
+                <p><code>src/ui/hud.gd</code>, excerpted: the original also sets the stick size, tip size and dead zone. The same file records a limit: a finger lifted while the game is not looking never delivers its release, and the stock stick then refuses new fingers, so the game rebuilds the stick when it must let go.</p>
 
                 <h3>Performance, and what is not measured</h3>
 
-                <p>The measured numbers come from an M3 Max with the Mobile renderer and vsync off: coarsening the outermost level-of-detail ring from step 4 to step 16 moved the median frame from 2.51 ms to 1.50 ms and removed 18,432 triangles per frame. These are not tablet numbers. My estimate for a mid-range tablet GPU, 43 to 67 fps, comes from an assumed speed ratio of 8 to 15 times slower than the laptop, and <code>ANDROID.md</code> calls it "an estimate from a ratio and nothing more".</p>
+                <p>The measured numbers come from an M3 Max with the Mobile renderer and vsync off: coarsening the outermost level-of-detail ring from step 4 to step 16 moved the median frame from 2.51 ms to 1.50 ms and removed 18,432 triangles per frame. These are not tablet numbers. If a mid-range tablet GPU is 8 to 15 times slower than the laptop, an assumed ratio and not a measurement, the 1.50 ms frame becomes 12 to 23 ms, or about 44 to 83 fps. <code>ANDROID.md</code> calls this "an estimate from a ratio and nothing more".</p>
 
-                <p>What a tablet runs out of is draw calls, not triangles. The terrain costs one call per chunk, and radius 9 is 361 calls before anything else, so a check fails the build above 400. Vegetation is 5,875 plants in about 49 <code>MultiMeshInstance3D</code> tiles. I have installed and played the game on a real tablet repeatedly, but I have not logged frame times, thermals or battery over a long session. Touch-target sizes and the stick under a small thumb are also still to check. Local multiplayer has been verified across three phones on Wi-Fi, although an older line in <code>ANDROID.md</code> still lists real-network testing as open.</p>
+                <p>A tablet runs out of draw calls, not triangles. The terrain costs one call per chunk, and radius 9 is 361 calls before anything else, so a check fails the build above 400. Vegetation is 5,875 plants in about 49 <code>MultiMeshInstance3D</code> tiles. I have installed and played the game on a real tablet repeatedly, but I have not logged frame times, thermals or battery over a long session, and touch-target sizes and the stick under a small thumb are still to check. Local multiplayer has been verified across three phones on Wi-Fi, although an older line in <code>ANDROID.md</code> still lists real-network testing as open.</p>
 
-                <p>The target is both a phone and a tablet. <code>ANDROID.md</code> names a OnePlus 12 (Android 14 or 15, arm64) "and tablets like it", while the README, <code>STATUS.md</code> and <code>CONTROLS.md</code> are written with a tablet in mind. The preset supports small to extra-large screens in landscape. I have profiled neither class over a long session.</p>
+                <p>The target is both a phone and a tablet: <code>ANDROID.md</code> names a OnePlus 12 (Android 14 or 15, arm64) "and tablets like it". I have profiled neither class over a long session.</p>
 
                 <h3>Signing</h3>
 
-                <p>Builds are debug-signed. A Play release needs <code>--export-release</code> with a release keystore, which the project does not have yet, so there is no release process to describe.</p>
+                <p>Builds are debug-signed. A Play release needs <code>--export-release</code> with a release keystore, which the project does not have yet.</p>
 
                 <h2>Building with Claude: the workflow</h2>
 
-                <p>I write Aava with Claude Code, from the terminal and without the Godot editor. The repository records the process, and this section describes only what it records. Each step below is a habit that the files in the repository support.</p>
+                <p>I write Aava with Claude Code, from the terminal and without the Godot editor. This section describes only what the repository records.</p>
 
                 <ol>
                     <li><strong>Build everything in code.</strong> With no editor there is no hand-placed scene content: <code>main.tscn</code> holds one node, and the world is generated from a seed.</li>
-                    <li><strong>Look at the world through a tool.</strong> <code>dev/capture.tscn</code> builds the real world, writes a PNG from a chosen camera position, time of day and seed, and prints scene statistics: chunks, triangles, plants, pickups and where the camera ended up. A picture cannot tell a camera pointing the wrong way from geometry that was never built. The printed counts (361 chunks, 241,664 triangles, camera aimed correctly) are what showed that the terrain existed and its triangles were wound the wrong way.</li>
+                    <li><strong>Look at the world through a tool.</strong> <code>dev/capture.tscn</code> builds the real world, writes a PNG from a chosen camera position, time of day and seed, and prints scene statistics: chunks, triangles, plants, pickups and where the camera ended up. A picture cannot tell a camera pointing the wrong way from geometry that was never built; the printed counts (361 chunks, 241,664 triangles, camera aimed correctly) showed the terrain existed and was wound the wrong way.</li>
                     <li><strong>Run the checks before every commit.</strong> <code>src/dev/ci_check.gd</code> runs headless with <code>godot --headless --fixed-fps 60 --path . --script src/dev/ci_check.gd</code>, and CI runs it on every push. It is 37,672 lines (the roadmap still says about 33,600), and every assertion in it corresponds to a bug that happened.</li>
-                    <li><strong>Write each costly bug into <code>docs/LESSONS.md</code>.</strong> An entry gives the symptom the bug presented as and what now guards against it, with "nothing" where it can still recur. <code>docs/README.md</code> tells a reader to read the file before changing anything.</li>
-                    <li><strong>Keep <code>STATUS.md</code> and <code>ROADMAP.md</code> current.</strong> <code>STATUS.md</code> says what exists, in Done, Partial and Stub states, and is written for someone returning after a month. <code>ROADMAP.md</code> says what to build next. <code>DESIGN.md</code> holds the reasons.</li>
-                    <li><strong>Start a fresh session from those files.</strong> A new Claude Code session has no memory of earlier ones, so <code>STATUS.md</code>, <code>ROADMAP.md</code>, <code>DESIGN.md</code> and <code>LESSONS.md</code> are the context it reads before it edits.</li>
+                    <li><strong>Write each costly bug into <code>docs/LESSONS.md</code>.</strong> An entry gives the symptom the bug presented as and what now guards against it, with "nothing" where it can still recur.</li>
+                    <li><strong>Keep <code>STATUS.md</code> and <code>ROADMAP.md</code> current.</strong> <code>STATUS.md</code> says what exists, in Done, Partial and Stub states. <code>ROADMAP.md</code> says what to build next, and <code>DESIGN.md</code> holds the reasons.</li>
+                    <li><strong>Start a fresh session from those files.</strong> A new Claude Code session has no memory of earlier ones, so those four files are the context it reads before it edits.</li>
                 </ol>
 
-                <p>Some entries in <code>LESSONS.md</code> are about editing, not engines. A text replacement matched twice, once inside a lambda, and turned a <code>connect()</code> into a parse error two hundred lines from the edit; the recorded rule is to replace by line range and read the result back. A lint was too blunt, and CI sat red for two days because nobody was watching: the entry concludes that a red pipeline nobody looks at is a lint nobody is running. A cleanup that killed processes by name closed the user's running game, twice, so capture processes are now killed by PID only. <code>LESSONS.md</code> does not record whether the assistant or I made each mistake, so I do not attribute them.</p>
+                <p>Some entries in <code>LESSONS.md</code> are about editing. A text replacement matched twice, once inside a lambda, and turned a <code>connect()</code> into a parse error two hundred lines from the edit; the recorded rule is to replace by line range and read the result back. CI sat red for two days because nobody was watching: a red pipeline nobody looks at is a lint nobody is running. <code>LESSONS.md</code> does not record who made each mistake, so I do not attribute them.</p>
 
                 <h2>Status</h2>
 

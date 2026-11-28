@@ -62,10 +62,10 @@
                         <span class="blog-kicker">LLM serving</span>
                     </div>
             <h1 class="post-title">Maximizing LLM Inference Throughput with vLLM</h1>
-            <div class="post-meta"><span>Aug 25, 2025</span><span>Updated Nov 28, 2026</span><span>11 min read</span></div>
+            <div class="post-meta"><span>Aug 25, 2025</span><span>Updated Nov 28, 2026</span><span>10 min read</span></div>
             <div class="post-body">
                 <p>Serving an LLM is mostly a memory problem, not an arithmetic one. Each request carries a key-value (KV) cache that grows with every token, and how that cache is stored decides how many requests fit on a GPU at once. <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener noreferrer">vLLM</a> is an open-source serving engine built around that observation.</p>
-                <p>This post explains why decoding is limited by memory, how much memory the KV cache takes (with a worked example), what PagedAttention and continuous batching change, which other features matter, and how to benchmark without fooling yourself. It is written against vLLM 0.34.0, the release on PyPI since 16 November 2026. Flag names and defaults change between releases, so check them against the version you install.</p>
+                <p>It is written against vLLM 0.34.0, the release on PyPI since 16 November 2026. Flag names and defaults change between releases, so check them against the version you install.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -78,7 +78,6 @@
                 </div>
 
                 <h2>Is vLLM a good fit?</h2>
-                <p>Match your workload to the row below, then read the section it points to.</p>
                 <div class="post-table"><table><thead><tr><th>Workload</th><th>What helps or what to check</th></tr></thead><tbody>
                     <tr><td data-label="Workload">Many concurrent users</td><td data-label="What helps or what to check">Good fit. Paged memory and continuous batching raise the number of resident requests.</td></tr>
                     <tr><td data-label="Workload">Long shared prompts or documents</td><td data-label="What helps or what to check">Enable prefix caching; it reuses only a shared leading run of full blocks.</td></tr>
@@ -90,8 +89,8 @@
                 </tbody></table></div>
 
                 <h2>Why decoding is memory-bound</h2>
-                <p>Generation is sequential. The model produces one token, appends it, and runs again. The <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">PagedAttention paper</a> notes that these iterations cannot be parallelised across tokens, that the work often uses matrix-vector products, and that this makes the phase memory-bound and leaves GPU compute underused. In plain terms: every step reads all the weights and the whole KV cache from GPU memory to produce a single token, so the time per step is set by memory traffic, not by FLOPs.</p>
-                <p>The remedy for an idle GPU is batching: one read of the weights serves many requests. But the batch size is capped by how many KV caches fit in memory. The paper's Figure 1 shows a 13B-parameter model on a 40 GB A100 with roughly 65% of memory taken by weights and close to 30% by KV cache. So throughput is, to a first approximation, the number of requests you can keep resident.</p>
+                <p>Generation is sequential. The model produces one token, appends it, and runs again. The <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">PagedAttention paper</a> notes that these iterations cannot be parallelised across tokens, that the work often uses matrix-vector products, and that this makes the phase memory-bound and leaves GPU compute underused. So every step reads all the weights and the whole KV cache from GPU memory to produce one token, and time per step is set by memory traffic, not FLOPs.</p>
+                <p>The remedy for an idle GPU is batching: one read of the weights serves many requests. But the batch size is capped by how many KV caches fit in memory. The paper's Figure 1 shows a 13B-parameter model on a 40 GB A100 with roughly 65% of memory taken by weights and close to 30% by KV cache. Throughput is, to a first approximation, the number of requests you can keep resident.</p>
 
                 <h2>How big the KV cache is</h2>
                 <p>For each token, each layer stores one key vector and one value vector per KV head. The size per token is:</p>
@@ -103,7 +102,7 @@ KV cache        = bytes per token x tokens held</code></pre>
 56 KiB x 4,096 tokens      = 224 MiB per request
 56 KiB x 32,768 tokens     = 1.75 GiB per request
                              (max_position_embeddings)</code></pre>
-                <p>With all 28 heads stored as KV heads the same model would need 7 times more, 392 KiB per token. That ratio is why head layout matters when you size a deployment. Check the config of the model you actually serve, and remember that quantised KV caches and weights change the byte count.</p>
+                <p>With all 28 heads stored as KV heads the same model would need 7 times more, 392 KiB per token. Check the config of the model you actually serve, and remember that quantised KV caches and weights change the byte count.</p>
 
                 <h2>Where the memory goes: fragmentation</h2>
                 <p>Early serving systems stored each request's KV cache in one contiguous region sized for the maximum output length. The paper names three kinds of waste that follow:</p>
@@ -112,7 +111,7 @@ KV cache        = bytes per token x tokens held</code></pre>
                     <li><strong>Internal fragmentation.</strong> Slots reserved for a length the request never reaches.</li>
                     <li><strong>External fragmentation.</strong> Gaps between allocations that are too small to reuse, which arise because reservations differ in size.</li>
                 </ul>
-                <p>The paper profiled this in its own experiments (Figure 2). Only 20.4% to 38.2% of KV cache memory held actual token states in the existing systems it compared against, while vLLM reached 96.3%. These are measurements on the paper's workload and its own Orca baselines (Orca was not publicly available, so the authors implemented three variants of it), not a general constant.</p>
+                <p>In the paper's profiling (Figure 2), only 20.4% to 38.2% of KV cache memory held actual token states in the existing systems it compared against, while vLLM reached 96.3%. These are measurements on the paper's workload and its own Orca baselines (the authors implemented three variants, as Orca was not publicly available), not a general constant.</p>
 
                 <h2>PagedAttention and block tables</h2>
                 <p>PagedAttention borrows from operating-system virtual memory. The KV cache is cut into fixed-size blocks, 16 tokens by default in vLLM (the paper tested 16 to 128 and found 16 large enough for most workloads). A request sees a list of logical blocks, and a per-request block table maps each to a physical block anywhere in GPU memory. Blocks are allocated as tokens arrive, so the waste per request is bounded by one partly filled block.</p>
@@ -153,26 +152,26 @@ KV cache        = bytes per token x tokens held</code></pre>
                     <figcaption>Figure 1. One request's logical KV blocks, its block table, and the physical blocks they point to. Only the last block can hold unused slots.</figcaption>
                 </figure>
 
-                <p>The cost is that attention kernels must follow the block table to gather keys and values instead of reading one contiguous array. The paper implements a custom kernel for this and reports 20% to 26% higher attention kernel latency than the optimised FasterTransformer kernel, which it argues is small because attention is only part of the model's work. The block size is a trade-off: smaller blocks waste less, larger blocks read more efficiently, and the paper found large blocks hurt when sequences are shorter than the block.</p>
+                <p>The cost is that attention kernels must follow the block table to gather keys and values instead of reading one contiguous array. The paper implements a custom kernel for this and reports 20% to 26% higher attention kernel latency than the optimised FasterTransformer kernel, which it argues is small because attention is only part of the model's work. Smaller blocks waste less, larger blocks read more efficiently, and large blocks hurt when sequences are shorter than the block.</p>
 
                 <h3>Sharing and copy-on-write</h3>
-                <p>Because blocks are reference-counted, requests can share them. With parallel sampling (several outputs from one prompt) the prompt blocks are stored once. When a sample must write into a shared block, vLLM allocates a new block, copies the contents and decrements the old block's count. The paper measures the memory saved by sharing at 6.1% to 9.8% for parallel sampling and 37.6% to 55.2% for beam search on the Alpaca dataset (16.2% to 30.5% and 44.3% to 66.3% on ShareGPT). Sharing helps most with long prompts and wide beams, and little for single-sample decoding.</p>
+                <p>Because blocks are reference-counted, requests can share them. With parallel sampling (several outputs from one prompt) the prompt blocks are stored once. When a sample must write into a shared block, vLLM allocates a new block, copies the contents and decrements the old block's count. The paper measures the memory saved by sharing at 6.1% to 9.8% for parallel sampling and 37.6% to 55.2% for beam search on the Alpaca dataset (16.2% to 30.5% and 44.3% to 66.3% on ShareGPT). Sharing does little for single-sample decoding.</p>
 
                 <h2>Continuous batching</h2>
-                <p>Classic static batching holds a batch until its slowest request finishes. <a href="https://www.usenix.org/conference/osdi22/presentation/yu" target="_blank" rel="noopener noreferrer">Orca</a> (OSDI 2022) schedules at the granularity of one model iteration instead of one request, so finished requests leave and new ones join after every step. The Orca abstract reports a 36.9 times throughput improvement over NVIDIA FasterTransformer at the same latency, on a GPT-3 175B model. Like every benchmark here, it is specific to its setup.</p>
-                <p>vLLM combines this scheduling with paged memory. The two address different limits: iteration-level scheduling removes idle slots in the batch, and paging lets more requests stay resident. In the paper's ShareGPT experiments (OPT-13B, 66B and 175B), vLLM sustained 1.7 to 2.7 times higher request rates than the Orca (Oracle) variant and 2.7 to 8 times higher than Orca (Max), at similar latency. The abstract's headline is 2 to 4 times higher throughput than FasterTransformer and Orca at the same latency, larger for longer sequences, larger models and more complex decoding. These are the authors' benchmarks from 2023. They do not predict your gain on a different model, GPU or traffic mix.</p>
+                <p>Classic static batching holds a batch until its slowest request finishes. <a href="https://www.usenix.org/conference/osdi22/presentation/yu" target="_blank" rel="noopener noreferrer">Orca</a> (OSDI 2022) schedules at the granularity of one model iteration instead of one request, so finished requests leave and new ones join after every step. The Orca abstract reports a 36.9 times throughput improvement over NVIDIA FasterTransformer at the same latency, on a GPT-3 175B model.</p>
+                <p>vLLM combines this scheduling with paged memory. Iteration-level scheduling removes idle slots in the batch; paging lets more requests stay resident. In the paper's ShareGPT experiments (OPT-13B, 66B and 175B), vLLM sustained 1.7 to 2.7 times higher request rates than the Orca (Oracle) variant and 2.7 to 8 times higher than Orca (Max), at similar latency. The abstract's headline is 2 to 4 times higher throughput than FasterTransformer and Orca at the same latency, larger for longer sequences, larger models and more complex decoding. These are the authors' 2023 benchmarks on the engine as it was then; I have not reproduced them, and they do not predict your gain on a different model, GPU or traffic mix.</p>
 
                 <h2>Other features worth knowing</h2>
                 <ul>
-                    <li><strong>Prefix caching.</strong> The KV blocks of earlier prompts are kept and reused when a new prompt starts with the same tokens. The docs say it reuses only the longest run of full blocks at the start of the prompt, and that each block's hash covers all earlier tokens, so a change early in the prompt invalidates everything after it. It helps with long shared system prompts or documents and does nothing for unique prompts. The engine argument is <code>enable_prefix_caching</code>.</li>
+                    <li><strong>Prefix caching.</strong> The KV blocks of earlier prompts are kept and reused when a new prompt starts with the same tokens. The docs say it reuses only the longest run of full blocks at the start of the prompt, and each block's hash covers all earlier tokens, so a change early in the prompt invalidates everything after it. It does nothing for unique prompts. The engine argument is <code>enable_prefix_caching</code>.</li>
                     <li><strong>Chunked prefill.</strong> In the V1 engine it is on by default where possible. Decode requests are batched first, then prompt chunks fill the remaining token budget (<code>max_num_batched_tokens</code>). A smaller budget favours inter-token latency; a larger one favours time to first token.</li>
-                    <li><strong>Speculative decoding.</strong> A cheap drafter proposes tokens and the target model verifies them. The docs list several methods (EAGLE, multi-token prediction, a draft model, n-gram and suffix decoding among them) and give no speedup figures, saying results depend on model, traffic, hardware and sampling. One caveat: the docs state that vLLM does not guarantee stable log probabilities, and outputs can vary with hardware precision and batch size.</li>
-                    <li><strong>Quantisation.</strong> Supported formats include AWQ, GPTQ, FP8 and INT8 through several tools. Hardware support is uneven: for example, the docs' table lists FP8 W8A8 under LLM Compressor as supported on Ada, Hopper and AMD GPUs but not on Volta, Turing or Ampere. Quality loss depends on the model and scheme, so evaluate it on your task.</li>
-                    <li><strong>Tensor and pipeline parallelism.</strong> Tensor parallelism shards each layer across GPUs and suits a model that fits on one node. Pipeline parallelism splits by layers and the docs suggest it when the GPU count does not divide the model evenly, on GPUs without NVLink, or across nodes. Both add communication cost. The docs say to add GPUs until the model fits in memory, then to read the <code>GPU KV cache size</code> (tokens the cache can hold) and <code>Maximum concurrency</code> lines in the startup log, and to add more only if those fall short of your throughput needs.</li>
+                    <li><strong>Speculative decoding.</strong> A cheap drafter proposes tokens and the target model verifies them. The docs list several methods (EAGLE, multi-token prediction, a draft model, n-gram and suffix decoding among them) and give no speedup figures, saying results depend on model, traffic, hardware and sampling. The docs also state that vLLM does not guarantee stable log probabilities, and outputs can vary with hardware precision and batch size.</li>
+                    <li><strong>Quantisation.</strong> Supported formats include AWQ, GPTQ, FP8 and INT8 through several tools. Hardware support is uneven: for example, the docs' table lists FP8 W8A8 under LLM Compressor as supported on Ada, Hopper and AMD GPUs but not on Volta, Turing or Ampere. Evaluate quality loss on your task.</li>
+                    <li><strong>Tensor and pipeline parallelism.</strong> Tensor parallelism shards each layer across GPUs and suits a model that fits on one node. Pipeline parallelism splits by layers and the docs suggest it when the GPU count does not divide the model evenly, on GPUs without NVLink, or across nodes. Both add communication cost. The docs say to add GPUs until the model fits, then read the <code>GPU KV cache size</code> and <code>Maximum concurrency</code> lines in the startup log, and add more only if those fall short.</li>
                 </ul>
 
                 <h2>Key flags and what they trade</h2>
-                <p>These are the flags to look at first. Run <code>vllm serve --help</code> for the full list in your version.</p>
+                <p>Run <code>vllm serve --help</code> for the full list in your version.</p>
                 <div class="post-table"><table><thead><tr><th>Flag</th><th>Effect</th><th>Trade-off</th></tr></thead><tbody>
                     <tr><td data-label="Flag"><code>--max-model-len</code></td><td data-label="Effect">Caps context length per request</td><td data-label="Trade-off">Lower values leave more room for concurrent requests; longer prompts are rejected</td></tr>
                     <tr><td data-label="Flag"><code>--gpu-memory-utilization</code></td><td data-label="Effect">Share of GPU memory vLLM may use</td><td data-label="Trade-off">Docs advise leaving it unset on CUDA and ROCm; the default is 1.0 with the extensible KV cache and 0.92 otherwise</td></tr>
@@ -208,26 +207,25 @@ print(outputs[0].outputs[0].text)</code></pre>
                 <p><code>generate</code> does not apply the chat template, so this sends the raw text to an instruct model. Use <code>llm.chat</code> for chat-formatted input.</p>
 
                 <h2>Benchmarking honestly</h2>
-                <p>vLLM ships benchmark commands. <code>vllm bench serve</code> drives a running server and reports request throughput, output and total token throughput, and time to first token (TTFT), time per output token (TPOT) and inter-token latency (ITL) in milliseconds. <code>vllm bench throughput</code> runs offline without a server and reports requests and tokens per second. The docs' example runs <code>vllm bench serve --backend vllm --model &lt;model&gt; --endpoint /v1/completions --dataset-name sharegpt --dataset-path &lt;path&gt; --num-prompts 10</code>, which is far too few prompts for a real measurement.</p>
+                <p>vLLM ships benchmark commands. <code>vllm bench serve</code> drives a running server and reports request throughput, output and total token throughput, and time to first token (TTFT), time per output token (TPOT) and inter-token latency (ITL) in milliseconds. <code>vllm bench throughput</code> runs offline without a server and reports requests and tokens per second. The docs' example runs <code>vllm bench serve --backend vllm --model &lt;model&gt; --endpoint /v1/completions --dataset-name sharegpt --dataset-path &lt;path&gt; --num-prompts 10</code>, far too few prompts for a real measurement.</p>
                 <div class="post-table"><table><thead><tr><th>Metric</th><th>Meaning (per the vLLM docs)</th><th>Cares about</th></tr></thead><tbody>
                     <tr><td data-label="Metric">TTFT</td><td data-label="Meaning (per the vLLM docs)">Time from sending a request to its first streamed output</td><td data-label="Cares about">Interactive responsiveness, prompt length, queueing</td></tr>
                     <tr><td data-label="Metric">TPOT</td><td data-label="Meaning (per the vLLM docs)">(end-to-end latency minus TTFT) / (output tokens minus 1), per request</td><td data-label="Cares about">Streaming speed for one user</td></tr>
                     <tr><td data-label="Metric">ITL</td><td data-label="Meaning (per the vLLM docs)">Gaps between consecutive streamed outputs, pooled over requests</td><td data-label="Cares about">Stalls and jitter between streamed outputs</td></tr>
                     <tr><td data-label="Metric">Throughput</td><td data-label="Meaning (per the vLLM docs)">Requests per second and tokens per second</td><td data-label="Cares about">Cost per token at saturation</td></tr>
                 </tbody></table></div>
-                <p>Throughput and latency pull in opposite directions: a bigger batch raises tokens per second and raises per-token latency. A single throughput number without a latency target is therefore incomplete. Report both at a stated request rate, with mean, median and P99.</p>
-                <p>What to hold fixed when comparing two configurations or engines:</p>
+                <p>A bigger batch raises tokens per second and per-token latency, so a throughput number without a latency target is incomplete. Report both at a stated request rate, with mean, median and P99. When comparing two configurations or engines, hold fixed:</p>
                 <ul>
                     <li>the same model weights, precision and GPU, with versions of every engine recorded;</li>
-                    <li>the same dataset or the same input and output length distributions, and a sensible number of prompts;</li>
+                    <li>the same dataset or input and output length distributions, with enough prompts;</li>
                     <li>the same sampling settings, including maximum output length and whether outputs are forced to a fixed length;</li>
-                    <li>the same request arrival pattern, since a closed loop and a fixed request rate stress the scheduler differently;</li>
+                    <li>the same request arrival pattern, since closed-loop and fixed-rate traffic stress the scheduler differently;</li>
                     <li>warm-up excluded, and the same prefix-caching setting. The docs warn that repeated runs against one server can reuse prefix-cache entries and inflate throughput; restart the server between runs, vary <code>--seed</code>, or use <code>vllm bench sweep serve</code>, which resets server caches between runs.</li>
                 </ul>
                 <p>Run more than once, and keep the commands with the results. A comparison that changes two things at once tells you nothing about either.</p>
 
                 <h2>Limits</h2>
-                <p>The gains described here come from memory management and scheduling, so they appear under concurrent load. A single user sending one request at a time sees little from paging. Prefix caching, speculative decoding and quantisation each pay off for particular workloads and cost something elsewhere, as the notes above say. For deployment on Kubernetes, see <a href="/blog/kserve-meets-vllm">KServe Meets vLLM</a>.</p>
+                <p>The gains come from memory management and scheduling, so they appear under concurrent load, and a single user sending one request at a time sees little from paging. For deployment on Kubernetes, see <a href="/blog/kserve-meets-vllm">KServe Meets vLLM</a>.</p>
 
                 <h2>Sources</h2>
                 <ul class="post-sources">
