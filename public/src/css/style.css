@@ -1908,6 +1908,43 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
     margin-bottom: 1.4rem;
 }
 .post-body a { color: var(--primary-color); text-underline-offset: 2px; }
+.post-body h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin: 2.6rem 0 1rem;
+}
+.post-body ul { margin: 0 0 1.4rem; padding-left: 1.4rem; }
+.post-body li {
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+}
+.post-body li::marker { color: var(--primary-color); }
+.post-body strong { color: var(--text-primary); font-weight: 600; }
+.post-body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: rgba(var(--primary-rgb), 0.08);
+    color: var(--text-primary);
+}
+.post-body pre {
+    margin: 0 0 1.4rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius);
+    background: rgba(var(--primary-rgb), 0.06);
+    border: 1px solid rgba(var(--primary-rgb), 0.14);
+    overflow-x: auto;
+}
+.post-body pre code { padding: 0; background: none; font-size: 0.88rem; line-height: 1.6; }
+[data-theme="dark"] .post-body li { color: var(--text-secondary); }
+[data-theme="dark"] .post-body li::marker { color: var(--accent-text); }
+[data-theme="dark"] .post-body code { background: rgba(255,255,255,0.08); }
+[data-theme="dark"] .post-body pre { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12); }
 .post-pager {
     display: grid;
     grid-template-columns: 1fr 1fr;
