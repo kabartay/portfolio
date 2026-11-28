@@ -71,8 +71,8 @@
                     <ul>
                         <li>Tokenwatch (Claude Code quota and context), Jobwatch (Hugging Face Jobs and spend) and Citewatch (Zenodo citation files) each do one job in the status bar.</li>
                         <li>All three share one layering enforced by an ESLint import rule, have zero runtime dependencies, and ship as a <code>.vsix</code> uploaded to the Marketplace by hand.</li>
-                        <li>All three are unofficial and depend on endpoints the providers can change; Tokenwatch's is undocumented, and the <code>ui/</code> layer has no automated tests.</li>
-                        <li>If you build your own status-bar extension, the closing section lists eight practical rules drawn from these three.</li>
+                        <li>All three are unofficial and depend on endpoints the providers can change; Tokenwatch's is undocumented and reuses Claude Code's stored login token, which the provider could block, and the <code>ui/</code> layer has no automated tests.</li>
+                        <li>If you build your own status-bar extension, the section after the overview lists eight practical rules drawn from these three.</li>
                     </ul>
                 </div>
 
@@ -81,6 +81,21 @@
                 <h2>Why single-purpose status-bar tools</h2>
 
                 <p>The status bar is the one part of the editor I look at without deciding to. A number there costs nothing to read, but it has to be right and has to stay quiet: an item that flickers, polls too often or alerts twice is worse than none.</p>
+
+                <h2>If you build your own status-bar extension</h2>
+
+                <p>These points come from the three extensions described below; adjust the numbers to your endpoints.</p>
+
+                <ol>
+                    <li><strong>One purpose.</strong> One question per tool keeps the settings list short and the security document auditable.</li>
+                    <li><strong>Choose the poll interval from the endpoint's limit.</strong> Tokenwatch moved from 60 to 180 seconds after frequent 429s; Jobwatch polls every 60 seconds only while a job is active.</li>
+                    <li><strong>Back off from your own rule, not only from the header.</strong> Tokenwatch's server sends <code>Retry-After: 0</code>, so it waits the longer of that value and 180 seconds.</li>
+                    <li><strong>Give stale numbers a deadline.</strong> Tokenwatch keeps the last numbers for 30 minutes and persists them across a reload.</li>
+                    <li><strong>Show unknown, not off.</strong> Citewatch shows unknown when it cannot read a webhook, and Jobwatch shows a labelled upper bound for a cancelled job.</li>
+                    <li><strong>Enforce the layering with a lint rule.</strong> It keeps the rest testable without an editor.</li>
+                    <li><strong>Ship no runtime dependencies, and list every request.</strong> A security document naming each host, path and credential source lets a reader audit the extension. Send tokens to one host only and never log them.</li>
+                    <li><strong>Publish the tested file by hand.</strong> Build the <code>.vsix</code> in the release workflow after <code>npm run check</code>, then upload that same file yourself.</li>
+                </ol>
 
                 <h2>Tokenwatch: Claude Code quota and context</h2>
 
@@ -100,23 +115,11 @@
 
 <pre><code>code --install-extension kabartay.tokenwatchclaude</code></pre>
 
-                <p>It needs VS Code 1.85 or newer and Claude Code installed and logged in. A settings example, using names from <code>package.json</code> (the context-window sizes are examples; set the ones your models run with):</p>
-
-<pre><code>{
-  "tokenwatch.pollIntervalSeconds": 180,
-  "tokenwatch.warnThresholdPercent": 80,
-  "tokenwatch.statusBarStyle": "compact",
-  "tokenwatch.contextWindowTokens": {
-    "claude-opus": 1000000,
-    "claude-sonnet": 1000000
-  }
-}</code></pre>
-
-                <p>The commands are <code>tokenwatch.refresh</code> and <code>tokenwatch.showLog</code>. The poll interval has a minimum of 60 seconds.</p>
+                <p>It needs VS Code 1.85 or newer and Claude Code installed and logged in. The poll interval has a minimum of 60 seconds; the other settings are listed on the Marketplace page.</p>
 
                 <h2>Jobwatch: Hugging Face Jobs and spend</h2>
 
-                <p><strong>Problem.</strong> GPU time is billed by the minute, and the costly mistakes are quiet ones. Jobwatch shows <code>2 running · 1 queued · $1.84</code> while jobs are active and <code>$12.40 this month</code> when nothing is running, and raises each alert once per job.</p>
+                <p><strong>Problem.</strong> GPU time is billed by the second, and the costly mistakes are quiet ones. Jobwatch shows <code>2 running · 1 queued · $1.84</code> while jobs are active and <code>$12.40 this month</code> when nothing is running, and raises each alert once per job.</p>
 
                 <p>The alerts are: out-of-memory kill, other failure, completion (which can be turned off), approaching the job's own timeout, waiting too long for hardware, and monthly spend past a budget you set. Jobs that finished before installation are recorded as a baseline, not announced.</p>
 
@@ -135,15 +138,7 @@
 
 <pre><code>code --install-extension kabartay.jobwatch</code></pre>
 
-<pre><code>{
-  "jobwatch.monthlyBudgetUsd": 50,
-  "jobwatch.timeoutWarningMinutes": 15,
-  "jobwatch.queueWarningMinutes": 20,
-  "jobwatch.pollSecondsActive": 60,
-  "jobwatch.namespace": ""
-}</code></pre>
-
-                <p>The commands are <code>jobwatch.refresh</code>, <code>jobwatch.openJob</code> and <code>jobwatch.showLog</code>. A monthly budget of 0, the default, turns the spend alert off. The version in <code>package.json</code> is 0.1.3.</p>
+<p>A monthly budget of 0, the default, turns the spend alert off. The version in <code>package.json</code> is 0.1.3.</p>
 
                 <h2>Citewatch: check citation files before a release</h2>
 
@@ -151,7 +146,7 @@
 
                 <p><strong>What it checks.</strong> As you type, in <code>.zenodo.json</code> and <code>CITATION.cff</code>: valid JSON with the six required fields, licence against Zenodo's live vocabulary, creators written <code>Family, Given</code>, ORCIDs against the ISO 7064 check digit, and agreement between the versions in <code>package.json</code>, <code>pyproject.toml</code>, <code>CITATION.cff</code> and <code>.zenodo.json</code>. Checks rerun 400 ms after an edit and read other files from open editors first, so an unsaved version fix clears the warning in the others. Only the licence check goes online, and when Zenodo cannot answer it reports nothing.</p>
 
-                <p><strong>The status bar.</strong> It shows the concept DOI and newest archived version, for example <code>zenodo.23270119 · 0.1.2</code>, amber when Zenodo is not switched on. The DOI is found from <code>CITATION.cff</code>, else a README badge, else a Zenodo search that requires the same title and a shared creator family name, so a project with the same name is not mistaken for mine. Summaries are cached for ten minutes because Zenodo allows about 30 requests a minute.</p>
+                <p><strong>The status bar.</strong> It shows the concept DOI and newest archived version, for example <code>zenodo.23270119 · 0.1.2</code>, amber when Zenodo is not switched on. The DOI is found from <code>CITATION.cff</code>, else a README badge, else a Zenodo search that requires the same title and a shared creator family name, so a project with the same name is not mistaken for mine. Summaries are cached for ten minutes because Zenodo limits search requests to 30 a minute.</p>
 
                 <p><strong>Is Zenodo switched on?</strong> Citewatch reads the repository's webhooks (<code>GET api.github.com/repos/{repo}/hooks</code>) with your VS Code GitHub session. That needs admin access. Any failure, including lack of access, shows as unknown, never as off. It never asks to sign in by itself: you choose <strong>Sign in to GitHub</strong> from the status bar menu, and it then requests the <code>read:repo_hook</code> scope, the narrowest scope that can read webhooks. Webhook configuration contains Zenodo's own token in its URL, so Citewatch reads only whether the URL is Zenodo's and never logs it.</p>
 
@@ -159,13 +154,7 @@
 
 <pre><code>code --install-extension kabartay.citewatch</code></pre>
 
-<pre><code>{
-  "citewatch.checkLicenceOnline": true,
-  "citewatch.checkZenodoSwitch": true,
-  "citewatch.showStatusBar": true
-}</code></pre>
-
-                <p>Commands: <code>citewatch.copyConceptDoi</code>, <code>citewatch.copyVersionDoi</code>, <code>citewatch.copyBadge</code>, <code>citewatch.setVersion</code>, <code>citewatch.refresh</code> and <code>citewatch.showLog</code>. The version in <code>package.json</code> is 0.1.2. YAML validation of <code>CITATION.cff</code> needs the Red Hat YAML extension; the bundled Citation File Format 1.2.0 schema is CC-BY-4.0.</p>
+<p>The version in <code>package.json</code> is 0.1.2. YAML validation of <code>CITATION.cff</code> needs the Red Hat YAML extension; the bundled Citation File Format 1.2.0 schema is CC-BY-4.0.</p>
 
                 <h2>What the three share</h2>
 
@@ -219,21 +208,6 @@
                 </tbody></table></div>
 
                 <p>If a vendor changes an endpoint and a number goes wrong, say so in the issue tracker; each security document explains how to report a vulnerability privately.</p>
-
-                <h2>If you build your own status-bar extension</h2>
-
-                <p>These points come from the three extensions above; adjust the numbers to your endpoints.</p>
-
-                <ol>
-                    <li><strong>One purpose.</strong> One question per tool keeps the settings list short and the security document auditable.</li>
-                    <li><strong>Choose the poll interval from the endpoint's limit.</strong> Tokenwatch moved from 60 to 180 seconds after frequent 429s; Jobwatch polls every 60 seconds only while a job is active.</li>
-                    <li><strong>Back off from your own rule, not only from the header.</strong> Tokenwatch's server sends <code>Retry-After: 0</code>, so it waits the longer of that value and 180 seconds.</li>
-                    <li><strong>Give stale numbers a deadline.</strong> Tokenwatch keeps the last numbers for 30 minutes and persists them across a reload.</li>
-                    <li><strong>Show unknown, not off.</strong> Citewatch shows unknown when it cannot read a webhook, and Jobwatch shows a labelled upper bound for a cancelled job.</li>
-                    <li><strong>Enforce the layering with a lint rule.</strong> It keeps the rest testable without an editor.</li>
-                    <li><strong>Ship no runtime dependencies, and list every request.</strong> A security document naming each host, path and credential source lets a reader audit the extension. Send tokens to one host only and never log them.</li>
-                    <li><strong>Publish the tested file by hand.</strong> Build the <code>.vsix</code> in the release workflow after <code>npm run check</code>, then upload that same file yourself.</li>
-                </ol>
 
                 <h2>Sources</h2>
                 <ul class="post-sources">

@@ -110,7 +110,7 @@
                   </svg>
                   <figcaption>Figure 1. Request path (solid) and the offline index build (dashed). The reply returns along the same path.</figcaption>
                 </figure>
-                <p>The two paths differ only in packaging. <code>serverless.yml</code> packages the app as a Python 3.11 Lambda function behind an HTTP API, and the Dockerfile runs it under gunicorn for container hosts, so I could move between them without touching application code.</p>
+                <p>The two paths differ only in packaging. <code>serverless.yml</code> packages the app as a Python 3.11 Lambda function behind an HTTP API, and the Dockerfile runs it under gunicorn for container hosts, so the application code does not change between them.</p>
 
                 <h2>The knowledge base</h2>
                 <p>The knowledge base is one JSON object of question-to-answer pairs. The combined <code>knowledgebase.json</code> has 10,103 entries, of which 4,777 have Cyrillic keys. It comes from 22 source files under <code>data/en</code> and <code>data/ru</code>, named by topic. Five of the 22 files hold no entries yet.</p>
@@ -141,7 +141,7 @@ combined_data.update(data)</code></pre>
 "If the knowledge base does not have a clear answer, "
 "you may use your own knowledge.\n"
 "Always prefer the knowledge base if there is a match.\n\n"</code></pre>
-                <p>The two sentences about "your own knowledge" are the decision that matters most. I chose them so the bot would not refuse general DNA questions that my entries do not cover. The cost is that the model can answer from memory on Circassian history and haplogroup details, where I cannot vouch for it. There is no score threshold either, so three weakly related entries still go into the prompt.</p>
+                <p>The two sentences about "your own knowledge" are the decision that matters most. I chose them so the bot would not refuse general DNA questions that my entries do not cover. The cost is that the model can answer from memory on Circassian history and haplogroup details, where I cannot vouch for it.</p>
 
                 <h2>Serving: the widget and the Lambda wrapper</h2>
                 <p><code>chat-widget.js</code> (106 lines) renders an input row and posts <code>{question}</code> to the API. On the site, <code>chatbot-widget-global-web.php</code> injects a floating "Chat" button, the styles and the script on every WordPress page, so the chatbot needs no theme change. The widget sends only the current question, with no conversation memory, so a follow-up such as "and what about its subclades?" arrives without context.</p>

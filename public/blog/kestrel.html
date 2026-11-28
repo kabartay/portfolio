@@ -74,7 +74,7 @@
                         <li>Kestrel is a private daily stock-ranking system in paper trading, and I have no evidence yet that its ranking carries information.</li>
                         <li>Its research tooling counts every trial in an append-only log and judges results with walk-forward tests, the deflated Sharpe ratio, the probability of backtest overfitting, shuffled-label controls and a one-look holdout.</li>
                         <li>The stock universe was picked with hindsight, so every backtest is an upper bound, the holdout is unused, and the honesty check that gates real money fails today.</li>
-                        <li>If you test trading ideas of your own, the checklist in the research section lists eight steps you can apply to any backtest.</li>
+                        <li>If you test trading ideas of your own, the <a href="#backtest-checklist">checklist below, "A checklist for any backtest"</a>, lists eight steps you can apply to any backtest.</li>
                     </ul>
                 </div>
 
@@ -194,7 +194,7 @@ DSR      = PSR(SR0)
 
                 <p>The gates are written before results exist: integrity (look-ahead, purge and parity tests), controls, signal, selection (DSR, PBO, minimum backtest length), economics, robustness and a one-look holdout. A strategy that fails a gate is reported as "no edge demonstrated", with the gate named, not as "marginal". A sub-test whose input was never stored is "not evaluated", never guessed, and a gate containing one cannot pass. A pass is a necessary filter, not proof, and live results are the only true out-of-sample.</p>
 
-                <h2>A checklist for any backtest</h2>
+                <h2 id="backtest-checklist">A checklist for any backtest</h2>
 
                 <p>The discipline above reduces to eight steps that apply to any strategy research, whatever the tools.</p>
 

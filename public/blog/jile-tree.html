@@ -149,7 +149,7 @@
 
                 <p>The published tier is a count estimator: SNP differences divided by the mutation rate and the callable bases, halved because differences accumulate along two branches. TMRCA = D / (2 &middot; &micro; &middot; L).</p>
                 <ul>
-                    <li>&micro; = 8.2 &times; 10<sup>-10</sup> per base pair per year, the rate Adamov et al. (2015) calibrated on full Y sequences and three ancient genomes (Anzick-1, Ust'-Ishim and Kostenki 14). It equals YFull's 144.41 years per SNP over 8.47 Mb.</li>
+                    <li>&micro; = 8.2 &times; 10<sup>-10</sup> per base pair per year, the rate Adamov et al. (2015) calibrated on full Y sequences and three ancient genomes (Anzick-1, Ust'-Ishim and Kostenki 14). It is close to YFull's 144.41 years per SNP over 8.47 Mb (144.0 at this rate).</li>
                     <li>L = 8.47 Mb of callable Y, the part of chrY where calls are reliable.</li>
                     <li>30-year generations.</li>
                     <li>D is the mean pairwise SNP difference among a node's modern descendants, from a modern panel of present-day genomes.</li>
@@ -175,11 +175,11 @@
                         <tbody>
                             <tr><td data-label="Source">AADR v66 (Reich Lab)</td><td data-label="What it is">About 13.7 thousand males in the reference catalogue</td><td data-label="Role">Ancient breadth, 1240K lane</td></tr>
                             <tr><td data-label="Source">Akbari 2026, ENA PRJEB106907</td><td data-label="What it is">10,016 West-Eurasian ancients, aligned reads</td><td data-label="Role">Deeper chrY, rolling in</td></tr>
-                            <tr><td data-label="Source">1000 Genomes 30x</td><td data-label="What it is">3,202 samples, about 1,233 males</td><td data-label="Role">Modern point-estimate panel</td></tr>
+                            <tr><td data-label="Source">1000 Genomes 30x</td><td data-label="What it is">3,202 samples, the males used for chrY</td><td data-label="Role">Modern point-estimate panel</td></tr>
                             <tr><td data-label="Source">SGDP, ENA PRJEB9586</td><td data-label="What it is">Simons Genome Diversity Project</td><td data-label="Role">Second panel</td></tr>
                             <tr><td data-label="Source">HGDP high coverage</td><td data-label="What it is">Remote CRAM decode, chrY only</td><td data-label="Role">Modern diversity</td></tr>
                             <tr><td data-label="Source">Wang 2019, ENA PRJEB29603</td><td data-label="What it is">Bronze Age Caucasus transect, WGS</td><td data-label="Role">Caucasus and steppe depth</td></tr>
-                            <tr><td data-label="Source">Lazaridis 2022, ENA PRJEB50857</td><td data-label="What it is">Southern Arc, 872 WGS runs</td><td data-label="Role">Caucasus, Anatolia, Iran</td></tr>
+                            <tr><td data-label="Source">Marchi et al. 2022, ENA PRJEB50857</td><td data-label="What it is">Study "The genomic origins of the world's first farmers", 872 WGS runs</td><td data-label="Role">Anatolia and Southwest Asia</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -198,7 +198,7 @@
                         </thead>
                         <tbody>
                             <tr><td data-label="Item">Rebuild</td><td data-label="Figure">About 2,950 s over roughly 24,000 placed men (since early October 2026)</td><td data-label="Note">86 per cent is the deep-subclade stage and 1.7 to 2 per cent the placer; a clean August 2026 measurement was 19 min 17 s at 62,279 input files, so the unprofiled stage has grown</td></tr>
-                            <tr><td data-label="Item">Joint chrY calling</td><td data-label="Figure">About 540 to 550 CPU-hours estimated for 1,927 men</td><td data-label="Note">Stopped after 327 men and 85.12 CPU-hours, at 4.8 men per hour under variable load; about 14 days of wall-clock for the 1,600 left, an estimate, not a clean-machine figure</td></tr>
+                            <tr><td data-label="Item">Joint chrY calling</td><td data-label="Figure">About 540 to 550 CPU-hours estimated for 1,927 men, scaled per panel because HGDP men cost more per man than 1000 Genomes men</td><td data-label="Note">Stopped after 327 men and 85.12 CPU-hours, at 4.8 men per hour under variable load; about 14 days of wall-clock for the 1,600 left, an estimate, not a clean-machine figure</td></tr>
                             <tr><td data-label="Item">Data volume</td><td data-label="Figure">About 140 TB if whole ancient genomes (1 to 30 GB each) were stored</td><td data-label="Note">Derived calls and chrY slices are kept and the rest re-streamed: 704 GB ancient-data directory on 2026-08-19, 147 GB project data on a 1,906 GB volume on 2026-11-11, measured under different conditions, so not a trend</td></tr>
                         </tbody>
                     </table>
@@ -251,7 +251,7 @@
                     <li>samtools, bcftools and htslib, <a href="https://www.htslib.org/" target="_blank" rel="noopener noreferrer">htslib.org</a>.</li>
                     <li>yhaplo (23andMe); Yleaf, Ralf et al. 2018, Molecular Biology and Evolution 35:1291, <a href="https://doi.org/10.1093/molbev/msy032" target="_blank" rel="noopener noreferrer">doi:10.1093/molbev/msy032</a>; IQ-TREE, <a href="https://iqtree.github.io/" target="_blank" rel="noopener noreferrer">iqtree.github.io</a>.</li>
                     <li>DendroPy, <a href="https://dendropy.org/" target="_blank" rel="noopener noreferrer">dendropy.org</a>.</li>
-                    <li>Archive accessions: ENA PRJEB106907 (Akbari et al. 2026, Nature 654:419, <a href="https://doi.org/10.1038/s41586-026-10358-1" target="_blank" rel="noopener noreferrer">doi:10.1038/s41586-026-10358-1</a>), PRJEB9586 (SGDP), PRJEB29603 (Wang et al. 2019, Nature Communications 10:590, <a href="https://doi.org/10.1038/s41467-018-08220-8" target="_blank" rel="noopener noreferrer">doi:10.1038/s41467-018-08220-8</a>), PRJEB50857 (Lazaridis et al. 2022, Science, the Southern Arc); IGSR 1000 Genomes high-coverage set.</li>
+                    <li>Archive accessions: ENA PRJEB106907 (Akbari et al. 2026, Nature 654:419, <a href="https://doi.org/10.1038/s41586-026-10358-1" target="_blank" rel="noopener noreferrer">doi:10.1038/s41586-026-10358-1</a>), PRJEB9586 (SGDP), PRJEB29603 (Wang et al. 2019, Nature Communications 10:590, <a href="https://doi.org/10.1038/s41467-018-08220-8" target="_blank" rel="noopener noreferrer">doi:10.1038/s41467-018-08220-8</a>), PRJEB50857 (Marchi et al. 2022, "The genomic origins of the world's first farmers", Cell, <a href="https://doi.org/10.1016/j.cell.2022.04.008" target="_blank" rel="noopener noreferrer">doi:10.1016/j.cell.2022.04.008</a>); IGSR 1000 Genomes high-coverage set.</li>
                     <li>YFull YTree 14.04.0 and FTDNA Discover, used as read-only cross-checks.</li>
                 </ul>
             </div>

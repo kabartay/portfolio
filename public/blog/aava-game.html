@@ -81,7 +81,7 @@
 
                 <p>The design document starts from a problem. The first player is a child who already plays Minecraft, and anything one developer authors by hand is used up quickly, so the content has to come from the child. The loop in <code>docs/DESIGN.md</code> is: walk, discover, gather, build, the world wakes up, and further. The last step must always close: whatever the world gives back has to lead to more building. Plant three saplings close together and, once all three are full trees, the place counts as a grove and birds arrive. A bed in a house lets the child sleep through the night, which ends the day. So "comes alive as you build" means a built thing triggers a consequence, and the consequence gives back a material or a reason to build again.</p>
 
-                <p>The design also lists what it leaves out,:</p>
+                <p>The design also lists what it leaves out:</p>
 
                 <ul>
                     <li>no combat, because nothing in the brief needs it;</li>
@@ -96,7 +96,7 @@
 
                 <p>The interface speaks English, French and Russian, and a fourth language, Circassian (Adyghe and Kabardian, which I treat as one language written the same way on either side of a border), is being written. The endonym shown to a child is "Адыгэбзэ". <code>docs/KABARDIAN.md</code> is a table of every string with the Kabardian column blank.</p>
 
-                <p>Two decisions are in the code comments. A missing Circassian string falls back to Russian, not English, because Russian is the language everyone in that region also reads. And nothing is guessed: a string arrives when someone who speaks the language writes it. The language is therefore unfinished: the Kabardian translations for the keys added with the map, the guide, the volume, the ride sync and the café menu are still missing (<code>ROADMAP.md</code>), and the checks require only English, French and Russian to be complete (<code>FINISHED_LANGUAGES</code>).</p>
+                <p>A missing Circassian string falls back to Russian, not English, because Russian is the language everyone in that region also reads, and nothing is guessed: a string arrives when someone who speaks the language writes it. The language is therefore unfinished: several keys, from the map to the caf&eacute; menu, still lack Kabardian (<code>ROADMAP.md</code>), and the checks require only English, French and Russian to be complete (<code>FINISHED_LANGUAGES</code>).</p>
 
                 <pre><code>const FINISHED_LANGUAGES: Array[StringName] = [EN, FR, RU]
 
@@ -108,9 +108,22 @@ return entry.get(_language, entry[EN])</code></pre>
 
                 <h2>Design: privacy for a children's game</h2>
 
-                <p><code>docs/PRIVACY.md</code> opens by saying the game is built so that there is nothing to say: it has no account, sign-in, email address, advertising, analytics, crash reporting or telemetry, and no server. Saves stay in the app's private storage.</p>
+                <p><code>docs/PRIVACY.md</code> says the game has no account, sign-in, email address, advertising, analytics, crash reporting, telemetry or server, and saves stay in the app's private storage. Backup is allowed on purpose so a valley survives a new phone; if it is on, Android may copy the storage to the owner's Google account, which the game neither sends nor sees. Voice is push-to-talk: the microphone is stopped between presses, the permission is requested on the first press, nothing is written to disk, speech reaches only devices in the same local session, and it can be switched off in the menu.</p>
 
-                <p>Backup is allowed on purpose so a valley survives a new phone; if it is on, Android may copy the storage to the owner's Google account, which the game neither sends nor sees. Voice is the part I took most care over. It is push-to-talk: the microphone is stopped, not muted, between presses, and the permission is requested on the first press, not at launch. Nothing is written to disk, and speech reaches only devices in the same local session. Talking can be switched off in the menu, and declining the permission shows a notice while the game works without voice.</p>
+                <h2>Building with Claude: the workflow</h2>
+
+                <p>I write Aava with Claude Code, from the terminal and without the Godot editor. This section describes only what the repository records.</p>
+
+                <ol>
+                    <li><strong>Build everything in code.</strong> With no editor there is no hand-placed scene content: <code>main.tscn</code> holds one node, and the world is generated from a seed.</li>
+                    <li><strong>Look at the world through a tool.</strong> <code>dev/capture.tscn</code> builds the real world, writes a PNG from a chosen camera position, time of day and seed, and prints scene statistics: chunks, triangles, plants, pickups and where the camera ended up. A picture cannot tell a camera pointing the wrong way from geometry that was never built; the printed counts (361 chunks, 241,664 triangles, camera aimed correctly) showed the terrain existed and was wound the wrong way.</li>
+                    <li><strong>Run the checks before every commit.</strong> <code>src/dev/ci_check.gd</code> runs headless with <code>godot --headless --fixed-fps 60 --path . --script src/dev/ci_check.gd</code>, and CI runs it on every push. It is one GDScript file of 37,672 lines (the roadmap still says about 33,600), and every assertion in it corresponds to a bug that happened.</li>
+                    <li><strong>Write each costly bug into <code>docs/LESSONS.md</code>.</strong> An entry gives the symptom the bug presented as and what now guards against it, with "nothing" where it can still recur.</li>
+                    <li><strong>Keep <code>STATUS.md</code> and <code>ROADMAP.md</code> current.</strong> <code>STATUS.md</code> says what exists, in Done, Partial and Stub states. <code>ROADMAP.md</code> says what to build next, and <code>DESIGN.md</code> holds the reasons.</li>
+                    <li><strong>Start a fresh session from those files.</strong> A new Claude Code session has no memory of earlier ones, so those four files are the context it reads before it edits.</li>
+                </ol>
+
+                <p>Some entries in <code>LESSONS.md</code> are about editing. A text replacement matched twice, once inside a lambda, and turned a <code>connect()</code> into a parse error two hundred lines from the edit; the recorded rule is to replace by line range and read the result back. CI sat red for two days because nobody was watching: a red pipeline nobody looks at is a lint nobody is running. <code>LESSONS.md</code> does not record who made each mistake, so I do not attribute them.</p>
 
                 <h2>Godot: architecture</h2>
 
@@ -218,9 +231,7 @@ adb install -r build/aava.apk</code></pre>
                             <tr><td data-label="Topic">Look and zoom</td><td data-label="Desktop">Drag, mouse wheel</td><td data-label="Android">Drag anywhere, pinch</td></tr>
                             <tr><td data-label="Topic">Kick, throw, shoot</td><td data-label="Desktop">Hold <code>E</code>, no aiming slide</td><td data-label="Android">Hold the button and slide the thumb to aim</td></tr>
                             <tr><td data-label="Topic">Back</td><td data-label="Desktop">None</td><td data-label="Android">Closes the top panel; quits only with none open</td></tr>
-                            <tr><td data-label="Topic">Touch input</td><td data-label="Desktop">Touch emulated from the mouse</td><td data-label="Android">Real touch; the setting is ignored</td></tr>
                             <tr><td data-label="Topic">Renderer</td><td data-label="Desktop">Forward+</td><td data-label="Android">Mobile</td></tr>
-                            <tr><td data-label="Topic">Shadow map</td><td data-label="Desktop">4096</td><td data-label="Android">2048</td></tr>
                             <tr><td data-label="Topic">Signing</td><td data-label="Desktop">Not applicable</td><td data-label="Android">Debug key only</td></tr>
                         </tbody>
                     </table>
@@ -256,21 +267,6 @@ _stick.action_right = InputActions.MOVE_RIGHT</code></pre>
                 <h3>Signing</h3>
 
                 <p>Builds are debug-signed. A Play release needs <code>--export-release</code> with a release keystore, which the project does not have yet.</p>
-
-                <h2>Building with Claude: the workflow</h2>
-
-                <p>I write Aava with Claude Code, from the terminal and without the Godot editor. This section describes only what the repository records.</p>
-
-                <ol>
-                    <li><strong>Build everything in code.</strong> With no editor there is no hand-placed scene content: <code>main.tscn</code> holds one node, and the world is generated from a seed.</li>
-                    <li><strong>Look at the world through a tool.</strong> <code>dev/capture.tscn</code> builds the real world, writes a PNG from a chosen camera position, time of day and seed, and prints scene statistics: chunks, triangles, plants, pickups and where the camera ended up. A picture cannot tell a camera pointing the wrong way from geometry that was never built; the printed counts (361 chunks, 241,664 triangles, camera aimed correctly) showed the terrain existed and was wound the wrong way.</li>
-                    <li><strong>Run the checks before every commit.</strong> <code>src/dev/ci_check.gd</code> runs headless with <code>godot --headless --fixed-fps 60 --path . --script src/dev/ci_check.gd</code>, and CI runs it on every push. It is one GDScript file of 37,672 lines (the roadmap still says about 33,600), and every assertion in it corresponds to a bug that happened.</li>
-                    <li><strong>Write each costly bug into <code>docs/LESSONS.md</code>.</strong> An entry gives the symptom the bug presented as and what now guards against it, with "nothing" where it can still recur.</li>
-                    <li><strong>Keep <code>STATUS.md</code> and <code>ROADMAP.md</code> current.</strong> <code>STATUS.md</code> says what exists, in Done, Partial and Stub states. <code>ROADMAP.md</code> says what to build next, and <code>DESIGN.md</code> holds the reasons.</li>
-                    <li><strong>Start a fresh session from those files.</strong> A new Claude Code session has no memory of earlier ones, so those four files are the context it reads before it edits.</li>
-                </ol>
-
-                <p>Some entries in <code>LESSONS.md</code> are about editing. A text replacement matched twice, once inside a lambda, and turned a <code>connect()</code> into a parse error two hundred lines from the edit; the recorded rule is to replace by line range and read the result back. CI sat red for two days because nobody was watching: a red pipeline nobody looks at is a lint nobody is running. <code>LESSONS.md</code> does not record who made each mistake, so I do not attribute them.</p>
 
                 <h2>Status</h2>
 

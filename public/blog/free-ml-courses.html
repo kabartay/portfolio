@@ -160,20 +160,10 @@
                 <p>Editions can be written in any order. The page sorts them: lecture videos first, then course pages, each newest first, with terms ordered Fall, Summer, Spring, Winter within a year.</p>
 
                 <h3>Validation</h3>
-                <p>Before every build, a set of <a href="https://zod.dev" target="_blank" rel="noopener noreferrer">Zod</a> schemas checks the data. The build stops, naming the entry and the problem, if it finds:</p>
-                <ul>
-                    <li>an unknown field, often a typo such as <code>vidoe: true</code>;</li>
-                    <li>a URL that does not start with <code>https://</code>;</li>
-                    <li>a topic or level outside the fixed lists, or more than three topics;</li>
-                    <li>a description longer than 150 characters, so every card keeps the same layout;</li>
-                    <li>an unknown university, or a university whose logo file is missing;</li>
-                    <li>a learning path that names a course id that does not exist;</li>
-                    <li>an <code>added</code> date that is malformed or in the future.</li>
-                </ul>
-                <p>With 372 links typed by hand, mistakes are certain, so a contributor's pull request fails at build time with a message that says what to fix.</p>
+                <p>Before every build, a set of <a href="https://zod.dev" target="_blank" rel="noopener noreferrer">Zod</a> schemas checks the data, and the build stops, naming the entry and the problem. It rejects unknown fields (often a typo such as <code>vidoe: true</code>), URLs that do not start with <code>https://</code>, topics or levels outside the fixed lists, descriptions over 150 characters, unknown universities and learning paths that name a missing course. With 372 links typed by hand, mistakes are certain, so a contributor's pull request fails at build time with a message that says what to fix.</p>
 
                 <h3>Build and hosting</h3>
-                <p><a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> renders the data into a single static HTML page, plus an Atom feed and a JSON export. Search and filtering run in a small client-side script, so there is no server and no database. GitHub Actions builds every pull request and deploys the main branch to GitHub Pages. My portfolio host, Render, has a rewrite rule that serves <code>/openunivcourses/*</code> from GitHub Pages, so the same build answers at both addresses.</p>
+                <p><a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> renders the data into one static HTML page, plus an Atom feed and a JSON export. Search and filtering run in a small client-side script, so there is no server and no database. GitHub Actions deploys the main branch to GitHub Pages, and a rewrite rule on Render, my portfolio host, serves <code>/openunivcourses/*</code> from there, so the same build answers at both addresses.</p>
 
                 <h3>Keeping it current</h3>
                 <p>A static list goes stale quietly, so a job runs every Monday at 06:00 UTC and does two things.</p>
