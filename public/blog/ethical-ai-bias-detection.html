@@ -58,7 +58,8 @@
         <article class="post-container">
             <a href="/blog" class="post-back">&larr; All posts</a>
             <div class="blog-image post-banner blog-image--2" aria-hidden="true">
-                        <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                        <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><line class="a-line" x1="56" y1="128" x2="304" y2="128"/><path class="a-fill" d="M70 128 C121.2 128 118.0 44 150.0 44 S178.8 128 230 128 Z"/><path class="a-line a-line--strong" d="M70 128 C121.2 128 118.0 44 150.0 44 S178.8 128 230 128"/><path class="a-hl-line" d="M130 128 C181.2 128 178.0 58 210.0 58 S238.8 128 290 128"/><line class="a-dash-line" x1="206" y1="30" x2="206" y2="136"/><circle class="a-hl" cx="206" cy="30" r="4"/></svg>
+                        <span class="blog-kicker">Responsible AI</span>
                     </div>
             <h1 class="post-title">Ethical AI: Detecting and Reducing Bias</h1>
             <div class="post-meta"><span>Aug 31, 2025</span><span>Updated Nov 28, 2026</span><span>9 min read</span></div>
@@ -72,24 +73,24 @@
                 <h2>Where bias comes from</h2>
                 <p>"The data is biased" is too coarse to act on. Suresh and Guttag name seven sources of harm across the life cycle, and each points to a different fix (<a href="https://arxiv.org/abs/1901.10002" target="_blank" rel="noopener noreferrer">arXiv:1901.10002</a>):</p>
                 <div class="post-table"><table><thead><tr><th>Source</th><th>What goes wrong</th><th>First thing to check</th></tr></thead><tbody>
-                    <tr><td>Historical</td><td>The world the data describes is already unequal, even if sampling and measurement are perfect</td><td>Whether the target reproduces a past decision</td></tr>
-                    <tr><td>Representation</td><td>The development sample under-represents part of the population</td><td>Group counts against the deployment population</td></tr>
-                    <tr><td>Measurement</td><td>Features or labels are chosen, collected or computed in a way that differs across groups</td><td>Whether the label is a proxy for the thing you care about</td></tr>
-                    <tr><td>Aggregation</td><td>One model is used where groups behave differently</td><td>Per-group fit and calibration</td></tr>
-                    <tr><td>Learning</td><td>Modelling choices amplify performance gaps</td><td>The objective and regularisation, per-group error</td></tr>
-                    <tr><td>Evaluation</td><td>The benchmark does not represent the use population, or aggregate metrics hide gaps</td><td>Benchmark composition, disaggregated metrics</td></tr>
-                    <tr><td>Deployment</td><td>The system is used differently from how it was built or tested</td><td>Actual use against intended use</td></tr>
+                    <tr><td data-label="Source">Historical</td><td data-label="What goes wrong">The world the data describes is already unequal, even if sampling and measurement are perfect</td><td data-label="First thing to check">Whether the target reproduces a past decision</td></tr>
+                    <tr><td data-label="Source">Representation</td><td data-label="What goes wrong">The development sample under-represents part of the population</td><td data-label="First thing to check">Group counts against the deployment population</td></tr>
+                    <tr><td data-label="Source">Measurement</td><td data-label="What goes wrong">Features or labels are chosen, collected or computed in a way that differs across groups</td><td data-label="First thing to check">Whether the label is a proxy for the thing you care about</td></tr>
+                    <tr><td data-label="Source">Aggregation</td><td data-label="What goes wrong">One model is used where groups behave differently</td><td data-label="First thing to check">Per-group fit and calibration</td></tr>
+                    <tr><td data-label="Source">Learning</td><td data-label="What goes wrong">Modelling choices amplify performance gaps</td><td data-label="First thing to check">The objective and regularisation, per-group error</td></tr>
+                    <tr><td data-label="Source">Evaluation</td><td data-label="What goes wrong">The benchmark does not represent the use population, or aggregate metrics hide gaps</td><td data-label="First thing to check">Benchmark composition, disaggregated metrics</td></tr>
+                    <tr><td data-label="Source">Deployment</td><td data-label="What goes wrong">The system is used differently from how it was built or tested</td><td data-label="First thing to check">Actual use against intended use</td></tr>
                 </tbody></table></div>
                 <p>Removing the sensitive attribute from the features addresses almost none of these. Other features can stand in for it, and the attribute is still needed afterwards to measure the gap.</p>
 
                 <h2>Metrics, defined</h2>
                 <p>Write Y for the true label, Ŷ for the prediction, A for the sensitive attribute and S for a score. Fairlearn documents demographic parity and equalised odds with difference and ratio functions, and describes equal opportunity as the relaxation of equalised odds to the positive class (<a href="https://fairlearn.org/main/user_guide/assessment/common_fairness_metrics.html" target="_blank" rel="noopener noreferrer">Fairlearn user guide</a>).</p>
                 <div class="post-table"><table><thead><tr><th>Criterion</th><th>Condition, for all groups a and b</th><th>When it fits</th></tr></thead><tbody>
-                    <tr><td>Demographic parity</td><td>P(Ŷ = 1 | A = a) = P(Ŷ = 1 | A = b)</td><td>Allocation of a benefit where the label is itself suspect</td></tr>
-                    <tr><td>Equal opportunity</td><td>P(Ŷ = 1 | Y = 1, A = a) = P(Ŷ = 1 | Y = 1, A = b)</td><td>Missing a qualified person is the main harm</td></tr>
-                    <tr><td>Equalised odds</td><td>Equal opportunity, and P(Ŷ = 1 | Y = 0, A = a) = P(Ŷ = 1 | Y = 0, A = b)</td><td>Both kinds of error cause harm and labels are trustworthy</td></tr>
-                    <tr><td>Predictive parity</td><td>P(Y = 1 | Ŷ = 1, A = a) = P(Y = 1 | Ŷ = 1, A = b)</td><td>Decision makers act on a positive prediction and need it to mean the same in each group</td></tr>
-                    <tr><td>Calibration</td><td>P(Y = 1 | S = s, A = a) = s for each group</td><td>Scores are read as probabilities</td></tr>
+                    <tr><td data-label="Criterion">Demographic parity</td><td data-label="Condition, for all groups a and b">P(Ŷ = 1 | A = a) = P(Ŷ = 1 | A = b)</td><td data-label="When it fits">Allocation of a benefit where the label is itself suspect</td></tr>
+                    <tr><td data-label="Criterion">Equal opportunity</td><td data-label="Condition, for all groups a and b">P(Ŷ = 1 | Y = 1, A = a) = P(Ŷ = 1 | Y = 1, A = b)</td><td data-label="When it fits">Missing a qualified person is the main harm</td></tr>
+                    <tr><td data-label="Criterion">Equalised odds</td><td data-label="Condition, for all groups a and b">Equal opportunity, and P(Ŷ = 1 | Y = 0, A = a) = P(Ŷ = 1 | Y = 0, A = b)</td><td data-label="When it fits">Both kinds of error cause harm and labels are trustworthy</td></tr>
+                    <tr><td data-label="Criterion">Predictive parity</td><td data-label="Condition, for all groups a and b">P(Y = 1 | Ŷ = 1, A = a) = P(Y = 1 | Ŷ = 1, A = b)</td><td data-label="When it fits">Decision makers act on a positive prediction and need it to mean the same in each group</td></tr>
+                    <tr><td data-label="Criterion">Calibration</td><td data-label="Condition, for all groups a and b">P(Y = 1 | S = s, A = a) = s for each group</td><td data-label="When it fits">Scores are read as probabilities</td></tr>
                 </tbody></table></div>
                 <p>Demographic parity ignores the label, so it can be met by a useless model. Equalised odds and equal opportunity use the label, so they inherit its flaws: if the label records past arrests rather than past offending, the metric treats that record as ground truth. This is the measurement bias row above, and no metric repairs it.</p>
 
@@ -141,8 +142,9 @@
                 <h2>A runnable example with Fairlearn</h2>
                 <p>I ran this on Fairlearn 0.15.0, scikit-learn 1.9.1, pandas 3.1.1 and Python 3.14. Fairlearn's documentation page for mitigation shows <code>ExponentiatedGradient</code>, <code>GridSearch</code>, <code>ThresholdOptimizer</code>, <code>CorrelationRemover</code> and two adversarial estimators. <code>ThresholdOptimizer.predict</code> takes <code>sensitive_features</code> as a required keyword, and <code>random_state</code> makes its randomised output reproducible (<a href="https://fairlearn.org/main/api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html" target="_blank" rel="noopener noreferrer">API reference</a>). <code>fetch_adult</code> downloads the data, so the first call needs a network connection.</p>
 <pre><code>from fairlearn.datasets import fetch_adult
-from fairlearn.metrics import (MetricFrame, selection_rate, true_positive_rate,
-    false_positive_rate, demographic_parity_difference, equalized_odds_difference)
+from fairlearn.metrics import (
+    MetricFrame, selection_rate, true_positive_rate, false_positive_rate,
+    demographic_parity_difference, equalized_odds_difference)
 from fairlearn.postprocessing import ThresholdOptimizer
 from fairlearn.reductions import ExponentiatedGradient, EqualizedOdds
 from sklearn.compose import make_column_transformer, make_column_selector
@@ -153,7 +155,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 data = fetch_adult(as_frame=True)
-X = data.data.drop(columns=["sex", "race"])      # sensitive columns out of the features
+# Sensitive columns out of the features
+X = data.data.drop(columns=["sex", "race"])
 y = (data.target == "&gt;50K").astype(int)
 A = data.data["sex"]
 Xtr, Xte, ytr, yte, Atr, Ate = train_test_split(
@@ -167,13 +170,15 @@ base = make_pipeline(prep, LogisticRegression(max_iter=1000)).fit(Xtr, ytr)
 
 def report(name, pred):
     mf = MetricFrame(
-        metrics={"accuracy": accuracy_score, "selection_rate": selection_rate,
-                 "tpr": true_positive_rate, "fpr": false_positive_rate},
+        metrics={"accuracy": accuracy_score,
+                 "selection_rate": selection_rate,
+                 "tpr": true_positive_rate,
+                 "fpr": false_positive_rate},
         y_true=yte, y_pred=pred, sensitive_features=Ate)
     print(name); print(mf.by_group.round(3))
-    print("overall accuracy", round(accuracy_score(yte, pred), 3),
-          "DP diff", round(demographic_parity_difference(yte, pred, sensitive_features=Ate), 3),
-          "EO diff", round(equalized_odds_difference(yte, pred, sensitive_features=Ate), 3))
+    dp = demographic_parity_difference(yte, pred, sensitive_features=Ate)
+    eo = equalized_odds_difference(yte, pred, sensitive_features=Ate)
+    print(f"accuracy {accuracy_score(yte, pred):.3f}  DP diff {dp:.3f}  EO diff {eo:.3f}")
 
 report("baseline", base.predict(Xte))
 
@@ -182,7 +187,8 @@ to = ThresholdOptimizer(estimator=base, constraints="equalized_odds",
                         objective="accuracy_score", prefit=True,
                         predict_method="predict_proba")
 to.fit(Xtr, ytr, sensitive_features=Atr)
-report("threshold optimiser", to.predict(Xte, sensitive_features=Ate, random_state=0))
+pred_to = to.predict(Xte, sensitive_features=Ate, random_state=0)
+report("threshold optimiser", pred_to)
 
 # In-processing: reductions need a dense numeric matrix
 Xtr_t, Xte_t = prep.fit_transform(Xtr), prep.transform(Xte)
@@ -192,9 +198,9 @@ eg.fit(Xtr_t, ytr, sensitive_features=Atr)
 report("exponentiated gradient", eg.predict(Xte_t, random_state=0))</code></pre>
                 <p>My output on a 30% stratified test split (seed 0). The two difference columns are the largest gap between the two groups.</p>
                 <div class="post-table"><table><thead><tr><th>Model</th><th>Overall accuracy</th><th>Selection rate, female / male</th><th>Demographic parity difference</th><th>Equalised odds difference</th></tr></thead><tbody>
-                    <tr><td>Logistic regression</td><td>0.853</td><td>0.076 / 0.253</td><td>0.178</td><td>0.112</td></tr>
-                    <tr><td>Threshold optimiser</td><td>0.838</td><td>0.111 / 0.203</td><td>0.092</td><td>0.030</td></tr>
-                    <tr><td>Exponentiated gradient</td><td>0.842</td><td>0.109 / 0.218</td><td>0.109</td><td>0.017</td></tr>
+                    <tr><td data-label="Model">Logistic regression</td><td data-label="Overall accuracy">0.853</td><td data-label="Selection rate, female / male">0.076 / 0.253</td><td data-label="Demographic parity difference">0.178</td><td data-label="Equalised odds difference">0.112</td></tr>
+                    <tr><td data-label="Model">Threshold optimiser</td><td data-label="Overall accuracy">0.838</td><td data-label="Selection rate, female / male">0.111 / 0.203</td><td data-label="Demographic parity difference">0.092</td><td data-label="Equalised odds difference">0.030</td></tr>
+                    <tr><td data-label="Model">Exponentiated gradient</td><td data-label="Overall accuracy">0.842</td><td data-label="Selection rate, female / male">0.109 / 0.218</td><td data-label="Demographic parity difference">0.109</td><td data-label="Equalised odds difference">0.017</td></tr>
                 </tbody></table></div>
                 <p>Both methods were asked for equalised odds, and both reduced that gap, at a cost of 0.011 to 0.015 in overall accuracy on this split. Demographic parity improved as a side effect but was not the target, and a gap remains. The baseline per-group accuracy also shows why accuracy alone misleads: female accuracy was 0.925 against 0.817 for male, mostly because fewer women in the data earn above USD 50,000 (10.9% against 30.4% of the full dataset), so a model that predicts "no" more often is right more often.</p>
                 <p>I ran one split with one seed and no confidence intervals, so differences of a percentage point should not be over-read. For anything that matters, repeat over several splits and report the spread.</p>

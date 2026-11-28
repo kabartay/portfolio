@@ -58,7 +58,8 @@
         <article class="post-container">
             <a href="/blog" class="post-back">&larr; All posts</a>
             <div class="blog-image post-banner blog-image--6" aria-hidden="true">
-                        <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                        <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-card" x="70" y="26" width="236" height="104" rx="14"/><rect class="a-solid" x="86" y="44" width="70" height="8" rx="4"/><rect class="a-faint" x="162" y="44" width="40" height="8" rx="4"/><rect class="a-faint" x="86" y="62" width="180" height="6" rx="3"/><rect class="a-faint" x="86" y="74" width="140" height="6" rx="3"/><rect class="a-hl" x="86" y="88" width="46" height="20" rx="10"/><text class="a-tx a-tx--dark" x="109" y="102" text-anchor="middle">YT25</text><rect class="a-pill" x="140" y="88" width="46" height="20" rx="10"/><text class="a-tx" x="163" y="102" text-anchor="middle">2025</text><rect class="a-pill" x="194" y="88" width="46" height="20" rx="10"/><text class="a-tx" x="217" y="102" text-anchor="middle">2024</text><rect class="a-pill" x="248" y="88" width="46" height="20" rx="10"/><text class="a-tx" x="271" y="102" text-anchor="middle">+6</text></svg>
+                        <span class="blog-kicker">Learning</span>
                     </div>
             <h1 class="post-title">Free ML Courses: University Courses on One Page</h1>
             <div class="post-meta"><span>Nov 28, 2026</span><span>7 min read</span></div>
@@ -71,13 +72,13 @@
                 <div class="post-table"><table>
                     <thead><tr><th>University</th><th>Courses</th></tr></thead>
                     <tbody>
-                        <tr><td>Massachusetts Institute of Technology</td><td>15</td></tr>
-                        <tr><td>Stanford University</td><td>15</td></tr>
-                        <tr><td>University of California, Berkeley</td><td>10</td></tr>
-                        <tr><td>Carnegie Mellon University</td><td>9</td></tr>
-                        <tr><td>New York University</td><td>3</td></tr>
-                        <tr><td>University of Chicago</td><td>3</td></tr>
-                        <tr><td>California Institute of Technology</td><td>3</td></tr>
+                        <tr><td data-label="University">Massachusetts Institute of Technology</td><td data-label="Courses">15</td></tr>
+                        <tr><td data-label="University">Stanford University</td><td data-label="Courses">15</td></tr>
+                        <tr><td data-label="University">University of California, Berkeley</td><td data-label="Courses">10</td></tr>
+                        <tr><td data-label="University">Carnegie Mellon University</td><td data-label="Courses">9</td></tr>
+                        <tr><td data-label="University">New York University</td><td data-label="Courses">3</td></tr>
+                        <tr><td data-label="University">University of Chicago</td><td data-label="Courses">3</td></tr>
+                        <tr><td data-label="University">California Institute of Technology</td><td data-label="Courses">3</td></tr>
                     </tbody>
                 </table></div>
                 <p>The most common topics are deep learning (22 courses), machine learning (17), large language models (11) and NLP (11), followed by generative models, AI foundations, reinforcement learning and the mathematics of ML. Examples include MIT 6.S191 <em>Introduction to Deep Learning</em>, Stanford CS231n <em>Deep Learning for Computer Vision</em>, Stanford CS336 <em>Language Modeling from Scratch</em>, Berkeley CS 285 <em>Deep Reinforcement Learning</em> and CMU 11-785 <em>Introduction to Deep Learning</em>.</p>
@@ -85,10 +86,10 @@
                 <div class="post-table"><table>
                     <thead><tr><th>Button</th><th>Meaning</th></tr></thead>
                     <tbody>
-                        <tr><td><code>2025</code></td><td>The course page for that year: syllabus, slides, notes, assignments.</td></tr>
-                        <tr><td><code>YT25</code> (red)</td><td>The lecture recordings for that year, usually an official playlist.</td></tr>
-                        <tr><td>❄ ✿ ☀ 🍁 after the year</td><td>The term: Winter, Spring, Summer, Fall.</td></tr>
-                        <tr><td><code>+N</code></td><td>N more editions, hidden to keep long cards to two rows.</td></tr>
+                        <tr><td data-label="Button"><code>2025</code></td><td data-label="Meaning">The course page for that year: syllabus, slides, notes, assignments.</td></tr>
+                        <tr><td data-label="Button"><code>YT25</code> (red)</td><td data-label="Meaning">The lecture recordings for that year, usually an official playlist.</td></tr>
+                        <tr><td data-label="Button">❄ ✿ ☀ 🍁 after the year</td><td data-label="Meaning">The term: Winter, Spring, Summer, Fall.</td></tr>
+                        <tr><td data-label="Button"><code>+N</code></td><td data-label="Meaning">N more editions, hidden to keep long cards to two rows.</td></tr>
                     </tbody>
                 </table></div>
                 <p>The site hosts nothing itself. Every link goes to the university's own page or the official playlist, and the material belongs to its authors.</p>
@@ -137,12 +138,15 @@
   university: stanford
   code: CS336
   title: Language Modeling from Scratch
-  description: Build a language model end to end, from tokenizer and transformer to training and scaling.
+  description: &gt;-
+    Build a language model end to end, from tokenizer
+    and transformer to training and scaling.
   topics: [llms, nlp]
   level: advanced
   editions:
     - { year: 2025, term: S, url: "https://cs336.stanford.edu/spring2025/" }
-    - { year: 2025, term: S, url: "https://www.youtube.com/playlist?list=...", video: true }</code></pre>
+    - { year: 2025, term: S, video: true,
+        url: "https://www.youtube.com/playlist?list=..." }</code></pre>
                 <p>Editions can be written in any order. The page sorts them itself: lecture videos first, then course pages, each newest first, with terms ordered Fall, Summer, Spring, Winter within a year.</p>
 
                 <h3>Validation</h3>
@@ -171,11 +175,11 @@
                 <div class="post-table"><table>
                     <thead><tr><th>If you are…</th><th>Start with</th></tr></thead>
                     <tbody>
-                        <tr><td>New to machine learning</td><td>"Start here": four short learning paths, each four or five courses in order with a line on why each step comes where it does.</td></tr>
-                        <tr><td>Filling a specific gap</td><td>A topic filter plus a level, then compare courses from several universities side by side.</td></tr>
-                        <tr><td>Learning mainly from video</td><td>The "Has lecture videos" filter, and the red <code>YT</code> buttons on each card.</td></tr>
-                        <tr><td>Teaching or designing a course</td><td>The full edition list of one course, to see how its syllabus changed, or three universities' versions of the same subject.</td></tr>
-                        <tr><td>Building a tool or doing a study</td><td><code>courses.json</code>, the whole list in machine-readable form.</td></tr>
+                        <tr><td data-label="If you are…">New to machine learning</td><td data-label="Start with">"Start here": four short learning paths, each four or five courses in order with a line on why each step comes where it does.</td></tr>
+                        <tr><td data-label="If you are…">Filling a specific gap</td><td data-label="Start with">A topic filter plus a level, then compare courses from several universities side by side.</td></tr>
+                        <tr><td data-label="If you are…">Learning mainly from video</td><td data-label="Start with">The "Has lecture videos" filter, and the red <code>YT</code> buttons on each card.</td></tr>
+                        <tr><td data-label="If you are…">Teaching or designing a course</td><td data-label="Start with">The full edition list of one course, to see how its syllabus changed, or three universities' versions of the same subject.</td></tr>
+                        <tr><td data-label="If you are…">Building a tool or doing a study</td><td data-label="Start with"><code>courses.json</code>, the whole list in machine-readable form.</td></tr>
                     </tbody>
                 </table></div>
                 <p>The four learning paths are: machine learning from the ground up (from Berkeley CS 61A to Stanford CS229 and CS230), deep learning to language models (MIT 6.S191 to Stanford CS336 and CS25), vision and generative models (Stanford CS231n to Berkeley CS 294-158), and reinforcement learning (Berkeley CS 188 to Stanford CS234, Berkeley CS 285 and MIT 6.7920).</p>
@@ -196,12 +200,14 @@
 <pre><code>import json
 from urllib.request import urlopen
 
-data = json.load(urlopen("https://www.organokov.com/openunivcourses/courses.json"))
+URL = "https://www.organokov.com/openunivcourses/courses.json"
+data = json.load(urlopen(URL))
 
 for c in data["courses"]:
-    if "reinforcement-learning" in c["topics"] and any(e.get("video") for e in c["editions"]):
+    has_video = any(e.get("video") for e in c["editions"])
+    if "reinforcement-learning" in c["topics"] and has_video:
         newest = max(e["year"] for e in c["editions"])
-        print(f'{c["university"]:10} {c.get("code", ""):12} {c["title"]} (newest {newest})')</code></pre>
+        print(c["university"], c.get("code", ""), c["title"], newest)</code></pre>
                 <p>Or, from a shell with <a href="https://jqlang.org" target="_blank" rel="noopener noreferrer">jq</a>, the introductory courses:</p>
 <pre><code>curl -s https://www.organokov.com/openunivcourses/courses.json \
   | jq -r '.courses[] | select(.level == "intro") | "\(.university)\t\(.title)"'</code></pre>

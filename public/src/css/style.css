@@ -1608,12 +1608,55 @@ a.logo { text-decoration: none; }
         transparent 1px, transparent 20px);
     pointer-events: none; z-index: 0;
 }
-.blog-image--1 { background: var(--gradient-blog-1); }
-.blog-image--2 { background: var(--gradient-blog-2); }
-.blog-image--3 { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-.blog-image--4 { background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); }
-.blog-image--5 { background: var(--gradient-blog-5); }
-.blog-image--6 { background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%); }
+/* Card art: one palette gradient for every card (tokens --blog-a/-b/-hl live in theme.css),
+   a soft light that moves per card, and a topic illustration drawn in white with one accent. */
+.blog-image {
+    background:
+        radial-gradient(circle at var(--glow-x, 82%) var(--glow-y, 18%), rgba(255,255,255,0.16), transparent 55%),
+        linear-gradient(var(--blog-angle, 135deg), var(--blog-a) 0%, var(--blog-b) 100%);
+}
+.blog-image--1 { --glow-x: 18%; --glow-y: 20%; --blog-angle: 150deg; }
+.blog-image--2 { --glow-x: 85%; --glow-y: 85%; --blog-angle: 120deg; }
+.blog-image--3 { --glow-x: 50%; --glow-y: 0%;  --blog-angle: 160deg; }
+.blog-image--4 { --glow-x: 15%; --glow-y: 80%; --blog-angle: 130deg; }
+.blog-image--5 { --glow-x: 80%; --glow-y: 10%; --blog-angle: 145deg; }
+.blog-image--6 { --glow-x: 30%; --glow-y: 90%; --blog-angle: 125deg; }
+.blog-art {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%;
+    transition: transform var(--transition);
+}
+.blog-card:hover .blog-art { transform: scale(1.04); }
+.blog-kicker {
+    position: absolute; z-index: 2; left: 14px; top: 12px;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    line-height: 1.4;
+}
+.blog-art .a-card  { fill: rgba(255,255,255,0.10); stroke: rgba(255,255,255,0.45); stroke-width: 1.5; }
+.blog-art .a-pill  { fill: rgba(255,255,255,0.16); stroke: rgba(255,255,255,0.35); stroke-width: 1; }
+.blog-art .a-cell  { fill: rgba(255,255,255,0.06); stroke: rgba(255,255,255,0.28); stroke-width: 1; }
+.blog-art .a-node  { fill: rgba(255,255,255,0.14); stroke: rgba(255,255,255,0.6); stroke-width: 1.5; }
+.blog-art .a-solid { fill: rgba(255,255,255,0.88); }
+.blog-art .a-solid--dim { fill: rgba(255,255,255,0.5); }
+.blog-art .a-faint { fill: rgba(255,255,255,0.32); }
+.blog-art .a-fill  { fill: rgba(255,255,255,0.10); }
+.blog-art .a-dark  { fill: var(--blog-a); }
+.blog-art .a-hl    { fill: var(--blog-hl); }
+.blog-art .a-line  { fill: none; stroke: rgba(255,255,255,0.55); stroke-width: 1.5; stroke-linecap: round; }
+.blog-art .a-line--strong { stroke: rgba(255,255,255,0.9); stroke-width: 2.5; }
+.blog-art .a-faint-line { stroke: rgba(255,255,255,0.25); stroke-width: 1.5; }
+.blog-art .a-hl-line { fill: none; stroke: var(--blog-hl); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.blog-art .a-hl-line--thin { stroke-width: 1.5; stroke-dasharray: 3 4; }
+.blog-art .a-dash  { fill: none; stroke: rgba(255,255,255,0.5); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.blog-art .a-dash-line { stroke: rgba(255,255,255,0.75); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.blog-art .a-tx { fill: #fff; font-size: 10.5px; font-weight: 600; font-family: inherit; }
+.blog-art .a-tx--dark { fill: var(--blog-a); }
+.blog-art .a-tx--muted { fill: rgba(255,255,255,0.7); font-weight: 500; }
 
 /* =============================================
    DARK MODE
@@ -1940,7 +1983,11 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
     border: 1px solid rgba(var(--primary-rgb), 0.14);
     overflow-x: auto;
 }
-.post-body pre code { padding: 0; background: none; font-size: 0.88rem; line-height: 1.6; }
+.post-body pre code {
+    padding: 0; background: none; font-size: 0.86rem; line-height: 1.6;
+    /* Long lines wrap inside the box instead of hiding behind a sideways scroll */
+    white-space: pre-wrap; overflow-wrap: anywhere;
+}
 .post-body h3 { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 1.8rem 0 0.75rem; }
 .post-body ol { margin: 0 0 1.4rem; padding-left: 1.6rem; }
 .post-body ol li::marker { font-weight: 600; }
@@ -1973,7 +2020,25 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .post-table { margin: 0 0 1.6rem; overflow-x: auto; border: 1px solid rgba(var(--primary-rgb), 0.14); border-radius: var(--radius); }
 .post-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; }
 .post-table th, .post-table td { padding: 0.65rem 0.85rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(var(--primary-rgb), 0.1); color: var(--text-secondary); }
-.post-table th { color: var(--text-primary); font-weight: 600; background: rgba(var(--primary-rgb), 0.06); white-space: nowrap; }
+.post-table th { color: var(--text-primary); font-weight: 600; background: rgba(var(--primary-rgb), 0.06); }
+.post-table code { white-space: normal; overflow-wrap: anywhere; }
+/* Phones: each row becomes a stacked block, every value labelled with its column */
+@media (max-width: 600px) {
+    .post-table { overflow-x: visible; }
+    .post-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .post-table table, .post-table tbody, .post-table tr, .post-table td { display: block; width: 100%; }
+    .post-table tr { padding: 0.7rem 0.9rem; border-bottom: 1px solid rgba(var(--primary-rgb), 0.1); }
+    .post-table tr:last-child { border-bottom: 0; }
+    .post-table td { padding: 0.15rem 0; border: 0; }
+    .post-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+        color: var(--text-primary); opacity: 0.75; margin-top: 0.35rem;
+    }
+    .post-table td:first-child { font-weight: 600; color: var(--text-primary); }
+    .post-table td:first-child::before { margin-top: 0; }
+}
 .post-table tr:last-child td { border-bottom: 0; }
 
 .post-body blockquote {

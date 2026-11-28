@@ -58,7 +58,8 @@
         <article class="post-container">
             <a href="/blog" class="post-back">&larr; All posts</a>
             <div class="blog-image post-banner blog-image--6" aria-hidden="true">
-                        <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                        <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><line class="a-line" x1="78" y1="80" x2="148" y2="46"/><line class="a-line" x1="78" y1="80" x2="148" y2="114"/><line class="a-line" x1="148" y1="46" x2="218" y2="80"/><line class="a-line" x1="148" y1="114" x2="218" y2="80"/><line class="a-line" x1="218" y1="80" x2="288" y2="80"/><circle class="a-node" cx="78" cy="80" r="15"/><circle class="a-solid" cx="78" cy="80" r="4"/><circle class="a-node" cx="148" cy="46" r="15"/><circle class="a-solid" cx="148" cy="46" r="4"/><circle class="a-node" cx="148" cy="114" r="15"/><circle class="a-solid" cx="148" cy="114" r="4"/><circle class="a-hl" cx="218" cy="80" r="15"/><circle class="a-dark" cx="218" cy="80" r="4"/><circle class="a-node" cx="288" cy="80" r="15"/><circle class="a-solid" cx="288" cy="80" r="4"/></svg>
+                        <span class="blog-kicker">MLOps</span>
                     </div>
             <h1 class="post-title">Kubeflow: MLOps on Kubernetes</h1>
             <div class="post-meta"><span>Aug 20, 2025</span><span>Updated Nov 28, 2026</span><span>6 min read</span></div>
@@ -108,12 +109,12 @@
                 <h2>Components, purpose and when you need them</h2>
                 <p>Maturity levels below come from the installation page.</p>
                 <div class="post-table"><table><thead><tr><th>Component</th><th>Purpose</th><th>Level (installation page)</th><th>You need it when</th></tr></thead><tbody>
-                <tr><td>Notebooks</td><td>Jupyter and other IDEs as pods in the cluster</td><td>Graduated</td><td>Exploration must happen next to cluster data and GPUs</td></tr>
-                <tr><td>Pipelines</td><td>Containerised workflows defined in Python</td><td>Graduated</td><td>Runs must be repeatable, scheduled and recorded</td></tr>
-                <tr><td>Trainer</td><td>Distributed training jobs</td><td>Graduated</td><td>One node or one GPU is not enough</td></tr>
-                <tr><td>Hub</td><td>Model registry (formerly Model Registry)</td><td>Graduated</td><td>Several people need one record of model versions</td></tr>
-                <tr><td>Katib</td><td>Hyperparameter tuning</td><td>Deprecated</td><td>Existing users only; new work should look at OptimizationJob</td></tr>
-                <tr><td>SDK, Kale</td><td>Python client; notebook-to-pipeline tooling</td><td>Incubating</td><td>Optional</td></tr>
+                <tr><td data-label="Component">Notebooks</td><td data-label="Purpose">Jupyter and other IDEs as pods in the cluster</td><td data-label="Level (installation page)">Graduated</td><td data-label="You need it when">Exploration must happen next to cluster data and GPUs</td></tr>
+                <tr><td data-label="Component">Pipelines</td><td data-label="Purpose">Containerised workflows defined in Python</td><td data-label="Level (installation page)">Graduated</td><td data-label="You need it when">Runs must be repeatable, scheduled and recorded</td></tr>
+                <tr><td data-label="Component">Trainer</td><td data-label="Purpose">Distributed training jobs</td><td data-label="Level (installation page)">Graduated</td><td data-label="You need it when">One node or one GPU is not enough</td></tr>
+                <tr><td data-label="Component">Hub</td><td data-label="Purpose">Model registry (formerly Model Registry)</td><td data-label="Level (installation page)">Graduated</td><td data-label="You need it when">Several people need one record of model versions</td></tr>
+                <tr><td data-label="Component">Katib</td><td data-label="Purpose">Hyperparameter tuning</td><td data-label="Level (installation page)">Deprecated</td><td data-label="You need it when">Existing users only; new work should look at OptimizationJob</td></tr>
+                <tr><td data-label="Component">SDK, Kale</td><td data-label="Purpose">Python client; notebook-to-pipeline tooling</td><td data-label="Level (installation page)">Incubating</td><td data-label="You need it when">Optional</td></tr>
                 </tbody></table></div>
 
                 <h2>Pipelines v2</h2>
@@ -132,7 +133,10 @@
 from kfp.dsl import Dataset, Input, Metrics, Model, Output
 
 
-@dsl.component(base_image="python:3.11", packages_to_install=["scikit-learn==1.5.2", "pandas==2.2.3"])
+@dsl.component(
+    base_image="python:3.11",
+    packages_to_install=["scikit-learn==1.5.2", "pandas==2.2.3"],
+)
 def make_data(n_samples: int, data: Output[Dataset]):
     import pandas as pd
     from sklearn.datasets import make_classification
@@ -144,8 +148,16 @@ def make_data(n_samples: int, data: Output[Dataset]):
     data.metadata["rows"] = len(df)
 
 
-@dsl.component(base_image="python:3.11", packages_to_install=["scikit-learn==1.5.2", "pandas==2.2.3", "joblib==1.4.2"])
-def train(data: Input[Dataset], n_estimators: int, model: Output[Model], metrics: Output[Metrics]):
+@dsl.component(
+    base_image="python:3.11",
+    packages_to_install=["scikit-learn==1.5.2", "pandas==2.2.3", "joblib==1.4.2"],
+)
+def train(
+    data: Input[Dataset],
+    n_estimators: int,
+    model: Output[Model],
+    metrics: Output[Metrics],
+):
     import joblib
     import pandas as pd
     from sklearn.ensemble import RandomForestClassifier
@@ -154,7 +166,8 @@ def train(data: Input[Dataset], n_estimators: int, model: Output[Model], metrics
     df = pd.read_csv(data.path)
     X, y = df.drop(columns="label"), df["label"]
     X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0)
-    clf = RandomForestClassifier(n_estimators=n_estimators, random_state=0).fit(X_tr, y_tr)
+    clf = RandomForestClassifier(n_estimators=n_estimators, random_state=0)
+    clf.fit(X_tr, y_tr)
     metrics.log_metric("accuracy", float(clf.score(X_te, y_te)))
     joblib.dump(clf, model.path)
     model.metadata["framework"] = "scikit-learn"
@@ -188,7 +201,8 @@ def train_pytorch():
     ...  # init process group, wrap model in DistributedDataParallel, train
 
 job_id = TrainerClient().train(
-    trainer=CustomTrainer(func=train_pytorch, num_nodes=4, ...),  # resources: see the guide
+    # resources per node: see the guide
+    trainer=CustomTrainer(func=train_pytorch, num_nodes=4, ...),
 )
 TrainerClient().get_job_logs(job_id, follow=True)</code></pre>
                 <p>The guide requests 1 GPU, 3 CPU and 16Gi of memory per node for its example; take the exact resource arguments from the guide.</p>
@@ -199,11 +213,11 @@ TrainerClient().get_job_logs(job_id, follow=True)</code></pre>
                 <h2>Kubeflow and MLflow</h2>
                 <p>The two overlap only partly, and are often used together:</p>
                 <div class="post-table"><table><thead><tr><th>Capability</th><th>Kubeflow</th><th>MLflow</th></tr></thead><tbody>
-                <tr><td>Run tracking</td><td>Pipelines records runs, parameters, logs and artifacts; metrics via a <code>Metrics</code> output</td><td>Tracking: API and UI for logging parameters, code versions, metrics and output files, with a backend store and an artifact store (<a href="https://mlflow.org/docs/latest/ml/tracking/" target="_blank" rel="noopener noreferrer">docs</a>)</td></tr>
-                <tr><td>Model registry</td><td>Hub (formerly Model Registry)</td><td>Versions, lineage to the producing run, aliases, tags (<a href="https://mlflow.org/docs/latest/ml/model-registry/" target="_blank" rel="noopener noreferrer">docs</a>); role-based access control only with Databricks or a managed MLflow service</td></tr>
-                <tr><td>Workflow orchestration on Kubernetes</td><td>Pipelines, one pod per step</td><td>Not its role; scheduling is left to an orchestrator</td></tr>
-                <tr><td>Distributed training jobs</td><td>Trainer</td><td>Not its role; it records runs from whatever trains the model</td></tr>
-                <tr><td>Runs without Kubernetes</td><td>No; the components are Kubernetes services</td><td>Yes: locally, or as a single tracking server</td></tr>
+                <tr><td data-label="Capability">Run tracking</td><td data-label="Kubeflow">Pipelines records runs, parameters, logs and artifacts; metrics via a <code>Metrics</code> output</td><td data-label="MLflow">Tracking: API and UI for logging parameters, code versions, metrics and output files, with a backend store and an artifact store (<a href="https://mlflow.org/docs/latest/ml/tracking/" target="_blank" rel="noopener noreferrer">docs</a>)</td></tr>
+                <tr><td data-label="Capability">Model registry</td><td data-label="Kubeflow">Hub (formerly Model Registry)</td><td data-label="MLflow">Versions, lineage to the producing run, aliases, tags (<a href="https://mlflow.org/docs/latest/ml/model-registry/" target="_blank" rel="noopener noreferrer">docs</a>); role-based access control only with Databricks or a managed MLflow service</td></tr>
+                <tr><td data-label="Capability">Workflow orchestration on Kubernetes</td><td data-label="Kubeflow">Pipelines, one pod per step</td><td data-label="MLflow">Not its role; scheduling is left to an orchestrator</td></tr>
+                <tr><td data-label="Capability">Distributed training jobs</td><td data-label="Kubeflow">Trainer</td><td data-label="MLflow">Not its role; it records runs from whatever trains the model</td></tr>
+                <tr><td data-label="Capability">Runs without Kubernetes</td><td data-label="Kubeflow">No; the components are Kubernetes services</td><td data-label="MLflow">Yes: locally, or as a single tracking server</td></tr>
                 </tbody></table></div>
                 <p>The installation page also lists an MLflow Integration among the experimental Kubeflow subprojects, so the two can be combined.</p>
 
