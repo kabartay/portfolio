@@ -2059,16 +2059,20 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .kaggle-name { font-weight: 600; color: var(--text-primary); line-height: 1.35; }
 .kaggle-stack { font-size: 0.82rem; color: var(--text-secondary); }
 .kaggle-top { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); text-align: right; }
+/* Medals as metallic discs, as on Kaggle; the text ("Silver medal") stays for screen readers
+   and shows as a tooltip. */
 .medal {
     justify-self: end;
-    padding: 0.2rem 0.65rem;
-    border-radius: var(--radius-full);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: capitalize;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    text-indent: 200%;
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), 0 1px 3px rgba(0, 0, 0, 0.25);
 }
-.medal--silver { background: #e5e7eb; color: #374151; }
-.medal--bronze { background: #f3dcc4; color: #7c4a1e; }
+.medal--silver { background: radial-gradient(circle at 32% 30%, #f8fafc 0%, #c5ccd6 35%, #8a95a5 75%, #6b7484 100%); }
+.medal--bronze { background: radial-gradient(circle at 32% 30%, #ffe1c2 0%, #e2a26b 35%, #b8733c 75%, #94582a 100%); }
 
 @media (max-width: 900px) {
     .ach-stats { grid-template-columns: repeat(2, 1fr); }
@@ -2089,8 +2093,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .ach-note a { color: var(--accent-text); }
 [data-theme="dark"] .ach-item { border-left-color: rgba(var(--primary-rgb), 0.45); }
 [data-theme="dark"] .kaggle-row { border-top-color: rgba(255, 255, 255, 0.07); }
-[data-theme="dark"] .medal--silver { background: #4b5563; color: #f3f4f6; }
-[data-theme="dark"] .medal--bronze { background: #7c4a1e; color: #fde7cf; }
+[data-theme="dark"] .medal { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.5); }
 
 /* Hero: current role line */
 .hero-now {
