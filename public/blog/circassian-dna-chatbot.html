@@ -64,7 +64,7 @@
             <h1 class="post-title">A Retrieval Chatbot for the Circassian DNA Project</h1>
             <div class="post-meta"><span>Nov 28, 2026</span><span>8 min read</span></div>
             <div class="post-body">
-                <p>I built a question-answering chatbot for <a href="https://www.circassiandna.com" target="_blank" rel="noopener noreferrer">www.circassiandna.com</a>, the site of the Circassian DNA Project. It is a small retrieval-augmented system: a Flask API, a Pinecone index over a hand-written knowledge base, and one call to an OpenAI chat model. It is also a small project, and I want to state its limits first.</p>
+                <p>I built a question-answering chatbot for <a href="https://www.circassiandna.com" target="_blank" rel="noopener noreferrer">www.circassiandna.com</a>, the site of the Circassian DNA Project. It is a small retrieval-augmented system: a Flask API, a Pinecone index over a hand-written knowledge base, and one call to an OpenAI chat model. It is also small, so I state its limits first.</p>
                 <p>The last commit in the public repository is dated 28 August 2025, and the history starts on 9 August 2025: 37 commits and 11 version tags, the latest <code>v2.0.0</code>. I have no usage figures, no evaluation set and no measured answer quality, so this post does not contain any. The prompt does not forbid the model from answering outside the knowledge base, so the answers are only partly grounded. The repository is at <a href="https://github.com/kabartay/circassiandna-chatbot" target="_blank" rel="noopener noreferrer">kabartay/circassiandna-chatbot</a> under GPL-3.0.</p>
 
                 <h2>What the project is, and why a chatbot</h2>

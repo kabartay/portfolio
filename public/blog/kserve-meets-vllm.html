@@ -76,10 +76,10 @@
                 </ul>
 
                 <h2>What KServe is</h2>
-                <p>KServe is a model serving platform for Kubernetes. KServe was accepted to the CNCF at the Incubating maturity level on 29 September 2025, according to the <a href="https://www.cncf.io/projects/kserve/" target="_blank" rel="noopener noreferrer">CNCF project page</a>. You describe a model in a custom resource, and the controller creates the Deployments, Services and networking for it. According to the <a href="https://kserve.github.io/website/docs/concepts/architecture/control-plane" target="_blank" rel="noopener noreferrer">control plane page</a>, KServe offers two resources for this:</p>
+                <p>KServe is a model serving platform for Kubernetes. The <a href="https://www.cncf.io/projects/kserve/" target="_blank" rel="noopener noreferrer">CNCF project page</a> records its acceptance at the Incubating maturity level on 29 September 2025. You describe a model in a custom resource, and the controller creates the Deployments, Services and networking for it. According to the <a href="https://kserve.github.io/website/docs/concepts/architecture/control-plane" target="_blank" rel="noopener noreferrer">control plane page</a>, KServe offers two resources for this:</p>
                 <ul>
                     <li><code>InferenceService</code> (v1beta1), for predictive models and standard generative serving. The controller manager reconciles it into Deployments, Services and networking, and sets up the HPA or optional KEDA.</li>
-                    <li><code>LLMInferenceService</code> (v1alpha1), aimed at prefix-aware routing, disaggregated serving and fine-grained GPU scheduling.</li>
+                    <li><code>LLMInferenceService</code> (v1alpha1), for advanced LLM workloads: prefill/decode separation, multi-node orchestration and intelligent scheduling.</li>
                 </ul>
                 <p>A separate LocalModel controller caches models on nodes. Within an <code>InferenceService</code>, the <code>predictor</code> section names the model format and storage location, and the docs select a runtime that matches the format.</p>
 
@@ -141,7 +141,7 @@
                     <li><strong>Envoy AI Gateway</strong>, initial support, with token-based rate limiting and model routing listed as capabilities.</li>
                     <li><strong>LocalModelCache</strong> with support for multiple node groups.</li>
                 </ul>
-                <p>The v0.22.0-rc0 notes, still a release candidate, mention for <code>LLMInferenceService</code> an opt-in DisaggregatedSet backend for prefill/decode services, KEDA autoscaling for those roles, SGLang as an alternative runtime and CPU-only KV cache offloading. They also say the <code>spec.trustRemoteCode</code> field has been removed and WVA autoscaling support is deprecated, so existing manifests need checking.</p>
+                <p>The v0.22.0-rc0 notes, still a release candidate, mention for <code>LLMInferenceService</code> an opt-in DisaggregatedSet backend for prefill/decode services, KEDA autoscaling for those roles and a fix for CPU-only KV cache offloading. The same release adds SGLang as an alternative inference runtime. They also say the <code>spec.trustRemoteCode</code> field has been removed and WVA autoscaling support is deprecated, so existing manifests need checking.</p>
                 <p>The <a href="https://kserve.github.io/website/docs/model-serving/generative-inference/llmisvc/llmisvc-overview" target="_blank" rel="noopener noreferrer">LLMInferenceService overview</a> says it is built on llm-d and gives <code>spec.model</code>, <code>spec.template</code>, <code>spec.worker</code> (multi-node, via LeaderWorkerSet), <code>spec.prefill</code>, <code>spec.router</code> and <code>spec.parallelism</code>. It says <code>InferenceService</code> can serve LLMs only in basic single-node deployments. I use <code>InferenceService</code> below because it is the more mature and better-documented path.</p>
 
                 <h2>A manifest and a client call</h2>
@@ -179,6 +179,7 @@ spec:
                 <p>Because the paths are OpenAI-shaped, the official Python client works with a changed base URL. The 0.13 notes say the API can be used directly with OpenAI's client libraries. Here the <code>Host</code> header stands in for DNS routing:</p>
 <pre><code>from openai import OpenAI
 
+# INGRESS_HOST, INGRESS_PORT and SERVICE_HOSTNAME as in the curl call
 client = OpenAI(
     base_url=f"http://{INGRESS_HOST}:{INGRESS_PORT}/openai/v1",
     api_key="not-used",

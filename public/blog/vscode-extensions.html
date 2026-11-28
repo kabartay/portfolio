@@ -66,7 +66,7 @@
             <div class="post-body">
                 <p>I have published three small VS Code extensions, and each one does a single job in the status bar: Tokenwatch shows my Claude Code quota and context, Jobwatch shows my Hugging Face Jobs and what they cost, and Citewatch checks the citation files that decide whether a Zenodo release gets a DOI. This post covers what each does, how it works, what it does not do, and what the three share.</p>
 
-                <p>The limits first. All three are unofficial and not affiliated with Anthropic, Hugging Face, Zenodo, CERN or GitHub. All three depend on endpoints the providers can change, and Tokenwatch's is undocumented. Jobwatch covers Hugging Face Jobs only, and Citewatch covers only GitHub plus Zenodo's GitHub integration. They are small tools for my own workflow, which other people may also find useful.</p>
+                <p>The limits first. All three are unofficial and not affiliated with Anthropic, Hugging Face, Zenodo, CERN or GitHub. All three depend on endpoints the providers can change, and Tokenwatch's is undocumented. Jobwatch covers Hugging Face Jobs only, and Citewatch covers only GitHub plus Zenodo's GitHub integration. They are small tools built for my own workflow.</p>
 
                 <h2>Why single-purpose status-bar tools</h2>
 
@@ -80,7 +80,7 @@
 
 <pre><code>5h ▰▱▱▱▱ 19% ↻2h 35m · wk ▰▰▱▱▱ 43% · ctx: 47%</code></pre>
 
-                <p>That reads as 19% of the 5-hour session quota used, resetting in 2 h 35 min, 43% of the weekly quota used, and 47% of this folder's Claude Code session context filled. The hover shows both windows with their reset times, a pace forecast (for example "runs out in 1h 20m") and the context token count and model. Colours warn early: yellow when a window is on pace to run out before it resets, amber past the threshold (80% by default) or within the hour, red at 100%.</p>
+                <p>That reads as: 19% of the 5-hour session quota used, resetting in 2 h 35 min; 43% of the weekly quota used; and 47% of this folder's Claude Code session context filled. The hover shows both quota windows with their reset times, a pace forecast (for example "runs out in 1h 20m") and the context token count and model. Colours warn early: yellow when a window is on pace to run out before it resets, amber past the threshold (80% by default) or within the hour, red at 100%.</p>
 
                 <p><strong>How it gets the data, and the caveat.</strong> The quota comes from an undocumented endpoint, <code>GET https://api.anthropic.com/api/oauth/usage</code>, which is the data behind <code>/usage</code>. Tokenwatch calls it with the OAuth access token that Claude Code already stores: in the macOS Keychain (item <code>Claude Code-credentials</code>), falling back to <code>~/.claude/.credentials.json</code>, which is the only location on Linux and Windows. The token is re-read on every request, so a token that Claude Code refreshes is picked up automatically. The endpoint can change or disappear without notice. If it does, Tokenwatch falls back to counting today's tokens from local session logs (shown as, for example, <code>~1.5M tok today</code>) and logs the response so the parser can be fixed. Last confirmed working: 2026-10-07, on macOS.</p>
 
@@ -92,7 +92,7 @@
 
 <pre><code>code --install-extension kabartay.tokenwatchclaude</code></pre>
 
-                <p>It needs VS Code 1.85 or newer and Claude Code installed and logged in. A settings example, using names from <code>package.json</code>:</p>
+                <p>It needs VS Code 1.85 or newer and Claude Code installed and logged in. A settings example, using names from <code>package.json</code> (the context-window sizes are examples; set the ones your models run with):</p>
 
 <pre><code>{
   "tokenwatch.pollIntervalSeconds": 180,
@@ -110,7 +110,7 @@
 
                 <p><strong>Problem.</strong> GPU time is billed by the minute, and the costly mistakes are quiet ones: a job that ran out of memory five minutes in while I waited, one stuck in the queue, one about to be stopped at its time limit without a checkpoint. Jobwatch shows <code>2 running · 1 queued · $1.84</code> while jobs are active and <code>$12.40 this month</code> when nothing is running, and raises each alert once per job.</p>
 
-                <p>The alerts are: out-of-memory kill, other failure, completion (which can be turned off), approaching the job's own timeout, waiting too long for hardware, and monthly spend past a budget you set. Installing it is quiet: jobs that finished before are recorded as a baseline, not announced.</p>
+                <p>The alerts are: out-of-memory kill, other failure, completion (which can be turned off), approaching the job's own timeout, waiting too long for hardware, and monthly spend past a budget you set. Installing it is quiet: jobs that finished earlier are recorded as a baseline, not announced.</p>
 
                 <p><strong>Cost is an estimate.</strong> It is running time multiplied by the hardware's per-minute price from Hugging Face's own price list, and your invoice is the authority. How running time is known depends on the job:</p>
 
@@ -135,7 +135,7 @@
   "jobwatch.namespace": ""
 }</code></pre>
 
-                <p>The commands are <code>jobwatch.refresh</code>, <code>jobwatch.openJob</code> and <code>jobwatch.showLog</code>. The version in <code>package.json</code> is 0.1.3.</p>
+                <p>The commands are <code>jobwatch.refresh</code>, <code>jobwatch.openJob</code> and <code>jobwatch.showLog</code>. A monthly budget of 0, the default, turns the spend alert off. The version in <code>package.json</code> is 0.1.3.</p>
 
                 <h2>Citewatch: check citation files before a release</h2>
 
@@ -210,7 +210,7 @@
                 <tr><td data-label="Aspect">Writes anything</td><td data-label="Tokenwatch">Only its own extension storage</td><td data-label="Jobwatch">Only its own extension storage</td><td data-label="Citewatch">Version lines, on command</td></tr>
                 </tbody></table></div>
 
-                <p>If any of these suits your workflow, install it with the command in its section. If the vendor changes an endpoint and a number goes wrong, the issue trackers are the place to say so, and each security document explains how to report a vulnerability privately.</p>
+                <p>If one of these suits your workflow, install it with the command in its section. If a vendor changes an endpoint and a number goes wrong, say so in the issue tracker; each security document explains how to report a vulnerability privately.</p>
 
                 <h2>Sources</h2>
                 <ul class="post-sources">

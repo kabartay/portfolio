@@ -64,12 +64,12 @@
             <h1 class="post-title">Aava: A Godot 4 Game for My Children, Made with Claude</h1>
             <div class="post-meta"><span>Nov 28, 2026</span><span>12 min read</span></div>
             <div class="post-body">
-                <p>Aava is a 3D exploration-and-building game I am writing for my children, in GDScript on Godot 4.7, with an Android build as the first target. It is unfinished and has one developer. Some things I would like to claim, such as long-session battery life, I cannot yet support with a measurement, and I mark those as I go. The code is public at <a href="https://github.com/kabartay/aava" target="_blank" rel="noopener noreferrer">github.com/kabartay/aava</a> under AGPL-3.0, while the name and the art are reserved (see NOTICE.md in the repository). There is no store listing.</p>
-                <p>Where an engine fact matters I cite the "latest" pages of the Godot documentation.</p>
+                <p>Aava is a 3D exploration-and-building game I am writing for my children, in GDScript on Godot 4.7, with an Android build as the first target. It is unfinished and has one developer. Some things I would like to claim, such as long-session battery life, I cannot yet support with a measurement, so I mark those as I go. The code is public at <a href="https://github.com/kabartay/aava" target="_blank" rel="noopener noreferrer">github.com/kabartay/aava</a> under AGPL-3.0, while the name and the art are reserved (see NOTICE.md in the repository). There is no store listing.</p>
+                <p>Where an engine fact matters, I cite the "latest" pages of the Godot documentation.</p>
 
                 <h2>What the game is, and who it is for</h2>
 
-                <p>The design document starts from a problem, not a feature list. The first player is a child who already plays Minecraft, and anything one developer authors by hand will be used up quickly. So the content has to come from the child. The loop in <code>docs/DESIGN.md</code> is: walk, discover, gather, build, the world wakes up, and further. The last step is the one that must always close: whatever the world gives back has to lead to more building. Plant three saplings close together and, once all three are full trees, the place counts as a grove and birds arrive. Raise a house with a bed and a fire and it becomes somewhere to sleep. That is what "comes alive as you build" means in practice: a built thing triggers a consequence, and the consequence gives back a material or a reason to build again.</p>
+                <p>My design document starts from a problem, not a feature list. The first player is a child who already plays Minecraft, and anything one developer authors by hand will be used up quickly. So the content has to come from the child. The loop in <code>docs/DESIGN.md</code> is: walk, discover, gather, build, the world wakes up, and further. The last step is the one that must always close: whatever the world gives back has to lead to more building. Plant three saplings close together and, once all three are full trees, the place counts as a grove and birds arrive. A bed in a house lets the child sleep through the night, which ends the day. That is what "comes alive as you build" means in practice: a built thing triggers a consequence, and the consequence gives back a material or a reason to build again.</p>
 
                 <p>The design also lists what it leaves out, and that list matters more than the features:</p>
 
@@ -80,7 +80,7 @@
                     <li>no hand-authored quest chains as the main content.</li>
                 </ul>
 
-                <p>Two rules protect small hands. A stray tap destroys nothing: spending, selling, deleting, resetting and leaving are held (a ring fills while the finger stays) or are an answered question. And the controls a toddler is likely to reach are 9 mm or larger. A script, <code>src/dev/toddler_fuzz.gd</code>, boots the real game and taps at random like a three-year-old for a few thousand frames, then asserts that nothing was lost to a tap that was not a completed hold or an answered question.</p>
+                <p>Two rules protect small hands. A stray tap destroys nothing: spending, selling, deleting, resetting and leaving are held (a ring fills while the finger stays) or are an answered question. And the controls a toddler is likely to reach are 9 mm or larger. A script, <code>src/dev/toddler_fuzz.gd</code>, boots the real game and taps at random like a toddler for a few thousand frames, then asserts that nothing was lost to a tap that was not a completed hold or an answered question.</p>
 
                 <h2>The Kabardian language element</h2>
 
@@ -98,7 +98,7 @@ return entry.get(_language, entry[EN])</code></pre>
 
                 <h2>Architecture</h2>
 
-                <p>There is one scene. <code>main.tscn</code> is a single <code>Node3D</code> named Main with <code>src/main.gd</code> attached, and <code>project.godot</code> declares no autoloads. Everything else is built in code, because the world is generated and the project is written from a terminal without the editor. <code>main.gd</code> is the only place that knows about both the world and the game. It is 4,834 lines at the time of writing, and I list it, with a 3,685-line <code>hud.gd</code>, under known debt in <code>ROADMAP.md</code> (which still gives older, rounder figures).</p>
+                <p>There is one scene. <code>main.tscn</code> is a single <code>Node3D</code> named Main with <code>src/main.gd</code> attached, and <code>project.godot</code> declares no autoloads. Everything else is built in code, because the world is generated and the project is written from a terminal without the editor. <code>main.gd</code> is the only place that knows about both the world and the game. It is 4,834 lines at the time of writing. <code>ROADMAP.md</code> lists it, with the 3,685-line <code>hud.gd</code>, under known debt, though with older, rounder figures.</p>
 
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-aava-title">
@@ -233,9 +233,9 @@ _stick.action_right = InputActions.MOVE_RIGHT</code></pre>
 
                 <p>The measured numbers come from an M3 Max with the Mobile renderer and vsync off: coarsening the outermost level-of-detail ring from step 4 to step 16 moved the median frame from 2.51 ms to 1.50 ms and removed 18,432 triangles per frame. These are not tablet numbers. My estimate for a mid-range tablet GPU, 43 to 67 fps, comes from an assumed speed ratio of 8 to 15 times slower than the laptop, and <code>ANDROID.md</code> calls it "an estimate from a ratio and nothing more".</p>
 
-                <p>What a tablet runs out of is draw calls, not triangles. The terrain costs one call per chunk, and radius 9 is 361 calls before anything else, so a check fails the build above 400. Vegetation is 5,875 plants in about 49 <code>MultiMeshInstance3D</code> tiles. The README says the game has been installed and played on a real tablet repeatedly, but frame times, thermals and battery have not been logged over a long session. <code>ANDROID.md</code> also lists touch-target sizes, the stick under a small thumb and networking over real Wi-Fi as still to check (<code>STATUS.md</code> records the local multiplayer as verified across three phones on Wi-Fi, so that line is the older of the two).</p>
+                <p>What a tablet runs out of is draw calls, not triangles. The terrain costs one call per chunk, and radius 9 is 361 calls before anything else, so a check fails the build above 400. Vegetation is 5,875 plants in about 49 <code>MultiMeshInstance3D</code> tiles. I have installed and played the game on a real tablet repeatedly, but I have not logged frame times, thermals or battery over a long session. Touch-target sizes and the stick under a small thumb are also still to check. Local multiplayer has been verified across three phones on Wi-Fi, although an older line in <code>ANDROID.md</code> still lists real-network testing as open.</p>
 
-                <p>The target device is both a phone and a tablet. The README, <code>STATUS.md</code> and <code>CONTROLS.md</code> are written for a tablet, while <code>ANDROID.md</code> names a OnePlus 12 phone (Android 14 or 15, arm64) "and tablets like it" as the build target. The preset supports small to extra-large screens in landscape, and the multiplayer notes talk about phones throughout. I have not profiled either class over a long session.</p>
+                <p>The target is both a phone and a tablet. <code>ANDROID.md</code> names a OnePlus 12 (Android 14 or 15, arm64) "and tablets like it", while the README, <code>STATUS.md</code> and <code>CONTROLS.md</code> are written with a tablet in mind. The preset supports small to extra-large screens in landscape. I have profiled neither class over a long session.</p>
 
                 <h3>Signing</h3>
 
@@ -262,7 +262,6 @@ _stick.action_right = InputActions.MOVE_RIGHT</code></pre>
                 <h2>Status</h2>
 
                 <p><code>STATUS.md</code> is dated 2026-11-04 and describes code as of v0.8.0, the latest of 15 tags. The repository has 323 commits, the first on 2026-09-03. Done: terrain, mountains, river, two lakes, a day and night cycle, building, animals, a shop, riding, a fairground, local multiplayer with push-to-talk, and saves. Not started: a road leading off the map, collision on floors and stairs (so a second storey cannot yet be stood on), and a long on-device session for frame time, thermals and battery.</p>
-
 
                 <p>Open items include a release keystore, no left-handed layout, and a ride sync that has met only a scripted pair of processes. The Kabardian strings remain to be written by someone who speaks the language.</p>
 

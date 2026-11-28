@@ -64,7 +64,7 @@
             <h1 class="post-title">Kestrel: Quantitative Research for Daily Stock Selection</h1>
             <div class="post-meta"><span>Nov 28, 2026</span><span>12 min read</span></div>
             <div class="post-body">
-                <p>Kestrel is a personal project in development. It is private, it is not released, and nothing in this post is investment advice. I am writing about it now because most of its code is about one question, whether a stock ranking carries any information at all, and the answer so far is that I have no evidence it does.</p>
+                <p>Kestrel is a personal project in development. It is private, it is not released, and nothing in this post is investment advice. I am writing about it now because much of its tooling exists to answer one question, whether a stock ranking carries any information at all. So far I have no evidence that it does.</p>
 
                 <p>That is the first limit, so here are the others up front. The system is in a paper-trading stage on a broker paper account. Its own honesty check, which gates real money, fails today. The stock universe was picked with hindsight, so every backtest is an upper bound. I report no performance figures here, and I will not.</p>
 
@@ -76,7 +76,7 @@
 
                 <h2>Architecture</h2>
 
-                <p>The flow is a chain of short jobs that meet in files, so any step can be rerun safely. Python does research, models, daily targets and the execution loop. Rust holds the data types, the file formats, the config and the order plan with every risk rule, which Python calls through PyO3; it also has an IBKR bar-ingest binary and a simulator binary. Python talks to the broker through ib_async. Order transmission is therefore Python; the order plan and the risk rules that decide what may be sent are Rust.</p>
+                <p>The flow is a chain of short jobs that meet in files, so any step can be rerun safely. Python does research, models, daily targets and the execution loop. Rust holds the data types, the file formats, the config and the order plan with every risk rule, which Python calls through PyO3. Rust also supplies an IBKR bar-ingest binary and a simulator binary. Python talks to the broker through ib_async, so order transmission is Python, while the order plan and the risk rules that decide what may be sent are Rust.</p>
 
                 <figure class="post-figure">
                   <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-kestrel-title">
@@ -129,7 +129,7 @@
 
                 <h3>Portfolio construction and rebalancing</h3>
 
-                <p>The portfolio is equal weight in the top k scores. The research default rebalances weekly. The small paper-test setup is deliberately different: momentum only, a top few kept while they stay inside a slightly wider rank band, and a quarterly rebalance with catch-up for a missed one. Orders go out on rebalance days only; on other days the system only sells names that left the book. The reason is arithmetic. The paper sleeve trades whole shares only, and at that scale the broker's minimum commission makes a small order expensive relative to its value.</p>
+                <p>The portfolio is equal weight in the top k scores. The research default rebalances weekly. The paper-test setup is deliberately different: momentum only, a top few kept while they stay inside a slightly wider rank band, and a quarterly rebalance with catch-up for a missed one. Orders go out on rebalance days only; on other days the system only sells names that left the book. The reason is arithmetic. The paper setup trades whole shares only, and the broker's minimum commission makes a small order expensive relative to its value.</p>
 
                 <h3>Risk checks and execution</h3>
 
@@ -155,7 +155,7 @@ max_price_gap  = 0.25  # drop a symbol on a possible split
 
                 <p>The central problem is multiple testing. Try enough configurations on one history and the best of them will look good by chance. Kestrel counts every walk-forward run and every grid cell in an append-only trial log, and the statistics below read that count. Controls (shuffled labels, within-date score permutations, time shifts) are logged but not counted.</p>
 
-                <p>Two statistics carry most of the weight here, both from Bailey and López de Prado and co-authors. The deflated Sharpe ratio (DSR) corrects an observed Sharpe ratio for the number of trials and for non-normal returns. Its abstract names the two sources of inflation it targets: selection bias under multiple testing, and non-normally distributed returns (<a href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf" target="_blank" rel="noopener noreferrer">Bailey and López de Prado, 2014</a>). In the form my protocol document uses, with SR-hat the per-period Sharpe ratio of the selected strategy:</p>
+                <p>Two statistics carry most of the weight here, both from Bailey and López de Prado and co-authors. The deflated Sharpe ratio (DSR) corrects an observed Sharpe ratio (mean excess return divided by its standard deviation) for the number of trials and for non-normal returns. Its abstract names the two sources of inflation it targets: selection bias under multiple testing, and non-normally distributed returns (<a href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf" target="_blank" rel="noopener noreferrer">Bailey and López de Prado, 2014</a>). In the form my protocol document uses, with SR-hat the per-period Sharpe ratio of the selected strategy:</p>
 
 <pre><code>PSR(SR*) = Phi( (SR_hat - SR*) * sqrt(T - 1)
                 / sqrt(1 - g3*SR_hat + ((g4-1)/4) * SR_hat^2) )
@@ -173,7 +173,7 @@ DSR      = PSR(SR0)
                 <div class="post-table"><table><thead><tr><th>Check</th><th>Guards against</th><th>Does not guard against</th></tr></thead><tbody>
                   <tr><td data-label="Check">Walk-forward, expanding window</td><td data-label="Guards against">Training on the future; matches the live retrain cadence</td><td data-label="Does not guard against">Many trials; it gives one out-of-sample path, so no spread</td></tr>
                   <tr><td data-label="Check">Purge gap of horizon plus one day</td><td data-label="Guards against">Training labels that overlap the test window</td><td data-label="Does not guard against">Feature windows that reach into test prices (the protocol adds an embargo for that)</td></tr>
-                  <tr><td data-label="Check">Newey-West (HAC) t-statistic on IC</td><td data-label="Guards against">Overlapping labels making daily information coefficients look independent</td><td data-label="Does not guard against">Wrong sign convention or a leaky feature</td></tr>
+                  <tr><td data-label="Check">Newey-West (HAC) t-statistic on the information coefficient (IC)</td><td data-label="Guards against">Overlapping labels making the daily IC, the rank correlation of scores with forward returns, look independent</td><td data-label="Does not guard against">Wrong sign convention or a leaky feature</td></tr>
                   <tr><td data-label="Check">Deflated Sharpe ratio</td><td data-label="Guards against">Selection bias from many trials; non-normal returns</td><td data-label="Does not guard against">A badly estimated trial count; a biased universe</td></tr>
                   <tr><td data-label="Check">PBO via CSCV</td><td data-label="Guards against">A selection rule whose in-sample winner fades out of sample</td><td data-label="Does not guard against">Absence of any edge; it only compares the configurations supplied</td></tr>
                   <tr><td data-label="Check">Shuffle and time-shift controls</td><td data-label="Guards against">A pipeline that finds signal in noise</td><td data-label="Does not guard against">Real but unexploitable signal (costs, capacity)</td></tr>
@@ -192,13 +192,13 @@ DSR      = PSR(SR0)
 
                 <h2>Paper trading, and how it is run</h2>
 
-                <p>Paper trading runs on the broker's paper account, with the small setup above. It is a plumbing test, not a performance test. The first transmitting runs exercised the pre-trade checks, including the funding check, which defers orders the account cannot yet pay for instead of sending them.</p>
+                <p>Paper trading runs on the broker's paper account, with the setup above. It is a plumbing test, not a performance test. The first transmitting runs exercised the pre-trade checks, including the cash check, which defers orders the account cannot yet pay for instead of sending them.</p>
 
                 <p>Each run is a dry run by default. A dry run snapshots positions, open orders of every client, executions and account values, runs the guards, builds the plan, and records the intended orders in the ledger without sending anything. Only an explicit transmit flag or setting sends. Each order carries a reference built from strategy, as-of date and symbol, so a rerun cannot send the same order twice. Exit codes distinguish refused, broker unavailable, and an order rejected or unconfirmed; every non-zero exit runs an alert command.</p>
 
                 <h2>Safety and security design</h2>
 
-                <p>My security notes list the gaps first, and so does this section. There is no user login; a local API takes a bearer token for reads. The broker Gateway socket accepts connections from any local process, because orders need the read-only API setting off, so any process on the machine can bypass Kestrel's own checks. No security control outside the Mac is confirmed. The ledger is append-only by database trigger, which is not tamper-proof. The notes are a threat model for one owner on one machine, and nobody outside the project has reviewed them. The OWASP ASVS 4.0.3 level 1 self-assessment rates most chapters partial and authentication not met.</p>
+                <p>My security notes list the gaps first, and so does this section. There is no user login; a local API takes a bearer token for reads. Kestrel's checks protect against its own mistakes, not against other software: the machine it runs on is part of the trust boundary. No security control outside the Mac is confirmed. The ledger is append-only by database trigger, which is not tamper-proof. The notes are a threat model for one owner on one machine, and nobody outside the project has reviewed them. The OWASP ASVS 4.0.3 level 1 self-assessment rates most chapters partial and authentication not met.</p>
 
                 <p>The controls that exist:</p>
                 <ul>
@@ -214,7 +214,7 @@ DSR      = PSR(SR0)
                 <h2>What is still open</h2>
 
                 <ul>
-                  <li><strong>The verdict fails.</strong> Both universes were picked in 2026 with hindsight and carry survivorship bias: the research default is a set of large caps, the paper test a screened set of small stocks. A point-in-time universe with delisted stocks is the next data step, and no result built on the current one can pass the robustness gate.</li>
+                  <li><strong>The verdict fails.</strong> Both universes were picked in 2026 with hindsight and carry survivorship bias: the research default is a set of large caps, the paper test a separate, screened set of stocks. A point-in-time universe with delisted stocks is the next data step, and no result built on the current one can pass the robustness gate.</li>
                   <li><strong>The holdout is unused,</strong> and all research figures are in-sample. I have recorded no real-money fill.</li>
                   <li><strong>Several sub-tests are not stored</strong>, so their gates read "not evaluated": among them the superior-predictive-ability test and the minimum backtest length check.</li>
                   <li><strong>Execution is basic.</strong> Orders are market-on-open without a limit price, and fills and commissions are unverified on the paper account.</li>
