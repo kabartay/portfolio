@@ -157,6 +157,29 @@ Pages live as separate HTML files:
 but are served at clean paths (`/about`, `/blog/<slug>`, etc.) using Render rewrites (see `render.yml`).
 Every new page needs its own rewrite and, if public, a `sitemap.xml` entry.
 
+The home page (`index.html`) loads every section into one long page. Its menu links point at the
+same clean paths (`/projects`, not `#projects`): a click scrolls to the section and the address
+bar shows `/projects`, the address of the standalone page, so a reload or a shared link opens
+that page. The address follows the scroll, and old `/#projects` links still scroll to the
+section and switch to the clean path (`public/src/js/aggregate.js`).
+
+### Free ML Courses at `/openunivcourses`
+
+[openunivcourses](https://github.com/kabartay/openunivcourses) is a separate site, published by
+GitHub Pages at `https://kabartay.github.io/openunivcourses/`. Render serves it under this domain
+with two rules set in the **Render dashboard** (portfolio service → Redirects/Rewrites), not in
+`render.yml`:
+
+| Source | Destination | Action |
+| --- | --- | --- |
+| `/openunivcourses/*` | `https://kabartay.github.io/openunivcourses/*` | Rewrite |
+| `/courses` | `/openunivcourses/` | Redirect (301) |
+
+The rewrite fetches each page from GitHub Pages while the address bar stays on organokov.com;
+updates to the courses site appear here without touching this repo. The paths match because the
+courses site is built for `/openunivcourses`. Its canonical URL is set to the organokov.com
+address. The Projects card and the footer of every page link to `/openunivcourses/`.
+
 Use root-relative links in HTML:
 
 ```html
@@ -177,7 +200,7 @@ Colours and behaviour live in two files:
 
 | File | Responsibility |
 | --- | --- |
-| `public/src/css/theme.css` | All colour **values** — one CSS block per palette (`:root` = Indigo, `[data-palette="alt"]` = Castleton Green, plus a few commented-out experimental greens). `style.css` imports it first. |
+| `public/src/css/theme.css` | All colour **values** — one CSS block per palette (`:root` = Indigo, `[data-palette="cobalt"]` = Cobalt, `[data-palette="alt"]` = Castleton Green, plus a few experimental greens), each with a dark-mode block. `style.css` imports it first. |
 | `public/src/js/theme-config.js` | All colour **behaviour** — which palettes exist, the default, and whether the switch is shown. |
 
 Edit the `window.SITE_THEME` object in `theme-config.js`:
@@ -185,15 +208,17 @@ Edit the `window.SITE_THEME` object in `theme-config.js`:
 ```js
 window.SITE_THEME = {
   palettes: [
-    { key: 'green',  label: 'Castleton Green', attr: 'alt'  },
-    { key: 'indigo', label: 'Indigo',          attr: null   }, // null = :root default
+    { key: 'cobalt', label: 'Cobalt', attr: 'cobalt' },
+    { key: 'indigo', label: 'Indigo', attr: null     }, // null = :root default
   ],
-  defaultPalette: 'green',     // shown to first-time visitors
+  defaultPalette: 'cobalt',    // shown to first-time visitors
   enablePaletteToggle: true,   // false hides the navbar swatch entirely
 };
 ```
 
-To **add a palette**: copy a block in `theme.css` (e.g. `[data-palette="alt"]`), rename the selector, tweak the tokens, then add a matching `{ key, label, attr }` entry to the list above. To **lock the site to one colour**, set `enablePaletteToggle: false`.
+To **add a palette**: copy a block in `theme.css` (e.g. `[data-palette="cobalt"]`), rename the selector, tweak the tokens, then add a matching `{ key, label, attr }` entry to the list above. To **lock the site to one colour**, set `enablePaletteToggle: false`.
+
+Cobalt (deep cobalt `#1e3a8a` to cyan `#0e7490`) and Indigo (deep indigo `#3730a3` to violet `#5b21b6`) are deep enough that their brand colour cannot be used as text on the dark background. Their dark-mode blocks therefore switch text accents to a light tint and write out the gradients behind white text. Tag pills take their text colour from `--tag-text`, set per palette. Every text colour passes WCAG AA (4.5:1) in both modes; check any new palette the same way.
 
 ## Deployment
 
@@ -216,7 +241,10 @@ Use `npm run dev` for local development. Be aware that `start` is only used if y
 
 ### Headers & Caching
 
-Deployment file `render.yml` sets security + caching headers:
+Deployment file `render.yml` lists security + caching headers. Note: on 2026-11-28 the live site
+answered with `cache-control: public, max-age=0, s-maxage=300` for CSS and JS, not the long cache
+below, and the dashboard showed only the two `/openunivcourses` rules. So the dashboard settings,
+not `render.yml`, appear to be what Render applies. Check the dashboard before relying on this file.
 
 Security:
 
