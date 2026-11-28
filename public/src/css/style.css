@@ -603,10 +603,9 @@ section {
 .blog-title {
     font-size: 1.2rem;
     font-weight: 600;
-    margin-bottom: 0.5rem;
+    margin-bottom: 1rem;
     color: var(--text-primary);
-    min-height: 4.4rem;   /* up to three lines, so long titles show in full */
-    height: 4.4rem;
+    min-height: 2.4em;    /* two lines; grows to three for a long title */
     display: -webkit-box;
     -webkit-line-clamp: 3;
     line-clamp: 3;
@@ -1909,7 +1908,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .blog-excerpt a { position: relative; z-index: 2; }
 .read-post {
     position: relative; z-index: 2;
-    margin-top: 1rem;
+    margin-top: 0;
     align-self: flex-start;
     color: var(--primary-color);
     font-size: 0.85rem;
@@ -2521,3 +2520,9 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .post-summary li { font-size: 1rem; margin-bottom: 0.45rem; }
 [data-theme="dark"] .post-summary { background: rgba(255,255,255,0.04); border-left-color: var(--accent-text); }
 [data-theme="dark"] .post-summary > p:first-child { color: var(--accent-text); }
+
+/* Three columns are narrow here, so some titles wrap to three lines: give every
+   title three lines so the excerpts stay aligned across a row. */
+@media (min-width: 993px) and (max-width: 1279px) {
+    .blog-grid .blog-title { min-height: 3.6em; margin-bottom: 0.5rem; }
+}
