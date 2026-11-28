@@ -1153,6 +1153,15 @@ section {
     border-top: 1px solid #e5e7eb;
 }
 
+/* Skill tags under each experience entry: the Education chips, a size smaller */
+.timeline-tags {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+.timeline-tags .highlights-list { gap: 0.5rem; }
+.timeline-tags .highlight-item { padding: 0.35rem 0.75rem; font-size: 0.82rem; }
+
 .highlights-list {
     display: flex;
     flex-wrap: wrap;
@@ -1658,7 +1667,8 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .institution { color: var(--accent-text); }
 [data-theme="dark"] .education-logo { border-color: rgba(255,255,255,0.12); }
 [data-theme="dark"] .education-details { border-bottom-color: rgba(255,255,255,0.07); }
-[data-theme="dark"] .education-highlights { border-top-color: rgba(255,255,255,0.07); }
+[data-theme="dark"] .education-highlights,
+[data-theme="dark"] .timeline-tags { border-top-color: rgba(255,255,255,0.07); }
 [data-theme="dark"] .highlight-item { background: rgba(var(--primary-rgb),0.1); color: var(--text-secondary); }
 [data-theme="dark"] .detail-item { color: var(--text-secondary); }
 [data-theme="dark"] .section-title { color: var(--text-primary); }
