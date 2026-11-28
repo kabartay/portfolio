@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Where artificial general intelligence stands, what it could make possible in science, healthcare and education, and the problems that remain open.">
+    <meta name="description" content="Definitions of AGI, what scaling and benchmarks show, six open problems with references, and a survey of researcher views, with no predictions of my own.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/future-of-agi">
-    <meta property="og:title" content="The Future of AGI: Challenges and Opportunities · Mukharbek Organokov">
-    <meta property="og:description" content="Where artificial general intelligence stands, what it could make possible in science, healthcare and education, and the problems that remain open.">
+    <meta property="og:title" content="The Future of AGI: Definitions, Evidence and Open Problems · Mukharbek Organokov">
+    <meta property="og:description" content="Definitions of AGI, what scaling and benchmarks show, six open problems with references, and a survey of researcher views, with no predictions of my own.">
     <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="The Future of AGI: Challenges and Opportunities · Mukharbek Organokov">
-    <meta name="twitter:description" content="Where artificial general intelligence stands, what it could make possible in science, healthcare and education, and the problems that remain open.">
+    <meta name="twitter:title" content="The Future of AGI: Definitions, Evidence and Open Problems · Mukharbek Organokov">
+    <meta name="twitter:description" content="Definitions of AGI, what scaling and benchmarks show, six open problems with references, and a survey of researcher views, with no predictions of my own.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
-    <title>The Future of AGI: Challenges and Opportunities - Mukharbek Organokov</title>
+    <title>The Future of AGI: Definitions, Evidence and Open Problems - Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/future-of-agi" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" href="/assets/favicon.svg">
@@ -58,38 +58,123 @@
         <article class="post-container">
             <a href="/blog" class="post-back">&larr; All posts</a>
             <div class="blog-image post-banner blog-image--1" aria-hidden="true">
-                        <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+                        <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><line class="a-line" x1="80" y1="128" x2="286" y2="128"/><rect class="a-solid" x="92" y="112" width="22" height="16" rx="4"/><text class="a-tx a-tx--muted" x="103" y="146" text-anchor="middle">0</text><rect class="a-solid" x="124" y="95" width="22" height="33" rx="4"/><text class="a-tx a-tx--muted" x="135" y="146" text-anchor="middle">1</text><rect class="a-dash" x="156" y="78" width="22" height="50" rx="4"/><text class="a-tx a-tx--muted" x="167" y="146" text-anchor="middle">2</text><rect class="a-dash" x="188" y="61" width="22" height="67" rx="4"/><text class="a-tx a-tx--muted" x="199" y="146" text-anchor="middle">3</text><rect class="a-dash" x="220" y="44" width="22" height="84" rx="4"/><text class="a-tx a-tx--muted" x="231" y="146" text-anchor="middle">4</text><rect class="a-hl-line" x="252" y="27" width="22" height="101" rx="4"/><text class="a-tx a-tx--muted" x="263" y="146" text-anchor="middle">5</text></svg>
+                        <span class="blog-kicker">Research</span>
                     </div>
-            <h1 class="post-title">The Future of AGI: Challenges and Opportunities</h1>
-            <div class="post-meta"><span>Sep 15, 2025</span><span>Updated Nov 28, 2026</span><span>2 min read</span></div>
+            <h1 class="post-title">The Future of AGI: Definitions, Evidence and Open Problems</h1>
+            <div class="post-meta"><span>Sep 15, 2025</span><span>Updated Nov 28, 2026</span><span>8 min read</span></div>
             <div class="post-body">
-                <p>Artificial general intelligence (AGI) usually means a system that can learn and reason across many domains at roughly human level, and carry what it learns in one area into another. Today's systems are very good at specific tasks, and large language models have widened what "specific" covers. Whether they are on a path to general intelligence is still an open question. This post sets out where things stand, what AGI could make possible, and the problems that remain.</p>
+                <p>There is no agreed definition of artificial general intelligence (AGI), and most disagreement about "how close we are" comes from that. This post lays out the main definitions, what the scaling and benchmark evidence does and does not show, the problems that remain open, and what a range of researchers say. It makes no prediction of its own. Where a date appears, it is a survey result with its conditions attached.</p>
 
-                <h2>Where we are</h2>
-                <p>Most deployed AI is narrow: a model trained for one task, such as detecting fraud, recognising images or forecasting demand, that does it well and nothing else. Large language models changed the picture. One model can now write code, summarise documents, translate and answer questions, and with tools and planning loops it can carry out multi-step tasks as an agent.</p>
-                <p>These systems still differ from general intelligence in important ways. They learn mostly during training and adapt little afterwards. Their reasoning can break on problems that look slightly different from what they have seen. They can state wrong answers with confidence. And they have limited contact with the physical world.</p>
+                <h2>Three definitions, three different questions</h2>
+                <p>Legg and Hutter (2007) started from the observation that experts define intelligence in many ways. They collected informal definitions, extracted common features and formalised them as a measure of "universal intelligence" for arbitrary machines, tied to the theory of universal optimal learning agents (<a href="https://arxiv.org/abs/0712.3329" target="_blank" rel="noopener noreferrer">arXiv:0712.3329</a>). It is a definition about performance across all environments, weighted by simplicity. It is a theoretical object, not something you can run on a model.</p>
+                <p>Chollet (2019) argued that benchmarks measure skill, and that skill is "heavily modulated by prior knowledge and experience", so unlimited priors or training data can hide how well a system generalises. He defines intelligence as skill-acquisition efficiency over a scope of tasks, given priors, experience and generalisation difficulty, and proposed the Abstraction and Reasoning Corpus (ARC) as a test built on priors close to innate human ones (<a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener noreferrer">arXiv:1911.01547</a>). The question here is how efficiently a system learns something new.</p>
+                <p>Morris et al. (2023) from Google DeepMind take an operational route. They classify systems by depth (performance) and breadth (generality), and separately discuss autonomy and risk (<a href="https://arxiv.org/abs/2311.02462" target="_blank" rel="noopener noreferrer">arXiv:2311.02462</a>). Their performance levels are defined against the percentile of skilled adults.</p>
 
-                <h2>What AGI could make possible</h2>
-                <ul>
-                    <li><strong>Science:</strong> forming hypotheses, designing experiments and reading literature across fields faster than any one researcher can.</li>
-                    <li><strong>Healthcare:</strong> combining a patient's records, images and genetics into a diagnosis and plan, and making expert-level advice available where specialists are scarce.</li>
-                    <li><strong>Education:</strong> a tutor that adapts to each learner's pace and gaps, in any subject and language.</li>
-                    <li><strong>Engineering and operations:</strong> systems that design, test and maintain other systems with less human effort.</li>
-                </ul>
-                <p>Narrow systems already help in each of these areas. What generality would add is transfer: one system that moves between them without being rebuilt for each.</p>
+                <div class="post-table"><table><thead><tr><th>Level</th><th>Performance (skilled adults)</th><th>Narrow example (as given)</th><th>General (as given)</th></tr></thead><tbody>
+                <tr><td data-label="Level">0: No AI</td><td data-label="Performance (skilled adults)">Not applicable</td><td data-label="Narrow example (as given)">Calculators, compilers</td><td data-label="General (as given)">Crowdsourcing platforms</td></tr>
+                <tr><td data-label="Level">1: Emerging</td><td data-label="Performance (skilled adults)">Equal to or somewhat better than an unskilled human</td><td data-label="Narrow example (as given)">Simple rule-based systems (e.g. SHRDLU)</td><td data-label="General (as given)">Chatbots and LLMs of the time (e.g. ChatGPT, Llama 2)</td></tr>
+                <tr><td data-label="Level">2: Competent</td><td data-label="Performance (skilled adults)">At least the 50th percentile</td><td data-label="Narrow example (as given)">Toxicity detectors, voice assistants</td><td data-label="General (as given)">Not yet achieved</td></tr>
+                <tr><td data-label="Level">3: Expert</td><td data-label="Performance (skilled adults)">At least the 90th percentile</td><td data-label="Narrow example (as given)">Grammar checkers, image generators</td><td data-label="General (as given)">Not yet achieved</td></tr>
+                <tr><td data-label="Level">4: Exceptional</td><td data-label="Performance (skilled adults)">At least the 99th percentile</td><td data-label="Narrow example (as given)">Deep Blue, AlphaGo</td><td data-label="General (as given)">Not yet achieved</td></tr>
+                <tr><td data-label="Level">5: Superhuman</td><td data-label="Performance (skilled adults)">Outperforms 100% of humans</td><td data-label="Narrow example (as given)">AlphaFold, AlphaZero, Stockfish</td><td data-label="General (as given)">Artificial superintelligence, not yet achieved</td></tr>
+                </tbody></table></div>
+                <p>Table 1 is a condensed reproduction of Table 1 in Morris et al. (2023), with the example systems abbreviated. The "not yet achieved" entries are the paper's status at its time of writing, and the paper says the placement of example systems is approximate.</p>
+                <p>These three do not conflict so much as answer different questions: what is the ideal, how efficiently does a system learn, and what can it do today relative to people. A claim that a system "is AGI" is only meaningful once you say which one you mean.</p>
+
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-agi-title">
+                        <title id="fig-agi-title">Map of open problems around a general system</title>
+                        <defs><marker id="arr-agi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+                        <rect class="d-accent" x="270" y="112" width="180" height="76" rx="8"/>
+                        <text class="d-head" x="360" y="145" text-anchor="middle">Capable model</text>
+                        <text class="d-small" x="360" y="166" text-anchor="middle">fixed after training</text>
+                        <rect class="d-box" x="20" y="20" width="190" height="56" rx="8"/>
+                        <text class="d-text" x="115" y="53" text-anchor="middle">Continual learning</text>
+                        <rect class="d-box" x="265" y="20" width="190" height="56" rx="8"/>
+                        <text class="d-text" x="360" y="53" text-anchor="middle">Robust reasoning</text>
+                        <rect class="d-box" x="510" y="20" width="190" height="56" rx="8"/>
+                        <text class="d-text" x="605" y="53" text-anchor="middle">Grounding</text>
+                        <rect class="d-box" x="20" y="224" width="190" height="56" rx="8"/>
+                        <text class="d-text" x="115" y="257" text-anchor="middle">Alignment</text>
+                        <rect class="d-box" x="265" y="224" width="190" height="56" rx="8"/>
+                        <text class="d-text" x="360" y="257" text-anchor="middle">Interpretability</text>
+                        <rect class="d-box" x="510" y="224" width="190" height="56" rx="8"/>
+                        <text class="d-text" x="605" y="257" text-anchor="middle">Evaluation</text>
+                        <line class="d-line" x1="190" y1="76" x2="285" y2="112" marker-end="url(#arr-agi)"/>
+                        <line class="d-line" x1="360" y1="76" x2="360" y2="112" marker-end="url(#arr-agi)"/>
+                        <line class="d-line" x1="530" y1="76" x2="435" y2="112" marker-end="url(#arr-agi)"/>
+                        <line class="d-line" x1="190" y1="224" x2="285" y2="188" marker-end="url(#arr-agi)"/>
+                        <line class="d-line" x1="360" y1="224" x2="360" y2="188" marker-end="url(#arr-agi)"/>
+                        <line class="d-line" x1="530" y1="224" x2="435" y2="188" marker-end="url(#arr-agi)"/>
+                    </svg>
+                    <figcaption>Figure 1. Six open problems discussed below, each bearing on a system that is capable but largely fixed after training. The grouping is mine, not taken from a source.</figcaption>
+                </figure>
+
+                <h2>What scaling shows, and what it does not</h2>
+                <p>Kaplan et al. (2020) found that cross-entropy loss of language models falls as a power law in model size, dataset size and training compute, with trends spanning more than seven orders of magnitude, and that architectural details such as width or depth matter little within a broad range (<a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener noreferrer">arXiv:2001.08361</a>). They also found that larger models are more sample-efficient, so for a fixed budget the compute-efficient choice was a very large model trained on modest data and stopped before convergence.</p>
+                <p>Hoffmann et al. (2022) revised that allocation. Training over 400 models, from 70 million to over 16 billion parameters, on 5 to 500 billion tokens, they concluded that model size and token count should grow in equal proportion, and that large models of the time were significantly undertrained. Their 70B-parameter Chinchilla, trained on four times more data than Gopher at the same compute budget, outperformed Gopher (280B), GPT-3 (175B), Jurassic-1 (178B) and Megatron-Turing NLG (530B) on a wide range of downstream tasks (<a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener noreferrer">arXiv:2203.15556</a>).</p>
+                <p>Both results are about loss and downstream accuracy on language tasks. Neither says that any particular capability, such as continual learning or reliable planning, will appear with more compute. Extrapolating from a smooth loss curve to a specific skill is a separate, unproven step, and I would treat any argument that relies on it with care.</p>
+
+                <h2>Benchmarks saturate, and scores can be inflated</h2>
+                <p>MMLU (Hendrycks et al., 2020) covers 57 tasks, from elementary mathematics to law. When it was released, most models were near random-chance accuracy and the largest GPT-3 model improved over chance by almost 20 percentage points on average (<a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener noreferrer">arXiv:2009.03300</a>). Chinchilla later reached an average of 67.5% on it, per its abstract. Static multiple-choice sets of this kind lose discriminating power once models score near the ceiling.</p>
+                <p>Contamination is a second problem. Sainz et al. (2023) argue that the most serious case is a model trained on a benchmark's test split and then evaluated on it, that its extent is unknown because it is hard to measure, and that it inflates scores relative to uncontaminated models (<a href="https://arxiv.org/abs/2310.18018" target="_blank" rel="noopener noreferrer">arXiv:2310.18018</a>). Geirhos et al. (2020) describe a related failure, shortcut learning: decision rules that score well on standard benchmarks but fail under harder test conditions (<a href="https://arxiv.org/abs/2004.07780" target="_blank" rel="noopener noreferrer">arXiv:2004.07780</a>).</p>
+                <p>ARC-AGI is designed against this: tasks use core knowledge priors and aim to be easy for people and hard for AI, and the ARC Prize describes its target as "skill-acquisition efficiency over a scope of tasks" (<a href="https://arcprize.org/arc-agi" target="_blank" rel="noopener noreferrer">arcprize.org</a>). ARC-AGI-2 keeps the input-output pair format, adds a newly curated task set at higher difficulty, and reports human testing to set a baseline (<a href="https://arxiv.org/abs/2505.11831" target="_blank" rel="noopener noreferrer">arXiv:2505.11831</a>). Scores change often, so I do not quote them here; when you read the leaderboard, note its conditions (private or public set, compute budget).</p>
 
                 <h2>The open problems</h2>
-                <ul>
-                    <li><strong>Continual learning:</strong> learning from new experience after deployment without forgetting what was learned before.</li>
-                    <li><strong>Robust reasoning:</strong> reasoning that holds up on unfamiliar problems, and systems that know when they do not know.</li>
-                    <li><strong>Grounding:</strong> connecting language to perception and action in the physical world.</li>
-                    <li><strong>Alignment:</strong> making sure a capable system pursues the goals people intend, including in situations its designers did not foresee.</li>
-                    <li><strong>Evaluation:</strong> benchmarks saturate quickly, and there is no agreed test of what "general" means.</li>
-                    <li><strong>Safe deployment:</strong> oversight, security and accountability for systems that act on their own.</li>
-                </ul>
+                <p>The list below is a selection, not a ranking. Each item has a primary reference, and none is solved by the evidence above.</p>
+                <h3>Continual learning</h3>
+                <p>Networks tend to lose performance on earlier tasks after learning new ones, known as catastrophic forgetting. Kirkpatrick et al. (2017) proposed slowing the change of weights that matter most for earlier tasks (elastic weight consolidation), and showed it on sequential MNIST-based tasks and on several Atari 2600 games learned one after another (<a href="https://arxiv.org/abs/1612.00796" target="_blank" rel="noopener noreferrer">arXiv:1612.00796</a>). Those are small settings compared with a deployed assistant. Today's large models mostly learn in training and adapt through context, which is a different mechanism with different limits.</p>
+                <h3>Robustness and out-of-distribution behaviour</h3>
+                <p>A system that performs well on a benchmark can still rely on shortcuts. For an engineer the useful framing is operational: test on shifted data that resembles production, and report failures by slice, not one aggregate score.</p>
+                <h3>Grounding</h3>
+                <p>Harnad asked how the meaning of symbols can be intrinsic to a system and not borrowed from a reader, comparing it to learning Chinese from a Chinese-Chinese dictionary alone (<a href="https://arxiv.org/abs/cs/9906002" target="_blank" rel="noopener noreferrer">arXiv:cs/9906002</a>). Whether text-trained models are grounded in a relevant sense is disputed; embodiment and multimodal training are the usual proposed routes, and I do not think the question is settled.</p>
+                <h3>Alignment</h3>
+                <p>Christiano et al. (2017) trained agents from human preferences between pairs of short trajectory segments, with feedback on less than one percent of interactions, on Atari and simulated locomotion (<a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener noreferrer">arXiv:1706.03741</a>). Ouyang et al. (2022) applied supervised fine-tuning and then reinforcement learning from human feedback to GPT-3; in human evaluation on their prompt distribution, outputs of the 1.3B-parameter InstructGPT were preferred to those of the 175B-parameter GPT-3, and the authors note it still makes simple mistakes (<a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">arXiv:2203.02155</a>). Bai et al. (2022) replaced much of the human labelling with AI feedback guided by a written list of principles (<a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener noreferrer">arXiv:2212.08073</a>). These methods shape behaviour on the prompts they cover. They do not show that the behaviour holds in situations nobody tested.</p>
+                <h3>Interpretability</h3>
+                <p>Mechanistic interpretability aims to reverse engineer a network the way one reverses a compiled program, by finding interpretable features that act like variables (<a href="https://transformer-circuits.pub/2022/mech-interp-essay/index.html" target="_blank" rel="noopener noreferrer">Olah, 2022</a>). It is a research programme, not yet an audit procedure for production models.</p>
+                <h3>Evaluation</h3>
+                <p>This runs through everything above: definitions differ, static benchmarks saturate, and contamination is hard to measure. Dynamic or held-out tests, and tests of learning efficiency in the Chollet sense, are an active response.</p>
+
+                <h2>What researchers expect</h2>
+                <p>Grace et al. call their survey the largest of its kind; it polled 2,778 researchers who had published at top-tier AI venues (<a href="https://arxiv.org/abs/2401.02843" target="_blank" rel="noopener noreferrer">arXiv:2401.02843</a>, posted 2024). Its aggregate forecasts, as reported in the abstract:</p>
+                <div class="post-table"><table><thead><tr><th>Question</th><th>Aggregate forecast</th><th>Condition stated</th></tr></thead><tbody>
+                <tr><td data-label="Question">Unaided machines outperform humans in every possible task</td><td data-label="Aggregate forecast">10% by 2027, 50% by 2047</td><td data-label="Condition stated">If science continues undisrupted</td></tr>
+                <tr><td data-label="Question">All human occupations fully automatable</td><td data-label="Aggregate forecast">10% by 2037, 50% by 2116</td><td data-label="Condition stated">As reported; the 2022 survey gave 2164 for the 50% point</td></tr>
+                <tr><td data-label="Question">Good outcomes from superhuman AI more likely than bad</td><td data-label="Aggregate forecast">68.3% of respondents</td><td data-label="Condition stated">Of these, 48% gave at least a 5% chance of extremely bad outcomes</td></tr>
+                <tr><td data-label="Question">Advanced AI leading to outcomes as bad as human extinction</td><td data-label="Aggregate forecast">38% to 51% gave at least a 10% chance</td><td data-label="Condition stated">Range depends on question wording</td></tr>
+                </tbody></table></div>
+                <p>The authors report that the 50% estimate for the first row is 13 years earlier than in their 2022 survey. They also report that respondents disagreed about whether faster or slower progress would be better for humanity, while broadly agreeing that research on minimising risks should be prioritised more. These are opinions of a surveyed population, with wide spread and shifts between survey rounds, so I read them as evidence of uncertainty, not as a schedule.</p>
 
                 <h2>What this means for practitioners</h2>
-                <p>For people building ML systems today, the practical lessons hold whether AGI arrives soon or not. Measure systems on the cases they will meet, not only on benchmarks. Keep a human in the loop where errors are costly. Treat evaluation, monitoring and alignment as engineering work from the start, not as a final check. The same habits that make today's narrow systems reliable are the ones a more general system will need.</p>
+                <p>None of the practical advice depends on which definition or forecast turns out right.</p>
+                <ul>
+                    <li><strong>Name the definition.</strong> When a vendor or paper says "general", ask whether it means breadth of tasks, performance against skilled adults, or learning efficiency.</li>
+                    <li><strong>Evaluate on your own distribution.</strong> Build held-out tests from real cases, slice the results, and assume public benchmark scores may be inflated by contamination.</li>
+                    <li><strong>Plan for fixed models.</strong> Without reliable continual learning, adaptation means retrieval, fine-tuning and retraining, each with its own cost and regression risk. Track regressions explicitly.</li>
+                    <li><strong>Keep humans where errors are costly.</strong> Preference-trained models improve average behaviour, not worst-case behaviour.</li>
+                    <li><strong>Treat monitoring as part of the system.</strong> Distribution shift is the normal case after deployment.</li>
+                </ul>
+
+                <h2>Sources</h2>
+                <ul class="post-sources">
+                    <li>Legg and Hutter, "Universal Intelligence: A Definition of Machine Intelligence", 2007. <a href="https://arxiv.org/abs/0712.3329" target="_blank" rel="noopener noreferrer">arXiv:0712.3329</a></li>
+                    <li>Chollet, "On the Measure of Intelligence", 2019. <a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener noreferrer">arXiv:1911.01547</a></li>
+                    <li>Morris et al., "Levels of AGI for Operationalizing Progress on the Path to AGI", 2023. <a href="https://arxiv.org/abs/2311.02462" target="_blank" rel="noopener noreferrer">arXiv:2311.02462</a></li>
+                    <li>Kaplan et al., "Scaling Laws for Neural Language Models", 2020. <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener noreferrer">arXiv:2001.08361</a></li>
+                    <li>Hoffmann et al., "Training Compute-Optimal Large Language Models", 2022. <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener noreferrer">arXiv:2203.15556</a></li>
+                    <li>Hendrycks et al., "Measuring Massive Multitask Language Understanding", 2020. <a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener noreferrer">arXiv:2009.03300</a></li>
+                    <li>Sainz et al., "NLP Evaluation in trouble", 2023. <a href="https://arxiv.org/abs/2310.18018" target="_blank" rel="noopener noreferrer">arXiv:2310.18018</a></li>
+                    <li>Geirhos et al., "Shortcut Learning in Deep Neural Networks", 2020. <a href="https://arxiv.org/abs/2004.07780" target="_blank" rel="noopener noreferrer">arXiv:2004.07780</a></li>
+                    <li>Chollet et al., "ARC-AGI-2", 2025. <a href="https://arxiv.org/abs/2505.11831" target="_blank" rel="noopener noreferrer">arXiv:2505.11831</a>; ARC Prize, <a href="https://arcprize.org/arc-agi" target="_blank" rel="noopener noreferrer">arcprize.org/arc-agi</a></li>
+                    <li>Kirkpatrick et al., "Overcoming catastrophic forgetting in neural networks", 2017. <a href="https://arxiv.org/abs/1612.00796" target="_blank" rel="noopener noreferrer">arXiv:1612.00796</a></li>
+                    <li>Harnad, "The Symbol Grounding Problem", Physica D 42. <a href="https://arxiv.org/abs/cs/9906002" target="_blank" rel="noopener noreferrer">arXiv:cs/9906002</a></li>
+                    <li>Christiano et al., "Deep reinforcement learning from human preferences", 2017. <a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener noreferrer">arXiv:1706.03741</a></li>
+                    <li>Ouyang et al., "Training language models to follow instructions with human feedback", 2022. <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">arXiv:2203.02155</a></li>
+                    <li>Bai et al., "Constitutional AI: Harmlessness from AI Feedback", 2022. <a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener noreferrer">arXiv:2212.08073</a></li>
+                    <li>Olah, "Mechanistic Interpretability, Variables, and the Importance of Interpretable Bases", 2022. <a href="https://transformer-circuits.pub/2022/mech-interp-essay/index.html" target="_blank" rel="noopener noreferrer">transformer-circuits.pub</a></li>
+                    <li>Grace et al., "Thousands of AI Authors on the Future of AI", 2024. <a href="https://arxiv.org/abs/2401.02843" target="_blank" rel="noopener noreferrer">arXiv:2401.02843</a></li>
+                </ul>
             </div>
             <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/free-ml-courses"><span>Newer</span>Free ML Courses: University Courses on One Page</a><a class="post-pager-link post-pager-link--older" href="/blog/ethical-ai-bias-detection"><span>Older</span>Ethical AI: Detecting and Reducing Bias</a></nav>
         </article>

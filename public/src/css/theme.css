@@ -25,6 +25,7 @@
    DEFAULT PALETTE — Indigo / Violet
    --------------------------------------------------------------------- */
 :root {
+    --blog-a: #3730a3; --blog-b: #6d28d9; --blog-hl: #f0abfc;   /* blog card art */
     /* Core brand colours */
     --primary-color:   #3730a3;   /* deep indigo (white text 9.9:1) */
     --primary-dark:    #312e81;
@@ -55,6 +56,7 @@
    fills behind white text keep deep gradients, written out because they would otherwise follow the
    lighter --primary-color. */
 [data-theme="dark"]:not([data-palette]) {
+    --blog-a: #312e81; --blog-b: #6d28d9; --blog-hl: #f0abfc;
     --primary-color: #a5b4fc;   /* 9.0:1 on the dark background */
     --primary-dark:  #818cf8;
     --primary-rgb:   165, 180, 252;
@@ -73,6 +75,7 @@
    Source swatch: #0A5C36 #0F5132 #14452F #18392B #1D2E28
    --------------------------------------------------------------------- */
 [data-palette="alt"] {
+    --blog-a: #0a5c36; --blog-b: #14452f; --blog-hl: #86efac;
     /* Core brand colours */
     --primary-color:   #0a5c36;   /* Castleton green */
     --primary-dark:    #0f5132;   /* Castleton green (dark) */
@@ -114,6 +117,7 @@
    White text: 10.4:1 on #1e3a8a, 5.4:1 on #0e7490.
    --------------------------------------------------------------------- */
 [data-palette="cobalt"] {
+    --blog-a: #1e3a8a; --blog-b: #0e7490; --blog-hl: #67e8f9;
     --primary-color:   #1e3a8a;   /* cobalt navy */
     --primary-dark:    #172554;
     --secondary-color: #0e7490;   /* deep cyan */
@@ -131,6 +135,7 @@
    (#60a5fa, 7.3:1 on the background); the fills behind white text keep deep gradients,
    written out here because they would otherwise follow the lighter --primary-color. */
 [data-theme="dark"][data-palette="cobalt"] {
+    --blog-a: #1e3a8a; --blog-b: #0e7490; --blog-hl: #67e8f9;
     --bg-primary:   #0a1325;
     --bg-secondary: #0f1b33;
     --bg-dark:      #050b17;
