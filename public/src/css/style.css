@@ -2526,25 +2526,3 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 @media (min-width: 993px) and (max-width: 1279px) {
     .blog-grid .blog-title { min-height: 3.6em; margin-bottom: 0.5rem; }
 }
-
-/* Patents and publications cards: the Kaggle card's summary strip and year column */
-.ach-stats--card { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ach-stats--card .ach-stat { padding: 0.6rem 0.8rem; flex-direction: column; align-items: flex-start; gap: 0.1rem; }
-.ach-stats--card .ach-stat-value { font-size: 1.25rem; }
-.ach-stats--card .ach-stat-label { font-size: 0.8rem; }
-.ach-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.5rem; align-items: start; }
-.ach-year { font-size: 0.85rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; padding-top: 0.1rem; }
-.ach-item-desc { font-size: 0.9rem; color: var(--text-primary); line-height: 1.5; }
-.ach-item-meta a { color: var(--primary-color); font-weight: 600; }
-.ach-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.ach-tag-role { background: rgba(var(--primary-rgb), 0.16); }
-.ach-related { margin-top: 0.4rem; padding: 0.65rem 0.85rem; border-radius: var(--radius); background: rgba(var(--primary-rgb), 0.05); font-size: 0.85rem; color: var(--text-secondary); }
-.ach-related-label { display: block; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; }
-.ach-related ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.2rem; }
-#pub-icde { scroll-margin-top: 6rem; }
-[data-theme="dark"] .ach-item-meta a { color: var(--accent-text); }
-[data-theme="dark"] .ach-related { background: rgba(var(--primary-rgb), 0.12); }
-@media (max-width: 600px) {
-    .ach-row { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
-    .ach-stats--card { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
-}
