@@ -62,7 +62,7 @@
                         <span class="blog-kicker">Responsible AI</span>
                     </div>
             <h1 class="post-title">Ethical AI: Identifying and Mitigating Algorithmic Bias</h1>
-            <div class="post-meta"><span>Aug 31, 2025</span><span>Updated Nov 28, 2026</span><span>10 min read</span></div>
+            <div class="post-meta"><span>Aug 31, 2025</span><span>Updated Nov 28, 2026</span><span>11 min read</span></div>
             <div class="post-body">
                 <p>A model can pass its test set and still treat groups of people differently, and a single accuracy number will not show it. Finding the gap takes a per-group check, and closing it takes a decision about which definition of fair applies, and that decision has a cost that you can measure.</p>
 
@@ -71,7 +71,7 @@
                     <ul>
                         <li>On Adult, averaged over five splits, a baseline logistic regression had an equalised odds difference of 0.098; the threshold optimiser and exponentiated gradient cut it to 0.021 and 0.025, at a cost of 0.011 to 0.017 in overall accuracy.</li>
                         <li>Bias enters at seven points in the life cycle, and the main fairness criteria cannot all hold when base rates differ between groups, so the choice of criterion is a judgement about harm that you should record.</li>
-                        <li>Which of the two methods did better changed from split to split, so report the spread over several splits before relying on a small gap.</li>
+                        <li>Results move between splits: which method did better on sex changed, and with race as the group the baseline gap ranged from 0.145 to 0.547, so report the spread and group sizes before relying on a small gap.</li>
                         <li>It matters whenever a model decides something about people: use the checklist below to run and document an audit.</li>
                     </ul>
                 </div>
@@ -220,7 +220,13 @@ report("exponentiated gradient", eg.predict(Xte_t, random_state=0))</code></pre>
                     <tr><td data-label="Model">Exponentiated gradient</td><td data-label="Accuracy, mean (range)">0.841 (0.839 to 0.844)</td><td data-label="DP difference, mean (range)">0.103 (0.095 to 0.111)</td><td data-label="EO difference, mean (range)">0.025 (0.012 to 0.058)</td></tr>
                 </tbody></table></div>
                 <p>Both methods cut the equalised odds gap on every split, but their order did not hold. On seed 0 exponentiated gradient looked better (0.017 against 0.030); over five splits the threshold optimiser averaged 0.021 against 0.025, and exponentiated gradient ranged from 0.012 to 0.058. Five splits are too few for a real interval, so treat differences of a few thousandths as noise.</p>
-                <p>The code drops <code>race</code> from the features as well as <code>sex</code>, but audits only <code>sex</code>. A race audit repeats the same steps with <code>A = data.data["race"]</code>, which has five categories, some of them small, so its per-group rates are noisier.</p>
+                <p>The code drops <code>race</code> as well as <code>sex</code> from the features. Repeating the five-split run with <code>A = data.data["race"]</code> (five groups; the two smallest have 107 to 160 rows in each test split) shows what small groups do to these metrics:</p>
+                <div class="post-table"><table><thead><tr><th>Model (race as the group)</th><th>Accuracy, mean (range)</th><th>DP difference, mean (range)</th><th>EO difference, mean (range)</th></tr></thead><tbody>
+                    <tr><td data-label="Model (race as the group)">Logistic regression</td><td data-label="Accuracy, mean (range)">0.852 (0.849 to 0.855)</td><td data-label="DP difference, mean (range)">0.175 (0.156 to 0.234)</td><td data-label="EO difference, mean (range)">0.294 (0.145 to 0.547)</td></tr>
+                    <tr><td data-label="Model (race as the group)">Threshold optimiser</td><td data-label="Accuracy, mean (range)">0.847 (0.843 to 0.852)</td><td data-label="DP difference, mean (range)">0.087 (0.065 to 0.137)</td><td data-label="EO difference, mean (range)">0.206 (0.093 to 0.497)</td></tr>
+                    <tr><td data-label="Model (race as the group)">Exponentiated gradient</td><td data-label="Accuracy, mean (range)">0.836 (0.826 to 0.843)</td><td data-label="DP difference, mean (range)">0.111 (0.087 to 0.174)</td><td data-label="EO difference, mean (range)">0.240 (0.122 to 0.507)</td></tr>
+                </tbody></table></div>
+                <p>The baseline's equalised odds difference ranges from 0.145 to 0.547 across splits, and the mitigations only partly reduce it, because it is set by groups with few positive cases: in the two smallest groups the baseline's true positive rate moves between 0.182 and 0.545, and between 0.267 and 0.571, from split to split. With groups this small, report the group sizes beside the gap and treat a single-split figure as noise.</p>
 
                 <h3>Limits of this dataset</h3>
                 <p>Adult has 48,842 samples and 14 features, and the target is whether a person earns more than USD 50,000 a year (<a href="https://fairlearn.org/main/api_reference/generated/fairlearn.datasets.fetch_adult.html" target="_blank" rel="noopener noreferrer">Fairlearn dataset page</a>). The references on that page date from 1996, so it reflects an old population, and its sex column has only two values. Income is also a proxy for the decisions people care about in lending or hiring, and the label carries historical bias. It suits teaching and is a poor basis for conclusions about any real system.</p>

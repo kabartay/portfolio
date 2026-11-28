@@ -62,7 +62,7 @@
                         <span class="blog-kicker">LLM serving</span>
                     </div>
             <h1 class="post-title">Maximizing LLM Inference Throughput with vLLM</h1>
-            <div class="post-meta"><span>Aug 25, 2025</span><span>Updated Nov 28, 2026</span><span>9 min read</span></div>
+            <div class="post-meta"><span>Aug 25, 2025</span><span>Updated Nov 28, 2026</span><span>10 min read</span></div>
             <div class="post-body">
                 <p>Serving an LLM is mostly a memory problem, not an arithmetic one. Each request carries a key-value (KV) cache that grows with every token, and how that cache is stored decides how many requests fit on a GPU at once. <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener noreferrer">vLLM</a> is an open-source serving engine built around that observation.</p>
                 <p>It is written against vLLM 0.34.0, the release on PyPI since 16 November 2026. Flag names and defaults change between releases, so check them against the version you install.</p>
@@ -182,6 +182,8 @@ KV cache        = bytes per token x tokens held</code></pre>
                     <tr><td data-label="Flag"><code>--enable-prefix-caching</code></td><td data-label="Effect">Reuses KV blocks of shared prefixes</td><td data-label="Trade-off">Gains only when prompts share a leading prefix</td></tr>
                 </tbody></table></div>
                 <p>When the cache runs out, vLLM preempts requests and recomputes them later (the V1 default is recompute, not swap), which raises end-to-end latency. The docs suggest lowering <code>max_num_seqs</code> or <code>max_num_batched_tokens</code>, or adding parallelism.</p>
+
+                <p>To size <code>--max-num-seqs</code>, start from the startup log line <code>GPU KV cache size: N tokens, Maximum concurrency for M tokens per request: X.XXx</code>. X assumes every request uses the full context length M, so it is the worst case. For a typical load, divide N by the prompt plus output tokens of an average request. For example, with N = 400,000 and requests of about 2,000 tokens, roughly 200 requests fit before preemption begins. Set <code>--max-num-seqs</code> at or below that figure, and lower it if latency shows requests being preempted.</p>
 
                 <h2>Working examples</h2>
                 <p>Both examples follow the quickstart, which installs with <code>uv pip install vllm --torch-backend=auto</code> followed by <code>vllm download-kernels</code>. Start the server, which listens on <code>http://localhost:8000</code> by default:</p>
