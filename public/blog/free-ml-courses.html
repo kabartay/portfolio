@@ -61,64 +61,157 @@
                         <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
                     </div>
             <h1 class="post-title">Free ML Courses: University Courses on One Page</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>6 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>7 min read</span></div>
             <div class="post-body">
-                <p>Many universities put their machine-learning courses online for free: lecture slides, notes, assignments and often full video recordings. Finding them is the hard part. A course lives on a department page, its lectures sit in a YouTube playlist somewhere else, and every year it moves to a new address. Search for a well-known course and you often land on the 2019 edition, without knowing that a newer one exists, or that only an older year was recorded.</p>
-                <p>I started keeping a list of these courses in January 2021, as a plain README on GitHub. It grew to a few dozen links grouped by university, and by then it was hard to use. This autumn I rebuilt it as a small website: <a href="/openunivcourses/">Free ML Courses</a>. This post explains what it is, how it works and how to get the most out of it.</p>
+                <p>Universities publish a surprising amount of machine-learning teaching for free: lecture slides, notes, problem sets and, for many courses, full video recordings. The material is good. Finding it is not. A course lives on a department page, its lectures sit in a YouTube playlist somewhere else, and each year it moves to a new address. Search for a well-known course and you often land on an old edition, with no sign that a newer one exists, or that only one particular year was recorded.</p>
+                <p>I started collecting these courses in January 2021, as a plain list of links in a GitHub README. Over four years it grew to a few dozen entries grouped by university, and became hard to use: no search, no way to tell a recorded course from an unrecorded one, and dead links I only noticed by chance. This autumn I rebuilt it as a small website, <a href="/openunivcourses/">Free ML Courses</a>. This post describes what the site contains, how it is built and kept current, and how to use it well.</p>
 
-                <h2>What it is</h2>
-                <p>One searchable page of university machine-learning courses, each with a link to every year it was offered. At the time of writing it lists 58 courses from 7 universities (MIT, Stanford, Berkeley, Carnegie Mellon, NYU, the University of Chicago and Caltech), with 372 yearly editions from 2005 to 2026. 90 of those editions are lecture-video playlists.</p>
-                <p>Each course is a card with:</p>
-                <ul>
-                    <li>a level (Intro, Intermediate or Advanced) and up to three topics, such as Reinforcement learning or LLMs;</li>
-                    <li>the course code and title, and a one-line description;</li>
-                    <li>one button per edition: the year, with a small season symbol for the term. Red buttons marked <code>YT25</code> and similar are lecture recordings; the others are course pages.</li>
-                </ul>
-                <p>The site does not host anything. Every link goes to the university's own page or the official playlist, and the content belongs to its authors.</p>
+                <h2>What it contains</h2>
+                <p>At the time of writing the site lists 58 courses from 7 universities, with 372 yearly editions from 2005 to 2026. 90 of those editions are lecture-video playlists, and 38 of the 58 courses have at least one recorded year.</p>
+                <div class="post-table"><table>
+                    <thead><tr><th>University</th><th>Courses</th></tr></thead>
+                    <tbody>
+                        <tr><td>Massachusetts Institute of Technology</td><td>15</td></tr>
+                        <tr><td>Stanford University</td><td>15</td></tr>
+                        <tr><td>University of California, Berkeley</td><td>10</td></tr>
+                        <tr><td>Carnegie Mellon University</td><td>9</td></tr>
+                        <tr><td>New York University</td><td>3</td></tr>
+                        <tr><td>University of Chicago</td><td>3</td></tr>
+                        <tr><td>California Institute of Technology</td><td>3</td></tr>
+                    </tbody>
+                </table></div>
+                <p>The most common topics are deep learning (22 courses), machine learning (17), large language models (11) and NLP (11), followed by generative models, AI foundations, reinforcement learning and the mathematics of ML. Examples include MIT 6.S191 <em>Introduction to Deep Learning</em>, Stanford CS231n <em>Deep Learning for Computer Vision</em>, Stanford CS336 <em>Language Modeling from Scratch</em>, Berkeley CS 285 <em>Deep Reinforcement Learning</em> and CMU 11-785 <em>Introduction to Deep Learning</em>.</p>
+                <p>Each course is a card. It shows a level, up to three topics, the course code and title, a one-line description, and one button per edition:</p>
+                <div class="post-table"><table>
+                    <thead><tr><th>Button</th><th>Meaning</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>2025</code></td><td>The course page for that year: syllabus, slides, notes, assignments.</td></tr>
+                        <tr><td><code>YT25</code> (red)</td><td>The lecture recordings for that year, usually an official playlist.</td></tr>
+                        <tr><td>❄ ✿ ☀ 🍁 after the year</td><td>The term: Winter, Spring, Summer, Fall.</td></tr>
+                        <tr><td><code>+N</code></td><td>N more editions, hidden to keep long cards to two rows.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>The site hosts nothing itself. Every link goes to the university's own page or the official playlist, and the material belongs to its authors.</p>
 
                 <h2>What it is not</h2>
-                <p>A few limits are worth knowing before you start:</p>
+                <p>Some limits are worth knowing before relying on it:</p>
                 <ul>
-                    <li><strong>It is a curated list, not a complete index.</strong> A course is included when it is taught at a university, free to access without an account, and about machine learning, AI or the mathematics behind them. Many good courses are not listed yet.</li>
-                    <li><strong>Not every course has recordings.</strong> Some universities publish slides and assignments but no videos, or record only some years.</li>
-                    <li><strong>Levels and topics are my judgement.</strong> They come from reading each syllabus, not from the universities.</li>
-                    <li><strong>Links break.</strong> Universities move pages and delete playlists. A weekly check catches most of this, but a link can be broken for a few days before it is fixed.</li>
+                    <li><strong>It is curated, not complete.</strong> A course is included when it is taught at a university, free to access without an account or payment, and about machine learning, AI or the mathematics behind them. Many good courses are not listed yet.</li>
+                    <li><strong>Recordings are uneven.</strong> 20 of the 58 courses have no recorded year at all, and many others were recorded only once.</li>
+                    <li><strong>Levels and topics are my reading of each syllabus.</strong> They are a guide, not a statement from the university. "Intro" at Stanford can assume more than "Intro" elsewhere.</li>
+                    <li><strong>Links decay.</strong> Universities restructure sites and delete playlists. The weekly check described below catches most of this, but a link can stay broken for up to a week.</li>
                 </ul>
 
-                <h2>How it works</h2>
-                <p>All the content lives in three YAML files: courses, universities and learning paths. A new year of an existing course is one line:</p>
-<pre><code>- { year: 2026, term: S, url: "https://cs336.stanford.edu/spring2026/" }</code></pre>
-                <p><a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> turns the YAML into one static HTML page, with a small script for search and filters. Before every build the data is validated: an unknown field, a URL that is not https, a missing university logo, two editions that would show the same button, or a learning path that names an unknown course stops the build and names the entry at fault. This matters more than it sounds. With 372 links typed by hand, mistakes are certain, and catching them at build time keeps them off the page.</p>
-                <p>GitHub Actions builds every pull request and deploys the main branch to GitHub Pages. The site is served at organokov.com through a rewrite on my portfolio host, so one build serves both addresses.</p>
-                <p>Once a week a scheduled job checks every link. Course pages are checked with <a href="https://lychee.cli.rs" target="_blank" rel="noopener noreferrer">lychee</a>. YouTube playlists need a different approach: a deleted playlist still returns HTTP 200 for its own page, so the check asks YouTube's oEmbed endpoint instead, which does report a missing playlist. Broken links go into a single GitHub issue, which closes itself once they are fixed.</p>
-                <p>The same weekly job writes a freshness report into a second issue. It lists courses whose newest edition is three or more years old, and tries next year's address for each course by changing the year in its URL. When <code>.../sp26/</code> has a sibling at <code>.../sp27/</code>, that is usually a new edition worth adding. The report only suggests; I check each lead and edit the data by hand.</p>
-                <p>The site also publishes two machine-readable files: an <a href="/openunivcourses/feed.xml">Atom feed</a> of new courses and editions, and <a href="/openunivcourses/courses.json">courses.json</a>, the whole list as JSON.</p>
+                <h2>How it is built</h2>
+                <p>The whole site is generated from three YAML files. Keeping the data separate from the page means that adding a course or a new year never touches HTML, and that every entry can be checked mechanically.</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 300" role="img" aria-labelledby="fmc-fig1-title">
+                        <title id="fmc-fig1-title">From YAML data to the published site, with a weekly check</title>
+                        <defs><marker id="fmc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+                        <rect class="d-box" x="20" y="30" width="150" height="34" rx="6"/><text class="d-text" x="95" y="52" text-anchor="middle">courses.yaml</text>
+                        <rect class="d-box" x="20" y="74" width="150" height="34" rx="6"/><text class="d-text" x="95" y="96" text-anchor="middle">universities.yaml</text>
+                        <rect class="d-box" x="20" y="118" width="150" height="34" rx="6"/><text class="d-text" x="95" y="140" text-anchor="middle">paths.yaml</text>
+                        <line class="d-line" x1="170" y1="47" x2="218" y2="84" marker-end="url(#fmc-arr)"/>
+                        <line class="d-line" x1="170" y1="91" x2="218" y2="91" marker-end="url(#fmc-arr)"/>
+                        <line class="d-line" x1="170" y1="135" x2="218" y2="98" marker-end="url(#fmc-arr)"/>
+                        <rect class="d-accent" x="220" y="63" width="140" height="56" rx="8"/><text class="d-text" x="290" y="87" text-anchor="middle">Validate data</text><text class="d-small" x="290" y="105" text-anchor="middle">Zod schemas</text>
+                        <line class="d-line" x1="360" y1="91" x2="398" y2="91" marker-end="url(#fmc-arr)"/>
+                        <rect class="d-box" x="400" y="63" width="140" height="56" rx="8"/><text class="d-text" x="470" y="87" text-anchor="middle">Astro build</text><text class="d-small" x="470" y="105" text-anchor="middle">HTML, feed, JSON</text>
+                        <line class="d-line" x1="540" y1="91" x2="568" y2="91" marker-end="url(#fmc-arr)"/>
+                        <rect class="d-box" x="570" y="63" width="130" height="56" rx="8"/><text class="d-text" x="635" y="87" text-anchor="middle">GitHub Pages</text><text class="d-small" x="635" y="105" text-anchor="middle">hosting</text>
+                        <rect class="d-box" x="570" y="160" width="130" height="56" rx="8"/><text class="d-text" x="635" y="184" text-anchor="middle">organokov.com</text><text class="d-small" x="635" y="202" text-anchor="middle">Render rewrite</text>
+                        <line class="d-dash" x1="635" y1="160" x2="635" y2="121" marker-end="url(#fmc-arr)"/>
+                        <rect class="d-accent" x="220" y="222" width="140" height="56" rx="8"/><text class="d-text" x="290" y="246" text-anchor="middle">Weekly job</text><text class="d-small" x="290" y="264" text-anchor="middle">Mondays 06:00 UTC</text>
+                        <polyline class="d-dash" points="95,152 95,250 218,250" marker-end="url(#fmc-arr)"/>
+                        <line class="d-line" x1="360" y1="240" x2="398" y2="222" marker-end="url(#fmc-arr)"/>
+                        <line class="d-line" x1="360" y1="260" x2="398" y2="274" marker-end="url(#fmc-arr)"/>
+                        <rect class="d-box" x="400" y="198" width="150" height="34" rx="6"/><text class="d-text" x="475" y="220" text-anchor="middle">Broken-link issue</text>
+                        <rect class="d-box" x="400" y="258" width="150" height="34" rx="6"/><text class="d-text" x="475" y="280" text-anchor="middle">Freshness issue</text>
+                    </svg>
+                    <figcaption>Figure 1. The data is validated and built into a static site on every change; a weekly job reads the same data and reports problems as GitHub issues.</figcaption>
+                </figure>
+
+                <h3>The data</h3>
+                <p>One course is one YAML entry. A new year of an existing course is one line under <code>editions</code>:</p>
+<pre><code>- id: stanford-cs336
+  university: stanford
+  code: CS336
+  title: Language Modeling from Scratch
+  description: Build a language model end to end, from tokenizer and transformer to training and scaling.
+  topics: [llms, nlp]
+  level: advanced
+  editions:
+    - { year: 2025, term: S, url: "https://cs336.stanford.edu/spring2025/" }
+    - { year: 2025, term: S, url: "https://www.youtube.com/playlist?list=...", video: true }</code></pre>
+                <p>Editions can be written in any order. The page sorts them itself: lecture videos first, then course pages, each newest first, with terms ordered Fall, Summer, Spring, Winter within a year.</p>
+
+                <h3>Validation</h3>
+                <p>Before every build, a set of <a href="https://zod.dev" target="_blank" rel="noopener noreferrer">Zod</a> schemas checks the data. The build stops, naming the entry and the problem, if it finds:</p>
+                <ul>
+                    <li>an unknown field, often a typo such as <code>vidoe: true</code>;</li>
+                    <li>a URL that does not start with <code>https://</code>;</li>
+                    <li>a topic or level outside the fixed lists, or more than three topics;</li>
+                    <li>a description longer than 150 characters, so every card keeps the same layout;</li>
+                    <li>an unknown university, or a university whose logo file is missing;</li>
+                    <li>two editions that would produce the same button;</li>
+                    <li>a learning path that names a course id that does not exist;</li>
+                    <li>an <code>added</code> date that is malformed or in the future.</li>
+                </ul>
+                <p>With 372 links typed by hand, mistakes are certain. Catching them at build time means they never reach the page, and a contributor's pull request fails with a message that says exactly what to fix.</p>
+
+                <h3>Build and hosting</h3>
+                <p><a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> renders the data into a single static HTML page, plus an Atom feed and a JSON export. Search and filtering run in a small client-side script over attributes written into each card, so there is no server and no database. GitHub Actions builds every pull request and deploys the main branch to GitHub Pages. My portfolio host, Render, has a rewrite rule that serves <code>/openunivcourses/*</code> from GitHub Pages, so the same build answers at both addresses, and every page names organokov.com as its canonical address for search engines.</p>
+
+                <h3>Keeping it current</h3>
+                <p>A static list goes stale quietly, so a scheduled job runs every Monday at 06:00 UTC and does two things.</p>
+                <p>First, it checks every link. Course pages are checked with <a href="https://lychee.cli.rs" target="_blank" rel="noopener noreferrer">lychee</a>. YouTube playlists need a different method: a deleted or private playlist still answers its own page with HTTP 200, so a plain status check reports it as healthy. The job asks YouTube's <a href="https://oembed.com" target="_blank" rel="noopener noreferrer">oEmbed</a> endpoint instead, which does return an error for a playlist that no longer exists. Broken links are collected into one GitHub issue that is updated each week and closes itself once everything passes.</p>
+                <p>Second, it writes a freshness report into another issue. It lists courses whose newest edition is three or more years old, and it looks for new editions by changing the year in each course's newest address: <code>/2025/</code> becomes <code>/2026/</code>, <code>fa25</code> becomes <code>fa26</code>, <code>sp26</code> becomes <code>sp27</code>. If that address answers, it is probably a new edition. Some sites answer any address with a page, so the job also tries a year fifty years ahead as a control; if that answers too, the lead is discarded. The report only suggests. I check each lead by hand before editing the data.</p>
 
                 <h2>Who it is for</h2>
-                <ul>
-                    <li><strong>Starting out in machine learning.</strong> The "Start here" section has four short learning paths: machine learning from the ground up, deep learning to language models, vision and generative models, and reinforcement learning. Each is four or five courses in order, with one line on why each step comes where it does.</li>
-                    <li><strong>Filling a specific gap.</strong> An engineer who needs reinforcement learning for a project can filter by that topic, pick a level, and compare courses from several universities side by side.</li>
-                    <li><strong>Learning from video.</strong> The "Has lecture videos" filter keeps only courses with recordings, and the red buttons show which years were recorded.</li>
-                    <li><strong>Teaching.</strong> Every edition of a course is linked, so you can see how a syllabus changed over the years, or how three universities teach the same subject.</li>
-                    <li><strong>Building on the data.</strong> courses.json is there for anyone who wants to reuse the list in their own tool or study.</li>
-                </ul>
+                <div class="post-table"><table>
+                    <thead><tr><th>If you are…</th><th>Start with</th></tr></thead>
+                    <tbody>
+                        <tr><td>New to machine learning</td><td>"Start here": four short learning paths, each four or five courses in order with a line on why each step comes where it does.</td></tr>
+                        <tr><td>Filling a specific gap</td><td>A topic filter plus a level, then compare courses from several universities side by side.</td></tr>
+                        <tr><td>Learning mainly from video</td><td>The "Has lecture videos" filter, and the red <code>YT</code> buttons on each card.</td></tr>
+                        <tr><td>Teaching or designing a course</td><td>The full edition list of one course, to see how its syllabus changed, or three universities' versions of the same subject.</td></tr>
+                        <tr><td>Building a tool or doing a study</td><td><code>courses.json</code>, the whole list in machine-readable form.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>The four learning paths are: machine learning from the ground up (from Berkeley CS 61A to Stanford CS229 and CS230), deep learning to language models (MIT 6.S191 to Stanford CS336 and CS25), vision and generative models (Stanford CS231n to Berkeley CS 294-158), and reinforcement learning (Berkeley CS 188 to Stanford CS234, Berkeley CS 285 and MIT 6.7920).</p>
 
                 <h2>How to use it</h2>
+                <h3>Search and filters</h3>
                 <ul>
-                    <li><strong>Search.</strong> Press <code>/</code> to jump to the search box. It matches course codes with or without spaces (<code>cs285</code> finds CS 285), titles, universities, topics and common abbreviations such as <code>rl</code>, <code>nlp</code> or <code>cv</code>. The result count updates as you type.</li>
-                    <li><strong>Filter.</strong> Combine a level, a topic and the video filter with the search. The search and filters are kept in the address, so a filtered view can be bookmarked or shared, for example <a href="/openunivcourses/?topic=reinforcement-learning&amp;video=1">reinforcement learning courses with videos</a>.</li>
-                    <li><strong>Pick an edition.</strong> Lecture videos come first on each card, then course pages, each newest first. A newer edition usually has updated material; an older one may be the only year that was recorded. Cards with many editions show the most recent ones and a <code>+N</code> button for the rest.</li>
-                    <li><strong>Jump between universities</strong> with the links under the search bar.</li>
-                    <li><strong>Follow new additions</strong> through "Recently added" at the top of the page, the New badge on new courses, or the Atom feed in any feed reader.</li>
-                    <li><strong>Choose a theme.</strong> Paper, Slate or Dark, at the top right. Dark follows your device setting until you pick one.</li>
+                    <li>Press <code>/</code> to jump to the search box. Search matches course codes with or without spaces (<code>cs285</code> finds CS 285), titles, descriptions, universities, topics and common abbreviations such as <code>rl</code>, <code>nlp</code>, <code>cv</code> or <code>llm</code>. The count of matching courses updates as you type.</li>
+                    <li>Combine one level, one topic and the video filter with any search. The state is kept in the address, so a view can be bookmarked or sent to someone, for example <a href="/openunivcourses/?topic=reinforcement-learning&amp;video=1">reinforcement learning courses with videos</a> or <a href="/openunivcourses/?topic=llms&amp;level=advanced">advanced courses on language models</a>.</li>
+                    <li>Use the university links under the search bar to jump to one university's courses.</li>
                 </ul>
+                <h3>Choosing an edition</h3>
+                <p>The newest edition usually has the most current material, which matters in fast-moving areas such as language models. An older edition is sometimes the better choice: it may be the only year with recordings, or the year a particular lecturer taught it. A practical approach is to watch the most recent recorded year and work through the assignments of the newest course page.</p>
+                <h3>Following new additions</h3>
+                <p>New courses carry a New badge for 60 days, and the "Recently added" block at the top lists the latest additions. To follow them without visiting, add the <a href="/openunivcourses/feed.xml">Atom feed</a> to any feed reader.</p>
+                <h3>Using the data</h3>
+                <p>The <a href="/openunivcourses/courses.json">courses.json</a> export contains every university, course, edition and learning path. Its <code>schemaVersion</code> changes only when a field is renamed or removed. To list the reinforcement-learning courses with recordings, and the newest year of each:</p>
+<pre><code>import json
+from urllib.request import urlopen
+
+data = json.load(urlopen("https://www.organokov.com/openunivcourses/courses.json"))
+
+for c in data["courses"]:
+    if "reinforcement-learning" in c["topics"] and any(e.get("video") for e in c["editions"]):
+        newest = max(e["year"] for e in c["editions"])
+        print(f'{c["university"]:10} {c.get("code", ""):12} {c["title"]} (newest {newest})')</code></pre>
+                <p>Or, from a shell with <a href="https://jqlang.org" target="_blank" rel="noopener noreferrer">jq</a>, the introductory courses:</p>
+<pre><code>curl -s https://www.organokov.com/openunivcourses/courses.json \
+  | jq -r '.courses[] | select(.level == "intro") | "\(.university)\t\(.title)"'</code></pre>
 
                 <h2>Suggest a course</h2>
-                <p>If you know a free university course that belongs here, or find a broken link, please tell me. The <a href="https://github.com/kabartay/openunivcourses/issues/new?template=suggest-a-course.yml" target="_blank" rel="noopener noreferrer">Suggest a course</a> form on GitHub takes a minute, and a pull request that edits <code>courses.yaml</code> is welcome too. The code is MIT-licensed on <a href="https://github.com/kabartay/openunivcourses" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-                <p>Most of the credit belongs to the universities and lecturers who publish their courses for free. The list only makes their work easier to find.</p>
+                <p>If you know a free university course that belongs here, or find a broken link, please tell me. The <a href="https://github.com/kabartay/openunivcourses/issues/new?template=suggest-a-course.yml" target="_blank" rel="noopener noreferrer">Suggest a course</a> form takes a minute. A pull request that edits <code>src/data/courses.yaml</code> is welcome too; the validation will tell you if anything needs fixing. The code is MIT-licensed on <a href="https://github.com/kabartay/openunivcourses" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+                <p>The credit belongs to the universities and lecturers who publish their teaching openly. The list only makes their work easier to find.</p>
                 <p><a href="/openunivcourses/">Browse the courses &rarr;</a></p>
             </div>
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--older" href="/blog/future-of-agi"><span>Older</span>The Future of AGI: Challenges and Opportunities</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--older" href="/blog/future-of-agi"><span>Older</span>The Future of AGI: Definitions, Evidence and Open Problems</a></nav>
         </article>
     </section>
     </main>

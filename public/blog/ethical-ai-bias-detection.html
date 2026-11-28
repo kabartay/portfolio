@@ -4,17 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Where bias in machine learning comes from, how to measure it with fairness metrics, how to reduce it, and how to do both with Fairlearn.">
+    <meta name="description" content="Sources of bias, fairness metric definitions, why they conflict, mitigation methods, and a reproducible Fairlearn run on the Adult dataset with measured trade-offs.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/ethical-ai-bias-detection">
     <meta property="og:title" content="Ethical AI: Detecting and Reducing Bias · Mukharbek Organokov">
-    <meta property="og:description" content="Where bias in machine learning comes from, how to measure it with fairness metrics, how to reduce it, and how to do both with Fairlearn.">
+    <meta property="og:description" content="Sources of bias, fairness metric definitions, why they conflict, mitigation methods, and a reproducible Fairlearn run on the Adult dataset with measured trade-offs.">
     <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ethical AI: Detecting and Reducing Bias · Mukharbek Organokov">
-    <meta name="twitter:description" content="Where bias in machine learning comes from, how to measure it with fairness metrics, how to reduce it, and how to do both with Fairlearn.">
+    <meta name="twitter:description" content="Sources of bias, fairness metric definitions, why they conflict, mitigation methods, and a reproducible Fairlearn run on the Adult dataset with measured trade-offs.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
     <title>Ethical AI: Detecting and Reducing Bias - Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/ethical-ai-bias-detection" />
@@ -61,61 +61,174 @@
                         <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
                     </div>
             <h1 class="post-title">Ethical AI: Detecting and Reducing Bias</h1>
-            <div class="post-meta"><span>Aug 31, 2025</span><span>Updated Nov 28, 2026</span><span>2 min read</span></div>
+            <div class="post-meta"><span>Aug 31, 2025</span><span>Updated Nov 28, 2026</span><span>9 min read</span></div>
             <div class="post-body">
-                <p>A model can score well on its test set and still treat groups of people differently. A credit model may approve one group less often at the same risk; a face detector may miss darker skin more often; a CV screener may learn that one gender was hired more in the past. None of this shows up in a single accuracy number. Finding it takes a deliberate check, and fixing it takes a decision about what "fair" should mean for the problem at hand.</p>
+                <p>A model can pass its test set and still treat groups of people differently, and a single accuracy number will not show it. Finding the gap takes a per-group check. Closing it takes a decision about which definition of fair applies, and that decision has a cost that you can measure. This post covers where bias enters, how the main metrics are defined, why they cannot all hold at once, what the mitigation methods do, and a Fairlearn run on the Adult dataset that you can reproduce.</p>
+
+                <h2>Two documented failures</h2>
+                <p>Buolamwini and Gebru audited three commercial gender classifiers on a new benchmark balanced by gender and skin type. They report that darker-skinned females were the most misclassified group, with error rates of up to 34.7%, against a maximum error rate of 0.8% for lighter-skinned males. They also found that two widely used face benchmarks, IJB-A and Adience, were 79.6% and 86.2% lighter-skinned subjects. The audit is about a representation problem in the benchmarks and a performance gap in the products, and it needed per-subgroup reporting to show either (<a href="https://proceedings.mlr.press/v81/buolamwini18a.html" target="_blank" rel="noopener noreferrer">Gender Shades, 2018</a>).</p>
+                <p>The second case is about metrics rather than data. ProPublica analysed COMPAS recidivism scores for defendants in Broward County, Florida, scored in 2013 and 2014, with recidivism defined mostly as a new arrest within two years (<a href="https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm" target="_blank" rel="noopener noreferrer">methodology</a>). Their article reports that 44.9% of African American defendants who did not re-offend were labelled higher risk, against 23.5% of white defendants (<a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing" target="_blank" rel="noopener noreferrer">ProPublica, 2016</a>). That is a gap in false positive rates. Chouldechova later showed that a criterion taken from educational and psychological testing, which is a form of predictive parity, can produce this kind of disparate impact when recidivism rates differ between groups (<a href="https://arxiv.org/abs/1610.07524" target="_blank" rel="noopener noreferrer">arXiv:1610.07524</a>). Northpointe, the vendor, replied that the scores were equally predictive for both groups, which is predictive parity. The two sides were measuring different, defensible things.</p>
 
                 <h2>Where bias comes from</h2>
+                <p>"The data is biased" is too coarse to act on. Suresh and Guttag name seven sources of harm across the life cycle, and each points to a different fix (<a href="https://arxiv.org/abs/1901.10002" target="_blank" rel="noopener noreferrer">arXiv:1901.10002</a>):</p>
+                <div class="post-table"><table><thead><tr><th>Source</th><th>What goes wrong</th><th>First thing to check</th></tr></thead><tbody>
+                    <tr><td>Historical</td><td>The world the data describes is already unequal, even if sampling and measurement are perfect</td><td>Whether the target reproduces a past decision</td></tr>
+                    <tr><td>Representation</td><td>The development sample under-represents part of the population</td><td>Group counts against the deployment population</td></tr>
+                    <tr><td>Measurement</td><td>Features or labels are chosen, collected or computed in a way that differs across groups</td><td>Whether the label is a proxy for the thing you care about</td></tr>
+                    <tr><td>Aggregation</td><td>One model is used where groups behave differently</td><td>Per-group fit and calibration</td></tr>
+                    <tr><td>Learning</td><td>Modelling choices amplify performance gaps</td><td>The objective and regularisation, per-group error</td></tr>
+                    <tr><td>Evaluation</td><td>The benchmark does not represent the use population, or aggregate metrics hide gaps</td><td>Benchmark composition, disaggregated metrics</td></tr>
+                    <tr><td>Deployment</td><td>The system is used differently from how it was built or tested</td><td>Actual use against intended use</td></tr>
+                </tbody></table></div>
+                <p>Removing the sensitive attribute from the features addresses almost none of these. Other features can stand in for it, and the attribute is still needed afterwards to measure the gap.</p>
+
+                <h2>Metrics, defined</h2>
+                <p>Write Y for the true label, Ŷ for the prediction, A for the sensitive attribute and S for a score. Fairlearn documents demographic parity and equalised odds with difference and ratio functions, and describes equal opportunity as the relaxation of equalised odds to the positive class (<a href="https://fairlearn.org/main/user_guide/assessment/common_fairness_metrics.html" target="_blank" rel="noopener noreferrer">Fairlearn user guide</a>).</p>
+                <div class="post-table"><table><thead><tr><th>Criterion</th><th>Condition, for all groups a and b</th><th>When it fits</th></tr></thead><tbody>
+                    <tr><td>Demographic parity</td><td>P(Ŷ = 1 | A = a) = P(Ŷ = 1 | A = b)</td><td>Allocation of a benefit where the label is itself suspect</td></tr>
+                    <tr><td>Equal opportunity</td><td>P(Ŷ = 1 | Y = 1, A = a) = P(Ŷ = 1 | Y = 1, A = b)</td><td>Missing a qualified person is the main harm</td></tr>
+                    <tr><td>Equalised odds</td><td>Equal opportunity, and P(Ŷ = 1 | Y = 0, A = a) = P(Ŷ = 1 | Y = 0, A = b)</td><td>Both kinds of error cause harm and labels are trustworthy</td></tr>
+                    <tr><td>Predictive parity</td><td>P(Y = 1 | Ŷ = 1, A = a) = P(Y = 1 | Ŷ = 1, A = b)</td><td>Decision makers act on a positive prediction and need it to mean the same in each group</td></tr>
+                    <tr><td>Calibration</td><td>P(Y = 1 | S = s, A = a) = s for each group</td><td>Scores are read as probabilities</td></tr>
+                </tbody></table></div>
+                <p>Demographic parity ignores the label, so it can be met by a useless model. Equalised odds and equal opportunity use the label, so they inherit its flaws: if the label records past arrests rather than past offending, the metric treats that record as ground truth. This is the measurement bias row above, and no metric repairs it.</p>
+
+                <h3>Why you cannot have all of them</h3>
+                <p>Kleinberg, Mullainathan and Raghavan formalise three fairness conditions for probabilistic classification and prove that, except in highly constrained special cases, no method can satisfy all three at once. Meeting them even approximately requires the data to lie close to one of those special cases (<a href="https://arxiv.org/abs/1609.05807" target="_blank" rel="noopener noreferrer">arXiv:1609.05807</a>). Chouldechova's result for predictive parity points the same way, as in the COMPAS case above.</p>
+                <p>The practical reading: if base rates differ between groups, a score that is equally calibrated will generally have unequal error rates. Choose the criterion from the harm the decision can cause, and write the choice down together with the alternatives you rejected.</p>
+
+                <h3>The four-fifths rule</h3>
+                <p>US employment guidance gives a screening threshold: a selection rate below four-fifths (80%) of the rate for the group with the highest rate is generally regarded as evidence of adverse impact. The same section says smaller differences may still constitute adverse impact where they are significant in both statistical and practical terms, and that greater differences may not, for example where they rest on small numbers (<a href="https://www.law.cornell.edu/cfr/text/29/1607.4" target="_blank" rel="noopener noreferrer">29 CFR 1607.4(D)</a>). It applies to selection procedures in employment. Fairlearn's guide warns against applying it to demographic_parity_ratio outside that context, so treat it as one legal screening rule and not a general fairness test.</p>
+
+                <h2>Mitigation: three stages</h2>
+                <figure class="post-figure">
+                  <svg viewBox="0 0 720 260" role="img" aria-labelledby="fig-eab-title">
+                    <title id="fig-eab-title">Three stages at which bias mitigation can act: training data, model training and predictions, each with example methods</title>
+                    <defs><marker id="arr-eab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+                    <rect class="d-box" x="20" y="30" width="180" height="56" rx="8"/>
+                    <text class="d-text" x="110" y="63" text-anchor="middle">Training data</text>
+                    <rect class="d-box" x="270" y="30" width="180" height="56" rx="8"/>
+                    <text class="d-text" x="360" y="63" text-anchor="middle">Model training</text>
+                    <rect class="d-box" x="520" y="30" width="180" height="56" rx="8"/>
+                    <text class="d-text" x="610" y="63" text-anchor="middle">Predictions</text>
+                    <line class="d-line" x1="200" y1="58" x2="268" y2="58" marker-end="url(#arr-eab)"/>
+                    <line class="d-line" x1="450" y1="58" x2="518" y2="58" marker-end="url(#arr-eab)"/>
+                    <line class="d-dash" x1="110" y1="86" x2="110" y2="134"/>
+                    <line class="d-dash" x1="360" y1="86" x2="360" y2="134"/>
+                    <line class="d-dash" x1="610" y1="86" x2="610" y2="134"/>
+                    <text class="d-head" x="110" y="156" text-anchor="middle">Pre-processing</text>
+                    <text class="d-head" x="360" y="156" text-anchor="middle">In-processing</text>
+                    <text class="d-head" x="610" y="156" text-anchor="middle">Post-processing</text>
+                    <rect class="d-accent" x="20" y="170" width="180" height="70" rx="8"/>
+                    <text class="d-small" x="110" y="198" text-anchor="middle">Reweighing</text>
+                    <text class="d-small" x="110" y="218" text-anchor="middle">Kamiran and Calders</text>
+                    <rect class="d-accent" x="270" y="170" width="180" height="70" rx="8"/>
+                    <text class="d-small" x="360" y="198" text-anchor="middle">Exponentiated gradient</text>
+                    <text class="d-small" x="360" y="218" text-anchor="middle">Adversarial debiasing</text>
+                    <rect class="d-accent" x="520" y="170" width="180" height="70" rx="8"/>
+                    <text class="d-small" x="610" y="198" text-anchor="middle">Threshold optimisation</text>
+                    <text class="d-small" x="610" y="218" text-anchor="middle">Hardt et al.</text>
+                  </svg>
+                  <figcaption>Figure 1. Mitigation can change the data before training, the training objective, or the decision rule applied to predictions.</figcaption>
+                </figure>
                 <ul>
-                    <li><strong>The data.</strong> Some groups are under-represented, labels carry past human decisions, or the training data was collected from a population different from the one the model will serve.</li>
-                    <li><strong>The features.</strong> Removing a sensitive attribute is not enough when other features stand in for it, such as a postcode for ethnicity.</li>
-                    <li><strong>The objective.</strong> Optimising overall accuracy favours the majority group when errors on a small group cost little in the total.</li>
-                    <li><strong>The use.</strong> A model built for one setting is applied in another, or its scores feed decisions it was never tested for.</li>
+                    <li><strong>Pre-processing: reweighing.</strong> Each (group, label) combination gets its own example weight before a classifier is trained (<a href="https://aif360.readthedocs.io/en/stable/modules/generated/aif360.algorithms.preprocessing.Reweighing.html" target="_blank" rel="noopener noreferrer">AIF360 docs</a>, citing Kamiran and Calders, <em>Knowledge and Information Systems</em>, 2012). It leaves the model and the features alone, but does nothing about proxies in the features.</li>
+                    <li><strong>In-processing: exponentiated gradient.</strong> Agarwal et al. reduce fair classification to a sequence of cost-sensitive classification problems, and the result is a randomised classifier with the lowest empirical error that meets the fairness constraints (<a href="https://arxiv.org/abs/1803.02453" target="_blank" rel="noopener noreferrer">arXiv:1803.02453</a>). Predictions can vary between calls, which matters if a decision must be reproducible.</li>
+                    <li><strong>In-processing: adversarial debiasing.</strong> A predictor for Y is trained alongside an adversary that tries to predict the protected variable, and the predictor is trained to defeat it. Zhang et al. report, on UCI Adult, a model that loses little accuracy and comes very close to equality of odds (<a href="https://arxiv.org/abs/1801.07593" target="_blank" rel="noopener noreferrer">arXiv:1801.07593</a>).</li>
+                    <li><strong>Post-processing: threshold optimisation.</strong> Hardt, Price and Srebro adjust an already-trained predictor to meet an equalised-odds-style criterion using only the predictor, the target and group membership (<a href="https://arxiv.org/abs/1610.02413" target="_blank" rel="noopener noreferrer">arXiv:1610.02413</a>). It needs the sensitive attribute at prediction time, which is not always lawful or available.</li>
                 </ul>
 
-                <h2>How to detect it</h2>
-                <p>Start by choosing the groups to compare and the metric that matters for the decision. The common ones:</p>
-                <ul>
-                    <li><strong>Demographic parity:</strong> each group receives positive outcomes at a similar rate.</li>
-                    <li><strong>Equal opportunity:</strong> qualified people in each group are accepted at a similar rate (equal true-positive rates).</li>
-                    <li><strong>Equalised odds:</strong> both true-positive and false-positive rates are similar across groups.</li>
-                    <li><strong>Calibration:</strong> a score of 0.7 means the same probability in every group.</li>
-                </ul>
-                <p>These definitions can conflict: when base rates differ between groups, a model generally cannot satisfy all of them at once. Picking one is a choice about the application, and it is worth writing down why.</p>
-
-                <h2>How to reduce it</h2>
-                <ul>
-                    <li><strong>Pre-processing:</strong> fix the data before training, by collecting more for under-represented groups, re-sampling or re-weighting.</li>
-                    <li><strong>In-processing:</strong> train with a fairness constraint or penalty, or with adversarial debiasing, where a second model tries to predict the sensitive attribute from the first model's outputs.</li>
-                    <li><strong>Post-processing:</strong> adjust decision thresholds per group after training to meet the chosen metric.</li>
-                </ul>
-                <p>Each option usually costs some overall accuracy, and the trade-off should be measured, not assumed. Bias also returns as data drifts, so fairness metrics belong in monitoring alongside accuracy, not only in a one-off audit before launch.</p>
-
-                <h2>How to use the tools</h2>
-                <p>Two open-source libraries cover most of this: <a href="https://fairlearn.org/" target="_blank" rel="noopener noreferrer">Fairlearn</a> and IBM's <a href="https://github.com/Trusted-AI/AIF360" target="_blank" rel="noopener noreferrer">AI Fairness 360</a>. With Fairlearn, a per-group report takes a few lines:</p>
-<pre><code>from fairlearn.metrics import MetricFrame, selection_rate
-from sklearn.metrics import accuracy_score, recall_score
-
-mf = MetricFrame(
-    metrics={"accuracy": accuracy_score,
-             "recall": recall_score,
-             "selection_rate": selection_rate},
-    y_true=y_test, y_pred=y_pred,
-    sensitive_features=X_test["sex"],
-)
-print(mf.by_group)      # each metric for each group
-print(mf.difference())  # the largest gap between groups</code></pre>
-                <p>If the gap is too large, Fairlearn's reductions methods retrain the model under a constraint:</p>
-<pre><code>from fairlearn.reductions import ExponentiatedGradient, DemographicParity
+                <h2>A runnable example with Fairlearn</h2>
+                <p>I ran this on Fairlearn 0.15.0, scikit-learn 1.9.1, pandas 3.1.1 and Python 3.14. Fairlearn's documentation page for mitigation shows <code>ExponentiatedGradient</code>, <code>GridSearch</code>, <code>ThresholdOptimizer</code>, <code>CorrelationRemover</code> and two adversarial estimators. <code>ThresholdOptimizer.predict</code> takes <code>sensitive_features</code> as a required keyword, and <code>random_state</code> makes its randomised output reproducible (<a href="https://fairlearn.org/main/api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html" target="_blank" rel="noopener noreferrer">API reference</a>). <code>fetch_adult</code> downloads the data, so the first call needs a network connection.</p>
+<pre><code>from fairlearn.datasets import fetch_adult
+from fairlearn.metrics import (MetricFrame, selection_rate, true_positive_rate,
+    false_positive_rate, demographic_parity_difference, equalized_odds_difference)
+from fairlearn.postprocessing import ThresholdOptimizer
+from fairlearn.reductions import ExponentiatedGradient, EqualizedOdds
+from sklearn.compose import make_column_transformer, make_column_selector
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-mitigator = ExponentiatedGradient(LogisticRegression(max_iter=1000),
-                                  constraints=DemographicParity())
-mitigator.fit(X_train, y_train, sensitive_features=X_train["sex"])
-y_pred_fair = mitigator.predict(X_test)</code></pre>
-                <p>Compare the new report with the old one, and record both the fairness gain and the accuracy cost. A short written note of which groups were checked, which metric was chosen and why, and what the numbers were before and after, is often more useful to the next person than the code.</p>
+data = fetch_adult(as_frame=True)
+X = data.data.drop(columns=["sex", "race"])      # sensitive columns out of the features
+y = (data.target == "&gt;50K").astype(int)
+A = data.data["sex"]
+Xtr, Xte, ytr, yte, Atr, Ate = train_test_split(
+    X, y, A, test_size=0.3, random_state=0, stratify=y)
+
+prep = make_column_transformer(
+    (OneHotEncoder(handle_unknown="ignore", sparse_output=False),
+     make_column_selector(dtype_include=["category", "object"])),
+    (StandardScaler(), make_column_selector(dtype_include="number")))
+base = make_pipeline(prep, LogisticRegression(max_iter=1000)).fit(Xtr, ytr)
+
+def report(name, pred):
+    mf = MetricFrame(
+        metrics={"accuracy": accuracy_score, "selection_rate": selection_rate,
+                 "tpr": true_positive_rate, "fpr": false_positive_rate},
+        y_true=yte, y_pred=pred, sensitive_features=Ate)
+    print(name); print(mf.by_group.round(3))
+    print("overall accuracy", round(accuracy_score(yte, pred), 3),
+          "DP diff", round(demographic_parity_difference(yte, pred, sensitive_features=Ate), 3),
+          "EO diff", round(equalized_odds_difference(yte, pred, sensitive_features=Ate), 3))
+
+report("baseline", base.predict(Xte))
+
+# Post-processing: needs the sensitive feature again at prediction time
+to = ThresholdOptimizer(estimator=base, constraints="equalized_odds",
+                        objective="accuracy_score", prefit=True,
+                        predict_method="predict_proba")
+to.fit(Xtr, ytr, sensitive_features=Atr)
+report("threshold optimiser", to.predict(Xte, sensitive_features=Ate, random_state=0))
+
+# In-processing: reductions need a dense numeric matrix
+Xtr_t, Xte_t = prep.fit_transform(Xtr), prep.transform(Xte)
+eg = ExponentiatedGradient(LogisticRegression(max_iter=1000),
+                           constraints=EqualizedOdds(), eps=0.01)
+eg.fit(Xtr_t, ytr, sensitive_features=Atr)
+report("exponentiated gradient", eg.predict(Xte_t, random_state=0))</code></pre>
+                <p>My output on a 30% stratified test split (seed 0). The two difference columns are the largest gap between the two groups.</p>
+                <div class="post-table"><table><thead><tr><th>Model</th><th>Overall accuracy</th><th>Selection rate, female / male</th><th>Demographic parity difference</th><th>Equalised odds difference</th></tr></thead><tbody>
+                    <tr><td>Logistic regression</td><td>0.853</td><td>0.076 / 0.253</td><td>0.178</td><td>0.112</td></tr>
+                    <tr><td>Threshold optimiser</td><td>0.838</td><td>0.111 / 0.203</td><td>0.092</td><td>0.030</td></tr>
+                    <tr><td>Exponentiated gradient</td><td>0.842</td><td>0.109 / 0.218</td><td>0.109</td><td>0.017</td></tr>
+                </tbody></table></div>
+                <p>Both methods were asked for equalised odds, and both reduced that gap, at a cost of 0.011 to 0.015 in overall accuracy on this split. Demographic parity improved as a side effect but was not the target, and a gap remains. The baseline per-group accuracy also shows why accuracy alone misleads: female accuracy was 0.925 against 0.817 for male, mostly because fewer women in the data earn above USD 50,000 (10.9% against 30.4% of the full dataset), so a model that predicts "no" more often is right more often.</p>
+                <p>I ran one split with one seed and no confidence intervals, so differences of a percentage point should not be over-read. For anything that matters, repeat over several splits and report the spread.</p>
+
+                <h3>Limits of this dataset</h3>
+                <p>Adult has 48,842 samples and 14 features, and the target is whether a person earns more than USD 50,000 a year (<a href="https://fairlearn.org/main/api_reference/generated/fairlearn.datasets.fetch_adult.html" target="_blank" rel="noopener noreferrer">Fairlearn dataset page</a>). The references on that page date from 1996, so it reflects an old population, and it records sex as a binary variable. Income is also a proxy for the decisions people care about in lending or hiring, and the label carries the historical bias described above. It is a good teaching dataset because everyone can run it, and a poor basis for conclusions about any real system.</p>
+
+                <h3>AIF360</h3>
+                <p>IBM's AI Fairness 360 is an Apache-2.0 toolkit of fairness metrics, explanations for them and mitigation algorithms. Its repository lists 15 algorithms, including Reweighing, Adversarial Debiasing, Exponentiated Gradient Reduction and Equalized Odds Postprocessing (<a href="https://github.com/Trusted-AI/AIF360" target="_blank" rel="noopener noreferrer">repository</a>). The two libraries overlap, so I would choose by which API fits the rest of your pipeline.</p>
+
+                <h2>Documentation and regulation</h2>
+                <p>A fairness number without its context is easy to misuse. Mitchell et al. propose model cards: short documents that report benchmarked performance across demographic, cultural, phenotypic and intersectional groups relevant to the intended application, and state the intended use and the evaluation procedure (<a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener noreferrer">arXiv:1810.03993</a>). Gebru et al. propose datasheets for datasets, covering motivation, composition, collection process and recommended uses (<a href="https://arxiv.org/abs/1803.09010" target="_blank" rel="noopener noreferrer">arXiv:1803.09010</a>). A card for the model and a datasheet for the data cover the choices that the metrics cannot.</p>
+                <p>For systems in the EU, Article 10 of the AI Act sets data governance duties for high-risk systems. Its paragraph 2 lists practices that include examination of the data for biases likely to affect health and safety, negatively affect fundamental rights or lead to prohibited discrimination, and appropriate measures to detect, prevent and mitigate those biases. Check the Official Journal text of <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">Regulation (EU) 2024/1689</a> and any later amendments for the exact wording and the dates from which each obligation applies. This post is not legal advice.</p>
+
+                <h2>Keep measuring after launch</h2>
+                <p>Bias returns as the population or the data pipeline changes. Put the per-group metrics next to accuracy in monitoring, with the group sizes, because a small group's rates are noisy. Each mitigation above trades some overall accuracy or needs the sensitive attribute at some stage, so record the before and after numbers, the chosen criterion and the reason. The next engineer will use that note more than the code.</p>
+
+                <h2>Sources</h2>
+                <ul class="post-sources">
+                    <li>Buolamwini and Gebru, <a href="https://proceedings.mlr.press/v81/buolamwini18a.html" target="_blank" rel="noopener noreferrer">Gender Shades</a>, PMLR 81, 2018.</li>
+                    <li>ProPublica, <a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing" target="_blank" rel="noopener noreferrer">Machine Bias</a> and <a href="https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm" target="_blank" rel="noopener noreferrer">How We Analyzed the COMPAS Recidivism Algorithm</a>, 2016.</li>
+                    <li>Suresh and Guttag, <a href="https://arxiv.org/abs/1901.10002" target="_blank" rel="noopener noreferrer">A Framework for Understanding Sources of Harm throughout the Machine Learning Life Cycle</a>.</li>
+                    <li>Kleinberg, Mullainathan and Raghavan, <a href="https://arxiv.org/abs/1609.05807" target="_blank" rel="noopener noreferrer">Inherent Trade-Offs in the Fair Determination of Risk Scores</a>.</li>
+                    <li>Chouldechova, <a href="https://arxiv.org/abs/1610.07524" target="_blank" rel="noopener noreferrer">Fair prediction with disparate impact</a>.</li>
+                    <li>Hardt, Price and Srebro, <a href="https://arxiv.org/abs/1610.02413" target="_blank" rel="noopener noreferrer">Equality of Opportunity in Supervised Learning</a>.</li>
+                    <li>Agarwal et al., <a href="https://arxiv.org/abs/1803.02453" target="_blank" rel="noopener noreferrer">A Reductions Approach to Fair Classification</a>.</li>
+                    <li>Zhang, Lemoine and Mitchell, <a href="https://arxiv.org/abs/1801.07593" target="_blank" rel="noopener noreferrer">Mitigating Unwanted Biases with Adversarial Learning</a>.</li>
+                    <li>Kamiran and Calders, Data Preprocessing Techniques for Classification without Discrimination, <em>Knowledge and Information Systems</em>, 2012 (as cited in the <a href="https://aif360.readthedocs.io/en/stable/modules/generated/aif360.algorithms.preprocessing.Reweighing.html" target="_blank" rel="noopener noreferrer">AIF360 Reweighing docs</a>).</li>
+                    <li>Mitchell et al., <a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener noreferrer">Model Cards for Model Reporting</a>; Gebru et al., <a href="https://arxiv.org/abs/1803.09010" target="_blank" rel="noopener noreferrer">Datasheets for Datasets</a>.</li>
+                    <li>Fairlearn: <a href="https://fairlearn.org/main/user_guide/assessment/common_fairness_metrics.html" target="_blank" rel="noopener noreferrer">metrics guide</a>, <a href="https://fairlearn.org/main/user_guide/mitigation/index.html" target="_blank" rel="noopener noreferrer">mitigation guide</a>, <a href="https://fairlearn.org/main/api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html" target="_blank" rel="noopener noreferrer">ThresholdOptimizer</a>, <a href="https://fairlearn.org/main/api_reference/generated/fairlearn.datasets.fetch_adult.html" target="_blank" rel="noopener noreferrer">fetch_adult</a>; <a href="https://github.com/Trusted-AI/AIF360" target="_blank" rel="noopener noreferrer">AIF360</a>.</li>
+                    <li><a href="https://www.law.cornell.edu/cfr/text/29/1607.4" target="_blank" rel="noopener noreferrer">29 CFR 1607.4</a>; EU <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">Regulation 2024/1689</a>.</li>
+                </ul>
             </div>
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/future-of-agi"><span>Newer</span>The Future of AGI: Challenges and Opportunities</a><a class="post-pager-link post-pager-link--older" href="/blog/vllm-throughput"><span>Older</span>Higher LLM Throughput with vLLM</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/future-of-agi"><span>Newer</span>The Future of AGI: Definitions, Evidence and Open Problems</a><a class="post-pager-link post-pager-link--older" href="/blog/vllm-throughput"><span>Older</span>Higher LLM Throughput with vLLM</a></nav>
         </article>
     </section>
     </main>
