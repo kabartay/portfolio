@@ -62,10 +62,20 @@
                         <span class="blog-kicker">Learning</span>
                     </div>
             <h1 class="post-title">Free ML Courses: Open University Courses on One Page</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>7 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>9 min read</span></div>
             <div class="post-body">
                 <p>Universities publish a surprising amount of machine-learning teaching for free: lecture slides, notes, problem sets and, for many courses, full video recordings. The material is good. Finding it is not. A course lives on a department page, its lectures sit in a YouTube playlist somewhere else, and each year it moves to a new address. Search for a well-known course and you often land on an old edition, with no sign that a newer one exists, or that only one particular year was recorded.</p>
                 <p>I started collecting these courses in January 2021, as a plain list of links in a GitHub README, grouped by university from February of that year. A hand-written HTML page with search followed in September 2025. That page still had no way to tell a recorded course from an unrecorded one, and I found dead links only by chance. In October 2026 I rebuilt it as a small website, <a href="/openunivcourses/">Free ML Courses</a>. This post describes what the site contains, how it is built and kept current, and how to use it.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>Free ML Courses lists 58 courses from 7 universities, with 372 yearly editions from 2005 to 2026, and tells you which editions have lecture recordings.</li>
+                        <li>The site is generated from YAML files that are validated on every build, and a weekly job checks every link and looks for new editions.</li>
+                        <li>It is curated, not complete: 20 of the 58 courses have no recorded year, and levels and topics are my reading of each syllabus.</li>
+                        <li>Start from one of the four learning paths, a filtered view, or <code>courses.json</code> if you want the data.</li>
+                    </ul>
+                </div>
 
                 <h2>What it contains</h2>
                 <p>At the time of writing the site lists 58 courses from 7 universities, with 372 yearly editions from 2005 to 2026. 90 of those editions are lecture-video playlists, and 38 of the 58 courses have at least one recorded year.</p>
@@ -183,6 +193,25 @@
                     </tbody>
                 </table></div>
                 <p>The four learning paths are: machine learning from the ground up (from Berkeley CS 61A to Stanford CS229 and CS230), deep learning to language models (MIT 6.S191 to Stanford CS336 and CS25), vision and generative models (Stanford CS231n to Berkeley CS 294-158), and reinforcement learning (Berkeley CS 188 to Stanford CS234, Berkeley CS 285 and MIT 6.7920).</p>
+
+                <h2>A twelve-week start</h2>
+                <p>Here is how one path, "Machine learning from the ground up", could be used. The site does not record how long any course takes, so twelve weeks is a budget you set, not a course length. The path has five courses in order. Decide how far into it the twelve weeks will take you, and pick the edition type for each step from what the data offers:</p>
+                <div class="post-table"><table>
+                    <thead><tr><th>Step</th><th>Course</th><th>Editions in the data</th><th>One way to choose</th></tr></thead>
+                    <tbody>
+                        <tr><td data-label="Step">1</td><td data-label="Course">Berkeley CS 61A</td><td data-label="Editions in the data">Videos: Fall 2021. Course page: Fall 2026.</td><td data-label="One way to choose">Watch the 2021 lectures and use the 2026 page for current assignments.</td></tr>
+                        <tr><td data-label="Step">2</td><td data-label="Course">Berkeley DATA C8</td><td data-label="Editions in the data">Course pages only: Fall and Spring editions, 2018 to 2026.</td><td data-label="One way to choose">Use the newest course page. There is no recording to choose.</td></tr>
+                        <tr><td data-label="Step">3</td><td data-label="Course">MIT 6.036</td><td data-label="Editions in the data">Videos and course page: Fall 2020. Course page: 2019.</td><td data-label="One way to choose">Take the 2020 videos with the 2020 page.</td></tr>
+                        <tr><td data-label="Step">4</td><td data-label="Course">Stanford CS229</td><td data-label="Editions in the data">Videos: Summer 2019, Fall 2018. Course pages: 2018 to 2026.</td><td data-label="One way to choose">Watch a recorded year and read the newest page for current notes.</td></tr>
+                        <tr><td data-label="Step">5</td><td data-label="Course">Stanford CS230</td><td data-label="Editions in the data">Videos: Fall 2025, Fall 2018. Course page: Fall 2025.</td><td data-label="One way to choose">Use Fall 2025 for both videos and page.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>A sensible split for a first twelve weeks is to spend the time on steps 1 to 3, which cover programming, data and a first machine-learning course, and to leave CS229 and CS230 for a second block. If you already program in Python, skip step 1 and start the clock at step 2. Three filtered views help along the way:</p>
+                <ul>
+                    <li><a href="/openunivcourses/?topic=programming&amp;level=intro">introductory programming courses</a>, to compare CS 61A with alternatives;</li>
+                    <li><a href="/openunivcourses/?topic=machine-learning&amp;level=intro">introductory machine learning courses</a>, to compare MIT 6.036 with other first courses;</li>
+                    <li><a href="/openunivcourses/?topic=deep-learning&amp;video=1">deep learning courses with videos</a>, for the step after this path.</li>
+                </ul>
 
                 <h2>How to use it</h2>
                 <h3>Search and filters</h3>

@@ -2507,3 +2507,17 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .blog-more[open] .blog-more-close { display: inline; }
 .blog-grid--more { margin-top: 2rem; }
 [data-theme="dark"] .blog-more-toggle { background: var(--surface); color: var(--accent-text); border-color: rgba(255,255,255,0.16); }
+
+/* Posts: "In short" summary box at the top */
+.post-summary {
+    margin: 0 0 2rem;
+    padding: 1.1rem 1.3rem 0.5rem;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--primary-color);
+    background: rgba(var(--primary-rgb), 0.06);
+}
+.post-summary > p:first-child { margin-bottom: 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary-color); }
+.post-summary ul { margin-bottom: 0.6rem; }
+.post-summary li { font-size: 1rem; margin-bottom: 0.45rem; }
+[data-theme="dark"] .post-summary { background: rgba(255,255,255,0.04); border-left-color: var(--accent-text); }
+[data-theme="dark"] .post-summary > p:first-child { color: var(--accent-text); }

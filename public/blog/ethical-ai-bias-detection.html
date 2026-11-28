@@ -62,9 +62,19 @@
                         <span class="blog-kicker">Responsible AI</span>
                     </div>
             <h1 class="post-title">Ethical AI: Identifying and Mitigating Algorithmic Bias</h1>
-            <div class="post-meta"><span>Aug 31, 2025</span><span>Updated Nov 28, 2026</span><span>9 min read</span></div>
+            <div class="post-meta"><span>Aug 31, 2025</span><span>Updated Nov 28, 2026</span><span>10 min read</span></div>
             <div class="post-body">
                 <p>A model can pass its test set and still treat groups of people differently, and a single accuracy number will not show it. Finding the gap takes a per-group check. Closing it takes a decision about which definition of fair applies, and that decision has a cost that you can measure. This post covers where bias enters, how the main metrics are defined, why they cannot all hold at once, what the mitigation methods do, and a Fairlearn run on the Adult dataset that you can reproduce.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>On Adult, a baseline logistic regression had an equalised odds difference of 0.112; the threshold optimiser and exponentiated gradient cut it to 0.030 and 0.017, at a cost of 0.011 to 0.015 in overall accuracy on one split.</li>
+                        <li>Bias enters at seven points in the life cycle, and the main fairness criteria cannot all hold when base rates differ between groups, so the choice of criterion is a judgement about harm that you should record.</li>
+                        <li>The Adult numbers come from one split and one seed, so repeat over several splits and report the spread before relying on a gap of a percentage point.</li>
+                        <li>It matters whenever a model decides something about people: use the checklist below to run and document an audit.</li>
+                    </ul>
+                </div>
 
                 <h2>Two documented failures</h2>
                 <p>Buolamwini and Gebru audited three commercial gender classifiers on a new benchmark balanced by gender and skin type. They report that darker-skinned females were the most misclassified group, with error rates of up to 34.7%, against a maximum error rate of 0.8% for lighter-skinned males. They also found that two widely used face benchmarks, IJB-A and Adience, were 79.6% and 86.2% lighter-skinned subjects. The audit is about a representation problem in the benchmarks and a performance gap in the products, and it needed per-subgroup reporting to show either (<a href="https://proceedings.mlr.press/v81/buolamwini18a.html" target="_blank" rel="noopener noreferrer">Gender Shades, 2018</a>).</p>
@@ -215,8 +225,20 @@ report("exponentiated gradient", eg.predict(Xte_t, random_state=0))</code></pre>
                 <p>A fairness number without its context is easy to misuse. Mitchell et al. propose model cards: short documents that report benchmarked performance across demographic, cultural, phenotypic and intersectional groups relevant to the intended application, and state the intended use and the evaluation procedure (<a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener noreferrer">arXiv:1810.03993</a>). Gebru et al. propose datasheets for datasets, covering motivation, composition, collection process and recommended uses (<a href="https://arxiv.org/abs/1803.09010" target="_blank" rel="noopener noreferrer">arXiv:1803.09010</a>). A card for the model and a datasheet for the data cover the choices that the metrics cannot.</p>
                 <p>For systems in the EU, Article 10 of the AI Act sets data governance duties for high-risk systems. Its paragraph 2 lists practices that include examination of the data for biases likely to affect health and safety, negatively affect fundamental rights or lead to prohibited discrimination, and appropriate measures to detect, prevent and mitigate those biases. The exact wording, and the dates from which each obligation applies, are in the Official Journal text of <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">Regulation (EU) 2024/1689</a> and any later amendments. This post is not legal advice.</p>
 
-                <h2>Keep measuring after launch</h2>
-                <p>Bias returns as the population or the data pipeline changes. Put the per-group metrics next to accuracy in monitoring, with the group sizes, because a small group's rates are noisy. Each mitigation above trades some overall accuracy or needs the sensitive attribute at some stage, so record the before and after numbers, the chosen criterion and the reason. The next engineer will use that note more than the code.</p>
+                <h2>Fairness audit checklist</h2>
+                <p>The sections above reduce to nine steps. Keep the answers to each in the model card.</p>
+                <ol>
+                    <li><strong>Define the decision and the harm.</strong> State what the model decides, about whom, and which error (a missed qualified person or a wrongly flagged one) hurts most.</li>
+                    <li><strong>Choose the groups and check their sizes.</strong> Compare group counts with the deployment population, and keep the sensitive attribute available for measurement even if it is not a feature.</li>
+                    <li><strong>Pick a criterion and record why.</strong> Demographic parity, equal opportunity, equalised odds, predictive parity or calibration cannot all hold when base rates differ, so write down the alternatives you rejected.</li>
+                    <li><strong>Check the label.</strong> If it is a proxy, such as past arrests for offending, no metric repairs it.</li>
+                    <li><strong>Measure per group, with intervals.</strong> Report accuracy, selection rate and error rates for each group across several splits, with the spread, and read small groups with caution.</li>
+                    <li><strong>Try a mitigation.</strong> Reweighing, exponentiated gradient or threshold optimisation, noting whether it needs the sensitive attribute at prediction time and whether predictions become randomised.</li>
+                    <li><strong>Record the accuracy cost.</strong> Keep the before and after numbers, as in the table above.</li>
+                    <li><strong>Document it.</strong> Write the model card and the dataset datasheet, with the intended use, the criterion and the reasons.</li>
+                    <li><strong>Monitor after launch.</strong> Bias returns as the population or the data pipeline changes, so track per-group metrics next to accuracy, with group sizes because a small group's rates are noisy.</li>
+                </ol>
+                <p>The next engineer will use that record more than the code.</p>
 
                 <h2>Sources</h2>
                 <ul class="post-sources">

@@ -62,15 +62,29 @@
                         <span class="blog-kicker">Foundation models</span>
                     </div>
             <h1 class="post-title">FinTFM: A Synthetic-Data Tabular Foundation Model for Credit Risk</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>12 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>14 min read</span></div>
             <div class="post-body">
                 <p>FinTFM is a tabular foundation model for corporate credit risk, pretrained only on synthetic data, and it loses to gradient boosting on real credit panels. On the full V4FinBench panel the zero-shot model scores 0.1986 mean average precision (AP) against 0.4005 for CatBoost at library defaults. I submitted it to TabArena, and a TabArena collaborator closed the pull request on 2026-11-19, giving two grounds: its Elo was at the level of a default random forest, and its readout chose its regularisation by internal cross-validation. Version 1.0.0, released the same day, is the final release, and active development has stopped.</p>
 
                 <p>What remains is a public repository, three checkpoints and a numbered log of 306 measurements, each with its conditions. This post summarises what I built, how I measured it, what worked, and what did not. Every figure below comes from the measurement log (<code>docs/results/FINDINGS.md</code>), and I give the entry (§N) beside each one.</p>
 
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>On the full V4FinBench panel the zero-shot model scores 0.1986 mean AP against 0.4005 for CatBoost at library defaults, so it loses to gradient boosting on real credit panels.</li>
+                        <li>The model is pretrained on synthetic tasks only and predicts new rows in one forward pass; cell attention (+0.0520 mean AP), partitioned contexts (+0.0375) and out-of-fold target encoding were the changes that held up.</li>
+                        <li>The checkpoint is binary-only, takes at most 136 features and comes from one seed; version 1.0.0 is final and the TabArena pull request was closed on 2026-11-19.</li>
+                        <li>If you are evaluating a new model, the closing section turns the postmortem into six checks; the main one is to run a matched control before trusting a gain.</li>
+                    </ul>
+                </div>
+
+                <h2>What a tabular foundation model is</h2>
+
+                <p>A gradient-boosted tree is trained afresh on every table you give it. A tabular foundation model is a neural network trained once, on a very large number of generated tables, to answer one question: given these labelled rows, what is the label of this new row? At use you pass your own labelled rows to the network as context, together with the rows you want scored, and it predicts them in a single forward pass, much as a language model continues a prompt. Nothing about your table is written into the weights. The context is the training set, which is why no per-dataset training is needed.</p>
+
                 <h2>Why a tabular foundation model for credit risk</h2>
 
-                <p>A tabular foundation model predicts new rows of a labelled table in a single forward pass. You hand it your labelled rows as context, and it reads them the way a language model reads a prompt. By default <code>fit()</code> takes no gradient steps and does no per-dataset tuning. This idea comes from TabPFN (<a href="https://arxiv.org/abs/2207.01848" target="_blank" rel="noopener noreferrer">Hollmann et al.</a>) and TabICL (<a href="https://arxiv.org/abs/2502.05564" target="_blank" rel="noopener noreferrer">Qu et al.</a>). I took the ideas from their papers, and no code or weights from either project are used in FinTFM.</p>
+                <p>In FinTFM, <code>fit()</code> takes no gradient steps by default and does no per-dataset tuning. The idea comes from TabPFN (<a href="https://arxiv.org/abs/2207.01848" target="_blank" rel="noopener noreferrer">Hollmann et al.</a>) and TabICL (<a href="https://arxiv.org/abs/2502.05564" target="_blank" rel="noopener noreferrer">Qu et al.</a>). I took ideas from their papers, and no code or weights from either project are used in FinTFM.</p>
 
                 <p>Credit risk is a hard setting for this idea. Defaults are rare: V4FinBench has positive rates between 0.19% and 0.36%. Tables are wide, with many ratios built from one balance sheet. Regulated users want to know what a model was trained on. The last point is why I chose synthetic-only pretraining. A model that never saw a real table cannot have memorised a benchmark, and in a regulated domain I think being able to show that is worth something. The cost is that the model has to learn everything about real credit data from a generator I wrote, and the results below show how far that got.</p>
 
@@ -131,7 +145,7 @@
 
                 <h3>Real credit panels: V4FinBench</h3>
 
-                <p>V4FinBench (<a href="https://arxiv.org/abs/2605.10896" target="_blank" rel="noopener noreferrer">Kostrzewa et al.</a>) is a corporate bankruptcy benchmark. I reimplemented its published five-fold protocol, using the released fold indices. The full horizon-0 panel has 1,000,087 rows, 130 features and 3,587 positives (§167). Boosters are untuned except where the table says otherwise, and AP is the metric because the chance level of the area under the ROC curve (ROC-AUC) is 0.5 at any prevalence, while AP's chance level is the prevalence itself, so AP stays readable at these base rates. Mean of five per-fold APs (§163, §167, §169):</p>
+                <p>V4FinBench (<a href="https://arxiv.org/abs/2605.10896" target="_blank" rel="noopener noreferrer">Kostrzewa et al.</a>) is a corporate bankruptcy benchmark. I reimplemented its published five-fold protocol, using the released fold indices. The full horizon-0 panel has 1,000,087 rows, 130 features and 3,587 positives (§167). Boosters are untuned except where the table says otherwise, and AP is the metric because the chance level of the area under the ROC curve (ROC-AUC) is 0.5 at any prevalence, while AP's chance level is the prevalence itself, so AP stays readable at these base rates. Mean of five per-fold APs (§167):</p>
 
                 <div class="post-table"><table><thead><tr><th>Method</th><th>Mean AP, 5 folds</th><th>Conditions</th></tr></thead><tbody>
                     <tr><td data-label="Method">CatBoost</td><td data-label="Mean AP, 5 folds">0.4005</td><td data-label="Conditions">library defaults, 1,000 iterations</td></tr>
@@ -150,7 +164,7 @@
 
                 <h3>Four more credit datasets</h3>
 
-                <p>A second suite, used for evaluation only, ran three fixed splits per dataset with one seed and no paired test (§216). The splits are out of time except for ULB, whose two-day capture allows only stratified splits (§174, §216). Mean AP:</p>
+                <p>A second suite, used for evaluation only, ran three fixed splits per dataset with one seed and no paired test (§216). The splits are out of time except for ULB, whose two-day capture allows only stratified splits (§216). Mean AP:</p>
 
                 <div class="post-table"><table><thead><tr><th>Dataset</th><th>Test positive rate</th><th>FinTFM</th><th>Logistic regression</th><th>LightGBM (1,000 trees)</th></tr></thead><tbody>
                     <tr><td data-label="Dataset">ULB card fraud</td><td data-label="Test positive rate">0.173%</td><td data-label="FinTFM">0.6830</td><td data-label="Logistic regression">0.7489</td><td data-label="LightGBM (1,000 trees)">0.6751</td></tr>
@@ -163,7 +177,7 @@
 
                 <h3>Out-of-time on my own split</h3>
 
-                <p>On an out-of-time split of V4FinBench that I designed (training years to 2016, test from 2017), per-horizon logistic regression trained on all 72,622 rows leads FinTFM on mean AUC, 0.8616 to 0.8143 (prototype context, three seeds, §38). It also leads on expected calibration error, about 0.0015 against 0.0072. That split had 5,714 firms on both sides, which inflated out-of-time AUC by 0.01 to 0.04 (§229). With firms separated and a six-year label embargo, logistic regression still leads, 0.817 to 0.791 for the hazard-head model, whose training pool shrinks to 20,351 rows (§229). Both runs predate the cell-attention architecture, so I read them as a direction, not a final figure.</p>
+                <p>On an out-of-time split of V4FinBench that I designed (training years to 2016, test from 2017), per-horizon logistic regression trained on all 72,622 rows leads FinTFM on mean AUC, 0.8616 to 0.8143 (prototype context, three seeds, §38). It also leads on expected calibration error, about 0.0015 against 0.0072. That split had 5,714 firms on both sides, which inflated out-of-time AUC by 0.01 to 0.04. With firms separated and a six-year label embargo, logistic regression still leads, 0.817 to 0.791 for the hazard-head model, whose training pool shrinks to 20,351 rows (§229). Both runs predate the cell-attention architecture, so I read them as a direction, not a final figure.</p>
 
                 <h3>Synthetic probes with a known answer</h3>
 
@@ -177,7 +191,7 @@
 
                 <p>TabArena is an external benchmark with its own splits, metric and leaderboard, so it tests the model under a harness I did not write. I submitted twice.</p>
 
-                <p>The first submission (autogluon/tabarena#616, 2026-09-25) was the zero-shot model on 27 binary datasets. It scored mean ROC-AUC 0.7823 with no failures and ranked 94th of 95 (§122, §225). A TabArena collaborator confirmed the integration and the numbers, declined the entry on competitiveness, and ruled binary-only coverage ineligible. I withdrew it before a full run (§122).</p>
+                <p>The first submission (autogluon/tabarena#616, 2026-09-25) was the zero-shot model on 27 binary datasets. It scored mean ROC-AUC 0.7823 with no failures and ranked 94th of 95. A TabArena collaborator confirmed the integration and the numbers, declined the entry on competitiveness, and ruled binary-only coverage ineligible. I withdrew it before a full run (§122, §225).</p>
 
                 <p>The second was a different entry, "FinTFM with a trained linear readout": a logistic regression (ridge for regression) fitted on the network's representation of each training split, over all 51 TabArena-Lite datasets with none excluded. TabArena-Lite uses one fold per dataset, and I ran it in my own fork. Reproduced from the pull-request branch, it scored 1,022.6 Elo (+75 / -87; TabArena's Elo-style rating), 108th of 119 methods, against RandomForest (default) at 1,000.0 (§304). Posted as <a href="https://github.com/autogluon/tabarena/pull/736" target="_blank" rel="noopener noreferrer">autogluon/tabarena#736</a>, it was closed by a TabArena collaborator at 17:28 UTC on 2026-11-19, the day it was posted, with one comment and no maintainer run (§306). The comment gave two grounds, either sufficient:</p>
 
@@ -206,7 +220,7 @@
                     <tr><td data-label="Lever">Lagged deltas for LightGBM</td><td data-label="Result">AP lower on 3 of 3 folds of a 200,000-row V4FinBench sample, so the case for a temporal prior fell as measured (§246)</td></tr>
                 </tbody></table></div>
 
-                <p>The postmortem file records what went wrong in my process. Several early wrong diagnoses came from reading a pattern before decomposing it, and a single-seed sweep produced a +0.008 gain that three seeds erased (§38). One verdict, that a readout per partition leaf was harmful on V4FinBench (-0.0570 mean AP), turned out to be a sampler defect in my harness (§218, §219). With the fix it was +0.0580 on 5 of 5 folds (§230). The matched control then showed that the gain came from the raw features and not the representation (§238). I kept every one of these entries, and my README has been wrong about its own results at least three times (§107, §112, §225), each corrected in place.</p>
+                <p>The postmortem file records what went wrong in my process, and the closing section draws on it. Two entries show the pattern. A verdict that a readout per partition leaf harmed V4FinBench (-0.0570 mean AP) was a sampler defect in my harness (§218 to §219); with the fix it was +0.0580 on 5 of 5 folds (§230). I kept every such entry, and my README has been wrong about its own results at least three times (§107, §112, §225), each corrected in place.</p>
 
                 <h2>Install and use</h2>
 
@@ -234,6 +248,19 @@ pd_estimates = clf.predict_proba(X_test)[:, 1]</code></pre>
                 <h2>Limits, and where this leaves it</h2>
 
                 <p>This is a research codebase, not a product. The checkpoint is binary, takes at most 136 features, and comes from one seed and 48,000 tasks. It loses to tuned and untuned gradient boosting on real credit panels, and it is below untuned logistic regression on four other credit datasets. The TabArena result is a breadth result, and the matched control says the binary Elo does not support the representation. What I can offer is the evidence trail: the numbered log, the claims ledger that marks each claim as surviving, single draw, superseded, retracted or open, and a model whose training data is known to contain no real table. The repository stays public, and I am not planning further training or resubmission.</p>
+
+                <h2>Lessons that transfer</h2>
+
+                <p>The postmortem and the measured results point to six checks that apply to any new tabular model, whatever its architecture.</p>
+
+                <ol>
+                    <li><strong>Test that the input matters before tuning anything.</strong> An early version of FinTFM ignored its context: shuffling the context labels left predictions almost unchanged (rank correlation 0.977), and AUC was higher with random labels than with true ones. Four experiments on prior difficulty, volume and diversity ran before I asked this five-minute question (§47). The synthetic probes now include shuffled and inverted labels (§247).</li>
+                    <li><strong>Use several seeds, and know your noise floor.</strong> A single-seed sweep gave a +0.008 gain that three seeds erased (§38). The seed-noise yardstick here is 0.0117 mean AP (§173), and a 10-times training-volume result of -0.0106 sits inside it (§188). Treat a difference smaller than the yardstick as no result.</li>
+                    <li><strong>Add a matched control that uses none of the model.</strong> A decision tree with a logistic regression per leaf on the raw features matched the TabArena entry on binary tasks, so the Elo said nothing about the representation (§239). The same kind of control showed that a partition-leaf gain came from the raw features (§238).</li>
+                    <li><strong>Check probability levels, not only ranking.</strong> A term-structure path that skipped its base-rate correction made out-of-time default probabilities 27 times too high. AUC and the coherence check could not see it, because every prediction inflated alike (§28). The mean prediction was in the output file and had never been printed, so report it beside the observed rate.</li>
+                    <li><strong>Check a cheap screening score against the real task.</strong> Held-out synthetic AUC ranked a 16-layer model below a 4-layer one, while the five-fold credit protocol ranked it above. Across the project the screening signal agreed with the real measurement once in four checks, so candidates are now scored on the credit protocol directly (§124).</li>
+                    <li><strong>Read the baseline's settings and the benchmark's own paper.</strong> LightGBM scores 0.2666 mean AP at defaults with 100 trees and 0.3908 at 1,000 trees (§167), so an under-trained baseline moves the gap more than most model changes do. Separately, three of eight early candidate claims were superseded or retracted after reading one paper and running one comparison. Reading a benchmark's paper before scoring on its data would have saved that work.</li>
+                </ol>
 
                 <h2>Sources</h2>
                 <ul class="post-sources">

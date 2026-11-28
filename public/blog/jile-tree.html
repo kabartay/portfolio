@@ -62,34 +62,41 @@
                         <span class="blog-kicker">Population genetics</span>
                     </div>
             <h1 class="post-title">Jile: A Y-Chromosome Tree Dated with Ancient DNA</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>15 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>12 min read</span></div>
             <div class="post-body">
-                <p>I am building Jile, a Y-chromosome phylogenetic tree with its own dating. The clock uses a published mutation rate calibrated on ancient DNA, and radiocarbon-dated ancient samples set age floors and checks. It is still in development and its code is closed, so this post describes the method and the measured numbers, not something you can run. I give the gaps first, because they shape how every figure below should be read.</p>
+                <p>I am building Jile, a Y-chromosome phylogenetic tree with its own dating. The clock uses a published mutation rate calibrated on ancient DNA, and radiocarbon-dated ancient samples set age floors and checks. It is in development and its code is closed, so this post describes the method and the measured numbers, not something you can run. The gaps come first, because they shape how every figure below should be read.</p>
 
-                <p>Jile's count-based ages disagree with the two commercial reference trees in a systematic direction: they are younger. In simulation, the nominal 95 per cent intervals on old nodes contain the true age far less often than 95 per cent of the time. And the Bayesian tier does not yet beat the simple count estimate. Those are the open problems. The rest of the post explains what the pipeline does and how far I trust each part.</p>
+                <p>Jile's count-based ages are younger than both commercial reference trees, in a systematic direction. In simulation, the nominal 95 per cent intervals on old nodes contain the true age far less often than 95 per cent of the time. And the Bayesian tier does not yet beat the simple count estimate. These are the open problems; the rest of the post explains the pipeline and how far I trust each part.</p>
 
-                <h2>Terms used in this post</h2>
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>On the 0.317.0 trees, Jile places 20,248 men on a tree keyed to genome coordinates, 90.5 per cent of them on my own reads, and dates nodes with a count clock at 8.2 &times; 10<sup>-10</sup> per base pair per year.</li>
+                        <li>Count ages are younger than YFull's: 18 of 19 comparable clade roots, median -30.6 per cent. No check supports node-level accuracy, and the cause of the bias is unattributed.</li>
+                        <li>The Bayesian tier (BEAST2) agrees with the count tier within 1 to 8 per cent on eight of 12 clades, but it is unstable with low-coverage ancient tips, so the count tier stays the published one.</li>
+                        <li>Validation here means comparison with other published estimates and held-out radiocarbon dates, not a measured truth.</li>
+                    </ul>
+                </div>
 
-                <p>Six terms carry most of the post. Each is explained again where it matters.</p>
+                <h2>Terms</h2>
 
+                <p>Five terms carry most of the post.</p>
                 <ul>
-                    <li><strong>Y-chromosome tree.</strong> The Y chromosome passes from father to son almost unchanged, so the rare mutations on it form a tree of male lines. A branch is a haplogroup or clade, named by letters and numbers under a scheme maintained by ISOGG (the International Society of Genetic Genealogy). The 20 major clades are labelled A to T.</li>
-                    <li><strong>SNP, derived, ancestral.</strong> A SNP (single-nucleotide polymorphism) is a one-base difference between men. The mutated base is the derived allele, and the original is the ancestral allele. Telling which is which is called polarising.</li>
-                    <li><strong>Calling and callsets.</strong> Sequencing yields short reads of DNA. Genotype calling decides, at each position, which allele a man carries. A callset is the resulting list for one sample. Coverage is the number of reads per base.</li>
-                    <li><strong>Molecular clock, TMRCA.</strong> Counting SNPs gives a branch length, and a mutation rate turns it into years. TMRCA (time to most recent common ancestor) is the age of the node where a group of men joins.</li>
-                    <li><strong>Ancient DNA.</strong> DNA from archaeological remains, dated by radiocarbon and given in BP (years before present). It is fragmentary and chemically damaged, and most samples have low coverage.</li>
-                    <li><strong>YFull and FTDNA.</strong> Two commercial services (YFull, and FamilyTreeDNA's Discover tool) that publish their own Y trees with ages.</li>
+                    <li><strong>Y-chromosome tree.</strong> The Y chromosome passes from father to son almost unchanged, so its rare mutations form a tree of male lines. A branch is a haplogroup or clade, named under the ISOGG scheme (International Society of Genetic Genealogy); the 20 major clades are labelled A to T.</li>
+                    <li><strong>SNP, derived, ancestral.</strong> A SNP (single-nucleotide polymorphism) is a one-base difference between men. The mutated base is derived and the original is ancestral; deciding which is which is polarising.</li>
+                    <li><strong>Callset.</strong> The list of alleles a man carries, decided position by position by genotype calling.</li>
+                    <li><strong>Molecular clock, TMRCA.</strong> A mutation rate turns a SNP count into years. TMRCA (time to most recent common ancestor) is the age of the node where a group of men joins.</li>
+                    <li><strong>YFull and FTDNA.</strong> Two commercial services (YFull, and FamilyTreeDNA's Discover tool) that publish their own Y trees with ages. Ancient samples are dated by radiocarbon, in BP (years before present).</li>
                 </ul>
 
-                <h2>What the project is, and why</h2>
+                <h2>What the project is</h2>
 
-                <p>Jile is an independent Y-chromosome tree and TMRCA platform. It began with the Caucasus, but the method and calibration are global.</p>
-
-                <p>I own the inference for a practical reason: a tool that overlays someone else's tree cannot be tested against it, and an independent one can. Genotypes are called from public ancient and modern genomes. Each sample is placed on a tree keyed to genome coordinates, not to names: a branch is identified by a position and a mutation, and the ISOGG, YFull and FTDNA names are an attribute table mapped on top. Each node is dated with a molecular clock I run myself. FTDNA Discover and YFull are read-only cross-checks. I never take topology or ages from them. Where my ages diverge from theirs, I treat that as a prompt to inspect my own data and estimator, not to change my numbers to match.</p>
+                <p>Jile is an independent Y-chromosome tree and TMRCA platform. It began with the Caucasus; the method and calibration are global. I own the inference because a tool that overlays someone else's tree cannot be tested against it.</p>
+                <p>Genotypes are called from public ancient and modern genomes. A branch is identified by a position and a mutation, so the tree is keyed to genome coordinates, and the ISOGG, YFull and FTDNA names are an attribute table mapped on top. Each node is dated with a molecular clock I run myself. FTDNA Discover and YFull are read-only cross-checks: I never take topology or ages from them, and where my ages diverge I inspect my own data and estimator instead of adjusting my numbers.</p>
 
                 <h2>The pipeline</h2>
 
-                <p>The pipeline has four stages: fetch and call genotypes, place each sample on the tree, date the nodes, and validate the ages. A Bayesian tier (an alternative dating method, explained below) sits beside the main dating path and runs per clade on demand.</p>
+                <p>Four stages run in sequence: call genotypes, place each sample, date the nodes, validate the ages. A Bayesian tier, an alternative dating method, runs per clade on demand beside the main path.</p>
 
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 270" role="img" aria-labelledby="fig-jile-title">
@@ -119,63 +126,49 @@
                         <line class="d-dash" x1="536" y1="200" x2="444" y2="200" marker-end="url(#arr-jile)"/>
                         <path class="d-line" fill="none" d="M620 230V252H100V234" marker-end="url(#arr-jile)"/>
                     </svg>
-                    <figcaption>Figure 1. Fetching and calling, placement and dating run in sequence. The Bayesian tier is a dashed branch compared with the count clock. The count ages are cross-checked against the two reference trees, read-only.</figcaption>
+                    <figcaption>Figure 1. Fetching and calling, placement and dating run in sequence. The Bayesian tier is a dashed branch compared with the count clock, and the count ages are cross-checked against the two reference trees, read-only.</figcaption>
                 </figure>
 
                 <h3>Genotype calling</h3>
 
-                <p>Genotype calling turns public sequence data into one product per sample: a list of derived positions on the T2T-CHM13v2 coordinate frame (the complete telomere-to-telomere human reference), where chrY, the Y chromosome, is 62,460,029 bp. Each data source has its own lane:</p>
-
+                <p>Calling turns public sequence data into one product per sample: a list of derived positions on the T2T-CHM13v2 coordinate frame, the complete telomere-to-telomere human reference, where chrY is 62,460,029 bp. Each data source has its own lane.</p>
                 <ul>
-                    <li>A fast genotype lane reads each sample's chrY genotypes from the AADR (Allen Ancient DNA Resource) 1240K file, a table of genotypes at about 1.2 million chosen positions, by HTTP range request. It takes seconds per sample, about 400 times faster than alignment.</li>
-                    <li>A read lane streams chrY from an indexed remote BAM file (aligned reads), about 1 minute per anchor, so the whole genome stays remote. An anchor is an ancient sample with a radiocarbon date, used as a dated reference point. For unaligned data the lane runs <code>bwa aln</code> (an aligner) with ancient-DNA settings, which takes about 1 hour for one anchor.</li>
-                    <li>Remote CRAM decoding (a compressed alignment format) handles the HGDP genomes, and two present-day lanes cover 1000 Genomes and SGDP.</li>
+                    <li>A fast lane reads chrY genotypes from the AADR (Allen Ancient DNA Resource) 1240K file, about 1.2 million chosen positions, by HTTP range request. It takes seconds per sample, about 400 times faster than alignment.</li>
+                    <li>A read lane streams chrY from an indexed remote BAM file, about 1 minute per anchor (an ancient sample with a radiocarbon date, used as a dated reference point). For unaligned data it runs <code>bwa aln</code> with damage-tolerant settings, about 1 hour per anchor. Deamination, chemical damage typical of ancient DNA, creates apparent mutations that break exact seeds, so seeding is disabled and edit tolerance raised.</li>
+                    <li>Remote CRAM decoding handles HGDP, and two present-day lanes cover 1000 Genomes and SGDP.</li>
                 </ul>
 
-                <p>After calling, alleles are polarised to derived or ancestral with the Ensembl EPO ancestral sequence, and calls made against the older hg19 or hg38 references are lifted over to T2T. The ancestral sequence is unknown across about two thirds of chrY, so for donor uploads I read orientation from the catalogue's own allele annotation instead.</p>
-
+                <p>Alleles are then polarised with the Ensembl EPO ancestral sequence, and calls made against hg19 or hg38 are lifted over to T2T.</p>
                 <p>One failure is worth recording. A coordinate-frame bug, fixed on 20 August 2026, left 56 callsets written between 31 July and 11 August reading 42.5 to 52.8 per cent derived, where a provenance control read 3.8 to 12.2 per cent. That is the signature of calls shifted to a neighbouring base. No allele pair repairs them, so the plan is to quarantine such files, not repair them.</p>
-
-<pre><code>bwa aln -l 1024 -n 0.01 -o 2 ref.fa reads.fq &gt; reads.sai
-# -l 1024 disables seeding: damaged bases break exact seeds
-# -n 0.01 and -o 2 allow more edits and gap opens than the defaults</code></pre>
-
-                <p>These are the flags in my remap script for ancient reads. The lanes that run at fetch time use <code>-l 1024 -n 0.01 -q 15</code>, which adds quality trimming of read ends. Deamination, a chemical damage typical of ancient DNA, turns some bases into apparent mutations, so exact seeds fail.</p>
 
                 <h3>Placement</h3>
 
-                <p>Placement assigns each sample to a branch of the tree, using a catalogue of markers: SNPs already known to define named ISOGG subclades. The named tree is built directly from the placed paths, and interior nodes exist only where an ISOGG prefix has a defining SNP in the catalogue. A polarisation blocklist removes artefact positions before routing.</p>
-
-                <p>Every placement carries an evidence tier. T1 means at least two of my own derived SNPs support it, T2 one clean defining SNP. T3 is nested by an external label and is flagged, topology only, never dated. T4 and T5 are shown where the reads reach, flagged and never dated. On the 0.317.0 trees (version numbers are Jile's tree builds) the counts were T1 17,022, T2 1,308, T3 525, T4 1,306 and T5 87, which is 20,248 men. Of those, 90.5 per cent (T1 and T2) are placed on my own reads. At 0.300.0 the figure was 77.4 per cent on 24,349 men, so the rise is partly a smaller denominator, not only better data.</p>
-
-                <p>Withholding is a deliberate cost: a man whose placement I do not trust stays out of the tree. 7,714 further men are in the corpus but not placed, each listed with a reason, for example 1,535 whose single clean markers point at different clades. When I re-fetched and re-genotyped 752 of them, 460 came back with an empty callset and only 9 (1.2 per cent) would place. An earlier figure of 32.3 per cent was an extrapolation from the first 367 men; the measurement at completion was 1.2 per cent.</p>
+                <p>Placement assigns each sample to a branch using a catalogue of SNPs already known to define named ISOGG subclades. A polarisation blocklist removes artefact positions first.</p>
+                <p>Every placement carries an evidence tier. T1 means at least two of my own derived SNPs support it, and T2 one clean defining SNP. T3 is nested by an external label, and T4 and T5 are shown where the reads reach; all three are flagged, topology only, and never dated.</p>
+                <p>On the 0.317.0 trees (Jile's tree builds) the counts were T1 17,022, T2 1,308, T3 525, T4 1,306 and T5 87: 20,248 men, of whom 90.5 per cent (T1 and T2) are placed on my own reads. At 0.300.0 the figure was 77.4 per cent on 24,349 men, so the rise is partly a smaller denominator.</p>
+                <p>Withholding is a deliberate cost: a man whose placement I do not trust stays out. A further 7,714 men are in the corpus but not placed, each with a reason; 1,535 of them have single clean markers pointing at different clades. Re-fetching and re-genotyping 752 of them gave 460 empty callsets and only 9 (1.2 per cent) that would place; an earlier 32.3 per cent was an extrapolation from the first 367 men.</p>
 
                 <h3>The count clock</h3>
 
-                <p>The published tier is a count estimator: the number of SNP differences, divided by the mutation rate and the number of callable bases, halved because the differences accumulate along two branches. In symbols, TMRCA = D / (2 &middot; &micro; &middot; L), with these constants:</p>
-
+                <p>The published tier is a count estimator: SNP differences divided by the mutation rate and the callable bases, halved because differences accumulate along two branches. TMRCA = D / (2 &middot; &micro; &middot; L), with these constants.</p>
                 <ul>
-                    <li>&micro; = 8.2 &times; 10<sup>-10</sup> per base pair per year, the published ancient-DNA-calibrated consensus rate, set in the config file;</li>
-                    <li>L = 8.47 Mb (million bases) of callable Y, the part of chrY where calls are reliable;</li>
-                    <li>30-year generations;</li>
-                    <li>D is the mean pairwise SNP difference among a node's modern descendants, taken from a modern panel (a set of present-day genomes).</li>
+                    <li>&micro; = 8.2 &times; 10<sup>-10</sup> per base pair per year, the published ancient-DNA-calibrated consensus rate.</li>
+                    <li>L = 8.47 Mb of callable Y, the part of chrY where calls are reliable.</li>
+                    <li>30-year generations.</li>
+                    <li>D is the mean pairwise SNP difference among a node's modern descendants, from a modern panel of present-day genomes.</li>
                 </ul>
 
-                <p>Ancient samples floor and test ages but do not set the estimate. A clade-consistent ancient forces its ancestors to be at least as old as its radiocarbon date (the floor), and ancient-only positions never move a point estimate. Intervals are an exact Poisson interval (the uncertainty of a mutation count) widened by a plus or minus 22 per cent rate envelope. A dating blocklist drops positions derived in half or more of the modern panel.</p>
-
-                <p>The rate is not fitted to my own radiocarbon-dated tips. An early version of my project notes said it was, at 5.8 &times; 10<sup>-10</sup>, but no code used that rate: the count tier and the Bayesian tier both use 8.2 &times; 10<sup>-10</sup>.</p>
+                <p>Ancient samples floor and test ages but do not set the estimate: a clade-consistent ancient forces its ancestors to be at least as old as its radiocarbon date, and ancient-only positions never move a point estimate. Intervals are an exact Poisson interval widened by a plus or minus 22 per cent rate envelope. A dating blocklist drops positions derived in half or more of the modern panel.</p>
+                <p>The rate is not fitted to my own radiocarbon-dated tips; both tiers use 8.2 &times; 10<sup>-10</sup>. An early version of my project notes gave a fitted 5.8 &times; 10<sup>-10</sup>, but no code used it.</p>
 
                 <h3>The Bayesian tier</h3>
 
-                <p>The Bayesian tier uses BEAST2 2.7.7 on Java 17, software that infers a dated tree by MCMC sampling. The settings are a relaxed clock (the rate may vary between branches), radiocarbon-dated ancient tips, 95 per cent HPD intervals (the highest posterior density interval, a Bayesian credible interval) and per-clade runs. Two choices matter. The alignment uses a diversity-balanced subset, so a recent expansion does not drown the backbone, and it keeps only sites derived in at least one modern sample. Invariant callable sites are added back through constant-site weights, so the denominator is the real 8.47 Mb.</p>
+                <p>This tier uses BEAST2 2.7.7 on Java 17 to infer a dated tree by MCMC sampling, with a relaxed clock, radiocarbon-dated ancient tips, 95 per cent HPD intervals (highest posterior density, a Bayesian credible interval) and per-clade runs. The alignment uses a diversity-balanced subset, so a recent expansion does not drown the backbone, and keeps only sites derived in at least one modern sample. Invariant callable sites are added back through constant-site weights, so the denominator is the real 8.47 Mb.</p>
+                <p>A pilot on clade G produced that filter and showed how fragile the tier is. The raw alignment had 33,212 variable sites and dated G near 195 thousand years; requiring a derived call in a modern sample left 1,285, so 96 per cent of variable columns were ancient-only damage or private error. Even then, low-coverage ancient tips floated freely: across seven runs, G's root ranged from 9.4 thousand to about 195 thousand years, against a count estimate near 23 thousand. The best configuration gave 32.6 thousand years (HPD 30.5 to 34.8), 30 per cent above YFull's age, so this tier overshoots where the count tier undershoots. The pilot predates a later correction, so it shows sensitivity, not the final clock.</p>
 
-                <p>The site filter came from a pilot on clade G, and the pilot also showed how fragile this tier is. The raw alignment had 33,212 variable sites and dated G near 195 thousand years. Requiring a derived call in at least one modern left 1,285 sites, so 96 per cent of the variable columns were ancient-only damage or private error. Even then, low-coverage ancient tips floated freely and deepened the tree. Across seven runs, G's root ranged from 9.4 thousand to about 195 thousand years, against a count estimate near 23 thousand at the time. The best configuration gave 32.6 thousand years (HPD 30.5 to 34.8), 30 per cent above YFull's age, so this tier overshoots where the count tier undershoots. That is why <code>dating: "count"</code> remains the published tier. The pilot predates that correction, so I read it as a statement about sensitivity, not about the final clock.</p>
+                <h2>Data and tools</h2>
 
-                <h2>Research data</h2>
-
-                <p>Almost all inputs are public archives. The next paragraph says what is in the trees and where the data is thin, and the table lists the main sources.</p>
-
-                <p>Every sample except one contributed kit comes from a public archive and is provenance-tracked. The 0.318.0 trees hold 20,522 placed samples: 16,940 ancient, 3,581 present-day and 1 contributed kit, across all 20 ISOGG major clades (A to T), from 343 source studies. That is down 3,827 from 24,349 at 0.300.0, almost all through stricter withholding, including registered women removed from a men-only tree. R is the largest clade at 6,911 samples, then I at 2,930 and E at 1,629. The basal clades, the oldest branches of the tree, which are mostly African and Oceanian, are thin: A has 54 samples, B 43, S 28, M 20 and K 23. Most sources for them deposit capture data (a targeted subset of the genome) or mitochondrial-only data, whose chrY slice is nearly empty.</p>
+                <p>Almost all inputs are public archives and provenance-tracked. The 0.318.0 trees hold 20,522 placed samples (16,940 ancient, 3,581 present-day and one contributed kit) across all 20 major clades from 343 source studies, 3,827 fewer than at 0.300.0, almost all through stricter withholding. R is the largest clade at 6,911 samples, then I at 2,930 and E at 1,629. The basal clades are thin (A 54, B 43, S 28, M 20, K 23) because most sources for them deposit capture or mitochondrial-only data with a nearly empty chrY slice.</p>
 
                 <div class="post-table">
                     <table>
@@ -183,89 +176,72 @@
                             <tr><th>Source</th><th>What it is</th><th>Role</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td data-label="Source">AADR v66 (Reich Lab)</td><td data-label="What it is">About 13.7 thousand males in the reference catalogue, with ENA accessions</td><td data-label="Role">Ancient breadth, via the 1240K genotype lane</td></tr>
-                            <tr><td data-label="Source">Akbari 2026, ENA PRJEB106907</td><td data-label="What it is">10,016 West-Eurasian ancients with new data, aligned reads</td><td data-label="Role">Deeper chrY, rolling in</td></tr>
+                            <tr><td data-label="Source">AADR v66 (Reich Lab)</td><td data-label="What it is">About 13.7 thousand males in the reference catalogue</td><td data-label="Role">Ancient breadth, 1240K lane</td></tr>
+                            <tr><td data-label="Source">Akbari 2026, ENA PRJEB106907</td><td data-label="What it is">10,016 West-Eurasian ancients, aligned reads</td><td data-label="Role">Deeper chrY, rolling in</td></tr>
                             <tr><td data-label="Source">1000 Genomes 30x</td><td data-label="What it is">3,202 samples, about 1,233 males</td><td data-label="Role">Modern point-estimate panel</td></tr>
-                            <tr><td data-label="Source">SGDP, ENA PRJEB9586</td><td data-label="What it is">Simons Genome Diversity Project</td><td data-label="Role">Second panel for the two-panel check</td></tr>
+                            <tr><td data-label="Source">SGDP, ENA PRJEB9586</td><td data-label="What it is">Simons Genome Diversity Project</td><td data-label="Role">Second panel</td></tr>
                             <tr><td data-label="Source">HGDP high coverage</td><td data-label="What it is">Remote CRAM decode, chrY only</td><td data-label="Role">Modern diversity</td></tr>
                             <tr><td data-label="Source">Wang 2019, ENA PRJEB29603</td><td data-label="What it is">Bronze Age Caucasus transect, WGS</td><td data-label="Role">Caucasus and steppe depth</td></tr>
                             <tr><td data-label="Source">Lazaridis 2022, ENA PRJEB50857</td><td data-label="What it is">Southern Arc, 872 WGS runs</td><td data-label="Role">Caucasus, Anatolia, Iran</td></tr>
-                            <tr><td data-label="Source">T2T-CHM13v2 and Ensembl EPO</td><td data-label="What it is">Reference frame and ancestral alleles</td><td data-label="Role">Coordinates, polarisation</td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <p>The AADR 1240K capture data is ascertained, meaning its positions were chosen because they were already known to vary. That produces impossible divergence over variant-only sites, so it cannot date nodes and serves placement breadth only. The calibration set is 54 whole-genome ancient anchors, the deepest a Kostenki individual at 38,052 BP (radiocarbon).</p>
+                <p>AADR 1240K positions were chosen because they were already known to vary, so the data is ascertained and gives impossible divergence over variant-only sites. It serves placement breadth only and cannot date nodes. The calibration set is 54 whole-genome ancient anchors, the deepest a Kostenki individual at 38,052 BP.</p>
+                <p>The science core is Python 3.13 on native engines: samtools, bcftools and htslib 1.24, bwa, bedtools 2.31.1, BEAST2 2.7.7 on OpenJDK 17 (Java 26 fails here), IQ-TREE 3 and Yleaf 4.1.7, with yhaplo 2.1.19's marker table as a naming scaffold and DendroPy for tree input and output. Rust is used with restraint. A quadratic loop in the placer was fixed in 12 lines of Python, making the rebuild 3.3 times faster (283 s to 87 s). The one Rust kernel replaces the genotyper's pileup: 0.088 s against 0.941 s for Python with pysam, 10.7 times, on an 11 MB GRCh37 chrY slice at 20,345 panel sites.</p>
 
-                <h2>Research tools</h2>
+                <h2>Resources</h2>
 
-                <p>The science core is Python 3.13. The heavy engines are native binaries, not pip packages. The table gives each tool with its version, where one is recorded.</p>
+                <p>Jile runs on one local machine, and load is the limit.</p>
 
                 <div class="post-table">
                     <table>
                         <thead>
-                            <tr><th>Tool</th><th>Version</th><th>Used for</th></tr>
+                            <tr><th>Item</th><th>Figure</th><th>Note</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td data-label="Tool">bwa (aln)</td><td data-label="Version">not recorded</td><td data-label="Used for">Aligning unaligned ancient reads with damage-tolerant settings</td></tr>
-                            <tr><td data-label="Tool">samtools, bcftools, htslib</td><td data-label="Version">1.24</td><td data-label="Used for">BAM and CRAM access, chrY extraction, calling, VCF handling</td></tr>
-                            <tr><td data-label="Tool">bedtools</td><td data-label="Version">2.31.1</td><td data-label="Used for">Callable-interval operations</td></tr>
-                            <tr><td data-label="Tool">yhaplo, ISOGG, YBrowse</td><td data-label="Version">yhaplo 2.1.19</td><td data-label="Used for">Marker-to-position naming scaffold (yhaplo's marker table, not its calling code)</td></tr>
-                            <tr><td data-label="Tool">pysam, cyvcf2</td><td data-label="Version">0.22 or later, 0.30 or later</td><td data-label="Used for">BAM and VCF input and output from Python</td></tr>
-                            <tr><td data-label="Tool">pyliftover</td><td data-label="Version">0.4.1</td><td data-label="Used for">hg19 and hg38 to T2T liftover</td></tr>
-                            <tr><td data-label="Tool">DendroPy</td><td data-label="Version">4.6 or later</td><td data-label="Used for">Tree input and output</td></tr>
-                            <tr><td data-label="Tool">BEAST2 on OpenJDK 17</td><td data-label="Version">2.7.7 (Java 26 fails here)</td><td data-label="Used for">Tip-dating, relaxed clock, HPD intervals</td></tr>
-                            <tr><td data-label="Tool">Rust kernel (PyO3, noodles, maturin)</td><td data-label="Version">PyO3 0.29.1, noodles-bam 0.94.0</td><td data-label="Used for">The pileup inside the own-BAM genotyper</td></tr>
-                            <tr><td data-label="Tool">IQ-TREE</td><td data-label="Version">3</td><td data-label="Used for">Maximum-likelihood topology cross-check</td></tr>
-                            <tr><td data-label="Tool">Yleaf</td><td data-label="Version">4.1.7</td><td data-label="Used for">Comparator for placement benchmarks</td></tr>
+                            <tr><td data-label="Item">Rebuild</td><td data-label="Figure">About 2,950 s over roughly 24,000 placed men (since early October 2026)</td><td data-label="Note">86 per cent is the deep-subclade stage and 1.7 to 2 per cent the placer; a clean August 2026 measurement was 19 min 17 s at 62,279 input files, so the unprofiled stage has grown</td></tr>
+                            <tr><td data-label="Item">Joint chrY calling</td><td data-label="Figure">About 540 to 550 CPU-hours estimated for 1,927 men</td><td data-label="Note">Stopped after 327 men and 85.12 CPU-hours, at 4.8 men per hour under variable load; about 14 days of wall-clock for the 1,600 left, an estimate, not a clean-machine figure</td></tr>
+                            <tr><td data-label="Item">Data volume</td><td data-label="Figure">About 140 TB if whole ancient genomes (1 to 30 GB each) were stored</td><td data-label="Note">Derived calls and chrY slices are kept and the rest re-streamed: 704 GB ancient-data directory on 2026-08-19, 147 GB project data on a 1,906 GB volume on 2026-11-11, measured under different conditions, so not a trend</td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <p>Rust is used with restraint. A quadratic loop in the placer (10.7 million string comparisons for one high-coverage sample) was fixed in 12 lines of Python, which made the rebuild 3.3 times faster (283 s to 87 s). The one kernel I built replaces the genotyper's pileup: 0.088 s against 0.941 s for Python with pysam, 10.7 times, on an 11 MB GRCh37 chrY slice at 20,345 panel sites.</p>
-
-                <p>Two cross-checks of placement are worth stating. Yleaf is an existing Y-haplogroup caller, and its published benchmark table lists 45 men. Of those, 42 are in my trees. My placement matched Yleaf's node for 10 of them, was deeper for 8 and shallower for 20 (17 because the marker is missing from my 2016 catalogue), and was incompatible or mixed for 4. Those four were defects in my tree or catalogue, not misplaced men. An IQ-TREE maximum-likelihood run on four clades was less comfortable: 8 of 8 backbone groups were non-monophyletic on my calls.</p>
-
-                <h2>Resources</h2>
-
-                <p>Jile runs on one local machine, not a cluster, and machine load is the limiting factor. Rebuild time has grown, joint calling is expensive, and storage is kept small by not storing whole genomes. The figures are these:</p>
-
-                <ul>
-                    <li><strong>Rebuild:</strong> about 2,950 s over roughly 24,000 placed men since early October 2026, of which 86 per cent is the deep-subclade stage and 1.7 to 2 per cent is the placer. A clean measurement in August 2026 at 62,279 input files was 19 minutes 17 seconds, so the rebuild has grown, mainly in the stage I have never profiled.</li>
-                    <li><strong>Joint chrY calling:</strong> an estimate of about 540 to 550 CPU-hours for 1,927 men, scaled from the men already done. The run stopped after 327 men and 85.12 CPU-hours, at 4.8 men per hour under variable load, which scales to about 14 days of wall-clock for the 1,600 left. That is an estimate, not a clean-machine figure.</li>
-                    <li><strong>Data volume:</strong> storing whole ancient genomes, at 1 to 30 GB each, would take about 140 TB. So I keep derived calls and chrY slices and re-stream anything else from the public archive. I recorded 704 GB in the ancient-data directory and 60,535 derived-call files on 2026-08-19, and 147 GB of the project's data on a volume of about 1,906 GB on 2026-11-11. Those two figures were measured under different conditions after a clean-up, so they are not a trend.</li>
-                </ul>
-
                 <h2>Validation</h2>
 
-                <p>Validation here means comparison against other published estimates. It is not validation against a measured truth, so agreement with them shows consistency, not accuracy. The result in one line: my ages sit below both references, and no check supports node-level accuracy. I use three checks, and a topological one after them.</p>
+                <p>Validation here means comparison with other published estimates, not with a measured truth, so agreement shows consistency, not accuracy. In one line: my ages sit below both references, and no check supports node-level accuracy.</p>
 
-                <h3>Against YFull and FTDNA</h3>
+                <div class="post-table">
+                    <table>
+                        <thead>
+                            <tr><th>Check</th><th>Result</th><th>Reading</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td data-label="Check">Clade roots vs YFull 14.04.0 (0.303.0 trees)</td><td data-label="Result">18 of 19 younger; median -30.6 per cent (-21.1 at 0.300.0); 2 within 15 per cent (K -2.3, R -2.7)</td><td data-label="Reading">Systematic young bias; 14 of 15 count-dated roots moved younger at that rebuild</td></tr>
+                            <tr><td data-label="Check">Subclade nodes vs YFull (1,997 matched)</td><td data-label="Result">Median absolute difference 52.9 per cent; 18 per cent within 20 per cent</td><td data-label="Reading">Node-level agreement is weak</td></tr>
+                            <tr><td data-label="Check">Point-estimate nodes vs YFull band of 10 or 15 per cent (0.317.0)</td><td data-label="Result">37 of 347 inside; floor and capped nodes tested as bounds, 876 of 932 consistent</td><td data-label="Reading">All-node score of 111 of 1,279 is barely above a within-clade shuffle (maximum 110, median 85); nearest-age neighbour scores 109</td></tr>
+                            <tr><td data-label="Check">Count vs BEAST2, 12 clades (1000 Genomes panel)</td><td data-label="Result">G, R, I, J, Q, H, O, D within 1 to 8 per cent; N, E, C, L within 14 to 19; A differs 47 per cent (70 vs 103 thousand years)</td><td data-label="Reading">Internal consistency only; A is the whole-tree root, not a cohort</td></tr>
+                            <tr><td data-label="Check">Two panels (1000 Genomes vs SGDP)</td><td data-label="Result">Confirmed for E, N, I, Q; R 24,670 vs 31,440 (count), 24,539 vs 31,519 (BEAST2)</td><td data-label="Reading">A bracket, not a disagreement: the panels reach different named nodes</td></tr>
+                            <tr><td data-label="Check">Held-out radiocarbon (8,979 men, 0.308.0)</td><td data-label="Result">562 (6.3 per cent) younger than a man who descends from the node; median gap 7,349 years</td><td data-label="Reading">Little power against nodes that are too old; held-out, not validation</td></tr>
+                            <tr><td data-label="Check">Topology vs published labels (0.303.0 paths)</td><td data-label="Result">87 of 4,509 comparable men (1.9 per cent) do not nest</td><td data-label="Reading">Cannot judge a rule that moves men shallower</td></tr>
+                            <tr><td data-label="Check">Yleaf benchmark (42 of 45 men in my trees)</td><td data-label="Result">Matched 10, deeper 8, shallower 20 (17 from markers missing in my 2016 catalogue), incompatible or mixed 4</td><td data-label="Reading">The four were defects in my tree or catalogue, not misplaced men</td></tr>
+                            <tr><td data-label="Check">IQ-TREE maximum likelihood, 4 clades</td><td data-label="Result">8 of 8 backbone groups non-monophyletic on my calls</td><td data-label="Reading">Backbone topology unresolved there</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                <p>My validation script indexes YFull's tree (14.04.0, 68,880 nodes) by defining SNP, alongside a curated FTDNA snapshot, and matches my nodes by SNP. On the 0.303.0 trees, across 19 comparable clade roots, 18 read younger than YFull, the median signed difference (mine minus YFull's, as a share of YFull's) was -30.6 per cent (-21.1 per cent at 0.300.0), and only 2 roots were within 15 per cent (K at -2.3 per cent and R at -2.7 per cent). Across 1,997 matched subclade nodes (the smaller branches below the roots) the median absolute difference was 52.9 per cent, with 18 per cent within 20 per cent. I flagged the 0.303.0 ages as a regression: 14 of 15 count-dated roots moved younger at that rebuild.</p>
+                <p>The radiocarbon test holds out each ancient man's date and compares it with the youngest node containing him, re-dated from everyone else. A node younger than its own descendant is impossible, so the test counts those.</p>
+                <p>Twenty candidate explanations for the young bias have been tested. One, over-masking by a recurrence mask, has measured support for a third to a half of the root gap. A later simulation points at mixed callset lanes in pooled pairs, whose cross-pipeline differences do not grow with age. The bias remains unattributed.</p>
 
-                <p>On the 0.317.0 trees I now score only point-estimate nodes (nodes with a real age, not a bound) against a band of YFull's age plus or minus 10 or 15 per cent: 37 of 347 sit inside it. Floor and capped nodes are tested as bounds, and 876 of 932 are consistent. The all-node score of 111 of 1,279 is barely above the best of a within-clade shuffled control (maximum 110, median 85), and a nearest-age neighbour scores 109, so I do not claim node-level accuracy from it. Twenty candidate explanations for the young bias have been tested. One, over-masking by a recurrence mask, has measured support for a third to a half of the root gap. A later simulation points at mixed callset lanes in pooled pairs, whose cross-pipeline differences do not grow with age. I still regard the bias as unattributed.</p>
-
-                <h3>Count against BEAST2, and two panels</h3>
-
-                <p>Both tiers are mine, so agreement is an internal consistency check, not independent evidence. On 12 clades (1000 Genomes panel), G, R, I, J, Q, H, O and D agree within 1 to 8 per cent, and N, E, C and L within 14 to 19 per cent. The root A is the exception: it differs by 47 per cent (70 thousand years by count, 103 thousand by BEAST2), because it is the whole-tree root and not a cohort. Clade G is 24,690 years by count and 24,945 by BEAST2 (95 per cent HPD 22,290 to 27,366).</p>
-
-                <p>The two-panel check repeats the count estimate with 1000 Genomes and with SGDP (the Simons Genome Diversity Project) as the modern panel. The two panels sample different subclade depths. The check is confirmed for E, N, I and Q. For R, the 1000G panel gives 24,670 by count and 24,539 by BEAST2, and SGDP gives 31,440 and 31,519. That is a bracket, not a disagreement: the panels reach different named nodes.</p>
-
-                <h3>Against radiocarbon dates</h3>
-
-                <p>The one test that does not use YFull holds out each ancient man's own radiocarbon date and compares it with the age of the youngest node containing him, re-dated from everyone else. A node younger than a man who descends from it is impossible, so the test counts those. On 8,979 men (0.308.0 trees), 562 (6.3 per cent) were younger than a man who descends from the node, and the median gap was 7,349 years. The test has little power against nodes that are too old, because most of a gap is branch length, and the same dates floor nodes elsewhere in the pipeline. So I describe it as held-out, not as validation.</p>
-
-                <p>The topological check compares placements with published labels: 87 of 4,509 comparable men (1.9 per cent, 0.303.0 paths) have paths that do not nest. That metric cannot judge a rule that moves men shallower.</p>
-
-                <h2>What is still in progress</h2>
+                <h2>Open problems</h2>
 
                 <ul>
-                    <li>The young bias against both references is real and not explained. In simulation, the nominal 95 per cent interval contains the true age 0.35 to 0.80 of the time for nodes older than 5,000 years before present (0.98 below), so I show those intervals with a caveat. Floor and inherited ages are bounds, shown as "at least".</li>
+                    <li>The young bias against both references is real and unexplained. In simulation, the nominal 95 per cent interval contains the true age 0.35 to 0.80 of the time for nodes older than 5,000 years before present (0.98 below), so I show those intervals with a caveat, and floor and inherited ages as &quot;at least&quot;.</li>
                     <li>The Bayesian tier will not replace the count tier until higher-coverage ancient tips are available. Tuning the MCMC did not help; better data should.</li>
-                    <li>A single joint-called cohort with a common site list is still needed to separate the soft clades, and the joint chrY run is stopped.</li>
+                    <li>Separating the soft clades needs one joint-called cohort with a common site list, and the joint chrY run is stopped.</li>
                     <li>The next rebuild, 0.319.0, will change scientific output through new catalogue overrides and a stricter router. I have simulated those changes but not yet rebuilt with them.</li>
                 </ul>
+
 
                 <h2>Sources</h2>
 
@@ -273,10 +249,10 @@
                     <li>Rhie et al. 2023, "The complete sequence of a human Y chromosome", Nature 621:344, <a href="https://doi.org/10.1038/s41586-023-06457-y" target="_blank" rel="noopener noreferrer">doi:10.1038/s41586-023-06457-y</a> (the T2T-Y reference).</li>
                     <li>Allen Ancient DNA Resource (AADR), Reich Lab, release v66, Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/FFIDCW" target="_blank" rel="noopener noreferrer">doi:10.7910/DVN/FFIDCW</a>.</li>
                     <li>BEAST2: Bouckaert et al. 2014, PLoS Computational Biology 10:e1003537, <a href="https://doi.org/10.1371/journal.pcbi.1003537" target="_blank" rel="noopener noreferrer">doi:10.1371/journal.pcbi.1003537</a>; Bouckaert et al. 2019, PLoS Computational Biology 15:e1006650, <a href="https://doi.org/10.1371/journal.pcbi.1006650" target="_blank" rel="noopener noreferrer">doi:10.1371/journal.pcbi.1006650</a>; <a href="https://www.beast2.org/" target="_blank" rel="noopener noreferrer">beast2.org</a>.</li>
-                    <li>bwa, <a href="https://github.com/lh3/bwa" target="_blank" rel="noopener noreferrer">github.com/lh3/bwa</a>; Schubert et al. 2012, "Improving ancient DNA read mapping against modern reference genomes", BMC Genomics 13:178, <a href="https://doi.org/10.1186/1471-2164-13-178" target="_blank" rel="noopener noreferrer">doi:10.1186/1471-2164-13-178</a>.</li>
+                    <li>bwa aln for ancient reads: Schubert et al. 2012, "Improving ancient DNA read mapping against modern reference genomes", BMC Genomics 13:178, <a href="https://doi.org/10.1186/1471-2164-13-178" target="_blank" rel="noopener noreferrer">doi:10.1186/1471-2164-13-178</a>.</li>
                     <li>samtools, bcftools and htslib, <a href="https://www.htslib.org/" target="_blank" rel="noopener noreferrer">htslib.org</a>.</li>
-                    <li>yhaplo, <a href="https://github.com/23andMe/yhaplo" target="_blank" rel="noopener noreferrer">github.com/23andMe/yhaplo</a>; Yleaf, Ralf et al. 2018, Molecular Biology and Evolution 35:1291, <a href="https://doi.org/10.1093/molbev/msy032" target="_blank" rel="noopener noreferrer">doi:10.1093/molbev/msy032</a>; IQ-TREE, <a href="https://iqtree.github.io/" target="_blank" rel="noopener noreferrer">iqtree.github.io</a>.</li>
-                    <li>DendroPy, <a href="https://dendropy.org/" target="_blank" rel="noopener noreferrer">dendropy.org</a>; pysam, <a href="https://github.com/pysam-developers/pysam" target="_blank" rel="noopener noreferrer">github.com/pysam-developers/pysam</a>.</li>
+                    <li>yhaplo (23andMe); Yleaf, Ralf et al. 2018, Molecular Biology and Evolution 35:1291, <a href="https://doi.org/10.1093/molbev/msy032" target="_blank" rel="noopener noreferrer">doi:10.1093/molbev/msy032</a>; IQ-TREE, <a href="https://iqtree.github.io/" target="_blank" rel="noopener noreferrer">iqtree.github.io</a>.</li>
+                    <li>DendroPy, <a href="https://dendropy.org/" target="_blank" rel="noopener noreferrer">dendropy.org</a>.</li>
                     <li>Archive accessions: ENA PRJEB106907 (Akbari et al. 2026, Nature 654:419, <a href="https://doi.org/10.1038/s41586-026-10358-1" target="_blank" rel="noopener noreferrer">doi:10.1038/s41586-026-10358-1</a>), PRJEB9586 (SGDP), PRJEB29603 (Wang et al. 2019, Nature Communications 10:590, <a href="https://doi.org/10.1038/s41467-018-08220-8" target="_blank" rel="noopener noreferrer">doi:10.1038/s41467-018-08220-8</a>), PRJEB50857 (Lazaridis et al. 2022, Science, the Southern Arc); IGSR 1000 Genomes high-coverage set.</li>
                     <li>YFull YTree 14.04.0 and FTDNA Discover, used as read-only cross-checks.</li>
                 </ul>

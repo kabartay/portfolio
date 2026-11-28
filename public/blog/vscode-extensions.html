@@ -62,9 +62,19 @@
                         <span class="blog-kicker">Developer tools</span>
                     </div>
             <h1 class="post-title">Developing VS Code Extensions for Own Workflows</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>9 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>11 min read</span></div>
             <div class="post-body">
                 <p>I have published three small VS Code extensions, and each one does a single job in the status bar: Tokenwatch shows my Claude Code quota and context, Jobwatch shows my Hugging Face Jobs and what they cost, and Citewatch checks the citation files that decide whether a Zenodo release gets a DOI. This post covers what each does, how it works, what it does not do, and what the three share.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>Tokenwatch (Claude Code quota and context), Jobwatch (Hugging Face Jobs and spend) and Citewatch (Zenodo citation files) each do one job in the status bar.</li>
+                        <li>All three share one layering enforced by an ESLint import rule, have zero runtime dependencies, and ship as a <code>.vsix</code> uploaded to the Marketplace by hand.</li>
+                        <li>All three are unofficial and depend on endpoints the providers can change; Tokenwatch's is undocumented, and the <code>ui/</code> layer has no automated tests.</li>
+                        <li>If you build your own status-bar extension, the closing section lists eight practical rules drawn from these three.</li>
+                    </ul>
+                </div>
 
                 <p>The limits first. All three are unofficial and not affiliated with Anthropic, Hugging Face, Zenodo, CERN or GitHub. All three depend on endpoints the providers can change, and Tokenwatch's is undocumented. Jobwatch covers Hugging Face Jobs only, and Citewatch covers only GitHub plus Zenodo's GitHub integration. They are small tools built for my own workflow.</p>
 
@@ -211,6 +221,21 @@
                 </tbody></table></div>
 
                 <p>If one of these suits your workflow, install it with the command in its section. If a vendor changes an endpoint and a number goes wrong, say so in the issue tracker; each security document explains how to report a vulnerability privately.</p>
+
+                <h2>If you build your own status-bar extension</h2>
+
+                <p>These points come from the three extensions above. They worked for these endpoints; adjust the numbers to yours.</p>
+
+                <ol>
+                    <li><strong>One purpose.</strong> Each tool answers one question, so its settings list stays short and its security document stays auditable.</li>
+                    <li><strong>Choose the poll interval from the endpoint's limit.</strong> Tokenwatch moved from 60 to 180 seconds after 429s on roughly every other request. Jobwatch polls every 60 seconds only while a job is queued or running, otherwise every 600.</li>
+                    <li><strong>Back off from your own rule, not only from the header.</strong> Tokenwatch's server sends <code>Retry-After: 0</code>, so it waits the longer of that value and 180 seconds. Jobwatch waits at least 300 seconds after a 429. Tokenwatch also skips polls in unfocused windows.</li>
+                    <li><strong>Give stale numbers a deadline.</strong> Tokenwatch keeps the last numbers on screen for 30 minutes and marks them stale. Persist them so a window reload does not blank the bar.</li>
+                    <li><strong>Show unknown, not off.</strong> When Citewatch cannot read a webhook, including for lack of admin access, it shows unknown. When Jobwatch cannot know a cancelled job's cost, it shows an upper bound and says so.</li>
+                    <li><strong>Enforce the layering with a lint rule.</strong> <code>no-restricted-imports</code> keeps the VS Code API in <code>ui/</code> and <code>extension.ts</code>, so the rest tests without an editor.</li>
+                    <li><strong>Ship no runtime dependencies, and list every request.</strong> A security document naming each host, path and credential source lets a reader audit the extension from one source folder. Send tokens to one host only, never follow a next-page link to another, and never log them.</li>
+                    <li><strong>Publish the tested file by hand.</strong> Build the <code>.vsix</code> in the release workflow, run <code>npm run check</code> first, and upload that same file to the Marketplace yourself. It costs one manual step and guarantees the published file is the tested one.</li>
+                </ol>
 
                 <h2>Sources</h2>
                 <ul class="post-sources">

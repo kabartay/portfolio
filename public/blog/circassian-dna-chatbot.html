@@ -62,10 +62,20 @@
                         <span class="blog-kicker">Chatbots</span>
                     </div>
             <h1 class="post-title">A Retrieval Chatbot for the Circassian DNA Project</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>8 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>10 min read</span></div>
             <div class="post-body">
                 <p>I built a question-answering chatbot for <a href="https://www.circassiandna.com" target="_blank" rel="noopener noreferrer">www.circassiandna.com</a>, the site of the Circassian DNA Project. It is a small retrieval-augmented system: a Flask API, a Pinecone index over a hand-written knowledge base, and one call to an OpenAI chat model. It is also small, so I state its limits first.</p>
                 <p>The last commit in the public repository is dated 28 August 2025, and the history starts on 9 August 2025: 37 commits and 11 version tags, the latest <code>v2.0.0</code>. I have no usage figures, no evaluation set and no measured answer quality, so this post does not contain any. The prompt does not forbid the model from answering outside the knowledge base, so the answers are only partly grounded. The repository is at <a href="https://github.com/kabartay/circassiandna-chatbot" target="_blank" rel="noopener noreferrer">kabartay/circassiandna-chatbot</a> under GPL-3.0.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>The bot is a Flask API, a Pinecone index over 10,103 hand-written question and answer entries (English and Russian), and one call to <code>gpt-4o-mini</code>; the same app deploys to Docker or AWS Lambda.</li>
+                        <li>The prompt lets the model answer from its own knowledge when no entry matches, and nothing checks an answer against the entries, so answers are only partly grounded.</li>
+                        <li>There is no evaluation set, no retrieval score threshold, and lint and test failures do not fail CI; the tests mock OpenAI and Pinecone.</li>
+                        <li>If you are building a small domain RAG chatbot, the last section lists seven things it needs and how this project handled each.</li>
+                    </ul>
+                </div>
 
                 <h2>What the project is, and why a chatbot</h2>
                 <p>The site is a genetics and genealogy site. Its visible posts cover Y-DNA haplogroup clusters (R1a1, J2a1 and E1b1 among them) and archaeological cultures such as Maykop and Srubnaya, and it has a blog, forum, FAQ and links to a FamilyTreeDNA group. The home page does not state the project's aims or audience, so I will not describe them beyond that.</p>
@@ -160,7 +170,7 @@ handler = make_lambda_handler(app)</code></pre>
                 <h2>Grounding and limits</h2>
                 <p>Grounding here means three things: retrieval of curated entries, a prompt that prefers them, and a small context (three entries). It does not mean the answer is checked against the entries. A response can add a claim that no entry contains, and nothing in the pipeline flags it. For a genetics and heritage topic that is the main risk, since a fluent wrong statement about ancestry reads as fact.</p>
                 <p>Language is the second limit. Roughly half of the keys are Russian, and the embedding model is multilingual in practice, but I have not measured cross-language retrieval. A Russian question may retrieve an English entry, or the reverse, and I do not know how often. The knowledge base also contains a few redirect entries, such as "You mean Circassian DNA Project?" for the names of other projects and "You mean FamilyTreeDNA?" for other testing labs. They patch questions I have seen rather than cover a domain.</p>
-                <p>The third limit is scope. Entries are my own writing and curation, so the answers inherit my choices and gaps. A fact about a haplogroup or a site's history is only as good as the entry, and the entries carry no sources or dates. If I rebuilt this, I would add a source field to every entry, a retrieval threshold with a "not in the knowledge base" reply, a small fixed question set with expected entries, and make CI fail on test errors.</p>
+                <p>The third limit is scope. Entries are my own writing and curation, so the answers inherit my choices and gaps. A fact about a haplogroup or a site's history is only as good as the entry, and the entries carry no sources or dates. The last section turns these gaps into a checklist.</p>
 
                 <h2>Running it locally</h2>
                 <p>This path follows the README. It needs Python 3.11 or later and your own OpenAI and Pinecone accounts, and the Pinecone index (1,536 dimensions, cosine) must already exist. Use placeholders for keys and keep them out of the repository.</p>
@@ -174,6 +184,18 @@ python app.py             # serve the Flask app
 PYTHONPATH=. pytest tests/test_app.py</code></pre>
                 <p>The app reads <code>PORT</code> and defaults to 8080 (the README still says 5000, which I need to fix). Building the index sends every entry to the OpenAI embeddings API, which costs money for 10,103 entries. Because the build only upserts and uses the entry's position as its id, a shrinking knowledge base can leave stale vectors in the index. For Docker, the README gives <code>docker build -t circassian-chatbot .</code> and <code>docker run --env-file .env -p 8080:8080 circassian-chatbot</code>.</p>
                 <p>If you want the longer version of the pipeline ideas, my posts on <a href="/blog/kubeflow-mlops">Kubeflow</a> and <a href="/blog/kserve-meets-vllm">KServe with vLLM</a> cover heavier serving setups than this one needs.</p>
+
+                <h2>What a small RAG system needs</h2>
+                <p>These seven points apply to any small domain chatbot. Each is paired with what this project did or lacked.</p>
+                <ol>
+                    <li><strong>A grounded prompt.</strong> Tell the model to answer only from the retrieved entries and to say when none fits. This prompt allows the model's own knowledge, and there is no score threshold, so three weakly related entries still reach the model.</li>
+                    <li><strong>An evaluation set.</strong> A fixed list of questions with the entry each should retrieve gives a hit rate and a regression test. The project has none, and its ten tests mock both services, so answer quality is unmeasured.</li>
+                    <li><strong>Index provisioning.</strong> Create the index in code or in documented steps, and make rebuilds idempotent. Here the <code>create_index</code> call omits the <code>spec</code> argument that <code>pinecone==7.3.0</code> requires, and ids are entry positions, so a shrinking knowledge base can leave stale vectors.</li>
+                    <li><strong>Deduplication.</strong> Report colliding keys instead of overwriting them. The merge uses <code>dict.update</code>, which collapsed 24 of 10,127 entries without a warning.</li>
+                    <li><strong>Bilingual consistency.</strong> If answers exist in two languages, check that they agree and measure cross-language retrieval. 4,777 of the 10,103 keys are Russian; neither check exists.</li>
+                    <li><strong>Logging and privacy.</strong> Decide what a log may hold. The app logs questions and retrieved contexts, and its error responses are more detailed than a public endpoint needs.</li>
+                    <li><strong>Deployment parity.</strong> Keep the paths documented and equal. One Flask app serves both Docker and Lambda, but the README still gives port 5000 while the app defaults to 8080, the Docker image installs dev requirements, and the dependency files disagree on <code>awsgi</code> and <code>apig-wsgi</code>.</li>
+                </ol>
 
                 <h2>Sources</h2>
                 <ul class="post-sources">

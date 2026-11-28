@@ -62,10 +62,20 @@
                         <span class="blog-kicker">Kubernetes</span>
                     </div>
             <h1 class="post-title">KServe Meets vLLM: Scalable LLM Serving on Kubernetes</h1>
-            <div class="post-meta"><span>Aug 22, 2025</span><span>Updated Nov 28, 2026</span><span>7 min read</span></div>
+            <div class="post-meta"><span>Aug 22, 2025</span><span>Updated Nov 28, 2026</span><span>8 min read</span></div>
             <div class="post-body">
                 <p>vLLM makes one replica efficient. It does not decide how many replicas exist, where they run, how traffic reaches them or how a new model version is rolled out. On Kubernetes, <a href="https://kserve.github.io/website/" target="_blank" rel="noopener noreferrer">KServe</a> takes that job, and its Hugging Face runtime has used <a href="/blog/vllm-throughput">vLLM</a> as the generative backend since 2024. This post covers how the pieces fit, a manifest you can adapt and the trade-offs I would check before adopting it.</p>
-                <p>Versions: this follows the KServe 0.21 docs. The latest stable release is v0.21.0 (25 September 2026), and v0.22.0-rc0 is a pre-release from 28 November 2026 (<a href="https://github.com/kserve/kserve/releases" target="_blank" rel="noopener noreferrer">release list</a>). Check the manifests below against the version you install.</p>
+                <p><strong>Version notice.</strong> Written against KServe 0.21. The latest stable release is v0.21.0 (25 September 2026), and v0.22.0-rc0 is a pre-release from 28 November 2026 (<a href="https://github.com/kserve/kserve/releases" target="_blank" rel="noopener noreferrer">release list</a>). Check the manifests below against the version you install.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>KServe turns one custom resource into the Deployment, Service and routing for a vLLM replica, and its Hugging Face runtime has used vLLM as the generative backend since 0.13.</li>
+                        <li>Standard mode gives KEDA scaling on vLLM metrics but no scale to zero; Knative gives scale to zero but not KEDA, so choose before you design scaling.</li>
+                        <li>The newest LLM API, <code>LLMInferenceService</code>, is v1alpha1, and the v0.22.0-rc0 notes list removed and deprecated fields.</li>
+                        <li>For one model on one machine, running vLLM directly is simpler.</li>
+                    </ul>
+                </div>
 
                 <h2>Limits first</h2>
                 <ul>
@@ -235,6 +245,18 @@ spec:
                 <p>A new replica must pull the image, fetch the weights, load them into GPU memory and start the engine. With <code>storageUri</code>, a storage initialiser downloads the model when the pod starts. The <a href="https://kserve.github.io/website/docs/model-serving/generative-inference/modelcache/localmodel" target="_blank" rel="noopener noreferrer">LocalModelCache docs</a> describe pre-downloading to each node's local disk in a job, so pods read from a local volume instead. The docs say startup time can be greatly improved but give no figures, so measure it.</p>
                 <p>Local caching has real requirements: it is off by default, needs nodes with NVMe storage and a <code>local-storage</code> class, node labels, and a <code>local.path</code> that matches the agent DaemonSet <code>hostPath</code> (a mismatch causes repeated duplicate download jobs). The docs also warn the storage initialiser can fail with <code>Init:OOMKilled</code> if its memory limit is too low.</p>
                 <p>So the practical choice is between keeping at least one replica warm (<code>minReplicas: 1</code>, Standard mode, paying for an idle GPU) and accepting cold starts (Knative, scale to zero). For interactive traffic I would keep one replica warm.</p>
+
+                <h2>Before production</h2>
+                <p>Each step turns a section above into something to settle before launch.</p>
+                <ol>
+                    <li><strong>Pick the deployment mode.</strong> The docs recommend Standard Deployment for LLMs, which keeps a warm replica. Choose Knative only if scale to zero is worth a cold start on the first request after idle.</li>
+                    <li><strong>Set the scaling metric and target from load tests.</strong> The docs example uses <code>vllm:num_requests_running</code> with targets of 2 and 4; derive yours from your model and GPU.</li>
+                    <li><strong>Plan model caching.</strong> Decide whether LocalModelCache is worth its node requirements, and measure startup with and without it.</li>
+                    <li><strong>Create the secret for gated models.</strong> The text-generation page uses a Secret named <code>hf-secret</code> with key <code>HF_TOKEN</code>, wired through a <code>ClusterStorageContainer</code>.</li>
+                    <li><strong>Confirm the route prefix.</strong> Clients call <code>/openai/v1/...</code> unless <code>KSERVE_OPENAI_ROUTE_PREFIX</code> changes it.</li>
+                    <li><strong>Wire up observability.</strong> vLLM serves Prometheus metrics at <code>/metrics</code>; scrape them and watch <code>vllm:kv_cache_usage_perc</code> alongside the scaling metric.</li>
+                    <li><strong>Read the release-candidate notes.</strong> v0.22.0-rc0 removes <code>spec.trustRemoteCode</code> and deprecates WVA autoscaling support, so check existing manifests before upgrading.</li>
+                </ol>
 
                 <h2>Sources</h2>
                 <ul class="post-sources">

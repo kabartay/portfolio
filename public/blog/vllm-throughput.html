@@ -62,10 +62,32 @@
                         <span class="blog-kicker">LLM serving</span>
                     </div>
             <h1 class="post-title">Maximizing LLM Inference Throughput with vLLM</h1>
-            <div class="post-meta"><span>Aug 25, 2025</span><span>Updated Nov 28, 2026</span><span>9 min read</span></div>
+            <div class="post-meta"><span>Aug 25, 2025</span><span>Updated Nov 28, 2026</span><span>11 min read</span></div>
             <div class="post-body">
                 <p>Serving an LLM is mostly a memory problem, not an arithmetic one. Each request carries a key-value (KV) cache that grows with every token, and how that cache is stored decides how many requests fit on a GPU at once. <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener noreferrer">vLLM</a> is an open-source serving engine built around that observation.</p>
                 <p>This post explains why decoding is limited by memory, how much memory the KV cache takes (with a worked example), what PagedAttention and continuous batching change, which other features matter, and how to benchmark without fooling yourself. It is written against vLLM 0.34.0, the release on PyPI since 16 November 2026. Flag names and defaults change between releases, so check them against the version you install.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>Decoding reads all the weights and the whole KV cache for every token, so throughput depends on how many requests stay resident in GPU memory.</li>
+                        <li>PagedAttention stores the KV cache in fixed-size blocks, and continuous batching schedules per iteration; the authors report 2 to 4 times higher throughput than FasterTransformer and Orca at the same latency.</li>
+                        <li>Those gains appear under concurrent load; a single user sending one request at a time sees little from paging.</li>
+                        <li>Benchmark with a stated latency target, a fixed workload and restarts between runs, because prefix caching can inflate repeated runs.</li>
+                    </ul>
+                </div>
+
+                <h2>Is vLLM a good fit?</h2>
+                <p>Match your workload to the row below, then read the section it points to.</p>
+                <div class="post-table"><table><thead><tr><th>Workload</th><th>What helps or what to check</th></tr></thead><tbody>
+                    <tr><td data-label="Workload">Many concurrent users</td><td data-label="What helps or what to check">Good fit. Paged memory and continuous batching raise the number of resident requests.</td></tr>
+                    <tr><td data-label="Workload">Long shared prompts or documents</td><td data-label="What helps or what to check">Enable prefix caching; it reuses only a shared leading run of full blocks.</td></tr>
+                    <tr><td data-label="Workload">One user, one request at a time</td><td data-label="What helps or what to check">Little gain from paging. Measure time to first token and time per output token before adopting.</td></tr>
+                    <tr><td data-label="Workload">Small model on a laptop</td><td data-label="What helps or what to check">The quickstart lists Linux; macOS is covered only by the separate vLLM-Metal project.</td></tr>
+                    <tr><td data-label="Workload">Model too large for one GPU</td><td data-label="What helps or what to check">Tensor parallelism on one node, pipeline parallelism across nodes or on GPUs without NVLink.</td></tr>
+                    <tr><td data-label="Workload">Offline batch jobs</td><td data-label="What helps or what to check">The <code>LLM</code> class schedules a list of prompts together; judge it by tokens per second.</td></tr>
+                    <tr><td data-label="Workload">Several different models at once</td><td data-label="What helps or what to check">One server hosts one base model (LoRA adapters on that model aside), so plan one server per model.</td></tr>
+                </tbody></table></div>
 
                 <h2>Why decoding is memory-bound</h2>
                 <p>Generation is sequential. The model produces one token, appends it, and runs again. The <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">PagedAttention paper</a> notes that these iterations cannot be parallelised across tokens, that the work often uses matrix-vector products, and that this makes the phase memory-bound and leaves GPU compute underused. In plain terms: every step reads all the weights and the whole KV cache from GPU memory to produce a single token, so the time per step is set by memory traffic, not by FLOPs.</p>

@@ -62,9 +62,19 @@
                         <span class="blog-kicker">Research</span>
                     </div>
             <h1 class="post-title">The Future of AGI: Definitions, Evidence and Open Problems</h1>
-            <div class="post-meta"><span>Sep 15, 2025</span><span>Updated Nov 28, 2026</span><span>9 min read</span></div>
+            <div class="post-meta"><span>Sep 15, 2025</span><span>Updated Nov 28, 2026</span><span>10 min read</span></div>
             <div class="post-body">
                 <p>There is no agreed definition of artificial general intelligence (AGI), and most disagreement about "how close we are" comes from that. This post lays out the main definitions, what the scaling and benchmark evidence does and does not show, the problems that remain open, and what a range of researchers say. It makes no prediction of its own. Where a date appears, it is a survey result with its conditions attached.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>"AGI" has at least three working definitions (universal intelligence, skill-acquisition efficiency, and levels of performance and generality), so a claim that a system is or is not AGI means little until the definition is named.</li>
+                        <li>Scaling studies show loss and downstream accuracy improving with compute, and say nothing on their own about specific skills such as continual learning; benchmarks saturate and can be inflated by contamination.</li>
+                        <li>In the 2023 survey of 2,778 researchers, the aggregate forecast for unaided machines outperforming humans in every task was 10% by 2027 and 50% by 2047, with wide spread, so read it as uncertainty and not a schedule.</li>
+                        <li>It matters whenever you must judge a vendor or paper claim: the questions below turn the post into a checklist.</li>
+                    </ul>
+                </div>
 
                 <h2>Three definitions, three different questions</h2>
                 <p>Legg and Hutter (2007) started from the observation that experts define intelligence in many ways. They collected informal definitions, extracted common features and formalised them as a measure of "universal intelligence" for arbitrary machines, tied to the theory of universal optimal learning agents (<a href="https://arxiv.org/abs/0712.3329" target="_blank" rel="noopener noreferrer">arXiv:0712.3329</a>). It is a definition about performance across all environments, weighted by simplicity. It is a theoretical object, not something you can run on a model.</p>
@@ -146,10 +156,21 @@
                 </tbody></table></div>
                 <p>The authors report that the 50% estimate for the first row is 13 years earlier than in their 2022 survey, and the second row moved 48 years earlier, from 2164 to 2116. They also report that respondents disagreed about whether faster or slower progress would be better for humanity, while broadly agreeing that research on minimising risks should be prioritised more. These are opinions of a surveyed population, with wide spread and shifts between survey rounds, so I read them as evidence of uncertainty, not as a schedule.</p>
 
+                <h2>How to read a claim about AGI</h2>
+                <p>Seven questions to put to any claim that a system is, or is close to, general intelligence.</p>
+                <ol>
+                    <li><strong>Which definition?</strong> Universal intelligence, skill-acquisition efficiency, or a level of performance and breadth, as in Morris et al.</li>
+                    <li><strong>Which benchmark, and is it saturated or contaminated?</strong> Scores near the ceiling discriminate poorly, and a model trained on a test split inflates its result.</li>
+                    <li><strong>Was the test held out?</strong> Check whether the tasks were private, and whether the system could have seen them or close variants.</li>
+                    <li><strong>What is the baseline?</strong> Name the comparison group (for example skilled adults at a given percentile, or an unskilled human) and how it was measured.</li>
+                    <li><strong>Does it learn after deployment?</strong> Most large models learn in training and adapt through context, so ask what happens when the task changes.</li>
+                    <li><strong>Who evaluated it?</strong> Compare the developer's own report with independent testing, and check the setup (compute budget, private or public set).</li>
+                    <li><strong>What is the uncertainty?</strong> Look for spread across runs, slices or respondents, and for the conditions attached to any date.</li>
+                </ol>
+
                 <h2>What this means for practitioners</h2>
-                <p>None of the practical advice depends on which definition or forecast turns out right.</p>
+                <p>Beyond the questions above, none of the practical advice depends on which definition or forecast turns out right.</p>
                 <ul>
-                    <li><strong>Name the definition.</strong> When a vendor or paper says "general", ask whether it means breadth of tasks, performance against skilled adults, or learning efficiency.</li>
                     <li><strong>Evaluate on your own distribution.</strong> Build held-out tests from real cases, slice the results, and assume public benchmark scores may be inflated by contamination.</li>
                     <li><strong>Plan for fixed models.</strong> Without reliable continual learning, adaptation means retrieval, fine-tuning and retraining, each with its own cost and regression risk. Track regressions explicitly.</li>
                     <li><strong>Keep humans where errors are costly.</strong> Preference training improves behaviour on the prompts it covers, and need not improve the worst case.</li>
