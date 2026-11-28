@@ -167,13 +167,14 @@ section and switch to the clean path (`public/src/js/aggregate.js`).
 
 [openunivcourses](https://github.com/kabartay/openunivcourses) is a separate site, published by
 GitHub Pages at `https://kabartay.github.io/openunivcourses/`. Render serves it under this domain
-with two rules set in the **Render dashboard** (portfolio service → Redirects/Rewrites), not in
+with three rules set in the **Render dashboard** (portfolio service → Redirects/Rewrites), not in
 `render.yml`:
 
 | Source | Destination | Action |
 | --- | --- | --- |
 | `/openunivcourses/*` | `https://kabartay.github.io/openunivcourses/*` | Rewrite |
 | `/courses` | `/openunivcourses/` | Redirect (301) |
+| `/openunivcourses` | `/openunivcourses/` | Redirect (301) |
 
 The rewrite fetches each page from GitHub Pages while the address bar stays on organokov.com;
 updates to the courses site appear here without touching this repo. The paths match because the
