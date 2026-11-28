@@ -8,15 +8,15 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/kubeflow-mlops">
-    <meta property="og:title" content="Kubeflow: MLOps on Kubernetes · Mukharbek Organokov">
+    <meta property="og:title" content="Kubeflow: Production-Grade ML on Kubernetes · Mukharbek Organokov">
     <meta property="og:description" content="What Kubeflow's components are in late 2026, a compiled KFP 2.18 scikit-learn pipeline, Trainer, the Katib deprecation, and the operational cost.">
     <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Kubeflow: MLOps on Kubernetes · Mukharbek Organokov">
+    <meta name="twitter:title" content="Kubeflow: Production-Grade ML on Kubernetes · Mukharbek Organokov">
     <meta name="twitter:description" content="What Kubeflow's components are in late 2026, a compiled KFP 2.18 scikit-learn pipeline, Trainer, the Katib deprecation, and the operational cost.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
-    <title>Kubeflow: MLOps on Kubernetes - Mukharbek Organokov</title>
+    <title>Kubeflow: Production-Grade ML on Kubernetes - Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/kubeflow-mlops" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" href="/assets/favicon.svg">
@@ -61,7 +61,7 @@
                         <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><line class="a-line" x1="78" y1="80" x2="148" y2="46"/><line class="a-line" x1="78" y1="80" x2="148" y2="114"/><line class="a-line" x1="148" y1="46" x2="218" y2="80"/><line class="a-line" x1="148" y1="114" x2="218" y2="80"/><line class="a-line" x1="218" y1="80" x2="288" y2="80"/><circle class="a-node" cx="78" cy="80" r="15"/><circle class="a-solid" cx="78" cy="80" r="4"/><circle class="a-node" cx="148" cy="46" r="15"/><circle class="a-solid" cx="148" cy="46" r="4"/><circle class="a-node" cx="148" cy="114" r="15"/><circle class="a-solid" cx="148" cy="114" r="4"/><circle class="a-hl" cx="218" cy="80" r="15"/><circle class="a-dark" cx="218" cy="80" r="4"/><circle class="a-node" cx="288" cy="80" r="15"/><circle class="a-solid" cx="288" cy="80" r="4"/></svg>
                         <span class="blog-kicker">MLOps</span>
                     </div>
-            <h1 class="post-title">Kubeflow: MLOps on Kubernetes</h1>
+            <h1 class="post-title">Kubeflow: Production-Grade ML on Kubernetes</h1>
             <div class="post-meta"><span>Aug 20, 2025</span><span>Updated Nov 28, 2026</span><span>6 min read</span></div>
             <div class="post-body">
                 <p>Most of a machine-learning system is not machine learning. Sculley et al. made the point in 2015 in <a href="https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener noreferrer">Hidden Technical Debt in Machine Learning Systems</a>: they argue that the quick wins of building a prediction system do not come for free, and that real-world systems accrue large ongoing maintenance costs: boundary erosion, entanglement, hidden feedback loops, undeclared consumers, data dependencies and configuration issues among them. Notebooks that only run on one laptop, training started by hand and a deployment step that lives in someone's head are the everyday form of that debt.</p>
@@ -261,7 +261,7 @@ for logline in TrainerClient().get_job_logs(job_id, follow=True):
                     <li><a href="https://pypi.org/project/kfp/" target="_blank" rel="noopener noreferrer">kfp on PyPI</a></li>
                 </ul>
             </div>
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kserve-meets-vllm"><span>Previous</span>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</a><a class="post-pager-link post-pager-link--older" href="/blog/vscode-extensions"><span>Next</span>Three Small VS Code Extensions for My Own Workflow</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kserve-meets-vllm"><span>Previous</span>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</a><a class="post-pager-link post-pager-link--older" href="/blog/vscode-extensions"><span>Next</span>Developing VS Code Extensions for Own Workflows</a></nav>
         </article>
     </section>
     </main>
