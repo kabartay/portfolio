@@ -2347,5 +2347,9 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .ach-item-meta strong { color: var(--text-primary); font-weight: 700; }
 /* Narrowest phones: a touch smaller, so long words such as "Understanding" fit whole */
 @media (max-width: 400px) {
+    .kaggle-list .kaggle-row { grid-template-columns: 2.1rem 3.3rem minmax(0, 1fr) 1.5rem; gap: 0.45rem; }
     .kaggle-list .kaggle-name { font-size: 0.84rem; }
+    .kaggle-list .kaggle-rank { font-size: 0.85rem; white-space: normal; line-height: 1.2; }
+    .kaggle-list .kaggle-of { display: block; }   /* "/3,308" under the rank */
+    .kaggle-list .kaggle-year { font-size: 0.72rem; }
 }
