@@ -70,7 +70,7 @@
                 <h2>Limits first</h2>
                 <ul>
                     <li><strong>Scale-to-zero and GPU LLMs do not mix well.</strong> Scale-to-zero exists only in Knative mode, and the docs list cold-start latency for that mode. A model that must load tens of gigabytes of weights into GPU memory pays that cost on the first request after idle.</li>
-                    <li><strong>KEDA autoscaling is Standard mode only.</strong> The docs state "Autoscaling using KEDA is only available in Standard mode." So metric-based scaling and scale-to-zero are not available together in the setup the docs describe.</li>
+                    <li><strong>KEDA autoscaling is Standard mode only.</strong> The docs state "Autoscaling using KEDA is only available in Standard mode." Standard mode does not support scale-to-zero, so in the documented setups you get either KEDA metric scaling or scale-to-zero, not both, and the KEDA examples keep <code>minReplicas: 1</code>.</li>
                     <li><strong>The newest LLM API is alpha.</strong> <code>LLMInferenceService</code> is <code>serving.kserve.io/v1alpha1</code>. The older <code>InferenceService</code> is <code>v1beta1</code>.</li>
                     <li><strong>Extra moving parts.</strong> KServe adds controllers, a gateway and often Prometheus and KEDA to the cluster. For one model on one machine, running vLLM directly is simpler.</li>
                 </ul>

@@ -100,10 +100,10 @@
                   </svg>
                   <figcaption>Figure 1. Request path (solid) and the offline index build (dashed). The reply returns along the same path.</figcaption>
                 </figure>
-                <p>The same code deploys two ways. <code>serverless.yml</code> packages it as a Python 3.11 Lambda function behind an HTTP API, and the Dockerfile runs it under gunicorn for container hosts such as Render. Keeping one Flask app for both meant I could move between them without touching the application code.</p>
+                <p>The two deployment paths differ only in packaging. <code>serverless.yml</code> packages the app as a Python 3.11 Lambda function behind an HTTP API, and the Dockerfile runs it under gunicorn for container hosts such as Render. Because both use one Flask app, I could move between them without touching application code.</p>
 
                 <h2>The knowledge base</h2>
-                <p>The knowledge base is one JSON object of question-to-answer pairs. The combined <code>knowledgebase.json</code> has 10,103 entries, of which 4,777 have Cyrillic keys. It comes from 22 source files under <code>data/en</code> and <code>data/ru</code>, named by topic: base, ftdna, hg, archeology, history, projects, tree, genealogy, general, order and miscellaneous. Some files are empty at present (five of the 22 hold no entries yet).</p>
+                <p>The knowledge base is one JSON object of question-to-answer pairs. The combined <code>knowledgebase.json</code> has 10,103 entries, of which 4,777 have Cyrillic keys. It comes from 22 source files under <code>data/en</code> and <code>data/ru</code>, named by topic: base, ftdna, hg, archeology, history, projects, tree, genealogy, general, order and miscellaneous. Five of the 22 files hold no entries yet.</p>
                 <p>An English entry reads like this, from <code>data/en/ftdna_en.json</code>:</p>
 <pre><code>"What is FamilyTreeDNA?": "FamilyTreeDNA is a commercial genetic
 testing company based in Houston, Texas, offering Y-DNA, mtDNA,
