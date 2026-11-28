@@ -2343,7 +2343,6 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 @media (max-width: 640px) { .training-list--tagged li { grid-template-columns: 1fr; } }
 .topic-tag--leadership { background: #fae8ff; color: #86198f; }
 [data-theme="dark"] .topic-tag--leadership { background: rgba(217, 70, 239, 0.2); color: #f5d0fe; }
-.ach-patent-link { align-self: flex-start; margin-top: 0.35rem; }
 .ach-item-meta strong { color: var(--text-primary); font-weight: 700; }
 /* Narrowest phones: a touch smaller, so long words such as "Understanding" fit whole */
 @media (max-width: 400px) {
