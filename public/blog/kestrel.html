@@ -72,11 +72,11 @@
 
                 <p>Every day, Kestrel ranks a universe of liquid US stocks against each other, holds the top few in equal weight, and places market-on-open orders through Interactive Brokers. That is cross-sectional stock selection: the question is which stocks look better than the others, not where the market goes.</p>
 
-                <p>I built it for two reasons. I wanted a small system that runs unattended every day, with every step recorded, so that I could learn what it takes to run one properly. And I wanted a research setup that is hard to fool. Retail backtesting tools make it easy to try fifty ideas and report the one that worked. The README states the stance plainly: the likeliest answer to "does the ranking carry information?" is no, and the tooling exists to give that answer early and cheaply.</p>
+                <p>I built it for two reasons. I wanted a small system that runs unattended every day, with every step recorded, so that I could learn what it takes to run one properly. And I wanted a research setup that is hard to fool. Retail backtesting tools make it easy to try fifty ideas and report the one that worked. My working assumption is that the likeliest answer to "does the ranking carry information?" is no, and the tooling exists to give that answer early and cheaply.</p>
 
                 <h2>Architecture</h2>
 
-                <p>The flow is a chain of short jobs that meet in files, so any step can be rerun safely. Python does research, models, daily targets and the execution loop. Rust holds the data types, the config, and the order plan with every risk rule, and Python calls it through PyO3. Python talks to the broker through ib_async. Order transmission is therefore Python; the order plan and the risk rules that decide what may be sent are Rust.</p>
+                <p>The flow is a chain of short jobs that meet in files, so any step can be rerun safely. Python does research, models, daily targets and the execution loop. Rust holds the data types, the file formats, the config and the order plan with every risk rule, which Python calls through PyO3; it also has an IBKR bar-ingest binary and a simulator binary. Python talks to the broker through ib_async. Order transmission is therefore Python; the order plan and the risk rules that decide what may be sent are Rust.</p>
 
                 <figure class="post-figure">
                   <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-kestrel-title">
@@ -145,7 +145,7 @@ min_target_names     = 4   # an empty file must never sell the book
 max_price_gap  = 0.25  # drop a symbol on a possible split
 </code></pre>
 
-                <p>These are the keys from the shared config file, trimmed and with the comments shortened. Both languages read one config, so a limit cannot drift between research and execution.</p>
+                <p>These are the keys from the research-default config file, trimmed and with the comments shortened; the paper-test file sets its own values. Both languages read the same config files, so a limit cannot drift between research and execution.</p>
 
                 <h3>Scheduling</h3>
 
@@ -155,7 +155,7 @@ max_price_gap  = 0.25  # drop a symbol on a possible split
 
                 <p>The central problem is multiple testing. Try enough configurations on one history and the best of them will look good by chance. Kestrel counts every walk-forward run and every grid cell in an append-only trial log, and the statistics below read that count. Controls (shuffled labels, within-date score permutations, time shifts) are logged but not counted.</p>
 
-                <p>The two tests most often named in this area come from Bailey and López de Prado. The deflated Sharpe ratio (DSR) corrects an observed Sharpe ratio for the number of trials and for non-normal returns. Its abstract names the two sources of inflation it targets: selection bias under multiple testing, and non-normally distributed returns (<a href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf" target="_blank" rel="noopener noreferrer">Bailey and López de Prado, 2014</a>). In the form my protocol document uses, with SR-hat the per-period Sharpe ratio of the selected strategy:</p>
+                <p>Two statistics carry most of the weight here, both from Bailey and López de Prado and co-authors. The deflated Sharpe ratio (DSR) corrects an observed Sharpe ratio for the number of trials and for non-normal returns. Its abstract names the two sources of inflation it targets: selection bias under multiple testing, and non-normally distributed returns (<a href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf" target="_blank" rel="noopener noreferrer">Bailey and López de Prado, 2014</a>). In the form my protocol document uses, with SR-hat the per-period Sharpe ratio of the selected strategy:</p>
 
 <pre><code>PSR(SR*) = Phi( (SR_hat - SR*) * sqrt(T - 1)
                 / sqrt(1 - g3*SR_hat + ((g4-1)/4) * SR_hat^2) )
@@ -180,25 +180,25 @@ DSR      = PSR(SR0)
                   <tr><td data-label="Check">Locked holdout, one look</td><td data-label="Guards against">Tuning on the final test</td><td data-label="Does not guard against">Low power: three years can confirm only a large effect</td></tr>
                 </tbody></table></div>
 
-                <p>Two choices came from the controls rather than from the literature. A five-lag HAC t-statistic was too optimistic under shuffled labels, because a model fixed for a year keeps its factor tilt for the whole fold. The IC statistic now uses at least 21 Newey-West lags, or twice the horizon if larger. And the hurdle of t at 3 for the mean IC is borrowed from Harvey, Liu and Zhu, who argue that a newly discovered factor should clear a t-ratio of about 3.0, not 2.0 (<a href="https://www.nber.org/papers/w20592" target="_blank" rel="noopener noreferrer">NBER w20592</a>). They derived it for factor premia in asset-pricing tests, so applying it to an IC is a convention, and the protocol says so.</p>
+                <p>Two choices came from the controls rather than from the literature. A five-lag HAC t-statistic was too optimistic under shuffled labels, because a model fixed for a year keeps its factor tilt for the whole fold. The IC statistic now uses at least 21 Newey-West lags, or twice the horizon if larger. And the hurdle of t at 3 for the mean IC is borrowed from Harvey, Liu and Zhu, who argue that a newly discovered factor needs a t-ratio greater than 3.0, not 2.0 (<a href="https://www.nber.org/papers/w20592" target="_blank" rel="noopener noreferrer">NBER w20592</a>). They derived it for factor premia in asset-pricing tests, so applying it to an IC is a convention, and the protocol says so.</p>
 
                 <p>The gates are written before results exist: integrity (look-ahead, purge and parity tests), controls, signal, selection (DSR, PBO, minimum backtest length), economics, robustness and a one-look holdout. A strategy that fails a gate is reported as "no edge demonstrated", with the gate named, not as "marginal". A sub-test whose input was never stored is "not evaluated", never guessed, and a gate containing one cannot pass. A pass is a necessary filter, not proof, and live results are the only true out-of-sample.</p>
 
                 <h2>Why Python for research and Rust for risk</h2>
 
-                <p>Rust was not chosen for speed. The decision record says so: ingest is bound by the broker's request pacing, the daily engine handles about ten orders, and the research stack already runs on native code (polars, numpy, LightGBM). Python only orchestrates.</p>
+                <p>Rust was not chosen for speed. My decision record says so: ingest is bound by the broker's request pacing, the daily engine handles about ten orders, and the research stack already runs on native code (polars, numpy, LightGBM). Python only orchestrates.</p>
 
-                <p>What Rust buys is strict types and exhaustive tests for the code that decides what may be sent, one pure function with no I/O, and a second implementation of the plan to compare against. The costs are two languages joined by file contracts, and a build step that has to stay in sync: the execute command refuses to transmit when the compiled extension does not match the Rust sources. I rejected an all-Rust loop because it would have put the less-used broker client on the riskiest path. A Rust simulator and the engine binary serve as a differential oracle: tests check that Python gets the same orders from the compiled core as the binary does on the same files. The record names what would reverse the split: an intraday strategy, where a Rust event loop would earn its place.</p>
+                <p>What Rust buys is strict types and exhaustive tests for the code that decides what may be sent, as one pure function with no I/O. The costs are two languages joined by file contracts, and a build step that has to stay in sync: the execute command refuses to transmit when the compiled extension does not match the Rust sources. I rejected an all-Rust loop because it would have put the less-used broker client on the riskiest path. The Rust engine binary serves as a differential oracle: tests check that Python gets the same orders from the compiled core as the binary does on the same files. The record names what would reverse the split: an intraday strategy, where a Rust event loop would earn its place.</p>
 
                 <h2>Paper trading, and how it is run</h2>
 
                 <p>Paper trading started in November 2026 on the broker's paper account, with the small setup above. It is a plumbing test, not a performance test. The first transmitting runs exercised the pre-trade checks, including the funding check, which defers orders the account cannot yet pay for instead of sending them.</p>
 
-                <p>Each run is a dry run by default. A dry run snapshots positions, open orders of every client, executions and account values, runs the guards, builds the plan, and records the intended orders in the ledger without sending anything. Only the explicit transmit flag sends. Each order carries a reference built from strategy, as-of date and symbol, so a rerun cannot send the same order twice. Exit codes distinguish refused, broker unavailable, and an order rejected or unconfirmed; every non-zero exit runs an alert command.</p>
+                <p>Each run is a dry run by default. A dry run snapshots positions, open orders of every client, executions and account values, runs the guards, builds the plan, and records the intended orders in the ledger without sending anything. Only an explicit transmit flag or setting sends. Each order carries a reference built from strategy, as-of date and symbol, so a rerun cannot send the same order twice. Exit codes distinguish refused, broker unavailable, and an order rejected or unconfirmed; every non-zero exit runs an alert command.</p>
 
                 <h2>Safety and security design</h2>
 
-                <p>SECURITY.md lists its gaps first, and I will do the same. There is no user login; a local API takes a bearer token for reads. The broker Gateway socket accepts connections from any local process, because orders need the read-only API setting off, so any process on the machine can bypass Kestrel's own checks. No security control outside the Mac is confirmed. The ledger is append-only by database trigger, which is not tamper-proof. The document is a threat model for one owner on one machine, and nobody outside the project has reviewed it. Its OWASP ASVS 4.0.3 level 1 self-assessment rates most chapters partial and authentication not met.</p>
+                <p>My security notes list the gaps first, and so does this section. There is no user login; a local API takes a bearer token for reads. The broker Gateway socket accepts connections from any local process, because orders need the read-only API setting off, so any process on the machine can bypass Kestrel's own checks. No security control outside the Mac is confirmed. The ledger is append-only by database trigger, which is not tamper-proof. The notes are a threat model for one owner on one machine, and nobody outside the project has reviewed them. Its OWASP ASVS 4.0.3 level 1 self-assessment rates most chapters partial and authentication not met.</p>
 
                 <p>The controls that exist:</p>
                 <ul>
@@ -206,20 +206,20 @@ DSR      = PSR(SR0)
                   <li><strong>Drawdown breaker.</strong> Reconcile compares net liquidation value with its recorded high-water mark and writes the kill file on a breach beyond a configured fraction. Execute runs the same check before buying.</li>
                   <li><strong>Fail-closed guards.</strong> A buy without a fresh broker price is not sent. A holding whose share count changed in a way no order explains, or whose price jumped past the gap limit, is dropped from the plan and alerted, because that pattern looks like a corporate action.</li>
                   <li><strong>Gating real money.</strong> A live account needs an explicit environment flag or a time-limited arm file that matches the current config hash, and it needs a passing verdict, or a written reason for unvalidated money, which is quoted on every preflight.</li>
-                  <li><strong>Credentials.</strong> Kestrel stores no broker password: the session is a Gateway that I log into by hand weekly, with two-factor login on the account. Config and operational files are refused if they are not owned by the user or are group or world writable. The env file is parsed against an allowlist, never sourced.</li>
-                  <li><strong>Read-only viewer and LLM access.</strong> The local viewer binds to loopback only, checks the Host header against an allowlist, and can do exactly one write: engage the kill switch. The read-only MCP server has no acting tool and opens the ledger read-only. Text from the ledger is stripped of control characters and cut before an LLM sees it. The document is open about the limit: this reduces hidden instructions, it does not stop a model obeying visible ones.</li>
+                  <li><strong>Credentials.</strong> Kestrel stores no broker password: I open the broker session by hand, and the software only uses a session that is already authenticated. Config and operational files are refused if they are not owned by the user or are group or world writable. The env file is parsed against an allowlist, never sourced.</li>
+                  <li><strong>Read-only viewer and LLM access.</strong> The local viewer binds to loopback only, checks the Host header against an allowlist, and can do exactly one write: engage the kill switch. The read-only MCP server has no acting tool and opens the ledger read-only. Text from the ledger is stripped of control characters and cut before an LLM sees it. The limit is stated plainly: this reduces hidden instructions, it does not stop a model obeying visible ones.</li>
                   <li><strong>Supply chain.</strong> The unattended runner installs from a hashed lock. Continuous integration runs a dependency audit, and the licence policy file lets only permissive crates through.</li>
                 </ul>
 
                 <h2>What is still open</h2>
 
                 <ul>
-                  <li><strong>The verdict fails.</strong> The universe is a set of large caps picked in 2026, with survivorship bias. A point-in-time universe with delisted stocks is the next data step, and no result built on the current one can pass the robustness gate.</li>
+                  <li><strong>The verdict fails.</strong> Both universes were picked in 2026 with hindsight and carry survivorship bias: the research default is a set of large caps, the paper test a screened set of low-priced stocks. A point-in-time universe with delisted stocks is the next data step, and no result built on the current one can pass the robustness gate.</li>
                   <li><strong>The holdout is unused,</strong> and all research figures are in-sample. I have recorded no real-money fill.</li>
                   <li><strong>Several sub-tests are not stored</strong>, so their gates read "not evaluated": among them the superior-predictive-ability test and the minimum backtest length check.</li>
                   <li><strong>Execution is basic.</strong> Orders are market-on-open without a limit price, and fills and commissions are unverified on the paper account.</li>
                   <li><strong>Account hardening is not done:</strong> a separate API user, trading permissions limited to US stocks, and order-size limits on the broker side. Those are the only controls a local process cannot bypass.</li>
-                  <li><strong>Hosting.</strong> The loop runs on a laptop-class machine that sleeps. The VPS kit has not been run on a server.</li>
+                  <li><strong>Hosting.</strong> The loop runs on a laptop-class machine that sleeps. A plan to move the loop to a small server exists but has not been run.</li>
                   <li><strong>Review.</strong> Nobody but me has reviewed the code or the security posture, and a second-user design (separate OS users, keychain secrets, signed releases) is a list of unchecked boxes.</li>
                 </ul>
 

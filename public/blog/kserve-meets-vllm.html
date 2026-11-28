@@ -145,7 +145,7 @@
                 <p>The <a href="https://kserve.github.io/website/docs/model-serving/generative-inference/llmisvc/llmisvc-overview" target="_blank" rel="noopener noreferrer">LLMInferenceService overview</a> says it is built on llm-d and gives <code>spec.model</code>, <code>spec.template</code>, <code>spec.worker</code> (multi-node, via LeaderWorkerSet), <code>spec.prefill</code>, <code>spec.router</code> and <code>spec.parallelism</code>. It says <code>InferenceService</code> can serve LLMs only in basic single-node deployments. I use <code>InferenceService</code> below because it is the more mature and better-documented path.</p>
 
                 <h2>A manifest and a client call</h2>
-                <p>This follows the Hugging Face text-generation example in the KServe 0.21 docs, which uses <code>storageUri</code> with an <code>hf://</code> URI and <code>--model_name</code>, and the small Qwen model from the autoscaling page. The text-generation page states the vLLM backend is enabled by default. Gated models such as Llama also need the Hugging Face token secret described there.</p>
+                <p>This follows the Hugging Face text-generation example in the KServe 0.21 docs, which uses <code>storageUri</code> with an <code>hf://</code> URI and <code>--model_name</code>, and the small Qwen model from the autoscaling page. The <a href="https://kserve.github.io/website/docs/model-serving/generative-inference/tasks/text-generation" target="_blank" rel="noopener noreferrer">text-generation page</a> states the vLLM backend is enabled by default. Gated models such as Llama also need the Hugging Face token secret described there.</p>
 <pre><code>apiVersion: serving.kserve.io/v1beta1
 kind: InferenceService
 metadata:
@@ -239,6 +239,7 @@ spec:
                 <ul class="post-sources">
                     <li><a href="https://kserve.github.io/website/docs/concepts/architecture/control-plane" target="_blank" rel="noopener noreferrer">KServe 0.21 docs: control plane, deployment modes</a></li>
                     <li><a href="https://kserve.github.io/website/docs/model-serving/generative-inference/overview" target="_blank" rel="noopener noreferrer">KServe 0.21 docs: generative inference overview</a></li>
+                    <li><a href="https://kserve.github.io/website/docs/model-serving/generative-inference/tasks/text-generation" target="_blank" rel="noopener noreferrer">KServe 0.21 docs: text generation</a></li>
                     <li><a href="https://kserve.github.io/website/docs/model-serving/generative-inference/autoscaling" target="_blank" rel="noopener noreferrer">KServe 0.21 docs: KEDA autoscaling</a></li>
                     <li><a href="https://kserve.github.io/website/docs/model-serving/generative-inference/modelcache/localmodel" target="_blank" rel="noopener noreferrer">KServe docs: LocalModelCache</a></li>
                     <li><a href="https://kserve.github.io/website/docs/model-serving/generative-inference/llmisvc/llmisvc-overview" target="_blank" rel="noopener noreferrer">KServe docs: LLMInferenceService overview</a></li>

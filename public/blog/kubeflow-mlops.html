@@ -70,7 +70,7 @@
                 <h2>What is current, and what has changed</h2>
                 <p>Older tutorials list components that have since changed. The <a href="https://www.kubeflow.org/docs/components/" target="_blank" rel="noopener noreferrer">components page</a> now lists Kubeflow SDK, Spark Operator, Notebooks, Workspaces, Trainer, MCP Server, Katib, Hub, Pipelines, Dashboard and Kale. Hub is described there as "formerly Model Registry". The docs site banner says Kubeflow is now a CNCF graduated project, and the <a href="https://www.cncf.io/projects/kubeflow/" target="_blank" rel="noopener noreferrer">CNCF project page</a> gives the dates: accepted on 25 July 2023 at the Incubating level, moved to Graduated on 24 July 2026.</p>
                 <p>Two changes matter in practice. First, the <a href="https://www.kubeflow.org/docs/components/katib/" target="_blank" rel="noopener noreferrer">Katib docs</a> state that the Katib project is deprecated and tell users to migrate to the OptimizationJob APIs in Kubeflow Trainer, which are behind an alpha feature gate. The <a href="https://www.kubeflow.org/docs/started/installing-kubeflow/" target="_blank" rel="noopener noreferrer">installation page</a> gives 1 November 2026 for the deprecation and 1 November 2027 for archiving. Second, the old Training Operator (V1) is replaced by Trainer, whose docs carry a migration guide for V1 users.</p>
-                <p>Serving is not in that list. <a href="/blog/kserve-meets-vllm">KServe</a> began inside Kubeflow and is now a separate project, so it sits beside Kubeflow in the diagram below.</p>
+                <p>Serving is not in that list. <a href="/blog/kserve-meets-vllm">KServe</a> began inside Kubeflow and is now a separate project, so it sits beside Kubeflow in the diagram below (<a href="https://www.cncf.io/blog/2025/11/11/kserve-becomes-a-cncf-incubating-project/" target="_blank" rel="noopener noreferrer">CNCF announcement of its incubation</a>).</p>
 
                 <figure class="post-figure">
                   <svg viewBox="0 0 720 230" role="img" aria-labelledby="fig-kf-title">
@@ -109,7 +109,7 @@
                 <h2>Components, purpose and when you need them</h2>
                 <p>Maturity levels below come from the installation page.</p>
                 <div class="post-table"><table><thead><tr><th>Component</th><th>Purpose</th><th>Level (installation page)</th><th>You need it when</th></tr></thead><tbody>
-                <tr><td data-label="Component">Notebooks</td><td data-label="Purpose">Jupyter and other IDEs as pods in the cluster</td><td data-label="Level (installation page)">Graduated</td><td data-label="You need it when">Exploration must happen next to cluster data and GPUs</td></tr>
+                <tr><td data-label="Component">Notebooks</td><td data-label="Purpose">JupyterLab, RStudio and VS Code environments running in the cluster</td><td data-label="Level (installation page)">Graduated</td><td data-label="You need it when">Exploration must happen next to cluster data and GPUs</td></tr>
                 <tr><td data-label="Component">Pipelines</td><td data-label="Purpose">Containerised workflows defined in Python</td><td data-label="Level (installation page)">Graduated</td><td data-label="You need it when">Runs must be repeatable, scheduled and recorded</td></tr>
                 <tr><td data-label="Component">Trainer</td><td data-label="Purpose">Distributed training jobs</td><td data-label="Level (installation page)">Graduated</td><td data-label="You need it when">One node or one GPU is not enough</td></tr>
                 <tr><td data-label="Component">Hub</td><td data-label="Purpose">Model registry (formerly Model Registry)</td><td data-label="Level (installation page)">Graduated</td><td data-label="You need it when">Several people need one record of model versions</td></tr>
@@ -203,7 +203,7 @@ run = client.create_run_from_pipeline_package(
                 <p>The client prints a link to the run graph and logs. The <code>Metrics</code> output carries the accuracy, so runs can be compared in the UI.</p>
 
                 <h2>Trainer for distributed PyTorch</h2>
-                <p>The <a href="https://www.kubeflow.org/docs/components/trainer/overview/" target="_blank" rel="noopener noreferrer">Trainer overview</a> names two APIs, TrainJob and Runtimes. Administrators manage the runtimes; practitioners submit TrainJobs. The frameworks listed are PyTorch, MLX, HuggingFace, DeepSpeed, Megatron-LM, JAX and XGBoost.</p>
+                <p>The <a href="https://www.kubeflow.org/docs/components/trainer/overview/" target="_blank" rel="noopener noreferrer">Trainer overview</a> names two APIs, TrainJob and Runtimes. Administrators manage the runtimes; practitioners submit TrainJobs. The frameworks listed are PyTorch, MLX, HuggingFace, DeepSpeed, Megatron-LM, JAX and XGBoost, among others.</p>
                 <p>The <a href="https://trainer.kubeflow.org/en/latest/getting-started/" target="_blank" rel="noopener noreferrer">getting-started guide</a> installs the SDK with <code>pip install -U kubeflow</code> and trains a Fashion-MNIST CNN with PyTorch DistributedDataParallel on 4 nodes, using the <code>torch-distributed</code> runtime. The call looks like this (the training function body is elided):</p>
 <pre><code>from kubeflow.trainer import TrainerClient, CustomTrainer
 
@@ -233,7 +233,7 @@ for logline in TrainerClient().get_job_logs(job_id, follow=True):
                 <div class="post-table"><table><thead><tr><th>Capability</th><th>Kubeflow</th><th>MLflow</th></tr></thead><tbody>
                 <tr><td data-label="Capability">Run tracking</td><td data-label="Kubeflow">Pipelines records runs, parameters, logs and artifacts; metrics via a <code>Metrics</code> output</td><td data-label="MLflow">Tracking: API and UI for logging parameters, code versions, metrics and output files, with a backend store and an artifact store (<a href="https://mlflow.org/docs/latest/ml/tracking/" target="_blank" rel="noopener noreferrer">docs</a>)</td></tr>
                 <tr><td data-label="Capability">Model registry</td><td data-label="Kubeflow">Hub (formerly Model Registry)</td><td data-label="MLflow">Versions, lineage to the producing run, aliases, tags (<a href="https://mlflow.org/docs/latest/ml/model-registry/" target="_blank" rel="noopener noreferrer">docs</a>); the docs mention role-based access control when used with Databricks or a managed MLflow service</td></tr>
-                <tr><td data-label="Capability">Workflow orchestration on Kubernetes</td><td data-label="Kubeflow">Pipelines, one pod per step</td><td data-label="MLflow">Not its role; scheduling is left to an orchestrator</td></tr>
+                <tr><td data-label="Capability">Workflow orchestration on Kubernetes</td><td data-label="Kubeflow">Pipelines, steps run as containers on Kubernetes</td><td data-label="MLflow">Not its role; scheduling is left to an orchestrator</td></tr>
                 <tr><td data-label="Capability">Distributed training jobs</td><td data-label="Kubeflow">Trainer</td><td data-label="MLflow">Not its role; it records runs from whatever trains the model</td></tr>
                 <tr><td data-label="Capability">Runs without Kubernetes</td><td data-label="Kubeflow">No; the components are Kubernetes services</td><td data-label="MLflow">Yes: locally, or as a single tracking server</td></tr>
                 </tbody></table></div>
@@ -258,6 +258,7 @@ for logline in TrainerClient().get_job_logs(job_id, follow=True):
                     <li><a href="https://www.kubeflow.org/docs/components/katib/" target="_blank" rel="noopener noreferrer">Katib deprecation notice</a> and <a href="https://www.kubeflow.org/docs/components/katib/overview/" target="_blank" rel="noopener noreferrer">overview</a></li>
                     <li><a href="https://www.kubeflow.org/docs/started/installing-kubeflow/" target="_blank" rel="noopener noreferrer">Installing Kubeflow</a></li>
                     <li><a href="https://mlflow.org/docs/latest/ml/tracking/" target="_blank" rel="noopener noreferrer">MLflow Tracking</a> and <a href="https://mlflow.org/docs/latest/ml/model-registry/" target="_blank" rel="noopener noreferrer">Model Registry</a></li>
+                    <li><a href="https://www.kubeflow.org/docs/components/notebooks/overview/" target="_blank" rel="noopener noreferrer">Notebooks overview</a> and <a href="https://www.cncf.io/blog/2025/11/11/kserve-becomes-a-cncf-incubating-project/" target="_blank" rel="noopener noreferrer">KServe becomes a CNCF incubating project</a></li>
                     <li><a href="https://pypi.org/project/kfp/" target="_blank" rel="noopener noreferrer">kfp on PyPI</a></li>
                 </ul>
             </div>
