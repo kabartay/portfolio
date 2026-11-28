@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored, what failed, and the closed TabArena submission.">
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.organokov.com/blog/fintfm">
+    <meta property="og:title" content="FinTFM: A Synthetic-Data Foundation Model for Credit Risk · Mukharbek Organokov">
+    <meta property="og:description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored, what failed, and the closed TabArena submission.">
+    <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FinTFM: A Synthetic-Data Foundation Model for Credit Risk · Mukharbek Organokov">
+    <meta name="twitter:description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored, what failed, and the closed TabArena submission.">
+    <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
+    <title>FinTFM: A Synthetic-Data Foundation Model for Credit Risk - Mukharbek Organokov</title>
+    <link rel="canonical" href="https://www.organokov.com/blog/fintfm" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+    <meta name="author" content="Mukharbek Organokov">
+    <meta name="theme-color" content="#0a5c36">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
+    <script src="/src/js/theme-config.js"></script>
+</head>
+
+<body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main">
+        <div class="nav-container">
+            <a href="/" class="logo">Mukharbek Organokov</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/experience">Experience</a></li>
+                <li><a href="/education">Education</a></li>
+                <li><a href="/projects">Projects</a></li>
+                <li><a href="/achievements">Achievements</a></li>
+                <li><a href="/blog" class="active">Blog</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+                <button class="palette-toggle" id="paletteToggle" aria-label="Switch color palette" title="Switch color palette">🟣</button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle"
+                        aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Post -->
+    <main>
+    <section class="post">
+        <article class="post-container">
+            <a href="/blog" class="post-back">&larr; All posts</a>
+            <div class="blog-image post-banner blog-image--1" aria-hidden="true">
+                        <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-solid" x="58" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="88" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="118" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="148" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="178" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="208" y="34" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="54" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="74" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="94" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="114" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="114" width="24" height="14" rx="3"/><path class="a-dash" d="M244 81 L 270 81"/><circle class="a-node" cx="292" cy="81" r="20"/><circle class="a-hl" cx="292" cy="81" r="7"/><text class="a-tx a-tx--muted" x="292" y="122" text-anchor="middle">P(default)</text></svg>
+                        <span class="blog-kicker">Foundation models</span>
+                    </div>
+            <h1 class="post-title">FinTFM: A Synthetic-Data Foundation Model for Credit Risk</h1>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>11 min read</span></div>
+            <div class="post-body">
+                <p>FinTFM is a tabular foundation model for corporate credit risk, pretrained only on synthetic data, and it loses to gradient boosting on real credit panels. That is the headline result, so I will state it before anything else. On the full V4FinBench panel it scores 0.1986 mean average precision (AP) against 0.4005 for untuned CatBoost. I submitted it to TabArena, and the maintainers closed the pull request on 2026-11-19 because its Elo was at the level of a default random forest and its readout used internal cross-validation. Version 1.0.0, released the same day, is the final release. Active development has stopped.</p>
+
+                <p>What remains is a public repository, three checkpoints and a numbered log of 306 measurements, each with its conditions. This post summarises what I built, how I measured it, what worked, and what did not. Every figure below comes from the repository's documents (<code>README.md</code>, <code>docs/results/FINDINGS.md</code>, <code>docs/paper/</code>, <code>docs/models/</code>), and I give the log entry (§N) beside each one.</p>
+
+                <h2>Why a tabular foundation model for credit risk</h2>
+
+                <p>A tabular foundation model predicts new rows of a labelled table in a single forward pass. You hand it your labelled rows as context, and it reads them the way a language model reads a prompt. By default <code>fit()</code> takes no gradient steps and does no per-dataset tuning. This idea comes from TabPFN (<a href="https://arxiv.org/abs/2207.01848" target="_blank" rel="noopener noreferrer">Hollmann et al.</a>) and TabICL (<a href="https://arxiv.org/abs/2502.05564" target="_blank" rel="noopener noreferrer">Qu et al.</a>). I took the ideas from their papers, and no code or weights from any of those projects are used in FinTFM.</p>
+
+                <p>Credit risk is a hard setting for this idea. Defaults are rare, so a low-default portfolio has base rates near 0.2%. Tables are wide, with many ratios built from one balance sheet. Regulated users want to know what a model was trained on. The last point is why I chose synthetic-only pretraining. A model that never saw a real table cannot have memorised a benchmark, and in a regulated domain I think being able to show that is worth something. The cost is that the model has to learn everything about real credit data from a generator I wrote, and the results below show how far that got.</p>
+
+                <h2>The prior: what the model is pretrained on</h2>
+
+                <p>The model is pretrained on tasks sampled from generators, called priors, in <code>src/fintfm/prior/</code>. Each task is a small synthetic table with labels, and the network learns to predict the labels of some rows from the others.</p>
+
+                <ul>
+                    <li><strong>Financial prior.</strong> A structural story, not a random network. It samples a macro regime, a sector mix and a company scale, then accounting quantities that obey identities such as assets equal to debt plus equity. A latent distress score combines leverage, profitability, liquidity, growth and macro pressure with random weights and a random nonlinearity. The default label is a Bernoulli draw whose base rate is itself sampled between 1% and 30% in the module docstring, and the README says the default-rate envelope reaches real low-default-portfolio rates of about 0.2%. Width comes from a family of derived ratios, because the real panels are wide: the Polish bankruptcy panel's 64 columns are of that kind. Observation noise follows: random column subsets, log or rank transforms, missing values, and shuffled column order.</li>
+                    <li><strong>Structural-causal-model prior.</strong> A random-graph prior in the style of TabPFN and TabICL, for general nonlinear and multiclass structure.</li>
+                    <li><strong>Tree prior.</strong> Ensembles of oblivious decision trees, for axis-aligned structure. It is off by default.</li>
+                </ul>
+
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 250" role="img" aria-labelledby="fig-fintfm-title">
+                        <title id="fig-fintfm-title">Pretraining on synthetic tasks, then one forward pass on a real table</title>
+                        <defs><marker id="arr-fintfm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+                        <text class="d-head" x="20" y="24">Pretraining (once, synthetic only)</text>
+                        <rect class="d-box" x="20" y="40" width="150" height="56" rx="8"/>
+                        <text class="d-text" x="95" y="64" text-anchor="middle">Priors</text>
+                        <text class="d-small" x="95" y="82" text-anchor="middle">financial, SCM, tree</text>
+                        <rect class="d-box" x="215" y="40" width="150" height="56" rx="8"/>
+                        <text class="d-text" x="290" y="64" text-anchor="middle">Task batches</text>
+                        <text class="d-small" x="290" y="82" text-anchor="middle">fresh tasks each step</text>
+                        <rect class="d-accent" x="410" y="40" width="150" height="56" rx="8"/>
+                        <text class="d-text" x="485" y="64" text-anchor="middle">Transformer</text>
+                        <text class="d-small" x="485" y="82" text-anchor="middle">885,650 parameters</text>
+                        <rect class="d-box" x="565" y="150" width="135" height="56" rx="8"/>
+                        <text class="d-text" x="632" y="174" text-anchor="middle">Checkpoint</text>
+                        <text class="d-small" x="632" y="192" text-anchor="middle">frozen, Apache-2.0</text>
+                        <line class="d-line" x1="170" y1="68" x2="213" y2="68" marker-end="url(#arr-fintfm)"/>
+                        <line class="d-line" x1="365" y1="68" x2="408" y2="68" marker-end="url(#arr-fintfm)"/>
+                        <line class="d-line" x1="520" y1="96" x2="600" y2="148" marker-end="url(#arr-fintfm)"/>
+                        <text class="d-head" x="20" y="150">Use (any table)</text>
+                        <rect class="d-box" x="20" y="166" width="200" height="56" rx="8"/>
+                        <text class="d-text" x="120" y="190" text-anchor="middle">Your labelled rows</text>
+                        <text class="d-small" x="120" y="208" text-anchor="middle">stored as context</text>
+                        <rect class="d-box" x="300" y="166" width="190" height="56" rx="8"/>
+                        <text class="d-text" x="395" y="190" text-anchor="middle">One forward pass</text>
+                        <text class="d-small" x="395" y="208" text-anchor="middle">no gradient steps</text>
+                        <line class="d-line" x1="220" y1="194" x2="298" y2="194" marker-end="url(#arr-fintfm)"/>
+                        <line class="d-dash" x1="565" y1="178" x2="492" y2="190" marker-end="url(#arr-fintfm)"/>
+                    </svg>
+                    <figcaption>Figure 1. The network is trained once on synthetic tasks. At use, the table you supply is the context and the frozen network predicts new rows in one forward pass.</figcaption>
+                </figure>
+
+                <h2>The model and training setup</h2>
+
+                <p>The network is a Transformer written from scratch. Each cell is embedded with a random per-task column identity, so the model can tell columns apart without a positional embedding, which would break invariance to column order. The published checkpoint also uses a cell-attention block with per-cell labels: cells first attend across rows within one feature, then columns attend to each other within a row, then pooled rows attend to the context rows. That last step is the in-context learning.</p>
+
+                <p>The published binary checkpoint, <code>v4-cellattn-labels.pt</code>, has 885,650 parameters (<code>d_cell</code> 48, <code>d_model</code> 128, 4 layers, 2 column layers), takes binary targets with up to 136 features, and is Apache-2.0 (<code>docs/models/fintfm-binary.md</code>). It was trained on the financial prior alone (<code>--p-financial 1.0</code>) for 6,000 steps at batch size 8, which is 48,000 tasks, with seed 0 on a T4. The recipe is pinned in <code>configs/published/v4-cellattn-labels.yaml</code>. It is one seed and a small model, and I did not scale it up. The scale experiments I did run are in the table of failures below.</p>
+
+                <p>Two inference details carried real weight. Categorical columns are encoded as out-of-fold smoothed target statistics, because the model reads every cell as an ordered number and label encoding's arbitrary order is measurably worse than no order at all (§100). The out-of-fold step is required, since the naive form puts a row's own label into its encoding. Second, an optional hazard head outputs a cumulative default-probability term structure that is monotone by construction. For the per-horizon construction I compared against, 47.8% of horizon steps fall and none of 3,151 firms gets a monotone curve (§228, query rows kept out of the context).</p>
+
+                <h2>How I evaluated it</h2>
+
+                <p>The evaluations fall into five groups. Each uses a stated split and baseline, and the documents label every number as measured, smoke-test, simulated or estimated.</p>
+
+                <h3>Real credit panels: V4FinBench</h3>
+
+                <p>V4FinBench (<a href="https://arxiv.org/abs/2605.10896" target="_blank" rel="noopener noreferrer">Kostrzewa et al.</a>) is a corporate bankruptcy benchmark. I reimplemented its published five-fold protocol from the specification. The full horizon-0 panel has 1,000,087 rows, 130 features and 3,587 positives (§167). Boosters are untuned except where the table says otherwise, and AP is the metric because ROC-AUC's chance level does not move with prevalence while AP's does. Mean of five per-fold APs (§163, §167, §169):</p>
+
+                <div class="post-table"><table><thead><tr><th>Method</th><th>Mean AP, 5 folds</th><th>Conditions</th></tr></thead><tbody>
+                    <tr><td data-label="Method">CatBoost</td><td data-label="Mean AP, 5 folds">0.4005</td><td data-label="Conditions">library defaults, 1,000 iterations</td></tr>
+                    <tr><td data-label="Method">LightGBM</td><td data-label="Mean AP, 5 folds">0.3908</td><td data-label="Conditions">1,000 trees, learning rate 0.05</td></tr>
+                    <tr><td data-label="Method">LightGBM</td><td data-label="Mean AP, 5 folds">0.2666</td><td data-label="Conditions">defaults, 100 trees (under-trained)</td></tr>
+                    <tr><td data-label="Method">FinTFM, partitioned contexts</td><td data-label="Mean AP, 5 folds">0.2362</td><td data-label="Conditions">zero-shot, depth-2 tree, 2,000-row context per leaf</td></tr>
+                    <tr><td data-label="Method">XGBoost</td><td data-label="Mean AP, 5 folds">0.2229</td><td data-label="Conditions">defaults, 100 trees (under-trained)</td></tr>
+                    <tr><td data-label="Method">FinTFM, fine-tuned</td><td data-label="Mean AP, 5 folds">0.2062</td><td data-label="Conditions">200 AdamW steps per fold, opt-in</td></tr>
+                    <tr><td data-label="Method">FinTFM, zero-shot</td><td data-label="Mean AP, 5 folds">0.1986</td><td data-label="Conditions">published checkpoint, default settings</td></tr>
+                    <tr><td data-label="Method">Logistic regression</td><td data-label="Mean AP, 5 folds">0.1614</td><td data-label="Conditions">untuned</td></tr>
+                </tbody></table></div>
+
+                <p>The zero-shot model is ahead of untuned logistic regression on every fold, and about 0.20 mean AP behind CatBoost. LightGBM at 1,000 trees comes within 0.0097 of CatBoost, so the lead belongs to boosting rounds and not to one library (§167). One caveat applies to every booster number here: the benchmark keeps a column, <code>operational_status</code>, worth 0.0343 mean AP to CatBoost (0.3662 without it). I have not measured FinTFM's sensitivity to it.</p>
+
+                <p>Fine-tuning was the first lever to move this benchmark: +0.0076 mean AP, better on 5 of 5 folds, closing 3.8% of the gap to CatBoost (§163). It is no longer the zero-shot model, because it has seen the training rows through gradients. Partitioned contexts gave +0.0375 with no training, on 5 of 5 folds (§169).</p>
+
+                <h3>Four more credit datasets</h3>
+
+                <p>A second suite, used for evaluation only, ran three fixed out-of-time splits per dataset with one seed and no paired test (§216). Mean AP:</p>
+
+                <div class="post-table"><table><thead><tr><th>Dataset</th><th>Test positive rate</th><th>FinTFM</th><th>Logistic regression</th><th>LightGBM (1,000 trees)</th></tr></thead><tbody>
+                    <tr><td data-label="Dataset">ULB card fraud</td><td data-label="Test positive rate">0.173%</td><td data-label="FinTFM">0.6830</td><td data-label="Logistic regression">0.7489</td><td data-label="LightGBM (1,000 trees)">0.6751</td></tr>
+                    <tr><td data-label="Dataset">SBA 7(a)</td><td data-label="Test positive rate">3.9% to 4.4%</td><td data-label="FinTFM">0.1095</td><td data-label="Logistic regression">0.1295</td><td data-label="LightGBM (1,000 trees)">0.3861</td></tr>
+                    <tr><td data-label="Dataset">FDIC bank failures</td><td data-label="Test positive rate">0.052% to 0.735%</td><td data-label="FinTFM">0.1688</td><td data-label="Logistic regression">0.1906</td><td data-label="LightGBM (1,000 trees)">0.1783</td></tr>
+                    <tr><td data-label="Dataset">Estonia (survivor-conditioned label)</td><td data-label="Test positive rate">0.027% to 0.035%</td><td data-label="FinTFM">0.0028</td><td data-label="Logistic regression">0.0056</td><td data-label="LightGBM (1,000 trees)">0.0028</td></tr>
+                </tbody></table></div>
+
+                <p>FinTFM is below untuned logistic regression on all four. The Estonia label is survivor-conditioned, so it is not a measure of bankruptcy skill. Calibration looked better: on four earlier panels (Polish at three horizons, Taiwan) the pre-cell-attention model had best or near-best expected calibration error, but that is one 70/30 split per panel (§73). For the published checkpoint I do not claim it. It over-predicts the default rate 1.2 to 1.7 times on ULB (§174).</p>
+
+                <h3>Out-of-time on my own split</h3>
+
+                <p>On the V4FinBench out-of-time split of my own design, per-horizon logistic regression trained on all 72,622 rows leads FinTFM on mean AUC, 0.8616 to 0.8143 (prototype context, three seeds, §38). It also leads on expected calibration error, roughly 0.0018 against 0.0072. This predates the cell-attention architecture, so I read it as a direction, not a final figure.</p>
+
+                <h3>Synthetic probes with a known answer</h3>
+
+                <p>These probes have a closed-form ceiling of 0.9 ROC-AUC. With true context labels the published checkpoint and a pure-SCM checkpoint score 0.899 and 0.900. Shuffled labels give about 0.5, and inverted labels give 0.100 and 0.101 (§247). So the model reads its context. These probes are synthetic, and on real panels the evidence is the V4FinBench table above.</p>
+
+                <h3>Ablation: cell attention</h3>
+
+                <p>The original architecture capped discrimination whatever the task's true difficulty, which showed against the known ceiling. A cell-attention block fixed it. Retrained at a matched prior and protocol (seed 0, 48,000 tasks, <code>p_financial</code> 1.0), the block and its labels are worth +0.0520 mean AP on V4FinBench (0.1947 against 0.1428), higher on 5 of 5 folds, each significant on a company-level bootstrap (§172). A single-seed replicate of the published recipe scored 0.1947 against the checkpoint's 0.1986, which is the noise scale to read other differences against.</p>
+
+                <h2>The TabArena submission</h2>
+
+                <p>TabArena is an external benchmark with its own splits, metric and leaderboard, so it checks for harness mistakes that flatter every arm equally. I submitted twice.</p>
+
+                <p>The first submission was the zero-shot model on 27 binary datasets. It scored mean ROC-AUC 0.7823 with no failures. A TabArena collaborator confirmed the integration and the numbers, and declined the entry on competitiveness (§122). It ranked 94th of 95 at the time (§225).</p>
+
+                <p>The second was a different entry, "FinTFM with a trained linear readout": a logistic regression (ridge for regression) fitted on the network's representation of each training split, over all 51 TabArena-Lite datasets with none excluded. TabArena-Lite uses one fold per dataset, and I ran it in my own fork. Reproduced from the pull-request branch, it scored 1,022.6 Elo (+75 / -87), 108th of 119 methods, against RandomForest (default) at 1,000.0 (§304). Posted as <a href="https://github.com/autogluon/tabarena/pull/736" target="_blank" rel="noopener noreferrer">autogluon/tabarena#736</a>, it was closed by a TabArena collaborator at 17:28 UTC on 2026-11-19, the day it was posted, with one comment and no maintainer run (§306). The comment gave two grounds, either sufficient:</p>
+
+                <ol>
+                    <li><strong>Competitiveness.</strong> 1,022.6 Elo is inside the interval of RandomForest (default), below every tuned tree ensemble and MLP, and about 320 Elo below CatBoost (default) at 1,340.5. An entry at that level, in the repository's record of the comment, "would not add information to the leaderboard".</li>
+                    <li><strong>Protocol.</strong> The readout chose its regularisation by cross-validation on the training rows, while a model submission must make such choices on the validation split TabArena passes.</li>
+                </ol>
+
+                <p>I think both grounds are correct, and both were disclosed in the pull request, including the cross-validation deviation. The 1,000 Elo bar that the entry cleared was my own estimate of what TabArena would accept, not a threshold TabArena stated. The comment adds that a resubmission is welcome if the method is accepted at a peer-reviewed venue. There is no paper, and no resubmission is planned.</p>
+
+                <p>The matched control matters more than the rank. A decision tree with a logistic regression per leaf on the raw features, using none of the network's representation, scores 1,009 Elo on binary tasks against the entry's 997. The representation is better on 24 of 30 binary datasets (p &lt; 0.01), so the binary Elo is not evidence for FinTFM's representation (§239). On regression it is the other way round: the control scores 537 against 689, worse on 12 of 13 datasets (§240).</p>
+
+                <h2>What worked and what did not</h2>
+
+                <p>Three things held up. Cell attention at a matched prior (+0.0520 mean AP, 5 of 5 folds). Partitioned contexts, +0.0375 zero-shot. And out-of-fold target encoding, where the largest step in the first TabArena series came from preprocessing (§101) and not from architecture.</p>
+
+                <p>Most of the levers I pulled did nothing or made things worse. These are the measured ones (README, "Closed by measurement"):</p>
+
+                <div class="post-table"><table><thead><tr><th>Lever</th><th>Result</th></tr></thead><tbody>
+                    <tr><td data-label="Lever">Parameter scale</td><td data-label="Result">-0.0049 at 5.7 times the parameters on matched task volume (§114)</td></tr>
+                    <tr><td data-label="Lever">Training volume</td><td data-label="Result">-0.0106 mean AP at 10 times, over two seeds, 9 of 10 folds negative (§188)</td></tr>
+                    <tr><td data-label="Lever">Muon optimiser</td><td data-label="Result">-0.0125 mean AP at 48,000 tasks, 0 of 5 folds positive (§211)</td></tr>
+                    <tr><td data-label="Lever">Depth, 16 layers against 4</td><td data-label="Result">+0.0010 mean AP, null (§124, §126)</td></tr>
+                    <tr><td data-label="Lever">Tree prior</td><td data-label="Result">+0.0094 mean ROC-AUC on general tabular data, -0.0221 AP on credit; ships off (§115, §116). A later matched-share comparison gave +0.0119 AP at one seed (§166)</td></tr>
+                    <tr><td data-label="Lever">Real-data pretraining (FinTFM-R)</td><td data-label="Result">null at a 30% real share: EDGAR -0.0019 and -0.0029 at two seeds; no checkpoint published (§160, §161)</td></tr>
+                    <tr><td data-label="Lever">Lagged deltas for LightGBM</td><td data-label="Result">AP lower on 3 of 3 folds, so the case for a temporal prior fell as measured (§246)</td></tr>
+                </tbody></table></div>
+
+                <p>The postmortem file records what went wrong in my process. Several early wrong diagnoses came from reading a pattern before decomposing it, and a single-seed sweep produced a +0.008 gain that three seeds erased. One verdict, that a readout per partition leaf was harmful on V4FinBench (-0.0570 mean AP), turned out to be a sampler defect in my harness (§219). With the fix it was +0.0580 on 5 of 5 folds (§230). The matched control then showed that the gain came from the raw features and not the representation (§238). I kept every one of these entries, and the README has been wrong about its own results at least three times (§107, §112, §225), each corrected in place.</p>
+
+                <h2>Install and use</h2>
+
+                <p><code>fintfm</code> 1.0.0 is on PyPI: released on 19 November 2026, Apache-2.0, for Python 3.12 or later, and classified as inactive. The checkpoint is a separate artifact on Hugging Face and is ungated.</p>
+
+                <pre><code>pip install fintfm huggingface_hub</code></pre>
+
+                <p>The example below is from the README. The estimators follow scikit-learn.</p>
+
+                <pre><code>from huggingface_hub import hf_hub_download
+from fintfm.inference import FinancialTFMClassifier
+
+ckpt = hf_hub_download(
+    "kabartay/fintfm-binary",
+    "v4-cellattn-labels.pt",
+    # the weights every published binary number used
+    revision="f116bfd43a2b15c65ed3551ea8c38e3364629ddc",
+)
+clf = FinancialTFMClassifier(ckpt, device="cpu")
+clf.fit(X_train, y_train)   # stores context; no training
+pd_estimates = clf.predict_proba(X_test)[:, 1]</code></pre>
+
+                <p>Encode categorical columns first with <code>fintfm.inference.categorical.CategoricalTargetEncoder</code>. Fine-tuning is opt-in through <code>finetune_steps</code>. A <code>FinancialTFMRegressor</code> exists, and the README covers the multiclass and regression checkpoints, but only binary is declared as a supported problem type (§121).</p>
+
+                <h2>Limits, and where this leaves it</h2>
+
+                <p>This is a research codebase, not a product. The checkpoint is binary, takes at most 136 features, and comes from one seed and 48,000 tasks. It loses to tuned and untuned gradient boosting on real credit panels, and it is below untuned logistic regression on four other credit datasets. The TabArena result is a breadth result, and the matched control says the binary Elo does not support the representation. What I can offer is the evidence trail: the numbered log, the claims ledger that marks each claim as surviving, single-draw, superseded or retracted, and a model whose training data is known to contain no real table. The repository stays public, and I am not planning further training or resubmission.</p>
+
+                <h2>Sources</h2>
+                <ul class="post-sources">
+                    <li><a href="https://github.com/kabartay/fintfm" target="_blank" rel="noopener noreferrer">FinTFM repository</a>: README, <code>docs/results/FINDINGS.md</code> (§ numbers above), <code>docs/paper/CLAIMS.md</code>, <code>docs/paper/NEGATIVE_RESULTS.md</code>, <code>docs/results/POSTMORTEM.md</code>, <code>docs/models/fintfm-binary.md</code>, <code>docs/competition/PR_2026-11.md</code></li>
+                    <li><a href="https://pypi.org/project/fintfm/" target="_blank" rel="noopener noreferrer">fintfm on PyPI</a> (1.0.0)</li>
+                    <li><a href="https://huggingface.co/kabartay/fintfm-binary" target="_blank" rel="noopener noreferrer">kabartay/fintfm-binary on Hugging Face</a></li>
+                    <li><a href="https://github.com/autogluon/tabarena/pull/736" target="_blank" rel="noopener noreferrer">autogluon/tabarena#736</a></li>
+                    <li><a href="https://arxiv.org/abs/2605.10896" target="_blank" rel="noopener noreferrer">V4FinBench, Kostrzewa et al.</a></li>
+                    <li><a href="https://arxiv.org/abs/2207.01848" target="_blank" rel="noopener noreferrer">TabPFN, Hollmann et al.</a></li>
+                    <li><a href="https://arxiv.org/abs/2502.05564" target="_blank" rel="noopener noreferrer">TabICL, Qu et al.</a></li>
+                </ul>
+            </div>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kubeflow-mlops"><span>Previous</span>Kubeflow: MLOps on Kubernetes</a><a class="post-pager-link post-pager-link--older" href="/blog/jile-tree"><span>Next</span>Jile: A Y-Chromosome Tree Dated with Ancient DNA</a></nav>
+        </article>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Mukharbek Organokov. · <a href="/openunivcourses/" class="footer-link">Free ML Courses</a></p>
+            <div class="footer-social">
+                <a href="https://www.linkedin.com/in/circassia/" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                <a href="https://github.com/kabartay" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                <a href="https://www.kaggle.com/muhakabartay" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kaggle" title="Kaggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg></a>
+                <a href="https://huggingface.co/kabartay" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face" title="Hugging Face"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"/></svg></a>
+                <a href="https://scholar.google.com/citations?user=jYZaDVoAAAAJ" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+                <a href="mailto:mukharbek.organokov@gmail.com" class="footer-social-link" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="/src/js/main.js"></script>
+</body>
+
+</html>

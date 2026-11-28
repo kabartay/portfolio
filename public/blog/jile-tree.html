@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How I am building Jile, a Y-chromosome tree dated with its own clock: pipeline, data, tools, resources, validation numbers and open problems.">
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.organokov.com/blog/jile-tree">
+    <meta property="og:title" content="Jile: A Y-Chromosome Tree Dated with Ancient DNA · Mukharbek Organokov">
+    <meta property="og:description" content="How I am building Jile, a Y-chromosome tree dated with its own clock: pipeline, data, tools, resources, validation numbers and open problems.">
+    <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jile: A Y-Chromosome Tree Dated with Ancient DNA · Mukharbek Organokov">
+    <meta name="twitter:description" content="How I am building Jile, a Y-chromosome tree dated with its own clock: pipeline, data, tools, resources, validation numbers and open problems.">
+    <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
+    <title>Jile: A Y-Chromosome Tree Dated with Ancient DNA - Mukharbek Organokov</title>
+    <link rel="canonical" href="https://www.organokov.com/blog/jile-tree" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+    <meta name="author" content="Mukharbek Organokov">
+    <meta name="theme-color" content="#0a5c36">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
+    <script src="/src/js/theme-config.js"></script>
+</head>
+
+<body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main">
+        <div class="nav-container">
+            <a href="/" class="logo">Mukharbek Organokov</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/experience">Experience</a></li>
+                <li><a href="/education">Education</a></li>
+                <li><a href="/projects">Projects</a></li>
+                <li><a href="/achievements">Achievements</a></li>
+                <li><a href="/blog" class="active">Blog</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+                <button class="palette-toggle" id="paletteToggle" aria-label="Switch color palette" title="Switch color palette">🟣</button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle"
+                        aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Post -->
+    <main>
+    <section class="post">
+        <article class="post-container">
+            <a href="/blog" class="post-back">&larr; All posts</a>
+            <div class="blog-image post-banner blog-image--3" aria-hidden="true">
+                        <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><path class="a-line" d="M60 80 H100"/><path class="a-line" d="M100 44 V116"/><path class="a-line" d="M100 44 H160"/><path class="a-line" d="M100 116 H150"/><path class="a-line" d="M160 30 V58"/><path class="a-line" d="M160 30 H300"/><path class="a-line" d="M160 58 H220"/><path class="a-line" d="M220 50 V66"/><path class="a-line" d="M220 50 H300"/><path class="a-line" d="M220 66 H300"/><path class="a-line" d="M150 104 V128"/><path class="a-line" d="M150 104 H300"/><path class="a-line" d="M150 128 H260"/><path class="a-hl-line" d="M60 80 H100 V44 H160 V58 H220 V66 H300"/><circle class="a-solid" cx="300" cy="30" r="4"/><circle class="a-solid" cx="300" cy="50" r="4"/><circle class="a-hl" cx="300" cy="66" r="4"/><circle class="a-solid" cx="300" cy="104" r="4"/><circle class="a-solid" cx="260" cy="128" r="4"/><line class="a-faint-line" x1="60" y1="146" x2="300" y2="146"/><line class="a-faint-line" x1="60" y1="142" x2="60" y2="150"/><line class="a-faint-line" x1="120" y1="142" x2="120" y2="150"/><line class="a-faint-line" x1="180" y1="142" x2="180" y2="150"/><line class="a-faint-line" x1="240" y1="142" x2="240" y2="150"/><line class="a-faint-line" x1="300" y1="142" x2="300" y2="150"/></svg>
+                        <span class="blog-kicker">Population genetics</span>
+                    </div>
+            <h1 class="post-title">Jile: A Y-Chromosome Tree Dated with Ancient DNA</h1>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>12 min read</span></div>
+            <div class="post-body">
+                <p>I am building Jile, a Y-chromosome phylogenetic tree with its own dating, calibrated on ancient DNA. It is still in development and its code is closed, so this post describes the method and the numbers in my project notes, not something you can run. I will give the gaps first, because they shape how every figure below should be read.</p>
+
+                <p>Jile's count-based ages disagree with the two commercial reference trees in a systematic direction, the interval coverage on deep nodes is poor in simulation, and the Bayesian tier does not yet beat the simple count estimate. Those are the open problems. The rest of the post explains what the pipeline does and how far I trust each part.</p>
+
+                <h2>What the project is, and why</h2>
+
+                <p>Jile is an independent Y-chromosome tree and TMRCA (time to most recent common ancestor) platform. It began with the Caucasus, but the method and calibration are global.</p>
+
+                <p>The design rule is that I should own the inference. Genotypes are called from public ancient and modern genomes. Each sample is placed on a tree keyed to genome coordinates, not to names: a branch is identified by a position and a mutation, and ISOGG, YFull and FTDNA names are an attribute table mapped on top. Each node is dated with a molecular clock I run myself. FTDNA Discover and YFull are read-only cross-checks. I never take topology or ages from them. Where my ages diverge from theirs, I treat that as a prompt to inspect my own data and estimator, not to change my numbers to match.</p>
+
+                <p>The reason is practical: a tool that overlays someone else's tree cannot be tested against it, and an independent one can.</p>
+
+                <h2>The pipeline</h2>
+
+                <p>The project notes describe four stages: fetch, place, date, validate. A Bayesian tier sits beside the main dating path and runs per clade on demand.</p>
+
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 270" role="img" aria-labelledby="fig-jile-title">
+                        <title id="fig-jile-title">Jile pipeline from public archives to cross-check against two reference trees</title>
+                        <defs><marker id="arr-jile" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+                        <rect class="d-box" x="20" y="30" width="160" height="60" rx="8"/>
+                        <text class="d-text" x="100" y="57" text-anchor="middle">Public archives</text>
+                        <text class="d-small" x="100" y="76" text-anchor="middle">ENA, AADR, panels</text>
+                        <rect class="d-box" x="280" y="30" width="160" height="60" rx="8"/>
+                        <text class="d-text" x="360" y="57" text-anchor="middle">Genotype calling</text>
+                        <text class="d-small" x="360" y="76" text-anchor="middle">derived positions, T2T</text>
+                        <rect class="d-box" x="540" y="30" width="160" height="60" rx="8"/>
+                        <text class="d-text" x="620" y="57" text-anchor="middle">Placement</text>
+                        <text class="d-small" x="620" y="76" text-anchor="middle">ISOGG paths, tiers</text>
+                        <rect class="d-accent" x="540" y="170" width="160" height="60" rx="8"/>
+                        <text class="d-text" x="620" y="197" text-anchor="middle">Count clock</text>
+                        <text class="d-small" x="620" y="216" text-anchor="middle">published ages</text>
+                        <rect class="d-box" x="280" y="170" width="160" height="60" rx="8"/>
+                        <text class="d-text" x="360" y="197" text-anchor="middle">Bayesian tier</text>
+                        <text class="d-small" x="360" y="216" text-anchor="middle">BEAST2, on demand</text>
+                        <rect class="d-box" x="20" y="170" width="160" height="60" rx="8"/>
+                        <text class="d-text" x="100" y="197" text-anchor="middle">Cross-check</text>
+                        <text class="d-small" x="100" y="216" text-anchor="middle">FTDNA, YFull, read-only</text>
+                        <line class="d-line" x1="180" y1="60" x2="276" y2="60" marker-end="url(#arr-jile)"/>
+                        <line class="d-line" x1="440" y1="60" x2="536" y2="60" marker-end="url(#arr-jile)"/>
+                        <line class="d-line" x1="620" y1="90" x2="620" y2="166" marker-end="url(#arr-jile)"/>
+                        <line class="d-dash" x1="536" y1="200" x2="444" y2="200" marker-end="url(#arr-jile)"/>
+                        <line class="d-line" x1="280" y1="214" x2="184" y2="214" marker-end="url(#arr-jile)"/>
+                    </svg>
+                    <figcaption>Figure 1. Fetch, place and date run in sequence. The Bayesian tier is a dashed branch that is checked against the count clock, and the cross-check against the two reference trees is read-only.</figcaption>
+                </figure>
+
+                <h3>Genotype calling</h3>
+
+                <p>Every lane ends in the same product: a per-sample list of derived positions on the T2T-CHM13v2 coordinate frame, where chrY is 62,460,029 bp. The lanes differ in how they get there:</p>
+
+                <ul>
+                    <li>A fast genotype lane reads each sample's chrY genotypes from the AADR 1240K file by HTTP range request. The notes put this at seconds per sample, about 400 times faster than alignment.</li>
+                    <li>A read lane streams chrY from an indexed remote BAM, about 1 minute per anchor, so the whole genome stays remote. For unaligned data it runs <code>bwa aln</code> with ancient-DNA settings, which the notes put at about 1 hour for one anchor.</li>
+                    <li>Remote CRAM decoding handles the HGDP genomes, and two present-day lanes cover 1000 Genomes and SGDP.</li>
+                </ul>
+
+                <p>After calling, alleles are polarised to derived or ancestral with the Ensembl EPO ancestral sequence, and hg19 or hg38 calls are lifted to T2T. The ancestral sequence is unknown across about two thirds of chrY, so for donor uploads I read orientation from the catalogue's own allele annotation instead. A coordinate-frame bug in mid-2026 also produced callsets reading 44 to 48 per cent derived where a control read 4 to 12 per cent, the signature of calls shifted to a neighbouring base. I quarantine such files, not repair them.</p>
+
+<pre><code>bwa aln -l 1024 -n 0.01 -o 2 ref.fa reads.fq &gt; reads.sai
+# -l 1024 disables seeding: damaged reads are short and mismatched
+# -n 0.01 and -o 2 relax the edit-distance and gap-open limits</code></pre>
+
+                <p>These are the flags in the project's align script for ancient reads.</p>
+
+                <h3>Placement</h3>
+
+                <p>Each sample is placed on an ISOGG subclade by catalogued-marker support. The named tree is built directly from the placed paths, and interior nodes exist only where an ISOGG prefix has a defining SNP in the catalogue. A polarisation blocklist removes artefact positions before routing.</p>
+
+                <p>Every placement carries an evidence tier. T1 means at least two of my own derived SNPs support it, T2 one clean defining SNP. T3 is nested by an external label and is flagged, topology only, never dated. T4 and T5 are shown where the reads reach, flagged and never dated. On the 0.317.0 served trees the counts were T1 17,022, T2 1,308, T3 525, T4 1,306 and T5 87, which is 20,248 men and 90.5 per cent placed on my own reads. At 0.300.0 it was 77.4 per cent on 24,349 men, so the rise is partly a smaller denominator, not only better data.</p>
+
+                <p>Withholding is a deliberate cost. 7,714 further men are in the corpus but not placed, each listed with a reason, for example 1,535 whose single clean markers point at different clades. When I re-fetched and re-genotyped 752 of them, 460 came back with an empty callset and only 9 (1.2 per cent) would place. An earlier figure of 32.3 per cent was an extrapolation from the first 367 men, wrong by about 70 times, and my notes now say so.</p>
+
+                <h3>The count clock</h3>
+
+                <p>The published tier is a count estimator, TMRCA = D / (2 &middot; &micro; &middot; L), with these constants:</p>
+
+                <ul>
+                    <li>&micro; = 8.2 &times; 10<sup>-10</sup> per base pair per year, the published ancient-DNA-calibrated consensus rate, set in the config file;</li>
+                    <li>L = 8.47 Mb of callable Y;</li>
+                    <li>30-year generations;</li>
+                    <li>D is the mean pairwise SNP difference among a node's modern descendants.</li>
+                </ul>
+
+                <p>Ancients calibrate and floor: a clade-consistent ancient forces its ancestors to be at least as old as its radiocarbon date, and ancient-only positions never move a point estimate. Intervals are an exact Poisson interval widened by a plus or minus 22 per cent rate envelope. A dating blocklist drops positions derived in half or more of the modern panel.</p>
+
+                <p>One correction belongs here. An early version of my notes said the clock was calibrated from my own radiocarbon-dated tips, at 5.8 &times; 10<sup>-10</sup>. No code used that rate. The count tier and the Bayesian tier both use 8.2 &times; 10<sup>-10</sup>; the project README still carries an older sentence about the Bayesian tier that predates this correction, and I take the RESULTS note (corrected 2026-11-02) as current.</p>
+
+                <h3>The Bayesian tier</h3>
+
+                <p>The Bayesian tier uses BEAST2 2.7.7 on Java 17: a relaxed clock with radiocarbon-dated ancient tips, 95 per cent HPD intervals, and per-clade runs. Three choices matter. The alignment uses a diversity-balanced subset, so a recent expansion does not drown the backbone, and keeps only sites derived in at least one modern. Invariant callable sites are added back through constant-site weights, so the denominator is the real 8.47 Mb.</p>
+
+                <p>The site filter came from a pilot on clade G. The raw alignment had 33,212 variable sites and dated G near 195 thousand years. Requiring a derived call in at least one modern left 1,285 sites, so 96 per cent of the variable columns were ancient-only damage or private error. Even then, low-coverage ancient tips floated and deepened the tree. Across seven configurations, G's root ranged from 9.4 thousand to about 195 thousand years against a count estimate near 23 thousand. The best configuration gave 32.6 thousand years (HPD 30.5 to 34.8), 30 per cent above the reference. That is why <code>dating: "count"</code> remains the published tier. The pilot predates the rate correction above, so I read it as a statement about sensitivity, not about the final clock.</p>
+
+                <h2>Research data</h2>
+
+                <p>Every sample is public and provenance-tracked. The 0.318.0 served trees hold 20,522 placed samples: 16,940 ancient, 3,581 present-day and 1 contributed kit, across all 20 ISOGG major clades (A to T), from 343 source studies. That is down 3,827 from 24,349 at 0.300.0, almost all through stricter withholding. R is the largest clade at 6,911 samples, then I at 2,930 and E at 1,629. The deepest African and Oceanian clades are thin: A has 54 samples, B 43, S 28, M 20 and K 23. Most sources there deposit capture or mitochondrial-only data, whose chrY slice is nearly empty.</p>
+
+                <div class="post-table">
+                    <table>
+                        <thead>
+                            <tr><th>Source</th><th>What the notes say it is</th><th>Role</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td data-label="Source">AADR v66 (Reich Lab)</td><td data-label="What the notes say it is">About 13.7 thousand male reference catalogue, with ENA accessions</td><td data-label="Role">Ancient breadth, via the 1240K genotype lane</td></tr>
+                            <tr><td data-label="Source">Akbari 2026, ENA PRJEB106907</td><td data-label="What the notes say it is">10,016 newly released West-Eurasian ancients, aligned reads</td><td data-label="Role">Deeper chrY, rolling in</td></tr>
+                            <tr><td data-label="Source">1000 Genomes 30x</td><td data-label="What the notes say it is">3,202 samples, about 1,233 males</td><td data-label="Role">Modern point-estimate panel</td></tr>
+                            <tr><td data-label="Source">SGDP, ENA PRJEB9586</td><td data-label="What the notes say it is">Simons Genome Diversity Project</td><td data-label="Role">Second panel for the two-panel check</td></tr>
+                            <tr><td data-label="Source">HGDP high coverage</td><td data-label="What the notes say it is">Remote CRAM decode, chrY only</td><td data-label="Role">Modern diversity</td></tr>
+                            <tr><td data-label="Source">Wang 2019, ENA PRJEB27628</td><td data-label="What the notes say it is">Bronze Age Caucasus transect, 35 WGS runs</td><td data-label="Role">Caucasus and steppe depth</td></tr>
+                            <tr><td data-label="Source">Lazaridis 2022, ENA PRJEB50857</td><td data-label="What the notes say it is">Southern Arc, 872 WGS runs</td><td data-label="Role">Caucasus, Anatolia, Iran</td></tr>
+                            <tr><td data-label="Source">T2T-CHM13v2 and Ensembl EPO</td><td data-label="What the notes say it is">Reference frame and ancestral alleles</td><td data-label="Role">Coordinates, polarisation</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>The AADR 1240K capture data is ascertained and cannot date nodes, because it produces impossible divergence over variant-only sites, so it serves placement breadth only. The calibration set is 54 whole-genome ancient anchors, the deepest a Kostenki individual at 38,052 BP (radiocarbon).</p>
+
+                <p>I also track what I cannot fetch. Controlled-access archives such as EGA and dbGaP hold many of the men missing from the deep clades, and they usually forbid publishing individual-level data, which is what a per-man tree does. I count that as a structural limit on any per-man Y resource, not a gap I can close by trying harder. I do not use those sources.</p>
+
+                <h2>Research tools</h2>
+
+                <p>The science core is Python 3.13. Heavy engines are native binaries, not pip packages.</p>
+
+                <div class="post-table">
+                    <table>
+                        <thead>
+                            <tr><th>Tool</th><th>Version in notes</th><th>Used for</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td data-label="Tool">bwa (aln)</td><td data-label="Version in notes">not stated</td><td data-label="Used for">Aligning unaligned ancient reads with damage-tolerant settings</td></tr>
+                            <tr><td data-label="Tool">samtools, bcftools, htslib</td><td data-label="Version in notes">1.24</td><td data-label="Used for">BAM and CRAM access, chrY extraction, calling, VCF handling</td></tr>
+                            <tr><td data-label="Tool">bedtools</td><td data-label="Version in notes">2.31.1</td><td data-label="Used for">Callable-interval operations</td></tr>
+                            <tr><td data-label="Tool">yhaplo, ISOGG, YBrowse</td><td data-label="Version in notes">not stated</td><td data-label="Used for">Marker-to-position naming scaffold</td></tr>
+                            <tr><td data-label="Tool">pysam, cyvcf2</td><td data-label="Version in notes">not stated</td><td data-label="Used for">BAM and VCF input and output from Python</td></tr>
+                            <tr><td data-label="Tool">pyliftover</td><td data-label="Version in notes">0.4.1</td><td data-label="Used for">hg19 and hg38 to T2T liftover</td></tr>
+                            <tr><td data-label="Tool">DendroPy</td><td data-label="Version in notes">not stated</td><td data-label="Used for">Tree input and output</td></tr>
+                            <tr><td data-label="Tool">BEAST2 on OpenJDK 17</td><td data-label="Version in notes">2.7.7 (Java 26 fails)</td><td data-label="Used for">Tip-dating, relaxed clock, HPD intervals</td></tr>
+                            <tr><td data-label="Tool">Rust kernel (PyO3, noodles, maturin)</td><td data-label="Version in notes">not stated</td><td data-label="Used for">The pileup inside the own-BAM genotyper</td></tr>
+                            <tr><td data-label="Tool">IQ-TREE</td><td data-label="Version in notes">not stated</td><td data-label="Used for">Maximum-likelihood topology cross-check</td></tr>
+                            <tr><td data-label="Tool">Yleaf</td><td data-label="Version in notes">4.1.7</td><td data-label="Used for">Comparator for placement benchmarks</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Rust is used with restraint. A quadratic line in the placer (10.7 million string comparisons for one high-coverage sample) was fixed in 12 lines of Python, 3.3 times faster on the rebuild (283 s to 87 s). The one kernel I built replaces the genotyper's pileup: 0.088 s against 0.941 s for Python with pysam, 10.7 times, on an 11 MB GRCh37 chrY slice at 20,345 panel sites.</p>
+
+                <p>Two cross-checks of placement are worth stating. Against Yleaf on its published benchmark, 42 of 45 men matched, and the four incompatible or mixed cases were defects in my tree or catalogue. An IQ-TREE maximum-likelihood run was less comfortable: 8 of 8 backbone groups were non-monophyletic on my calls.</p>
+
+                <h2>Resources</h2>
+
+                <p>Jile runs on one local machine, not a cluster, and the notes are candid that load is the limiting factor. The figures that exist are these:</p>
+
+                <ul>
+                    <li><strong>Rebuild:</strong> about 2,950 s over roughly 24,000 placed men since early October 2026, of which 86 per cent is the deep-subclade stage and 1.7 to 2 per cent is the placer. An earlier clean measurement in August 2026 at 62,279 input files was 19 minutes 17 seconds, so the rebuild has grown, mainly in the stage I have never profiled.</li>
+                    <li><strong>Joint chrY calling:</strong> a pilot-based estimate of about 540 to 550 CPU-hours for 1,927 men. The run stopped after 327 men and 85.12 CPU-hours, at 4.8 men per hour under variable load, which the notes scale to about 14 days of wall-clock for 1,600 men. That is an estimate, not a clean-machine figure.</li>
+                    <li><strong>Data volume:</strong> storing whole ancient genomes, at 1 to 30 GB each, would take about 140 TB. So I keep derived calls and chrY slices and re-stream anything else from the public archive. The notes recorded 704 GB in the ancient-data directory and 60,535 derived-call files on 2026-08-19, and 147 GB of the project's data on a volume of about 1,906 GB on 2026-11-11. Those two figures are from different measurement conditions after a clean-up, so I do not read them as a trend.</li>
+                </ul>
+
+                <h2>Validation</h2>
+
+                <p>Validation here means comparison against other published estimates. It is not validation against a measured truth, and the two reference trees are not independent of each other's methods. I use three checks.</p>
+
+                <h3>Against YFull and FTDNA</h3>
+
+                <p>The script indexes YFull's tree (14.04.0, 68,880 nodes) by defining SNP and a curated FTDNA snapshot, and matches my nodes by SNP. On the 0.303.0 trees, across 19 comparable clade roots, 18 read younger than YFull, the median signed difference was -30.6 per cent (-21.1 per cent at 0.300.0), and only 2 roots were within 15 per cent (K at -2.3 per cent and R at -2.7 per cent). Across 1,997 matched subclade nodes the median absolute difference was 52.9 per cent, with 18 per cent within 20 per cent. I flagged the 0.303.0 ages in my own notes as a regression: 14 of 15 count-dated roots moved younger at that rebuild. The first recorded comparison, at v0.85.0, had a median absolute difference of 22.5 per cent on the clades then compared.</p>
+
+                <p>On the 0.317.0 trees I now score only point-estimate nodes against a band: 37 of 347 sit inside it. Floor and capped nodes are tested as bounds, and 876 of 932 are consistent. The all-node score of 111 of 1,279 sits inside the range of a shuffled control (maximum 110), so I do not claim node-level accuracy from it. Nine candidate explanations for the young bias were tested and rejected. One mechanism, over-masking by a recurrence mask, has measured support for a third to a half of it, and I regard the bias as unattributed.</p>
+
+                <h3>Count against BEAST2, and two panels</h3>
+
+                <p>Both tiers are mine, so agreement is an internal consistency check. On 12 clades, G, R, I, J, Q, H, O and D agree within 1 to 8 per cent, and N, E, C and L within 14 to 19 per cent. The root A fails at 47 per cent (70 thousand years by count, 103 thousand by BEAST2), because it is the whole-tree root and not a cohort. Clade G is 24,690 years by count and 24,945 by BEAST2 (95 per cent HPD 22,290 to 27,366).</p>
+
+                <p>The two-panel check uses 1000 Genomes and SGDP as modern panels sampling different subclade depths. For E, N, I and Q, both panels bracket the ISOGG range. For R, the 1000G panel gives 24,670 by count and 24,539 by BEAST2, and SGDP gives 31,440 and 31,519. That is a bracket, not a disagreement: the panels reach different named nodes. G, O, D and H have a single panel so far.</p>
+
+                <h3>Against radiocarbon dates</h3>
+
+                <p>The one test that does not use YFull holds out each ancient man's own radiocarbon date and compares it with the age of the youngest node containing him, re-dated from everyone else. On 8,979 men (0.308.0 trees), 562 (6.3 per cent) were younger than a man who descends from the node, and the median gap was 7,349 years. The test has little power against nodes that are too old, because most of a gap is branch length, and the same dates floor nodes elsewhere in the pipeline. So I describe it as held-out, not as validation.</p>
+
+                <p>Against published labels, 87 of 4,509 comparable men (1.9 per cent, 0.303.0 paths) have paths that do not nest. That metric cannot judge a rule that moves men shallower.</p>
+
+                <h2>What is still in progress</h2>
+
+                <ul>
+                    <li>The young bias against both references is real and not explained. Simulated coverage of the nominal 95 per cent interval is 0.35 to 0.80 for nodes older than 5,000 years before present (0.98 below), so I show those intervals with a caveat. Floor and inherited ages are bounds, shown as "at least".</li>
+                    <li>The Bayesian tier will not replace the count tier until higher-coverage ancient tips are available. Tuning the MCMC did not help; better data should.</li>
+                    <li>A single joint-called cohort with a common site list is still needed to separate the soft clades, and the joint chrY run is stopped.</li>
+                    <li>The next rebuild, 0.319.0, will change scientific output through new catalogue overrides and a stricter router. I have simulated those changes, not rebuilt with them.</li>
+                </ul>
+
+                <h2>Sources</h2>
+
+                <ul class="post-sources">
+                    <li>Rhie et al. 2023, "The complete sequence of a human Y chromosome", Nature 621:344, <a href="https://doi.org/10.1038/s41586-023-06457-y" target="_blank" rel="noopener noreferrer">doi:10.1038/s41586-023-06457-y</a> (the T2T-Y reference).</li>
+                    <li>Allen Ancient DNA Resource v66.p1, Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/FFIDCW" target="_blank" rel="noopener noreferrer">doi:10.7910/DVN/FFIDCW</a>.</li>
+                    <li>BEAST2 (Bouckaert et al. 2014, 2019), <a href="https://www.beast2.org/" target="_blank" rel="noopener noreferrer">beast2.org</a>.</li>
+                    <li>bwa, <a href="https://github.com/lh3/bwa" target="_blank" rel="noopener noreferrer">github.com/lh3/bwa</a>; Schubert et al. 2012 on alignment of ancient reads.</li>
+                    <li>samtools, bcftools and htslib, <a href="https://www.htslib.org/" target="_blank" rel="noopener noreferrer">htslib.org</a>.</li>
+                    <li>yhaplo, <a href="https://github.com/23andMe/yhaplo" target="_blank" rel="noopener noreferrer">github.com/23andMe/yhaplo</a>.</li>
+                    <li>DendroPy, <a href="https://dendropy.org/" target="_blank" rel="noopener noreferrer">dendropy.org</a>; pysam, <a href="https://github.com/pysam-developers/pysam" target="_blank" rel="noopener noreferrer">github.com/pysam-developers/pysam</a>.</li>
+                    <li>Archive accessions: ENA PRJEB106907 (Akbari 2026), PRJEB9586 (SGDP), PRJEB27628 (Wang 2019), PRJEB50857 (Lazaridis 2022); IGSR 1000 Genomes high-coverage set.</li>
+                    <li>YFull YTree 14.04.0 and FTDNA Discover, used as read-only cross-checks.</li>
+                </ul>
+            </div>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/fintfm"><span>Previous</span>FinTFM: A Synthetic-Data Foundation Model for Credit Risk</a><a class="post-pager-link post-pager-link--older" href="/blog/vscode-extensions"><span>Next</span>Three Small VS Code Extensions for My Own Workflow</a></nav>
+        </article>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Mukharbek Organokov. · <a href="/openunivcourses/" class="footer-link">Free ML Courses</a></p>
+            <div class="footer-social">
+                <a href="https://www.linkedin.com/in/circassia/" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                <a href="https://github.com/kabartay" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                <a href="https://www.kaggle.com/muhakabartay" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Kaggle" title="Kaggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg></a>
+                <a href="https://huggingface.co/kabartay" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face" title="Hugging Face"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"/></svg></a>
+                <a href="https://scholar.google.com/citations?user=jYZaDVoAAAAJ" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+                <a href="mailto:mukharbek.organokov@gmail.com" class="footer-social-link" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="/src/js/main.js"></script>
+</body>
+
+</html>

@@ -45,6 +45,21 @@ services:
         source: /blog/kubeflow-mlops
         destination: /blog/kubeflow-mlops.html
       - type: rewrite
+        source: /blog/fintfm
+        destination: /blog/fintfm.html
+      - type: rewrite
+        source: /blog/jile-tree
+        destination: /blog/jile-tree.html
+      - type: rewrite
+        source: /blog/vscode-extensions
+        destination: /blog/vscode-extensions.html
+      - type: rewrite
+        source: /blog/kestrel
+        destination: /blog/kestrel.html
+      - type: rewrite
+        source: /blog/aava-game
+        destination: /blog/aava-game.html
+      - type: rewrite
         source: /contact
         destination: /contact.html
       - type: rewrite
