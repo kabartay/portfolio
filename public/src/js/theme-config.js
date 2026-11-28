@@ -14,7 +14,8 @@ window.SITE_THEME = {
          attr  → the data-palette attribute value
                  (null  = the default :root palette, i.e. Indigo)        */
     palettes: [
-        { key: 'green',  label: 'Castleton Green', attr: 'alt' },
+        { key: 'cobalt', label: 'Cobalt',          attr: 'cobalt' },
+        // { key: 'green',  label: 'Castleton Green', attr: 'alt' },
         // { key: 'forest',  label: 'Deep Forest',  attr: 'forest' },
         // { key: 'emerald', label: 'Emerald Noir',  attr: 'emerald' },
         // { key: 'patina',  label: 'Sea Patina',    attr: 'patina' },
@@ -24,7 +25,7 @@ window.SITE_THEME = {
     ],
 
     /* Palette shown to first-time visitors (must be a key above).       */
-    defaultPalette: 'green',
+    defaultPalette: 'cobalt',
 
     /* Show the palette switch button in the navbar?  true | false       */
     enablePaletteToggle: true,

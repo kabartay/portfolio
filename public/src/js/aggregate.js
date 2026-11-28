@@ -39,9 +39,9 @@ async function fetchSection({ id, url, title }) {
                     <div class="hero-content">
                         <h1>Mukharbek Organokov</h1>
                         <p>Senior AI Stack Engineer</p>
-                        <div class="hero-now">Currently Senior ML Engineer at Temelion · Paris, France</div>
+                        <div class="hero-now">Currently Senior ML Engineer at a stealth startup · Paris, France</div>
                         <div class="cta-buttons">
-                            <a href="#projects" class="cta-button">Discover My Work</a>
+                            <a href="/projects" class="cta-button">Discover My Work</a>
                             <a href="/assets/cv.pdf" class="cta-button-secondary" download aria-label="Download CV PDF">Download CV</a>
                         </div>
                         <div class="hero-social">
@@ -52,12 +52,6 @@ async function fetchSection({ id, url, title }) {
                             <a href="https://scholar.google.com/citations?user=jYZaDVoAAAAJ" class="hero-social-link" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
                             <a href="mailto:mukharbek.organokov@gmail.com" class="hero-social-link" aria-label="Email" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
                         </div>
-                        <ul class="hero-proof" aria-label="Highlights">
-                            <li><a href="#achievements">PhD in Astrophysics</a></li>
-                            <li><a href="#achievements">Patent pending at Cisco</a></li>
-                            <li><a href="#achievements">Kaggle best rank 143rd</a></li>
-                            <li><a href="#achievements">19 Kaggle medals</a></li>
-                        </ul>
                     </div>
                 `;
             }
@@ -120,61 +114,70 @@ async function fetchSection({ id, url, title }) {
     }
 }
 
+// Clean addresses: each section has its own path ("/projects"), which is also the address of its
+// standalone page, so a reload or a shared link opens that page. "#projects" still works too.
+const sectionIds = pages.map((p) => p.id);
+const pathFor = (id) => (id === 'home' ? '/' : `/${id}`);
+function sectionFromHref(href) {
+    if (!href) return null;
+    const id = href === '/' ? 'home' : href.replace(/^[#/]/, '');
+    return sectionIds.includes(id) ? id : null;
+}
+function showPath(id) {
+    if (location.pathname !== pathFor(id)) history.replaceState(null, '', pathFor(id));
+}
+
 // Setup smooth scrolling navigation
 function setupSmoothScrolling() {
     const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const navLinks = document.querySelectorAll('.nav-links a');
 
     console.log(`Found ${sections.length} sections and ${navLinks.length} nav links`);
 
-    // Intersection observer for active link highlighting
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.id;
+    // Active link and address follow the scroll: the current section is the last one whose top
+    // has passed a third of the way down the screen. (An intersection threshold never fired for
+    // sections much taller than the screen, such as Experience.)
+    let current = null;
+    function updateCurrent() {
+        const line = window.innerHeight / 3;
+        let id = sections[0]?.id;
+        sections.forEach(section => { if (section.getBoundingClientRect().top <= line) id = section.id; });
+        if (id === current) return;
+        current = id;
+        navLinks.forEach(link => link.classList.remove('active'));
+        const activeLink = document.querySelector(`.nav-links a[href="${pathFor(id)}"]`);
+        if (activeLink) activeLink.classList.add('active');
+        if (sectionIds.includes(id)) showPath(id);
+    }
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { ticking = false; updateCurrent(); });
+    }, { passive: true });
+    updateCurrent();
 
-                // Update active navigation
-                navLinks.forEach(link => link.classList.remove('active'));
-                const activeLink = document.querySelector(`.nav-links a[href="#${id}"]`);
-                if (activeLink) {
-                    activeLink.classList.add('active');
-                }
-            }
-        });
-    }, {
-        rootMargin: '-30% 0px -30% 0px',
-        threshold: 0.1
-    });
+    // Links to a section (menu, logo, "Discover My Work") scroll on this page instead of loading
+    // the standalone page. Modified clicks (new tab, etc.) still open the standalone page.
+    document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target.closest('a[href]');
+        if (!link || link.target === '_blank') return;
+        const targetId = sectionFromHref(link.getAttribute('href'));
+        const targetSection = targetId && document.getElementById(targetId);
+        if (!targetSection) return;
+        e.preventDefault();
 
-    sections.forEach(section => observer.observe(section));
+        navLinks.forEach(l => l.classList.remove('active'));
+        const navLink = document.querySelector(`.nav-links a[href="${pathFor(targetId)}"]`);
+        if (navLink) navLink.classList.add('active');
 
-    // Click handlers for navigation
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-
-            const targetId = link.getAttribute('href').substring(1);
-            const targetSection = document.getElementById(targetId);
-
-            if (targetSection) {
-                // Update active state immediately
-                navLinks.forEach(l => l.classList.remove('active'));
-                link.classList.add('active');
-
-                // Scroll to section
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-
-                // Update URL without adding a new history entry
-                history.replaceState(null, null, `#${targetId}`);
-            }
-        });
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showPath(targetId);
     });
 
     // Set home as active by default
-    const homeLink = document.querySelector('a[href="#home"]');
+    const homeLink = document.querySelector('.nav-links a[href="/"]');
     if (homeLink) homeLink.classList.add('active');
 }
 
@@ -269,9 +272,11 @@ function typeHeroTitle() {
 async function init() {
     console.log('Starting portfolio loader...');
 
-    // Strip any stale hash from a previous session so fresh loads always start at top
+    // An old "/#projects" link: remember the section, scroll there once everything has loaded,
+    // and show the clean address. Any other hash is dropped so the page starts at the top.
+    const linkedSection = sectionFromHref(window.location.hash);
     if (window.location.hash) {
-        history.replaceState(null, null, window.location.pathname);
+        history.replaceState(null, '', window.location.pathname);
     }
 
     try {
@@ -292,6 +297,10 @@ async function init() {
         // Setup all functionality
         setupSmoothScrolling();
         setupInteractions();
+        if (linkedSection && linkedSection !== 'home') {
+            document.getElementById(linkedSection)?.scrollIntoView({ block: 'start' });
+            showPath(linkedSection);
+        }
 
         console.log('Portfolio loaded successfully!');
 
