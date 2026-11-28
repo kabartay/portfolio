@@ -62,11 +62,21 @@
                         <span class="blog-kicker">Quant research</span>
                     </div>
             <h1 class="post-title">Kestrel: Quantitative Research for Daily Stock Selection</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>12 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>11 min read</span></div>
             <div class="post-body">
-                <p>Kestrel is a personal project in development. It is private, it is not released, and nothing in this post is investment advice. I am writing about it now because most of its code is about one question, whether a stock ranking carries any information at all, and the answer so far is that I have no evidence it does.</p>
+                <p>Kestrel is a personal project in development. It is private, it is not released, and nothing in this post is investment advice. I am writing about it now because much of its tooling exists to answer one question, whether a stock ranking carries any information at all. So far I have no evidence that it does.</p>
 
-                <p>That is the first limit, so here are the others up front. The system is in a paper-trading stage on a broker paper account. Its own honesty check, which gates real money, fails today. The stock universe was picked with hindsight, so every backtest is an upper bound. I report no performance figures here, and I will not.</p>
+                <p>That is the first limit. The others: the system is in paper trading on a broker paper account, its own honesty check, which gates real money, fails today, and the stock universe was picked with hindsight, so every backtest is an upper bound. I report no performance figures here, and I will not.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>Kestrel is a private daily stock-ranking system in paper trading, and I have no evidence yet that its ranking carries information.</li>
+                        <li>Its research tooling counts every trial in an append-only log and judges results with walk-forward tests, the deflated Sharpe ratio, the probability of backtest overfitting, shuffled-label controls and a one-look holdout.</li>
+                        <li>The stock universe was picked with hindsight, so every backtest is an upper bound, the holdout is unused, and the honesty check that gates real money fails today.</li>
+                        <li>If you test trading ideas of your own, the <a href="#backtest-checklist">checklist below, "A checklist for any backtest"</a>, lists eight steps you can apply to any backtest.</li>
+                    </ul>
+                </div>
 
                 <h2>What problem I wanted to look at</h2>
 
@@ -76,7 +86,7 @@
 
                 <h2>Architecture</h2>
 
-                <p>The flow is a chain of short jobs that meet in files, so any step can be rerun safely. Python does research, models, daily targets and the execution loop. Rust holds the data types, the file formats, the config and the order plan with every risk rule, which Python calls through PyO3; it also has an IBKR bar-ingest binary and a simulator binary. Python talks to the broker through ib_async. Order transmission is therefore Python; the order plan and the risk rules that decide what may be sent are Rust.</p>
+                <p>The flow is a chain of short jobs that meet in files, so any step can be rerun safely. Python does research, models, daily targets and the execution loop. Rust holds the data types, the file formats, the config and the order plan with every risk rule, which Python calls through PyO3. Rust also supplies an IBKR bar-ingest binary and a simulator binary. Order transmission goes through ib_async in Python, while the order plan and the risk rules that decide what may be sent are Rust.</p>
 
                 <figure class="post-figure">
                   <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-kestrel-title">
@@ -129,11 +139,11 @@
 
                 <h3>Portfolio construction and rebalancing</h3>
 
-                <p>The portfolio is equal weight in the top k scores. The research default rebalances weekly. The small paper-test setup is deliberately different: momentum only, a top few kept while they stay inside a slightly wider rank band, and a quarterly rebalance with catch-up for a missed one. Orders go out on rebalance days only; on other days the system only sells names that left the book. The reason is arithmetic. The paper sleeve is deliberately small and trades whole shares only, and at that size the broker's minimum commission makes a small order expensive relative to its value.</p>
+                <p>The portfolio is equal weight in the top k scores. The research default rebalances weekly. The paper-test setup is deliberately different: momentum only, a top few kept while they stay inside a slightly wider rank band, and a quarterly rebalance with catch-up for a missed one. Orders go out on rebalance days only; on other days the system only sells names that left the book. The reason is arithmetic: the paper setup trades whole shares, and the broker's minimum commission makes a small order expensive relative to its value.</p>
 
                 <h3>Risk checks and execution</h3>
 
-                <p>The Rust plan sizes target shares as the floor of weight times capital over the last close, sells before buys, and skips adjustments under a minimum order size. The risk rules do two different things. They <em>clamp</em> aggressive inputs (a weight above the per-stock cap, gross exposure above one, so no leverage). They <em>abort</em> suspicious ones: stale targets or prices, unknown symbols, negative weights, turnover above a cap, or a single buy above an order cap. An aborted run sends nothing, and keeping yesterday's portfolio is the safe default. Targets that name too few stocks, or whose weights sum to too little, also abort, so an empty file can never sell the book.</p>
+                <p>The Rust plan sizes target shares as the floor of weight times capital over the last close, sells before buys, and skips adjustments under a minimum order size. The risk rules do two different things. They <em>clamp</em> aggressive inputs (a weight above the per-stock cap, gross exposure above one, so no leverage). They <em>abort</em> suspicious ones: stale targets or prices, unknown symbols, negative weights, turnover above a cap, or a single buy above an order cap. An aborted run sends nothing, and keeping yesterday's portfolio is the safe default. Targets that name too few stocks, or whose weights sum to too little, also abort.</p>
 
 <pre><code>[risk]
 max_weight     = 0.15  # per stock
@@ -145,17 +155,17 @@ min_target_names     = 4   # an empty file must never sell the book
 max_price_gap  = 0.25  # drop a symbol on a possible split
 </code></pre>
 
-                <p>These are the keys from the research-default config file, trimmed and with the comments shortened; the paper-test file sets its own values. Both languages read the same config files, so a limit cannot drift between research and execution.</p>
+                <p>These are keys from the research-default config file, trimmed; the paper-test file sets its own values. Both languages read the same config files, so a limit cannot drift between research and execution.</p>
 
                 <h3>Scheduling</h3>
 
-                <p>The runner is launchd on my own Mac, in Paris time: an evening job downloads bars and computes targets, with a retry the next morning if no targets file exists for the latest session. Before the US open the system runs a read-only preflight checklist, then the execute step, with two retries after a transient failure. After the open a reconcile job records fills and commissions and checks the drawdown breaker, and a digest sends one status message. A Monday reminder prompts a manual broker login.</p>
+                <p>A local scheduler runs the jobs: an evening job downloads bars and computes targets, with a retry the next morning if none exist. Before the US open the system runs a read-only preflight checklist, then the execute step, with two retries after a transient failure. After the open a reconcile job records fills and commissions and checks the drawdown breaker.</p>
 
                 <h2>Research discipline</h2>
 
                 <p>The central problem is multiple testing. Try enough configurations on one history and the best of them will look good by chance. Kestrel counts every walk-forward run and every grid cell in an append-only trial log, and the statistics below read that count. Controls (shuffled labels, within-date score permutations, time shifts) are logged but not counted.</p>
 
-                <p>Two statistics carry most of the weight here, both from Bailey and López de Prado and co-authors. The deflated Sharpe ratio (DSR) corrects an observed Sharpe ratio for the number of trials and for non-normal returns. Its abstract names the two sources of inflation it targets: selection bias under multiple testing, and non-normally distributed returns (<a href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf" target="_blank" rel="noopener noreferrer">Bailey and López de Prado, 2014</a>). In the form my protocol document uses, with SR-hat the per-period Sharpe ratio of the selected strategy:</p>
+                <p>Two statistics carry most of the weight, both from Bailey and López de Prado and co-authors. The deflated Sharpe ratio (DSR) corrects an observed Sharpe ratio (mean excess return divided by its standard deviation) for the number of trials and for non-normal returns, the two sources of inflation named in its abstract (<a href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf" target="_blank" rel="noopener noreferrer">Bailey and López de Prado, 2014</a>). In the form my protocol document uses, with SR-hat the per-period Sharpe ratio of the selected strategy:</p>
 
 <pre><code>PSR(SR*) = Phi( (SR_hat - SR*) * sqrt(T - 1)
                 / sqrt(1 - g3*SR_hat + ((g4-1)/4) * SR_hat^2) )
@@ -164,66 +174,76 @@ SR0      = sqrt(V) * ( (1-gamma) * Phi^-1(1 - 1/N)
 DSR      = PSR(SR0)
 </code></pre>
 
-                <p>Here T is the number of return observations, g3 and g4 the skewness and raw kurtosis, V the variance of Sharpe ratios across trials, N the number of independent trials, and gamma the Euler-Mascheroni constant. DSR is the probability that the true Sharpe ratio exceeds SR0, the best value expected from N strategies with no skill. I use weekly net returns, because plugging an annualised Sharpe ratio into a daily T breaks the independence assumption. N is the weak input when trials are correlated, so I treat DSR as a filter, not a verdict.</p>
+                <p>Here T is the number of return observations, g3 and g4 the skewness and raw kurtosis, V the variance of Sharpe ratios across trials, N the number of independent trials, and gamma the Euler-Mascheroni constant. DSR is the probability that the true Sharpe ratio exceeds SR0, the best value expected from N strategies with no skill. I use weekly net returns, because plugging an annualised Sharpe ratio into a daily T breaks the independence assumption. N is the weak input when trials are correlated, so DSR is a filter, not a verdict.</p>
 
-                <p>The probability of backtest overfitting (PBO) answers a different question. Bailey, Borwein, López de Prado and Zhu define the selection process as overfitting if the strategy with the best in-sample performance has an expected rank below the median out of sample, and PBO as the probability of that event. They estimate it with combinatorially symmetric cross-validation (CSCV), which they describe as model-free and nonparametric (<a href="https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf" target="_blank" rel="noopener noreferrer">Bailey et al., revised February 2015</a>). In practice: build a matrix of per-period returns for every registered configuration, cut the rows into an even number of blocks, take every way of choosing half the blocks as in-sample, find the in-sample winner, and record its out-of-sample relative rank as a logit. PBO is the share of combinations where that rank is at or below the median. In Kestrel, the grid command over top-k, rebalance cadence and rank buffer computes it.</p>
+                <p>The probability of backtest overfitting (PBO) answers a different question. Bailey, Borwein, López de Prado and Zhu define the selection process as overfitting if the strategy with the best in-sample performance has an expected rank below the median out of sample, and PBO as the probability of that event. They estimate it with combinatorially symmetric cross-validation (CSCV), which they describe as model-free and nonparametric (<a href="https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf" target="_blank" rel="noopener noreferrer">Bailey et al., revised February 2015</a>). In practice: build a matrix of per-period returns for every registered configuration, cut the rows into an even number of blocks, take every way of choosing half the blocks as in-sample, find the in-sample winner, and record its out-of-sample relative rank. PBO is the share of combinations where that rank is at or below the median. In Kestrel, the grid command over top-k, rebalance cadence and rank buffer computes it.</p>
 
-                <p>PBO says whether the <em>selection rule</em> picks winners that persist among the configurations I gave it. It says nothing about whether the winner has an edge in absolute terms. The table lists what each check is for, and what it cannot do.</p>
+                <p>PBO says whether the <em>selection rule</em> picks winners that persist among the configurations I gave it, not whether the winner has an edge in absolute terms. The table lists what each check is for, and what it cannot do.</p>
 
                 <div class="post-table"><table><thead><tr><th>Check</th><th>Guards against</th><th>Does not guard against</th></tr></thead><tbody>
                   <tr><td data-label="Check">Walk-forward, expanding window</td><td data-label="Guards against">Training on the future; matches the live retrain cadence</td><td data-label="Does not guard against">Many trials; it gives one out-of-sample path, so no spread</td></tr>
                   <tr><td data-label="Check">Purge gap of horizon plus one day</td><td data-label="Guards against">Training labels that overlap the test window</td><td data-label="Does not guard against">Feature windows that reach into test prices (the protocol adds an embargo for that)</td></tr>
-                  <tr><td data-label="Check">Newey-West (HAC) t-statistic on IC</td><td data-label="Guards against">Overlapping labels making daily information coefficients look independent</td><td data-label="Does not guard against">Wrong sign convention or a leaky feature</td></tr>
+                  <tr><td data-label="Check">Newey-West (HAC) t-statistic on the information coefficient (IC)</td><td data-label="Guards against">Overlapping labels making the daily IC, the rank correlation of scores with forward returns, look independent</td><td data-label="Does not guard against">Wrong sign convention or a leaky feature</td></tr>
                   <tr><td data-label="Check">Deflated Sharpe ratio</td><td data-label="Guards against">Selection bias from many trials; non-normal returns</td><td data-label="Does not guard against">A badly estimated trial count; a biased universe</td></tr>
                   <tr><td data-label="Check">PBO via CSCV</td><td data-label="Guards against">A selection rule whose in-sample winner fades out of sample</td><td data-label="Does not guard against">Absence of any edge; it only compares the configurations supplied</td></tr>
                   <tr><td data-label="Check">Shuffle and time-shift controls</td><td data-label="Guards against">A pipeline that finds signal in noise</td><td data-label="Does not guard against">Real but unexploitable signal (costs, capacity)</td></tr>
                   <tr><td data-label="Check">Locked holdout, one look</td><td data-label="Guards against">Tuning on the final test</td><td data-label="Does not guard against">Low power: three years can confirm only a large effect</td></tr>
                 </tbody></table></div>
 
-                <p>Two choices came from the controls rather than from the literature. A five-lag HAC t-statistic was too optimistic under shuffled labels, because a model fixed for a year keeps its factor tilt for the whole fold. The IC statistic now uses at least 21 Newey-West lags, or twice the horizon if larger. And the hurdle of t at 3 for the mean IC is borrowed from Harvey, Liu and Zhu, who argue that a newly discovered factor needs a t-ratio greater than 3.0, not 2.0 (<a href="https://www.nber.org/papers/w20592" target="_blank" rel="noopener noreferrer">NBER w20592</a>). They derived it for factor premia in asset-pricing tests, so applying it to an IC is a convention, and the protocol says so.</p>
+                <p>Two choices came from the controls rather than from the literature. A five-lag HAC t-statistic was too optimistic under shuffled labels, because a model fixed for a year keeps its factor tilt for the whole fold. The IC statistic now uses at least 21 Newey-West lags, or twice the horizon if larger. And the hurdle of t at 3 for the mean IC is borrowed from Harvey, Liu and Zhu, who argue that a newly discovered factor needs a t-ratio greater than 3.0, not 2.0 (<a href="https://www.nber.org/papers/w20592" target="_blank" rel="noopener noreferrer">NBER w20592</a>). They derived it for factor premia, so applying it to an IC is a convention, and the protocol says so.</p>
 
                 <p>The gates are written before results exist: integrity (look-ahead, purge and parity tests), controls, signal, selection (DSR, PBO, minimum backtest length), economics, robustness and a one-look holdout. A strategy that fails a gate is reported as "no edge demonstrated", with the gate named, not as "marginal". A sub-test whose input was never stored is "not evaluated", never guessed, and a gate containing one cannot pass. A pass is a necessary filter, not proof, and live results are the only true out-of-sample.</p>
 
+                <h2 id="backtest-checklist">A checklist for any backtest</h2>
+
+                <p>The discipline above reduces to eight steps that apply to any strategy research, whatever the tools.</p>
+
+                <ol>
+                    <li><strong>Fix one timing rule and test it.</strong> Decide from data up to the close of day t, trade at the open of day t+1, and test that no feature changes when later dates are removed.</li>
+                    <li><strong>Walk forward, with a purge.</strong> Leave a gap of the label horizon plus one day, and add an embargo where feature windows reach into test prices.</li>
+                    <li><strong>Log every trial</strong> in an append-only file before looking at results; the count feeds the later corrections.</li>
+                    <li><strong>Run controls that should find nothing.</strong> Shuffle labels, permute scores within each date, and shift time. Signal there is noise.</li>
+                    <li><strong>Use overlap-robust statistics.</strong> Use a Newey-West t-statistic with enough lags, checked against your shuffled controls.</li>
+                    <li><strong>Deflate for selection.</strong> Compute the deflated Sharpe ratio and the probability of backtest overfitting from the logged trials, and treat both as filters.</li>
+                    <li><strong>Count costs and the universe.</strong> Judge net returns, and state plainly if the universe was chosen with hindsight.</li>
+                    <li><strong>Write the gates first and look at the holdout once.</strong> Report a failure as "no edge demonstrated", and a sub-test with missing input as "not evaluated", never a pass.</li>
+                </ol>
+
                 <h2>Why Python for research and Rust for risk</h2>
 
-                <p>Rust was not chosen for speed. My decision record says so: ingest is bound by the broker's request pacing, the daily engine handles about ten orders, and the research stack already runs on native code (polars, numpy, LightGBM). Python only orchestrates.</p>
+                <p>Rust was not chosen for speed. My decision record says so: ingest is bound by the broker's request pacing, the daily engine handles about ten orders, and the research stack already runs on native code (polars, numpy, LightGBM).</p>
 
-                <p>What Rust buys is strict types and exhaustive tests for the code that decides what may be sent, as one pure function with no I/O. The costs are two languages joined by file contracts, and a build step that has to stay in sync: the execute command refuses to transmit when the compiled extension does not match the Rust sources. I rejected an all-Rust loop because it would have put the less-used broker client on the riskiest path. The Rust engine binary serves as a differential oracle: tests check that Python gets the same orders from the compiled core as the binary does on the same files. The record names what would reverse the split: an intraday strategy, where a Rust event loop would earn its place.</p>
+                <p>What Rust buys is strict types and exhaustive tests for the code that decides what may be sent, as one pure function with no I/O. The costs are two languages joined by file contracts, and a build step that has to stay in sync: the execute command refuses to transmit when the compiled extension does not match the Rust sources. I rejected an all-Rust loop because it would have put the less-used broker client on the riskiest path. The Rust engine binary serves as a differential oracle: tests check that Python gets the same orders from the compiled core as the binary does on the same files. An intraday strategy would reverse the split.</p>
 
                 <h2>Paper trading, and how it is run</h2>
 
-                <p>Paper trading started in November 2026 on the broker's paper account, with the small setup above. It is a plumbing test, not a performance test. The first transmitting runs exercised the pre-trade checks, including the funding check, which defers orders the account cannot yet pay for instead of sending them.</p>
+                <p>Paper trading runs on the broker's paper account, with the setup above. It is a plumbing test, not a performance test. The first transmitting runs exercised the pre-trade checks, including a cash check that defers orders the account cannot yet pay for.</p>
 
-                <p>Each run is a dry run by default. A dry run snapshots positions, open orders of every client, executions and account values, runs the guards, builds the plan, and records the intended orders in the ledger without sending anything. Only an explicit transmit flag or setting sends. Each order carries a reference built from strategy, as-of date and symbol, so a rerun cannot send the same order twice. Exit codes distinguish refused, broker unavailable, and an order rejected or unconfirmed; every non-zero exit runs an alert command.</p>
+                <p>Each run is a dry run by default. A dry run snapshots positions, open orders of every client, executions and account values, runs the guards, builds the plan, and records the intended orders in the ledger without sending anything. Only an explicit transmit flag or setting sends. Each order carries a reference built from strategy, as-of date and symbol, so a rerun cannot send the same order twice, and every non-zero exit runs an alert command.</p>
 
                 <h2>Safety and security design</h2>
 
-                <p>My security notes list the gaps first, and so does this section. There is no user login; a local API takes a bearer token for reads. The broker Gateway socket accepts connections from any local process, because orders need the read-only API setting off, so any process on the machine can bypass Kestrel's own checks. No security control outside the Mac is confirmed. The ledger is append-only by database trigger, which is not tamper-proof. The notes are a threat model for one owner on one machine, and nobody outside the project has reviewed them. Its OWASP ASVS 4.0.3 level 1 self-assessment rates most chapters partial and authentication not met.</p>
+                <p>Kestrel's checks protect against its own mistakes, not against other software; the notes are a threat model for one owner on one machine.</p>
 
-                <p>The controls that exist:</p>
                 <ul>
-                  <li><strong>Kill switch.</strong> A file whose presence makes every run refuse to trade. Orders are placed one per call and the file is read before each, so one that appears mid-run stops the rest. Orders already queued at the broker are not cancelled by it; there is a separate cancel command for that.</li>
-                  <li><strong>Drawdown breaker.</strong> Reconcile compares net liquidation value with its recorded high-water mark and writes the kill file on a breach beyond a configured fraction. Execute runs the same check before buying.</li>
-                  <li><strong>Fail-closed guards.</strong> A buy without a fresh broker price is not sent. A holding whose share count changed in a way no order explains, or whose price jumped past the gap limit, is dropped from the plan and alerted, because that pattern looks like a corporate action.</li>
-                  <li><strong>Gating real money.</strong> A live account needs an explicit environment flag or a time-limited arm file that matches the current config hash, and it needs a passing verdict, or a written reason for unvalidated money, which is quoted on every preflight.</li>
-                  <li><strong>Credentials.</strong> Kestrel stores no broker password: I open the broker session by hand, and the software only uses a session that is already authenticated. Config and operational files are refused if they are not owned by the user or are group or world writable. The env file is parsed against an allowlist, never sourced.</li>
-                  <li><strong>Read-only viewer and LLM access.</strong> The local viewer binds to loopback only, checks the Host header against an allowlist, and can do exactly one write: engage the kill switch. The read-only MCP server has no acting tool and opens the ledger read-only. Text from the ledger is stripped of control characters and cut before an LLM sees it. The limit is stated plainly: this reduces hidden instructions, it does not stop a model obeying visible ones.</li>
-                  <li><strong>Supply chain.</strong> The unattended runner installs from a hashed lock. Continuous integration runs a dependency audit, and the licence policy file lets only permissive crates through.</li>
+                  <li><strong>Kill switch.</strong> A file whose presence makes every run refuse to trade, read before each order.</li>
+                  <li><strong>Gating real money.</strong> A live account needs an explicit opt-in that expires, and a passing verdict or a written reason for unvalidated money.</li>
+                  <li><strong>Credentials.</strong> Kestrel stores no broker password; it only uses a session that is already authenticated.</li>
+                  <li><strong>Read-only LLM access.</strong> The MCP server has no acting tool and opens the ledger read-only.</li>
                 </ul>
 
                 <h2>What is still open</h2>
 
                 <ul>
-                  <li><strong>The verdict fails.</strong> Both universes were picked in 2026 with hindsight and carry survivorship bias: the research default is a set of large caps, the paper test a screened set of low-priced stocks. A point-in-time universe with delisted stocks is the next data step, and no result built on the current one can pass the robustness gate.</li>
+                  <li><strong>The verdict fails.</strong> Both universes were picked in 2026 with hindsight and carry survivorship bias: the research default is a set of large caps, the paper test a separate, screened set of stocks. A point-in-time universe with delisted stocks is the next data step, and no result built on the current one can pass the robustness gate.</li>
                   <li><strong>The holdout is unused,</strong> and all research figures are in-sample. I have recorded no real-money fill.</li>
                   <li><strong>Several sub-tests are not stored</strong>, so their gates read "not evaluated": among them the superior-predictive-ability test and the minimum backtest length check.</li>
                   <li><strong>Execution is basic.</strong> Orders are market-on-open without a limit price, and fills and commissions are unverified on the paper account.</li>
-                  <li><strong>Account hardening is not done:</strong> a separate API user, trading permissions limited to US stocks, and order-size limits on the broker side. Those are the only controls a local process cannot bypass.</li>
-                  <li><strong>Hosting.</strong> The loop runs on a laptop-class machine that sleeps. A plan to move the loop to a small server exists but has not been run.</li>
-                  <li><strong>Review.</strong> Nobody but me has reviewed the code or the security posture, and a second-user design (separate OS users, keychain secrets, signed releases) is a list of unchecked boxes.</li>
+                  <li><strong>Hosting.</strong> The loop runs on a single personal machine, so a missed run is possible.</li>
+                  <li><strong>Review.</strong> Nobody but me has reviewed the code or the security posture, and a design for a second user is not built.</li>
                 </ul>
 
-                                <h2>Sources</h2>
+                <h2>Sources</h2>
                 <ul class="post-sources">
                   <li>Bailey, D. H. and López de Prado, M., <a href="https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf" target="_blank" rel="noopener noreferrer">The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality</a>, Journal of Portfolio Management, 2014 (author-hosted version of 31 July 2014).</li>
                   <li>Bailey, D. H., Borwein, J. M., López de Prado, M. and Zhu, Q. J., <a href="https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf" target="_blank" rel="noopener noreferrer">The Probability of Backtest Overfitting</a>, revised February 2015 (author-hosted version; published in the Journal of Computational Finance).</li>

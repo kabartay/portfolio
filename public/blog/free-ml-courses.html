@@ -62,10 +62,20 @@
                         <span class="blog-kicker">Learning</span>
                     </div>
             <h1 class="post-title">Free ML Courses: Open University Courses on One Page</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>7 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>8 min read</span></div>
             <div class="post-body">
-                <p>Universities publish a surprising amount of machine-learning teaching for free: lecture slides, notes, problem sets and, for many courses, full video recordings. The material is good. Finding it is not. A course lives on a department page, its lectures sit in a YouTube playlist somewhere else, and each year it moves to a new address. Search for a well-known course and you often land on an old edition, with no sign that a newer one exists, or that only one particular year was recorded.</p>
-                <p>I started collecting these courses in January 2021, as a plain list of links in a GitHub README, grouped by university from February of that year. A hand-written HTML page with search followed in September 2025. That page still had no way to tell a recorded course from an unrecorded one, and I found dead links only by chance. In October 2026 I rebuilt it as a small website, <a href="/openunivcourses/">Free ML Courses</a>. This post describes what the site contains, how it is built and kept current, and how to use it.</p>
+                <p>Universities publish a surprising amount of machine-learning teaching for free: lecture slides, notes, problem sets and, for many courses, full video recordings. Finding it is the hard part. A course lives on a department page, its lectures sit in a YouTube playlist somewhere else, and each year it moves to a new address. Search for a well-known course and you often land on an old edition, with no sign that a newer one exists.</p>
+                <p>I started collecting these courses in January 2021, as a plain list of links in a GitHub README, grouped by university from February. A hand-written HTML page with search followed in September 2025. That page still had no way to tell a recorded course from an unrecorded one, and I found dead links only by chance. In October 2026 I rebuilt it as a small website, <a href="/openunivcourses/">Free ML Courses</a>.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li>Free ML Courses lists 58 courses from 7 universities, with 372 yearly editions from 2005 to 2026, and tells you which editions have lecture recordings (counts as of 28 November 2026).</li>
+                        <li>The site is generated from YAML files that are validated on every build, and a weekly job checks every link and looks for new editions.</li>
+                        <li>It is curated, not complete: 20 of the 58 courses have no recorded year, and levels and topics are my reading of each syllabus.</li>
+                        <li>Start from one of the four learning paths, a filtered view, or <code>courses.json</code> if you want the data.</li>
+                    </ul>
+                </div>
 
                 <h2>What it contains</h2>
                 <p>At the time of writing the site lists 58 courses from 7 universities, with 372 yearly editions from 2005 to 2026. 90 of those editions are lecture-video playlists, and 38 of the 58 courses have at least one recorded year.</p>
@@ -81,7 +91,7 @@
                         <tr><td data-label="University">California Institute of Technology</td><td data-label="Courses">3</td></tr>
                     </tbody>
                 </table></div>
-                <p>The most common topics are deep learning (22 courses), machine learning (17), large language models (11) and NLP (11), followed by generative models, AI foundations, reinforcement learning and the mathematics of ML. Examples include MIT 6.S191 <em>Introduction to Deep Learning</em>, Stanford CS231n <em>Deep Learning for Computer Vision</em>, Stanford CS336 <em>Language Modeling from Scratch</em>, Berkeley CS 285 <em>Deep Reinforcement Learning</em> and CMU 11-785 <em>Introduction to Deep Learning</em>.</p>
+                <p>The most common topics are deep learning (22 courses), machine learning (17), large language models (11) and NLP (11). Examples include MIT 6.S191 <em>Introduction to Deep Learning</em> and Stanford CS336 <em>Language Modeling from Scratch</em>.</p>
                 <p>Each course is a card. It shows a level, up to three topics, the course code and title, a short description of at most 150 characters, and one button per edition:</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Button</th><th>Meaning</th></tr></thead>
@@ -89,22 +99,22 @@
                         <tr><td data-label="Button"><code>2025</code></td><td data-label="Meaning">The course page for that year: syllabus, slides, notes, assignments.</td></tr>
                         <tr><td data-label="Button"><code>YT25</code> (red)</td><td data-label="Meaning">The lecture recordings for that year, usually an official playlist.</td></tr>
                         <tr><td data-label="Button">❄ ✿ ☀ 🍁 after the year</td><td data-label="Meaning">The term: Winter, Spring, Summer, Fall.</td></tr>
-                        <tr><td data-label="Button"><code>+N</code></td><td data-label="Meaning">N more editions, hidden to keep long cards to two rows.</td></tr>
+                        <tr><td data-label="Button"><code>+N</code></td><td data-label="Meaning">N more editions. Cards with more than eight editions show seven buttons and this one.</td></tr>
                     </tbody>
                 </table></div>
-                <p>The site hosts nothing itself. Every link goes to the university's own page or the official playlist, and the material belongs to its authors.</p>
+                <p>The site hosts nothing itself. Every link goes to the university's own page or the official playlist.</p>
 
                 <h2>What it is not</h2>
-                <p>Some limits are worth knowing before relying on it:</p>
+                <p>Limits to know before relying on it:</p>
                 <ul>
-                    <li><strong>It is curated, not complete.</strong> A course is included when it is taught at a university, free to access without an account or payment, and about machine learning, AI or the mathematics behind them. Many good courses are not listed yet.</li>
+                    <li><strong>It is curated, not complete.</strong> A course is included when it is taught at a university, free to access without an account or payment, and about machine learning, AI or the mathematics behind them.</li>
                     <li><strong>Recordings are uneven.</strong> 20 of the 58 courses have no recorded year at all, and 14 of the 38 that do have only one.</li>
-                    <li><strong>Levels and topics are my reading of each syllabus.</strong> They are a guide, not a statement from the university. "Intro" at Stanford can assume more than "Intro" elsewhere.</li>
-                    <li><strong>Links decay.</strong> Universities restructure sites and delete playlists. The weekly check described below catches most of this, but a link can stay broken for up to a week.</li>
+                    <li><strong>Levels and topics are my reading of each syllabus.</strong> They are a guide, not a statement from the university.</li>
+                    <li><strong>Links decay.</strong> Universities restructure sites and delete playlists. The weekly check below catches most of this, but a link can stay broken for up to a week.</li>
                 </ul>
 
                 <h2>How it is built</h2>
-                <p>The whole site is generated from three YAML files. Keeping the data separate from the page means that adding a course or a new year never touches HTML, and that every entry can be checked mechanically.</p>
+                <p>The whole site is generated from three YAML files. Adding a course or a new year never touches HTML, and every entry can be checked mechanically.</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 300" role="img" aria-labelledby="fmc-fig1-title">
                         <title id="fmc-fig1-title">From YAML data to the published site, with a weekly check</title>
@@ -147,29 +157,18 @@
     - { year: 2025, term: S, url: "https://cs336.stanford.edu/spring2025/" }
     - { year: 2025, term: S, video: true,
         url: "https://www.youtube.com/playlist?list=..." }</code></pre>
-                <p>Editions can be written in any order. The page sorts them itself: lecture videos first, then course pages, each newest first, with terms ordered Fall, Summer, Spring, Winter within a year.</p>
+                <p>Editions can be written in any order. The page sorts them: lecture videos first, then course pages, each newest first, with terms ordered Fall, Summer, Spring, Winter within a year.</p>
 
                 <h3>Validation</h3>
-                <p>Before every build, a set of <a href="https://zod.dev" target="_blank" rel="noopener noreferrer">Zod</a> schemas checks the data. The build stops, naming the entry and the problem, if it finds:</p>
-                <ul>
-                    <li>an unknown field, often a typo such as <code>vidoe: true</code>;</li>
-                    <li>a URL that does not start with <code>https://</code>;</li>
-                    <li>a topic or level outside the fixed lists, or more than three topics;</li>
-                    <li>a description longer than 150 characters, so every card keeps the same layout;</li>
-                    <li>an unknown university, or a university whose logo file is missing;</li>
-                    <li>two editions that would produce the same button;</li>
-                    <li>a learning path that names a course id that does not exist;</li>
-                    <li>an <code>added</code> date that is malformed or in the future.</li>
-                </ul>
-                <p>With 372 links typed by hand, mistakes are certain. Catching them at build time means they never reach the page, and a contributor's pull request fails with a message that says exactly what to fix.</p>
+                <p>Before every build, a set of <a href="https://zod.dev" target="_blank" rel="noopener noreferrer">Zod</a> schemas checks the data, and the build stops, naming the entry and the problem. It rejects unknown fields (often a typo such as <code>vidoe: true</code>), URLs that do not start with <code>https://</code>, topics or levels outside the fixed lists, descriptions over 150 characters, unknown universities and learning paths that name a missing course. With 372 links typed by hand, mistakes are certain, so a contributor's pull request fails at build time with a message that says what to fix.</p>
 
                 <h3>Build and hosting</h3>
-                <p><a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> renders the data into a single static HTML page, plus an Atom feed and a JSON export. Search and filtering run in a small client-side script over attributes written into each card, so there is no server and no database. GitHub Actions builds every pull request and deploys the main branch to GitHub Pages. My portfolio host, Render, has a rewrite rule that serves <code>/openunivcourses/*</code> from GitHub Pages, so the same build answers at both addresses, and the page names organokov.com as its canonical address for search engines.</p>
+                <p><a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> renders the data into one static HTML page, plus an Atom feed and a JSON export. Search and filtering run in a small client-side script, so there is no server and no database. GitHub Actions deploys the main branch to GitHub Pages, and a rewrite rule on Render, my portfolio host, serves <code>/openunivcourses/*</code> from there, so the same build answers at both addresses.</p>
 
                 <h3>Keeping it current</h3>
-                <p>A static list goes stale quietly, so a scheduled job runs every Monday at 06:00 UTC and does two things.</p>
+                <p>A static list goes stale quietly, so a job runs every Monday at 06:00 UTC and does two things.</p>
                 <p>First, it checks every link. Course pages are checked with <a href="https://lychee.cli.rs" target="_blank" rel="noopener noreferrer">lychee</a>. YouTube playlists need a different method: a deleted or private playlist still answers its own page with HTTP 200, so a plain status check reports it as healthy. The job asks YouTube's <a href="https://oembed.com" target="_blank" rel="noopener noreferrer">oEmbed</a> endpoint instead, which does return an error for a playlist that no longer exists. Broken links are collected into one GitHub issue that is updated each week and closes itself once everything passes.</p>
-                <p>Second, it writes a freshness report into another issue. It lists courses whose newest edition is three or more years old, and it looks for new editions by changing the year in each course's newest address: <code>/2025/</code> becomes <code>/2026/</code>, <code>fa25</code> becomes <code>fa26</code>, <code>sp26</code> becomes <code>sp27</code>. If that address answers with a page at its own path, rather than redirecting to a home page, it is probably a new edition. Some sites answer any address with a page, so the job also tries a year fifty years ahead as a control; if that answers too, the lead is discarded. The report only suggests: I check each lead by hand before editing the data.</p>
+                <p>Second, it writes a freshness report into another issue. It lists courses whose newest edition is three or more years old, and it looks for new editions by changing the year in each course's newest address: <code>/2025/</code> becomes <code>/2026/</code>, <code>fa25</code> becomes <code>fa26</code>, <code>sp26</code> becomes <code>sp27</code>. If that address answers with a page at its own path, rather than redirecting to a home page, it is probably a new edition. Some sites answer any address with a page, so the job also tries a year fifty years ahead as a control and discards the lead if that answers too. I check each lead by hand before editing the data.</p>
 
                 <h2>Who it is for</h2>
                 <div class="post-table"><table>
@@ -182,17 +181,35 @@
                         <tr><td data-label="If you are…">Building a tool or doing a study</td><td data-label="Start with"><code>courses.json</code>, the whole list in machine-readable form.</td></tr>
                     </tbody>
                 </table></div>
-                <p>The four learning paths are: machine learning from the ground up (from Berkeley CS 61A to Stanford CS229 and CS230), deep learning to language models (MIT 6.S191 to Stanford CS336 and CS25), vision and generative models (Stanford CS231n to Berkeley CS 294-158), and reinforcement learning (Berkeley CS 188 to Stanford CS234, Berkeley CS 285 and MIT 6.7920).</p>
+                <p>The four learning paths are machine learning from the ground up (Berkeley CS 61A to Stanford CS229 and CS230), deep learning to language models (MIT 6.S191 to Stanford CS336 and CS25), vision and generative models (Stanford CS231n to Berkeley CS 294-158), and reinforcement learning (Berkeley CS 188 to Stanford CS234, Berkeley CS 285 and MIT 6.7920).</p>
+
+                <h2>A twelve-week start</h2>
+                <p>One path, "Machine learning from the ground up", could be used like this. The site does not record how long any course takes, so twelve weeks is a budget you set, not a course length. Pick the edition type for each of the five steps from what the data offers:</p>
+                <div class="post-table"><table>
+                    <thead><tr><th>Step</th><th>Course</th><th>Editions in the data</th><th>One way to choose</th></tr></thead>
+                    <tbody>
+                        <tr><td data-label="Step">1</td><td data-label="Course">Berkeley CS 61A</td><td data-label="Editions in the data">Videos: Fall 2021. Course page: Fall 2026.</td><td data-label="One way to choose">Watch the 2021 lectures and use the 2026 page for current assignments.</td></tr>
+                        <tr><td data-label="Step">2</td><td data-label="Course">Berkeley DATA C8</td><td data-label="Editions in the data">Course pages only: Fall and Spring editions, 2018 to 2026.</td><td data-label="One way to choose">Use the newest course page. There is no recording to choose.</td></tr>
+                        <tr><td data-label="Step">3</td><td data-label="Course">MIT 6.036</td><td data-label="Editions in the data">Videos and course page: Fall 2020. Course page: 2019.</td><td data-label="One way to choose">Take the 2020 videos with the 2020 page.</td></tr>
+                        <tr><td data-label="Step">4</td><td data-label="Course">Stanford CS229</td><td data-label="Editions in the data">Videos: Summer 2019, Fall 2018. Course pages: 2018 to 2026.</td><td data-label="One way to choose">Watch a recorded year and read the newest page for current notes.</td></tr>
+                        <tr><td data-label="Step">5</td><td data-label="Course">Stanford CS230</td><td data-label="Editions in the data">Videos: Fall 2025, Fall 2018. Course page: Fall 2025.</td><td data-label="One way to choose">Use Fall 2025 for both videos and page.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>A sensible first twelve weeks covers steps 1 to 3 (programming, data and a first machine-learning course), with CS229 and CS230 in a second block. The path starts with CS 61A because every later course assumes you can program in Python; if you already can, skip step 1. Three filtered views help:</p>
+                <ul>
+                    <li><a href="/openunivcourses/?topic=programming&amp;level=intro">introductory programming courses</a>, to compare CS 61A with alternatives;</li>
+                    <li><a href="/openunivcourses/?topic=machine-learning&amp;level=intro">introductory machine learning courses</a>, to compare MIT 6.036 with other first courses;</li>
+                    <li><a href="/openunivcourses/?topic=deep-learning&amp;video=1">deep learning courses with videos</a>, for the step after this path.</li>
+                </ul>
 
                 <h2>How to use it</h2>
                 <h3>Search and filters</h3>
                 <ul>
-                    <li>Press <code>/</code> to jump to the search box. Search matches course codes with or without spaces (<code>cs285</code> finds CS 285), titles, descriptions, universities, topics and common abbreviations such as <code>rl</code>, <code>nlp</code>, <code>cv</code> or <code>llm</code>. Terms of three letters or fewer match whole words only, so <code>rl</code> does not find "real-world". The count of matching courses updates as you type.</li>
-                    <li>Combine one level, one topic and the video filter with any search. The state is kept in the address, so a view can be bookmarked or sent to someone. Two examples: <a href="/openunivcourses/?topic=reinforcement-learning&amp;video=1">reinforcement learning courses with videos</a> and <a href="/openunivcourses/?topic=llms&amp;level=advanced">advanced courses on language models</a>.</li>
-                    <li>Use the university links under the search bar to jump to one university's courses.</li>
+                    <li>Press <code>/</code> to jump to the search box. Search matches course codes with or without spaces (<code>cs285</code> finds CS 285), titles, descriptions, universities, topics and abbreviations such as <code>rl</code> or <code>llm</code>. Terms of three letters or fewer match whole words only, so <code>rl</code> does not find "real-world".</li>
+                    <li>Combine one level, one topic and the video filter with any search. The state is kept in the address, so a view can be bookmarked. Two examples: <a href="/openunivcourses/?topic=reinforcement-learning&amp;video=1">reinforcement learning courses with videos</a> and <a href="/openunivcourses/?topic=llms&amp;level=advanced">advanced courses on language models</a>.</li>
                 </ul>
                 <h3>Choosing an edition</h3>
-                <p>The newest edition usually has the most current material, which matters in fast-moving areas such as language models. An older edition is sometimes the better choice: it may be the only year with recordings, or the year a particular lecturer taught it. A practical approach is to watch the most recent recorded year and do the assignments from the newest course page.</p>
+                <p>The newest edition usually has the most current material, which matters in fast-moving areas such as language models. An older edition may be the only year with recordings.</p>
                 <h3>Following new additions</h3>
                 <p>New courses carry a New badge for 60 days, and the "Recently added" block at the top lists the latest courses and editions. To follow them without visiting, add the <a href="/openunivcourses/feed.xml">Atom feed</a> to any feed reader.</p>
                 <h3>Using the data</h3>
@@ -213,8 +230,8 @@ for c in data["courses"]:
   | jq -r '.courses[] | select(.level == "intro") | "\(.university)\t\(.title)"'</code></pre>
 
                 <h2>Suggest a course</h2>
-                <p>If you know a free university course that belongs here, or find a broken link, please tell me. The <a href="https://github.com/kabartay/openunivcourses/issues/new?template=suggest-a-course.yml" target="_blank" rel="noopener noreferrer">Suggest a course</a> form takes a minute. A pull request that edits <code>src/data/courses.yaml</code> is welcome too; the validation will tell you if anything needs fixing. The code is MIT-licensed on <a href="https://github.com/kabartay/openunivcourses" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-                <p>The credit belongs to the universities and lecturers who publish their teaching openly. The list only makes their work easier to find.</p>
+                <p>If you know a free university course that belongs here, or find a broken link, please tell me. The <a href="https://github.com/kabartay/openunivcourses/issues/new?template=suggest-a-course.yml" target="_blank" rel="noopener noreferrer">Suggest a course</a> form takes a minute. A pull request that edits <code>src/data/courses.yaml</code> is welcome too; the validation will say what needs fixing. The code is MIT-licensed on <a href="https://github.com/kabartay/openunivcourses" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+                <p>The credit belongs to the universities and lecturers who publish their teaching openly.</p>
                 <p><a href="/openunivcourses/">Browse the courses &rarr;</a></p>
             </div>
             <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/jile-tree"><span>Previous</span>Jile: A Y-Chromosome Tree Dated with Ancient DNA</a><a class="post-pager-link post-pager-link--older" href="/blog/vllm-throughput"><span>Next</span>Maximizing LLM Inference Throughput with vLLM</a></nav>
