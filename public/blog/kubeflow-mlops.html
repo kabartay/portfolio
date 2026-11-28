@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kubeflow is a modular, open-source MLOps platform built on Kubernetes, designed to orchestrate the entire machine learning lifecycle — from notebooks and…">
+    <meta name="description" content="What Kubeflow is, how its components fit together, when it is worth running, and how to write a first pipeline with the KFP SDK.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/kubeflow-mlops">
-    <meta property="og:title" content="Kubeflow: Cloud-Native MLOps on K8s for Scalable ML Workflows — Mukharbek Organokov">
-    <meta property="og:description" content="Kubeflow is a modular, open-source MLOps platform built on Kubernetes, designed to orchestrate the entire machine learning lifecycle — from notebooks and…">
+    <meta property="og:title" content="Kubeflow: MLOps on Kubernetes · Mukharbek Organokov">
+    <meta property="og:description" content="What Kubeflow is, how its components fit together, when it is worth running, and how to write a first pipeline with the KFP SDK.">
     <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Kubeflow: Cloud-Native MLOps on K8s for Scalable ML Workflows — Mukharbek Organokov">
-    <meta name="twitter:description" content="Kubeflow is a modular, open-source MLOps platform built on Kubernetes, designed to orchestrate the entire machine learning lifecycle — from notebooks and…">
+    <meta name="twitter:title" content="Kubeflow: MLOps on Kubernetes · Mukharbek Organokov">
+    <meta name="twitter:description" content="What Kubeflow is, how its components fit together, when it is worth running, and how to write a first pipeline with the KFP SDK.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
-    <title>Kubeflow: Cloud-Native MLOps on K8s for Scalable ML Workflows - Mukharbek Organokov</title>
+    <title>Kubeflow: MLOps on Kubernetes - Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/kubeflow-mlops" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" href="/assets/favicon.svg">
@@ -60,15 +60,56 @@
             <div class="blog-image post-banner blog-image--6" aria-hidden="true">
                         <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
                     </div>
-            <h1 class="post-title">Kubeflow: Cloud-Native MLOps on K8s for Scalable ML Workflows</h1>
-            <div class="post-meta"><span>Aug 20, 2025</span><span>1 min read</span></div>
+            <h1 class="post-title">Kubeflow: MLOps on Kubernetes</h1>
+            <div class="post-meta"><span>Aug 20, 2025</span><span>Updated Nov 28, 2026</span><span>2 min read</span></div>
             <div class="post-body">
-                <p><a href="https://www.kubeflow.org/" target="_blank" rel="noopener noreferrer">Kubeflow</a> is a modular, open-source MLOps platform built on Kubernetes, designed to orchestrate the entire machine learning lifecycle — from notebooks and pipeline orchestration to distributed training, hyperparameter tuning, and model serving via <a href="https://kserve.github.io/website/" target="_blank" rel="noopener noreferrer">KServe</a>. Its modular architecture allows you to adopt only the components you need. Kubeflow <a href="https://www.kubeflow.org/docs/components/" target="_blank" rel="noopener noreferrer">supports</a> Notebooks, Pipelines, Training Operators, Katib, and KServe — covering all stages from experimentation to deployment. <a href="https://www.kubeflow.org/docs/components/pipelines/" target="_blank" rel="noopener noreferrer">Kubeflow Pipelines</a> enables building portable, container-based workflows deployable across any Kubernetes environment.</p>
-                <p>As a CNCF-incubated project backed by Google, Red Hat, IBM, NVIDIA, and others, Kubeflow delivers enterprise-grade scalability, hybrid-cloud portability, and robust governance.</p>
-                <p>For teams with Kubernetes-first infrastructure, Kubeflow offers a production-ready foundation for reproducible, scalable ML workflows — without stitching together disparate tools. Moreover, Kubeflow's tight integration with Kubernetes enables efficient resource management—especially for GPU workloads—making it ideal for large-scale ML operations.</p>
-                <p>For ML teams focused mainly on experiment tracking, model versioning, and ease-of-use, <a href="https://mlflow.org/" target="_blank" rel="noopener noreferrer">MLflow</a> is a <a href="https://www.zenml.io/blog/kubeflow-vs-mlflow" target="_blank" rel="noopener noreferrer">great MLOps solution</a>.</p>
+                <p>A machine-learning project rarely fails on the model. It fails on everything around it: notebooks that only run on one laptop, training jobs started by hand, results nobody can reproduce, and a deployment step that lives in someone's head. MLOps is the practice of making that work repeatable. For teams whose infrastructure already runs on Kubernetes, <a href="https://www.kubeflow.org/" target="_blank" rel="noopener noreferrer">Kubeflow</a> is one way to do it with the cluster they already have.</p>
+
+                <h2>What it is</h2>
+                <p>Kubeflow is an open-source set of tools for running the machine-learning lifecycle on Kubernetes. It is a <a href="https://www.cncf.io/" target="_blank" rel="noopener noreferrer">CNCF</a> project, and it is modular: you install the parts you need rather than a single platform. The main <a href="https://www.kubeflow.org/docs/components/" target="_blank" rel="noopener noreferrer">components</a> are:</p>
+                <ul>
+                    <li><strong>Notebooks:</strong> Jupyter and other IDEs running as pods in the cluster, close to the data and the GPUs.</li>
+                    <li><strong>Pipelines:</strong> workflows of containerised steps, defined in Python and run on Kubernetes.</li>
+                    <li><strong>Trainer:</strong> distributed training jobs for PyTorch and other frameworks.</li>
+                    <li><strong>Katib:</strong> hyperparameter tuning and neural architecture search.</li>
+                    <li><strong>Model registry (Kubeflow Hub):</strong> a record of models, versions and their metadata.</li>
+                    <li><strong>Serving</strong> through <a href="/blog/kserve-meets-vllm">KServe</a>, which started as part of Kubeflow and is now its own project.</li>
+                </ul>
+
+                <h2>How it works</h2>
+                <p>Every step runs as a container on the cluster, so the environment that trained a model is recorded in its image. Pipelines are defined in Python with the KFP SDK, compiled to a portable YAML file, and run by the Pipelines backend, which tracks each run, its inputs, its outputs and its artefacts. Because the scheduler is Kubernetes, GPU requests, quotas and node pools work the same way for training as for any other workload.</p>
+
+                <h2>When to use it</h2>
+                <ul>
+                    <li><strong>Your platform is Kubernetes</strong> and you want ML workloads to use the same clusters, security and operations as everything else.</li>
+                    <li><strong>Pipelines need to be reproducible and scheduled:</strong> retraining every week, or on new data, with every run recorded.</li>
+                    <li><strong>Training needs many GPUs or many nodes</strong>, or tuning runs many trials in parallel.</li>
+                    <li><strong>Several teams share one platform</strong> and need separate namespaces and access control.</li>
+                </ul>
+                <p>The cost is operational: Kubeflow is a set of Kubernetes services that someone has to install, upgrade and secure. A small team that mainly needs experiment tracking and a model registry may be better served by <a href="https://mlflow.org/" target="_blank" rel="noopener noreferrer">MLflow</a>, which is lighter to run and can also sit alongside Kubeflow for tracking.</p>
+
+                <h2>How to use it</h2>
+                <p>A pipeline is a set of Python functions decorated as components, joined in a pipeline function:</p>
+<pre><code>from kfp import dsl, compiler
+
+@dsl.component(base_image="python:3.11")
+def prepare(rows: int) -> int:
+    return rows * 2
+
+@dsl.component(base_image="python:3.11")
+def train(rows: int, lr: float) -> float:
+    print(f"training on {rows} rows with lr={lr}")
+    return 0.91
+
+@dsl.pipeline(name="train-pipeline")
+def pipeline(rows: int = 1000, lr: float = 0.01):
+    data = prepare(rows=rows)
+    train(rows=data.output, lr=lr)
+
+compiler.Compiler().compile(pipeline, "pipeline.yaml")</code></pre>
+                <p>Upload <code>pipeline.yaml</code> in the Kubeflow dashboard, or submit it with the KFP client, and each run appears with its parameters, logs and outputs. A practical way to start is with Pipelines alone, added to an existing cluster, and to bring in Trainer, Katib or the registry when a real need appears.</p>
             </div>
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kserve-meets-vllm"><span>Newer</span>KServe Meets vLLM: Cloud-Native Scalable LLM Serving on K8s</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kserve-meets-vllm"><span>Newer</span>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</a></nav>
         </article>
     </section>
     </main>

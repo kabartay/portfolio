@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Understanding and mitigating bias in deep learning is fundamental to building fair, inclusive AI systems. Bias can manifest at different stages—unbalanced…">
+    <meta name="description" content="Where bias in machine learning comes from, how to measure it with fairness metrics, how to reduce it, and how to do both with Fairlearn.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/ethical-ai-bias-detection">
-    <meta property="og:title" content="Ethical AI: Bias Detection — Mukharbek Organokov">
-    <meta property="og:description" content="Understanding and mitigating bias in deep learning is fundamental to building fair, inclusive AI systems. Bias can manifest at different stages—unbalanced…">
+    <meta property="og:title" content="Ethical AI: Detecting and Reducing Bias · Mukharbek Organokov">
+    <meta property="og:description" content="Where bias in machine learning comes from, how to measure it with fairness metrics, how to reduce it, and how to do both with Fairlearn.">
     <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ethical AI: Bias Detection — Mukharbek Organokov">
-    <meta name="twitter:description" content="Understanding and mitigating bias in deep learning is fundamental to building fair, inclusive AI systems. Bias can manifest at different stages—unbalanced…">
+    <meta name="twitter:title" content="Ethical AI: Detecting and Reducing Bias · Mukharbek Organokov">
+    <meta name="twitter:description" content="Where bias in machine learning comes from, how to measure it with fairness metrics, how to reduce it, and how to do both with Fairlearn.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
-    <title>Ethical AI: Bias Detection - Mukharbek Organokov</title>
+    <title>Ethical AI: Detecting and Reducing Bias - Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/ethical-ai-bias-detection" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" href="/assets/favicon.svg">
@@ -60,12 +60,62 @@
             <div class="blog-image post-banner blog-image--2" aria-hidden="true">
                         <svg class="blog-icon" xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
                     </div>
-            <h1 class="post-title">Ethical AI: Bias Detection</h1>
-            <div class="post-meta"><span>Aug 31, 2025</span><span>1 min read</span></div>
+            <h1 class="post-title">Ethical AI: Detecting and Reducing Bias</h1>
+            <div class="post-meta"><span>Aug 31, 2025</span><span>Updated Nov 28, 2026</span><span>2 min read</span></div>
             <div class="post-body">
-                <p>Understanding and mitigating bias in deep learning is fundamental to building fair, inclusive AI systems. Bias can manifest at different stages—unbalanced class distributions, misrepresentative training data, and flawed model assumptions. Common mitigation strategies include <strong>pre-processing</strong> (e.g., re-sampling or re-weighting data), <strong>in-processing</strong> (e.g., fairness-aware training and adversarial debiasing), and <strong>post-processing</strong> adjustments to outputs. Regular auditing, monitoring, and explainability are also vital for maintaining fairness over time, supported by tools like AIF360 and fairness dashboards. (in progress)</p>
+                <p>A model can score well on its test set and still treat groups of people differently. A credit model may approve one group less often at the same risk; a face detector may miss darker skin more often; a CV screener may learn that one gender was hired more in the past. None of this shows up in a single accuracy number. Finding it takes a deliberate check, and fixing it takes a decision about what "fair" should mean for the problem at hand.</p>
+
+                <h2>Where bias comes from</h2>
+                <ul>
+                    <li><strong>The data.</strong> Some groups are under-represented, labels carry past human decisions, or the training data was collected from a population different from the one the model will serve.</li>
+                    <li><strong>The features.</strong> Removing a sensitive attribute is not enough when other features stand in for it, such as a postcode for ethnicity.</li>
+                    <li><strong>The objective.</strong> Optimising overall accuracy favours the majority group when errors on a small group cost little in the total.</li>
+                    <li><strong>The use.</strong> A model built for one setting is applied in another, or its scores feed decisions it was never tested for.</li>
+                </ul>
+
+                <h2>How to detect it</h2>
+                <p>Start by choosing the groups to compare and the metric that matters for the decision. The common ones:</p>
+                <ul>
+                    <li><strong>Demographic parity:</strong> each group receives positive outcomes at a similar rate.</li>
+                    <li><strong>Equal opportunity:</strong> qualified people in each group are accepted at a similar rate (equal true-positive rates).</li>
+                    <li><strong>Equalised odds:</strong> both true-positive and false-positive rates are similar across groups.</li>
+                    <li><strong>Calibration:</strong> a score of 0.7 means the same probability in every group.</li>
+                </ul>
+                <p>These definitions can conflict: when base rates differ between groups, a model generally cannot satisfy all of them at once. Picking one is a choice about the application, and it is worth writing down why.</p>
+
+                <h2>How to reduce it</h2>
+                <ul>
+                    <li><strong>Pre-processing:</strong> fix the data before training, by collecting more for under-represented groups, re-sampling or re-weighting.</li>
+                    <li><strong>In-processing:</strong> train with a fairness constraint or penalty, or with adversarial debiasing, where a second model tries to predict the sensitive attribute from the first model's outputs.</li>
+                    <li><strong>Post-processing:</strong> adjust decision thresholds per group after training to meet the chosen metric.</li>
+                </ul>
+                <p>Each option usually costs some overall accuracy, and the trade-off should be measured, not assumed. Bias also returns as data drifts, so fairness metrics belong in monitoring alongside accuracy, not only in a one-off audit before launch.</p>
+
+                <h2>How to use the tools</h2>
+                <p>Two open-source libraries cover most of this: <a href="https://fairlearn.org/" target="_blank" rel="noopener noreferrer">Fairlearn</a> and IBM's <a href="https://github.com/Trusted-AI/AIF360" target="_blank" rel="noopener noreferrer">AI Fairness 360</a>. With Fairlearn, a per-group report takes a few lines:</p>
+<pre><code>from fairlearn.metrics import MetricFrame, selection_rate
+from sklearn.metrics import accuracy_score, recall_score
+
+mf = MetricFrame(
+    metrics={"accuracy": accuracy_score,
+             "recall": recall_score,
+             "selection_rate": selection_rate},
+    y_true=y_test, y_pred=y_pred,
+    sensitive_features=X_test["sex"],
+)
+print(mf.by_group)      # each metric for each group
+print(mf.difference())  # the largest gap between groups</code></pre>
+                <p>If the gap is too large, Fairlearn's reductions methods retrain the model under a constraint:</p>
+<pre><code>from fairlearn.reductions import ExponentiatedGradient, DemographicParity
+from sklearn.linear_model import LogisticRegression
+
+mitigator = ExponentiatedGradient(LogisticRegression(max_iter=1000),
+                                  constraints=DemographicParity())
+mitigator.fit(X_train, y_train, sensitive_features=X_train["sex"])
+y_pred_fair = mitigator.predict(X_test)</code></pre>
+                <p>Compare the new report with the old one, and record both the fairness gain and the accuracy cost. A short written note of which groups were checked, which metric was chosen and why, and what the numbers were before and after, is often more useful to the next person than the code.</p>
             </div>
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/future-of-agi"><span>Newer</span>The Future of AGI: Challenges and Opportunities</a><a class="post-pager-link post-pager-link--older" href="/blog/circassian-dna-chatbot"><span>Older</span>Circassian DNA Chatbot</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/future-of-agi"><span>Newer</span>The Future of AGI: Challenges and Opportunities</a><a class="post-pager-link post-pager-link--older" href="/blog/vllm-throughput"><span>Older</span>Higher LLM Throughput with vLLM</a></nav>
         </article>
     </section>
     </main>
