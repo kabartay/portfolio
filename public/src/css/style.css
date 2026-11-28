@@ -388,8 +388,8 @@ section {
 .skill-tags li {
     padding: 0.25rem 0.7rem;
     border-radius: var(--radius-full);
-    background: rgba(var(--primary-rgb), 0.06);
-    color: var(--text-secondary);
+    background: rgba(var(--primary-rgb), 0.08);
+    color: var(--tag-text);   /* same pills as the Experience and Education tags */
     font-size: 0.85rem;
     font-weight: 500;
     line-height: 1.5;
@@ -1638,7 +1638,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .theme-toggle { border-color: rgba(var(--primary-rgb),0.25); color: var(--text-secondary); }
 [data-theme="dark"] .about { background: var(--bg-secondary); }
 [data-theme="dark"] .skill-card { background: var(--surface); border-color: rgba(var(--primary-rgb),0.14); border-top-color: rgba(var(--primary-rgb),0.6); }
-[data-theme="dark"] .skill-tags li { background: rgba(var(--primary-rgb),0.14); color: var(--text-secondary); }
+[data-theme="dark"] .skill-tags li { background: rgba(var(--primary-rgb),0.14); color: var(--tag-text); }
 [data-theme="dark"] .skill-icon { background: rgba(var(--primary-rgb),0.2); color: var(--text-primary); }
 [data-theme="dark"] .approach-step { border-top-color: rgba(255,255,255,0.1); }
 [data-theme="dark"] .approach-num { color: var(--accent-text); }
