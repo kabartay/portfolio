@@ -62,24 +62,24 @@
                         <span class="blog-kicker">Foundation models</span>
                     </div>
             <h1 class="post-title">FinTFM: A Synthetic-Data Tabular Foundation Model for Credit Risk</h1>
-            <div class="post-meta"><span>Nov 28, 2026</span><span>11 min read</span></div>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>12 min read</span></div>
             <div class="post-body">
-                <p>FinTFM is a tabular foundation model for corporate credit risk, pretrained only on synthetic data, and it loses to gradient boosting on real credit panels. That is the headline result, so I will state it before anything else. On the full V4FinBench panel it scores 0.1986 mean average precision (AP) against 0.4005 for untuned CatBoost. I submitted it to TabArena, and the maintainers closed the pull request on 2026-11-19 because its Elo was at the level of a default random forest and its readout used internal cross-validation. Version 1.0.0, released the same day, is the final release. Active development has stopped.</p>
+                <p>FinTFM is a tabular foundation model for corporate credit risk, pretrained only on synthetic data, and it loses to gradient boosting on real credit panels. That is the headline result, so I will state it before anything else. On the full V4FinBench panel it scores 0.1986 mean average precision (AP) against 0.4005 for untuned CatBoost. I submitted it to TabArena, and a TabArena collaborator closed the pull request on 2026-11-19 because its Elo was at the level of a default random forest and its readout used internal cross-validation. Version 1.0.0, released the same day, is the final release. Active development has stopped.</p>
 
-                <p>What remains is a public repository, three checkpoints and a numbered log of 306 measurements, each with its conditions. This post summarises what I built, how I measured it, what worked, and what did not. Every figure below comes from the repository's documents (<code>README.md</code>, <code>docs/results/FINDINGS.md</code>, <code>docs/paper/</code>, <code>docs/models/</code>), and I give the log entry (§N) beside each one.</p>
+                <p>What remains is a public repository, three checkpoints and a numbered log of 306 measurements, each with its conditions. This post summarises what I built, how I measured it, what worked, and what did not. Every figure below comes from the measurement log (<code>docs/results/FINDINGS.md</code>), and I give the entry (§N) beside each one.</p>
 
                 <h2>Why a tabular foundation model for credit risk</h2>
 
                 <p>A tabular foundation model predicts new rows of a labelled table in a single forward pass. You hand it your labelled rows as context, and it reads them the way a language model reads a prompt. By default <code>fit()</code> takes no gradient steps and does no per-dataset tuning. This idea comes from TabPFN (<a href="https://arxiv.org/abs/2207.01848" target="_blank" rel="noopener noreferrer">Hollmann et al.</a>) and TabICL (<a href="https://arxiv.org/abs/2502.05564" target="_blank" rel="noopener noreferrer">Qu et al.</a>). I took the ideas from their papers, and no code or weights from any of those projects are used in FinTFM.</p>
 
-                <p>Credit risk is a hard setting for this idea. Defaults are rare, so a low-default portfolio has base rates near 0.2%. Tables are wide, with many ratios built from one balance sheet. Regulated users want to know what a model was trained on. The last point is why I chose synthetic-only pretraining. A model that never saw a real table cannot have memorised a benchmark, and in a regulated domain I think being able to show that is worth something. The cost is that the model has to learn everything about real credit data from a generator I wrote, and the results below show how far that got.</p>
+                <p>Credit risk is a hard setting for this idea. Defaults are rare: V4FinBench has positive rates between 0.19% and 0.36%. Tables are wide, with many ratios built from one balance sheet. Regulated users want to know what a model was trained on. The last point is why I chose synthetic-only pretraining. A model that never saw a real table cannot have memorised a benchmark, and in a regulated domain I think being able to show that is worth something. The cost is that the model has to learn everything about real credit data from a generator I wrote, and the results below show how far that got.</p>
 
                 <h2>The prior: what the model is pretrained on</h2>
 
                 <p>The model is pretrained on tasks sampled from generators, called priors, in <code>src/fintfm/prior/</code>. Each task is a small synthetic table with labels, and the network learns to predict the labels of some rows from the others.</p>
 
                 <ul>
-                    <li><strong>Financial prior.</strong> A structural story, not a random network. It samples a macro regime, a sector mix and a company scale, then accounting quantities that obey identities such as assets equal to debt plus equity. A latent distress score combines leverage, profitability, liquidity, growth and macro pressure with random weights and a random nonlinearity. The default label is a Bernoulli draw whose base rate is itself sampled between 1% and 30% in the module docstring, and the README says the default-rate envelope reaches real low-default-portfolio rates of about 0.2%. Width comes from a family of derived ratios, because the real panels are wide: the Polish bankruptcy panel's 64 columns are of that kind. Observation noise follows: random column subsets, log or rank transforms, missing values, and shuffled column order.</li>
+                    <li><strong>Financial prior.</strong> A structural story, not a random network. It samples a macro regime, a sector mix and a company scale, then accounting quantities that obey identities such as assets equal to debt plus equity. A latent distress score combines leverage, profitability, liquidity, growth and macro pressure with random weights and a random nonlinearity. The default label is a Bernoulli draw whose base rate is itself sampled, up to 30%. The floor is two expected defaults per task, so a 1,024-row task can reach about 0.2% and no task goes below 0.1%, which covers low-default portfolios. Width comes from a family of derived ratios, because the real panels are wide: the Polish bankruptcy panel's 64 columns are of that kind. Observation noise follows: random column subsets, log or rank transforms, missing values, and shuffled column order.</li>
                     <li><strong>Structural-causal-model prior.</strong> A random-graph prior in the style of TabPFN and TabICL, for general nonlinear and multiclass structure.</li>
                     <li><strong>Tree prior.</strong> Ensembles of oblivious decision trees, for axis-aligned structure. It is off by default.</li>
                 </ul>
@@ -121,17 +121,17 @@
 
                 <p>The network is a Transformer written from scratch. Each cell is embedded with a random per-task column identity, so the model can tell columns apart without a positional embedding, which would break invariance to column order. The published checkpoint also uses a cell-attention block with per-cell labels: cells first attend across rows within one feature, then columns attend to each other within a row, then pooled rows attend to the context rows. That last step is the in-context learning.</p>
 
-                <p>The published binary checkpoint, <code>v4-cellattn-labels.pt</code>, has 885,650 parameters (<code>d_cell</code> 48, <code>d_model</code> 128, 4 layers, 2 column layers), takes binary targets with up to 136 features, and is Apache-2.0 (<code>docs/models/fintfm-binary.md</code>). It was trained on the financial prior alone (<code>--p-financial 1.0</code>) for 6,000 steps at batch size 8, which is 48,000 tasks, with seed 0 on a T4. The recipe is pinned in <code>configs/published/v4-cellattn-labels.yaml</code>. It is one seed and a small model, and I did not scale it up. The scale experiments I did run are in the table of failures below.</p>
+                <p>The published binary checkpoint, <code>v4-cellattn-labels.pt</code>, has 885,650 parameters (<code>d_cell</code> 48, <code>d_model</code> 128, 4 layers, 2 column layers), takes binary targets with up to 136 features, and is Apache-2.0 (<code>docs/models/fintfm-binary.md</code>). It was trained on the financial prior alone (<code>--p-financial 1.0</code>) for 6,000 steps at batch size 8, which is 48,000 tasks, with seed 0 on a T4. The recipe is pinned in <code>configs/published/v4-cellattn-labels.yaml</code>. It is one seed and a small model. I tried larger and longer-trained variants, and they did not help (table of failures below).</p>
 
-                <p>Two inference details carried real weight. Categorical columns are encoded as out-of-fold smoothed target statistics, because the model reads every cell as an ordered number and label encoding's arbitrary order is measurably worse than no order at all (§100). The out-of-fold step is required, since the naive form puts a row's own label into its encoding. Second, an optional hazard head outputs a cumulative default-probability term structure that is monotone by construction. For the per-horizon construction I compared against, 47.8% of horizon steps fall and none of 3,151 firms gets a monotone curve (§228, query rows kept out of the context).</p>
+                <p>Two inference details carried real weight. Categorical columns are encoded as out-of-fold smoothed target statistics, because the model reads every cell as an ordered number and label encoding's arbitrary order is measurably worse than no order at all (§100). The out-of-fold step is required, since the naive form puts a row's own label into its encoding. Second, an optional hazard head, which the published checkpoint does not use, outputs a cumulative default-probability term structure that is monotone by construction. The alternative I compared against, one model per horizon, is not: on the Polish 3-year panel, 47.8% of horizon steps fall and none of 3,151 firms gets a monotone curve (§228, query rows kept out of the context).</p>
 
                 <h2>How I evaluated it</h2>
 
-                <p>The evaluations fall into five groups. Each uses a stated split and baseline, and the documents label every number as measured, smoke-test, simulated or estimated.</p>
+                <p>The evaluations fall into five groups. Each uses a stated split and baseline, and the log labels every number as measured, smoke-test, simulated or estimated.</p>
 
                 <h3>Real credit panels: V4FinBench</h3>
 
-                <p>V4FinBench (<a href="https://arxiv.org/abs/2605.10896" target="_blank" rel="noopener noreferrer">Kostrzewa et al.</a>) is a corporate bankruptcy benchmark. I reimplemented its published five-fold protocol from the specification. The full horizon-0 panel has 1,000,087 rows, 130 features and 3,587 positives (§167). Boosters are untuned except where the table says otherwise, and AP is the metric because ROC-AUC's chance level does not move with prevalence while AP's does. Mean of five per-fold APs (§163, §167, §169):</p>
+                <p>V4FinBench (<a href="https://arxiv.org/abs/2605.10896" target="_blank" rel="noopener noreferrer">Kostrzewa et al.</a>) is a corporate bankruptcy benchmark. I reimplemented its published five-fold protocol, using the released fold indices. The full horizon-0 panel has 1,000,087 rows, 130 features and 3,587 positives (§167). Boosters are untuned except where the table says otherwise, and AP is the metric because ROC-AUC's chance level is 0.5 at any prevalence, while AP's chance level is the prevalence itself, so AP stays readable at these base rates. Mean of five per-fold APs (§163, §167, §169):</p>
 
                 <div class="post-table"><table><thead><tr><th>Method</th><th>Mean AP, 5 folds</th><th>Conditions</th></tr></thead><tbody>
                     <tr><td data-label="Method">CatBoost</td><td data-label="Mean AP, 5 folds">0.4005</td><td data-label="Conditions">library defaults, 1,000 iterations</td></tr>
@@ -150,7 +150,7 @@
 
                 <h3>Four more credit datasets</h3>
 
-                <p>A second suite, used for evaluation only, ran three fixed out-of-time splits per dataset with one seed and no paired test (§216). Mean AP:</p>
+                <p>A second suite, used for evaluation only, ran three fixed splits per dataset with one seed and no paired test (§216). The splits are out of time except for ULB, whose two-day capture allows only stratified splits (§174, §216). Mean AP:</p>
 
                 <div class="post-table"><table><thead><tr><th>Dataset</th><th>Test positive rate</th><th>FinTFM</th><th>Logistic regression</th><th>LightGBM (1,000 trees)</th></tr></thead><tbody>
                     <tr><td data-label="Dataset">ULB card fraud</td><td data-label="Test positive rate">0.173%</td><td data-label="FinTFM">0.6830</td><td data-label="Logistic regression">0.7489</td><td data-label="LightGBM (1,000 trees)">0.6751</td></tr>
@@ -159,11 +159,11 @@
                     <tr><td data-label="Dataset">Estonia (survivor-conditioned label)</td><td data-label="Test positive rate">0.027% to 0.035%</td><td data-label="FinTFM">0.0028</td><td data-label="Logistic regression">0.0056</td><td data-label="LightGBM (1,000 trees)">0.0028</td></tr>
                 </tbody></table></div>
 
-                <p>FinTFM is below untuned logistic regression on all four. The Estonia label is survivor-conditioned, so it is not a measure of bankruptcy skill. Calibration looked better: on four earlier panels (Polish at three horizons, Taiwan) the pre-cell-attention model had best or near-best expected calibration error, but that is one 70/30 split per panel (§73). For the published checkpoint I do not claim it. It over-predicts the default rate 1.2 to 1.7 times on ULB (§174).</p>
+                <p>FinTFM is below untuned logistic regression on all four. The Estonia label is survivor-conditioned, so it is not a measure of bankruptcy skill. Calibration looked better: on four earlier panels (Polish at three horizons, Taiwan) the pre-cell-attention model had best or near-best expected calibration error, but that is one 70/30 split per panel (§73). For the published checkpoint I do not claim it. On ULB it over-predicts the fraud rate 1.2 to 1.7 times (§174).</p>
 
                 <h3>Out-of-time on my own split</h3>
 
-                <p>On the V4FinBench out-of-time split of my own design, per-horizon logistic regression trained on all 72,622 rows leads FinTFM on mean AUC, 0.8616 to 0.8143 (prototype context, three seeds, §38). It also leads on expected calibration error, roughly 0.0018 against 0.0072. This predates the cell-attention architecture, so I read it as a direction, not a final figure.</p>
+                <p>On an out-of-time split of V4FinBench that I designed (training years to 2016, test from 2017), per-horizon logistic regression trained on all 72,622 rows leads FinTFM on mean AUC, 0.8616 to 0.8143 (prototype context, three seeds, §38). It also leads on expected calibration error by roughly fourfold. That split had 5,714 firms on both sides. With firms separated and a six-year label embargo, logistic regression still leads, 0.817 to 0.791 for the hazard-head model, whose training pool shrinks to 20,351 rows (§229). Both runs predate the cell-attention architecture, so I read them as a direction, not a final figure.</p>
 
                 <h3>Synthetic probes with a known answer</h3>
 
@@ -171,42 +171,42 @@
 
                 <h3>Ablation: cell attention</h3>
 
-                <p>The original architecture capped discrimination whatever the task's true difficulty, which showed against the known ceiling. A cell-attention block fixed it. Retrained at a matched prior and protocol (seed 0, 48,000 tasks, <code>p_financial</code> 1.0), the block and its labels are worth +0.0520 mean AP on V4FinBench (0.1947 against 0.1428), higher on 5 of 5 folds, each significant on a company-level bootstrap (§172). A single-seed replicate of the published recipe scored 0.1947 against the checkpoint's 0.1986, which is the noise scale to read other differences against.</p>
+                <p>The original architecture capped discrimination whatever the task's true difficulty, which showed against the known ceiling. A cell-attention block raised it. Retrained at a matched prior and protocol (seed 0, 48,000 tasks, <code>p_financial</code> 1.0), the block and its labels are worth +0.0520 mean AP on V4FinBench (0.1947 against 0.1428), higher on 5 of 5 folds, each significant on a company-level bootstrap (§172). For scale, three seeds of the published recipe score 0.1947, 0.1858 and 0.1845 mean AP, and the seed-noise yardstick is 0.0117 mean AP (§173), so the gain is well clear of it.</p>
 
                 <h2>The TabArena submission</h2>
 
                 <p>TabArena is an external benchmark with its own splits, metric and leaderboard, so it checks for harness mistakes that flatter every arm equally. I submitted twice.</p>
 
-                <p>The first submission was the zero-shot model on 27 binary datasets. It scored mean ROC-AUC 0.7823 with no failures. A TabArena collaborator confirmed the integration and the numbers, and declined the entry on competitiveness (§122). It ranked 94th of 95 at the time (§225).</p>
+                <p>The first submission (autogluon/tabarena#616, 2026-09-25) was the zero-shot model on 27 binary datasets. It scored mean ROC-AUC 0.7823 with no failures and ranked 94th of 95 (§122, §225). A TabArena collaborator confirmed the integration and the numbers, declined the entry on competitiveness, and ruled binary-only coverage ineligible. I withdrew it before a full run (§122).</p>
 
                 <p>The second was a different entry, "FinTFM with a trained linear readout": a logistic regression (ridge for regression) fitted on the network's representation of each training split, over all 51 TabArena-Lite datasets with none excluded. TabArena-Lite uses one fold per dataset, and I ran it in my own fork. Reproduced from the pull-request branch, it scored 1,022.6 Elo (+75 / -87), 108th of 119 methods, against RandomForest (default) at 1,000.0 (§304). Posted as <a href="https://github.com/autogluon/tabarena/pull/736" target="_blank" rel="noopener noreferrer">autogluon/tabarena#736</a>, it was closed by a TabArena collaborator at 17:28 UTC on 2026-11-19, the day it was posted, with one comment and no maintainer run (§306). The comment gave two grounds, either sufficient:</p>
 
                 <ol>
-                    <li><strong>Competitiveness.</strong> 1,022.6 Elo is inside the interval of RandomForest (default), below every tuned tree ensemble and MLP, and about 320 Elo below CatBoost (default) at 1,340.5. An entry at that level, in the repository's record of the comment, "would not add information to the leaderboard".</li>
+                    <li><strong>Competitiveness.</strong> 1,022.6 Elo is inside the interval of RandomForest (default), below every tuned tree ensemble and MLP, and about 320 Elo below CatBoost (default) at 1,340.5. In the comment's words, an entry at the level of the default random forest "would not add information to the leaderboard".</li>
                     <li><strong>Protocol.</strong> The readout chose its regularisation by cross-validation on the training rows, while a model submission must make such choices on the validation split TabArena passes.</li>
                 </ol>
 
-                <p>I think both grounds are correct, and both were disclosed in the pull request, including the cross-validation deviation. The 1,000 Elo bar that the entry cleared was my own estimate of what TabArena would accept, not a threshold TabArena stated. The comment adds that a resubmission is welcome if the method is accepted at a peer-reviewed venue. There is no paper, and no resubmission is planned.</p>
+                <p>I think both grounds are correct, and both were disclosed in the pull request, including the cross-validation deviation. The 1,000 Elo bar that the entry cleared was my own estimate of what TabArena would accept, not a threshold TabArena stated. The comment adds that a resubmission is welcome if the method is accepted at a peer-reviewed venue, and that the Lite numbers remain a valid comparison under the official protocol. The method has not been published at a venue, and I am not planning a resubmission.</p>
 
-                <p>The matched control matters more than the rank. A decision tree with a logistic regression per leaf on the raw features, using none of the network's representation, scores 1,009 Elo on binary tasks against the entry's 997. The representation is better on 24 of 30 binary datasets (p &lt; 0.01), so the binary Elo is not evidence for FinTFM's representation (§239). On regression it is the other way round: the control scores 537 against 689, worse on 12 of 13 datasets (§240).</p>
+                <p>The matched control matters more than the rank. A decision tree with a logistic regression per leaf on the raw features, using none of the network's representation, scores 1,009 Elo on binary tasks against 997 for an earlier version of the entry. The representation is better on 24 of 30 binary datasets (p &lt; 0.01), so the binary Elo is not evidence for FinTFM's representation (§239). On regression it is the other way round: the control scores 537 against 689 for that version, worse on 12 of 13 datasets (§240).</p>
 
                 <h2>What worked and what did not</h2>
 
                 <p>Three things held up. Cell attention at a matched prior (+0.0520 mean AP, 5 of 5 folds). Partitioned contexts, +0.0375 zero-shot. And out-of-fold target encoding, where the largest step in the first TabArena series came from preprocessing (§101) and not from architecture.</p>
 
-                <p>Most of the levers I pulled did nothing or made things worse. These are the measured ones (README, "Closed by measurement"):</p>
+                <p>Most of the levers I pulled did nothing or made things worse. These are the measured ones:</p>
 
                 <div class="post-table"><table><thead><tr><th>Lever</th><th>Result</th></tr></thead><tbody>
-                    <tr><td data-label="Lever">Parameter scale</td><td data-label="Result">-0.0049 at 5.7 times the parameters on matched task volume (§114)</td></tr>
-                    <tr><td data-label="Lever">Training volume</td><td data-label="Result">-0.0106 mean AP at 10 times, over two seeds, 9 of 10 folds negative (§188)</td></tr>
+                    <tr><td data-label="Lever">Parameter scale</td><td data-label="Result">-0.0049 mean ROC-AUC on 27 TabArena binary datasets at 5.7 times the parameters on matched task volume, null (§114)</td></tr>
+                    <tr><td data-label="Lever">Training volume</td><td data-label="Result">-0.0106 mean AP at 10 times the tasks, over two seeds, 9 of 10 folds negative, inside the 0.0117 noise yardstick (§188)</td></tr>
                     <tr><td data-label="Lever">Muon optimiser</td><td data-label="Result">-0.0125 mean AP at 48,000 tasks, 0 of 5 folds positive (§211)</td></tr>
-                    <tr><td data-label="Lever">Depth, 16 layers against 4</td><td data-label="Result">+0.0010 mean AP, null (§124, §126)</td></tr>
+                    <tr><td data-label="Lever">Depth, 16 layers against 4</td><td data-label="Result">+0.0010 mean AP on V4FinBench at a matched learning rate, null (§124, §126)</td></tr>
                     <tr><td data-label="Lever">Tree prior</td><td data-label="Result">+0.0094 mean ROC-AUC on general tabular data, -0.0221 AP on credit; ships off (§115, §116). A later matched-share comparison gave +0.0119 AP at one seed (§166)</td></tr>
-                    <tr><td data-label="Lever">Real-data pretraining (FinTFM-R)</td><td data-label="Result">null at a 30% real share: EDGAR -0.0019 and -0.0029 at two seeds; no checkpoint published (§160, §161)</td></tr>
-                    <tr><td data-label="Lever">Lagged deltas for LightGBM</td><td data-label="Result">AP lower on 3 of 3 folds, so the case for a temporal prior fell as measured (§246)</td></tr>
+                    <tr><td data-label="Lever">Real-data pretraining (FinTFM-R)</td><td data-label="Result">null on V4FinBench mean AP at a 30% real share: EDGAR -0.0019 and -0.0029 at two seeds, SBA -0.0355 and +0.0024; no checkpoint published (§160, §161)</td></tr>
+                    <tr><td data-label="Lever">Lagged deltas for LightGBM</td><td data-label="Result">AP lower on 3 of 3 folds of a 200,000-row V4FinBench sample, so the case for a temporal prior fell as measured (§246)</td></tr>
                 </tbody></table></div>
 
-                <p>The postmortem file records what went wrong in my process. Several early wrong diagnoses came from reading a pattern before decomposing it, and a single-seed sweep produced a +0.008 gain that three seeds erased. One verdict, that a readout per partition leaf was harmful on V4FinBench (-0.0570 mean AP), turned out to be a sampler defect in my harness (§219). With the fix it was +0.0580 on 5 of 5 folds (§230). The matched control then showed that the gain came from the raw features and not the representation (§238). I kept every one of these entries, and the README has been wrong about its own results at least three times (§107, §112, §225), each corrected in place.</p>
+                <p>The postmortem file records what went wrong in my process. Several early wrong diagnoses came from reading a pattern before decomposing it, and a single-seed sweep produced a +0.008 gain that three seeds erased (§38). One verdict, that a readout per partition leaf was harmful on V4FinBench (-0.0570 mean AP), turned out to be a sampler defect in my harness (§218, §219). With the fix it was +0.0580 on 5 of 5 folds (§230). The matched control then showed that the gain came from the raw features and not the representation (§238). I kept every one of these entries, and my README has been wrong about its own results at least three times (§107, §112, §225), each corrected in place.</p>
 
                 <h2>Install and use</h2>
 
@@ -214,7 +214,7 @@
 
                 <pre><code>pip install fintfm huggingface_hub</code></pre>
 
-                <p>The example below is from the README. The estimators follow scikit-learn.</p>
+                <p>The estimators follow scikit-learn.</p>
 
                 <pre><code>from huggingface_hub import hf_hub_download
 from fintfm.inference import FinancialTFMClassifier
@@ -233,7 +233,7 @@ pd_estimates = clf.predict_proba(X_test)[:, 1]</code></pre>
 
                 <h2>Limits, and where this leaves it</h2>
 
-                <p>This is a research codebase, not a product. The checkpoint is binary, takes at most 136 features, and comes from one seed and 48,000 tasks. It loses to tuned and untuned gradient boosting on real credit panels, and it is below untuned logistic regression on four other credit datasets. The TabArena result is a breadth result, and the matched control says the binary Elo does not support the representation. What I can offer is the evidence trail: the numbered log, the claims ledger that marks each claim as surviving, single-draw, superseded or retracted, and a model whose training data is known to contain no real table. The repository stays public, and I am not planning further training or resubmission.</p>
+                <p>This is a research codebase, not a product. The checkpoint is binary, takes at most 136 features, and comes from one seed and 48,000 tasks. It loses to tuned and untuned gradient boosting on real credit panels, and it is below untuned logistic regression on four other credit datasets. The TabArena result is a breadth result, and the matched control says the binary Elo does not support the representation. What I can offer is the evidence trail: the numbered log, the claims ledger that marks each claim as surviving, single draw, superseded, retracted or open, and a model whose training data is known to contain no real table. The repository stays public, and I am not planning further training or resubmission.</p>
 
                 <h2>Sources</h2>
                 <ul class="post-sources">
