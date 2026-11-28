@@ -2242,7 +2242,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 
 /* Kaggle table: one line per competition (the row rules above are superseded here) */
 .kaggle-list .kaggle-row {
-    grid-template-columns: 5.5rem minmax(0, 1fr) 14rem 3rem 4.5rem;
+    grid-template-columns: 3rem 5.5rem minmax(0, 1fr) 14rem 3rem 4.5rem;
     gap: 1rem;
     padding: 0.6rem 0;
 }
@@ -2255,12 +2255,16 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .kaggle-row--head { padding-top: 0; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
 .kaggle-row--head .kaggle-stack { font-size: 0.72rem; }
 .kaggle-row--head .kaggle-top { font-size: 0.72rem; }
+.kaggle-year { font-size: 0.85rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.kaggle-row--head .kaggle-year { font-size: 0.72rem; }
 .kaggle-medal-col { justify-self: end; }
-@media (max-width: 900px) {
-    .kaggle-list .kaggle-row { grid-template-columns: 5rem minmax(0, 1fr) 12rem 3rem 4.5rem; }
+@media (max-width: 1100px) {
+    /* Mid-size screens: the tech stack steps aside so competition names stay readable */
+    .kaggle-list .kaggle-row { grid-template-columns: 3rem 5rem minmax(0, 1fr) 3rem 4.5rem; }
+    .kaggle-list .kaggle-stack { display: none; }
 }
 @media (max-width: 640px) {
-    .kaggle-list .kaggle-row { grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem; gap: 0.6rem; }
+    .kaggle-list .kaggle-row { grid-template-columns: 2.6rem 4.5rem minmax(0, 1fr) 2rem; gap: 0.6rem; }
     .kaggle-list .kaggle-stack, .kaggle-list .kaggle-top { display: none; }
 }
 
@@ -2277,13 +2281,14 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .kaggle-more[open] summary { margin-bottom: 0.25rem; }
 [data-theme="dark"] .kaggle-more { border-top-color: rgba(255, 255, 255, 0.07); }
 [data-theme="dark"] .kaggle-more summary { color: var(--accent-text); }
-/* Phones: names wrap rather than being cut off */
-@media (max-width: 640px) {
-    .kaggle-list .kaggle-name { white-space: normal; overflow: visible; line-height: 1.3; }
+/* Narrower screens: names wrap rather than being cut off; very long words hyphenate */
+@media (max-width: 900px) {
+    .kaggle-list .kaggle-name { white-space: normal; overflow: visible; line-height: 1.3; hyphens: auto; overflow-wrap: break-word; }
 }
 @media (max-width: 640px) {
     .ach-title { font-size: 1.05rem; }
-    .kaggle-list .kaggle-row { grid-template-columns: 3.9rem minmax(0, 1fr) 4.3rem; gap: 0.5rem; }
+    .kaggle-list .kaggle-row { grid-template-columns: 2.4rem 3.9rem minmax(0, 1fr) 1.6rem; gap: 0.5rem; }   /* year, rank, name, medal */
+    .kaggle-list .kaggle-year { font-size: 0.78rem; }
     .kaggle-list .kaggle-rank { font-size: 0.92rem; }
     .kaggle-list .kaggle-of { font-size: 0.7rem; }
     .kaggle-list .kaggle-name { font-size: 0.9rem; }
@@ -2340,3 +2345,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .topic-tag--leadership { background: rgba(217, 70, 239, 0.2); color: #f5d0fe; }
 .ach-patent-link { align-self: flex-start; margin-top: 0.35rem; }
 .ach-item-meta strong { color: var(--text-primary); font-weight: 700; }
+/* Narrowest phones: a touch smaller, so long words such as "Understanding" fit whole */
+@media (max-width: 400px) {
+    .kaggle-list .kaggle-name { font-size: 0.84rem; }
+}
