@@ -26,18 +26,18 @@
    --------------------------------------------------------------------- */
 :root {
     /* Core brand colours */
-    --primary-color:   #6366f1;
-    --primary-dark:    #4f46e5;
-    --secondary-color: #8b5cf6;
+    --primary-color:   #3730a3;   /* deep indigo (white text 9.9:1) */
+    --primary-dark:    #312e81;
+    --secondary-color: #5b21b6;   /* deep violet (white text 9.0:1) */
     --accent-color:    #f0abfc;
     --accent-text:     var(--secondary-color);   /* dates / company / institution labels */
 
     /* RGB channels — lets every rgba() tint track the active palette */
-    --primary-rgb:    99, 102, 241;
-    --secondary-rgb: 139,  92, 246;
-    --accent-rgb:    236,  72, 153;
-    --mid-rgb:       168,  85, 247;   /* purple mid-stop */
-    --edu-start-rgb:  59, 130, 246;   /* blue used in education section */
+    --primary-rgb:    55,  48, 163;   /* #3730a3 */
+    --secondary-rgb:  91,  33, 182;   /* #5b21b6 */
+    --accent-rgb:    219,  39, 119;   /* #db2777 */
+    --mid-rgb:       124,  58, 237;   /* #7c3aed purple mid-stop */
+    --edu-start-rgb:  67,  56, 202;   /* #4338ca indigo used in education section */
 
     /* Named gradients — derived from palette tokens */
     --gradient:          linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
@@ -50,6 +50,23 @@
     --gradient-blog-2:   linear-gradient(135deg, #0ea5e9 0%, var(--primary-color) 100%);
     --gradient-blog-5:   linear-gradient(135deg, rgb(var(--accent-rgb)) 0%, var(--secondary-color) 100%);
 }
+
+/* Indigo (the default :root palette) in dark mode: text accents switch to light indigo and violet;
+   fills behind white text keep deep gradients, written out because they would otherwise follow the
+   lighter --primary-color. */
+[data-theme="dark"]:not([data-palette]) {
+    --primary-color: #a5b4fc;   /* 9.0:1 on the dark background */
+    --primary-dark:  #818cf8;
+    --primary-rgb:   165, 180, 252;
+    --accent-text:   #c4b5fd;
+    --gradient:        linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+    --gradient-warm:   linear-gradient(135deg, #4338ca 0%, #6d28d9 50%, #be185d 100%);
+    --gradient-dot:    linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+    --gradient-blog-1: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+    --gradient-blog-2: linear-gradient(135deg, #0369a1 0%, #4338ca 100%);
+}
+[data-theme="dark"]:not([data-palette]) .logo { background: linear-gradient(135deg, #a5b4fc 0%, #f0abfc 100%); -webkit-background-clip: text; background-clip: text; }
+[data-theme="dark"]:not([data-palette]) .cta-button-secondary { color: #3730a3; }
 
 /* ---------------------------------------------------------------------
    ALTERNATE PALETTE — Castleton / British Racing Green
