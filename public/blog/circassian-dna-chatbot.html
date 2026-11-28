@@ -4,23 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A hands-on guide to building a production-ready chatbot on the Circassian DNA project—illustrating how robust MLOps pipelines power each stage from training…">
+    <meta name="description" content="How I built a Flask, Pinecone and OpenAI chatbot for circassiandna.com: knowledge base, serving, CI, and what grounding does not cover.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/circassian-dna-chatbot">
-    <meta property="og:title" content="Circassian DNA Chatbot — Mukharbek Organokov">
-    <meta property="og:description" content="A hands-on guide to building a production-ready chatbot on the Circassian DNA project—illustrating how robust MLOps pipelines power each stage from training…">
+    <meta property="og:title" content="A Retrieval Chatbot for the Circassian DNA Project · Mukharbek Organokov">
+    <meta property="og:description" content="How I built a Flask, Pinecone and OpenAI chatbot for circassiandna.com: knowledge base, serving, CI, and what grounding does not cover.">
     <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Circassian DNA Chatbot — Mukharbek Organokov">
-    <meta name="twitter:description" content="A hands-on guide to building a production-ready chatbot on the Circassian DNA project—illustrating how robust MLOps pipelines power each stage from training…">
+    <meta name="twitter:title" content="A Retrieval Chatbot for the Circassian DNA Project · Mukharbek Organokov">
+    <meta name="twitter:description" content="How I built a Flask, Pinecone and OpenAI chatbot for circassiandna.com: knowledge base, serving, CI, and what grounding does not cover.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
-    <title>Circassian DNA Chatbot - Mukharbek Organokov</title>
+    <title>A Retrieval Chatbot for the Circassian DNA Project - Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/circassian-dna-chatbot" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" href="/assets/favicon.svg">
-    <meta name="robots" content="noindex">
     <meta name="author" content="Mukharbek Organokov">
     <meta name="theme-color" content="#0a5c36">
     <link rel="stylesheet" href="/src/css/style.css">
@@ -58,16 +57,129 @@
     <section class="post">
         <article class="post-container">
             <a href="/blog" class="post-back">&larr; All posts</a>
-            <div class="blog-image post-banner blog-image--3" aria-hidden="true">
-                        <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><line class="a-faint-line" x1="74.4" y1="92.5" x2="74.4" y2="67.5"/><line class="a-faint-line" x1="93.6" y1="106.1" x2="93.6" y2="53.9"/><line class="a-faint-line" x1="112.8" y1="113.4" x2="112.8" y2="46.6"/><line class="a-faint-line" x1="132.0" y1="112.4" x2="132.0" y2="47.6"/><line class="a-faint-line" x1="151.2" y1="103.6" x2="151.2" y2="56.4"/><line class="a-faint-line" x1="170.4" y1="89.0" x2="170.4" y2="71.0"/><line class="a-faint-line" x1="189.6" y1="72.1" x2="189.6" y2="87.9"/><line class="a-faint-line" x1="208.8" y1="57.2" x2="208.8" y2="102.8"/><line class="a-faint-line" x1="228.0" y1="47.9" x2="228.0" y2="112.1"/><line class="a-faint-line" x1="247.2" y1="46.4" x2="247.2" y2="113.6"/><line class="a-faint-line" x1="266.4" y1="53.2" x2="266.4" y2="106.8"/><line class="a-faint-line" x1="285.6" y1="66.5" x2="285.6" y2="93.5"/><polyline class="a-line a-line--strong" points="60.0,80.0 62.4,82.1 64.8,84.2 67.2,86.3 69.6,88.4 72.0,90.5 74.4,92.5 76.8,94.4 79.2,96.3 81.6,98.1 84.0,99.9 86.4,101.6 88.8,103.2 91.2,104.7 93.6,106.1 96.0,107.4 98.4,108.6 100.8,109.7 103.2,110.7 105.6,111.5 108.0,112.3 110.4,112.9 112.8,113.4 115.2,113.7 117.6,113.9 120.0,114.0 122.4,114.0 124.8,113.8 127.2,113.5 129.6,113.0 132.0,112.4 134.4,111.7 136.8,110.9 139.2,110.0 141.6,108.9 144.0,107.7 146.4,106.5 148.8,105.1 151.2,103.6 153.6,102.0 156.0,100.3 158.4,98.6 160.8,96.8 163.2,94.9 165.6,93.0 168.0,91.0 170.4,89.0 172.8,86.9 175.2,84.8 177.6,82.7 180.0,80.6 182.4,78.4 184.8,76.3 187.2,74.2 189.6,72.1 192.0,70.1 194.4,68.1 196.8,66.1 199.2,64.2 201.6,62.3 204.0,60.6 206.4,58.9 208.8,57.2 211.2,55.7 213.6,54.3 216.0,52.9 218.4,51.7 220.8,50.6 223.2,49.6 225.6,48.7 228.0,47.9 230.4,47.3 232.8,46.8 235.2,46.4 237.6,46.1 240.0,46.0 242.4,46.0 244.8,46.2 247.2,46.4 249.6,46.9 252.0,47.4 254.4,48.1 256.8,48.9 259.2,49.8 261.6,50.8 264.0,51.9 266.4,53.2 268.8,54.6 271.2,56.0 273.6,57.6 276.0,59.2 278.4,60.9 280.8,62.7 283.2,64.6 285.6,66.5 288.0,68.5 290.4,70.5 292.8,72.6 295.2,74.6 297.6,76.8 300.0,78.9"/><polyline class="a-hl-line" points="60.0,80.0 62.4,77.9 64.8,75.8 67.2,73.7 69.6,71.6 72.0,69.5 74.4,67.5 76.8,65.6 79.2,63.7 81.6,61.9 84.0,60.1 86.4,58.4 88.8,56.8 91.2,55.3 93.6,53.9 96.0,52.6 98.4,51.4 100.8,50.3 103.2,49.3 105.6,48.5 108.0,47.7 110.4,47.1 112.8,46.6 115.2,46.3 117.6,46.1 120.0,46.0 122.4,46.0 124.8,46.2 127.2,46.5 129.6,47.0 132.0,47.6 134.4,48.3 136.8,49.1 139.2,50.0 141.6,51.1 144.0,52.3 146.4,53.5 148.8,54.9 151.2,56.4 153.6,58.0 156.0,59.7 158.4,61.4 160.8,63.2 163.2,65.1 165.6,67.0 168.0,69.0 170.4,71.0 172.8,73.1 175.2,75.2 177.6,77.3 180.0,79.4 182.4,81.6 184.8,83.7 187.2,85.8 189.6,87.9 192.0,89.9 194.4,91.9 196.8,93.9 199.2,95.8 201.6,97.7 204.0,99.4 206.4,101.1 208.8,102.8 211.2,104.3 213.6,105.7 216.0,107.1 218.4,108.3 220.8,109.4 223.2,110.4 225.6,111.3 228.0,112.1 230.4,112.7 232.8,113.2 235.2,113.6 237.6,113.9 240.0,114.0 242.4,114.0 244.8,113.8 247.2,113.6 249.6,113.1 252.0,112.6 254.4,111.9 256.8,111.1 259.2,110.2 261.6,109.2 264.0,108.1 266.4,106.8 268.8,105.4 271.2,104.0 273.6,102.4 276.0,100.8 278.4,99.1 280.8,97.3 283.2,95.4 285.6,93.5 288.0,91.5 290.4,89.5 292.8,87.4 295.2,85.4 297.6,83.2 300.0,81.1"/></svg>
-                        <span class="blog-kicker">Genetics</span>
+            <div class="blog-image post-banner blog-image--2" aria-hidden="true">
+                        <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-card" x="60" y="28" width="150" height="34" rx="14"/><rect class="a-faint" x="74" y="38" width="96" height="6" rx="3"/><rect class="a-faint" x="74" y="49" width="64" height="6" rx="3"/><rect class="a-hl" x="110" y="72" width="130" height="30" rx="14"/><rect class="a-dark" x="124" y="84" width="90" height="6" rx="3"/><rect class="a-card" x="60" y="112" width="58" height="24" rx="12"/><circle class="a-solid" cx="76" cy="124" r="3"/><circle class="a-solid" cx="89" cy="124" r="3"/><circle class="a-solid" cx="102" cy="124" r="3"/><line class="a-faint-line" x1="297.1" y1="28.5" x2="274.9" y2="28.5"/><line class="a-faint-line" x1="302.4" y1="37.4" x2="269.6" y2="37.4"/><line class="a-faint-line" x1="282.6" y1="46.4" x2="289.4" y2="46.4"/><line class="a-faint-line" x1="268.0" y1="55.4" x2="304.0" y2="55.4"/><line class="a-faint-line" x1="281.0" y1="64.3" x2="291.0" y2="64.3"/><line class="a-faint-line" x1="301.6" y1="73.3" x2="270.4" y2="73.3"/><line class="a-faint-line" x1="298.4" y1="82.2" x2="273.6" y2="82.2"/><line class="a-faint-line" x1="276.2" y1="91.2" x2="295.8" y2="91.2"/><line class="a-faint-line" x1="269.0" y1="100.2" x2="303.0" y2="100.2"/><line class="a-faint-line" x1="287.8" y1="109.1" x2="284.2" y2="109.1"/><line class="a-faint-line" x1="303.8" y1="118.1" x2="268.2" y2="118.1"/><line class="a-faint-line" x1="292.6" y1="127.0" x2="279.4" y2="127.0"/><polyline class="a-line a-line--strong" points="286.0,24.0 289.0,25.1 291.9,26.2 294.6,27.4 297.1,28.5 299.3,29.6 301.1,30.7 302.6,31.8 303.5,33.0 304.0,34.1 303.9,35.2 303.4,36.3 302.4,37.4 300.9,38.6 299.0,39.7 296.8,40.8 294.2,41.9 291.5,43.0 288.5,44.2 285.5,45.3 282.6,46.4 279.7,47.5 277.0,48.6 274.5,49.8 272.4,50.9 270.6,52.0 269.3,53.1 268.4,54.2 268.0,55.4 268.1,56.5 268.7,57.6 269.8,58.7 271.4,59.8 273.3,61.0 275.6,62.1 278.2,63.2 281.0,64.3 283.9,65.4 286.9,66.6 289.9,67.7 292.7,68.8 295.4,69.9 297.8,71.0 299.9,72.2 301.6,73.3 302.9,74.4 303.7,75.5 304.0,76.6 303.8,77.8 303.1,78.9 302.0,80.0 300.4,81.1 298.4,82.2 296.0,83.4 293.4,84.5 290.6,85.6 287.6,86.7 284.6,87.8 281.7,89.0 278.8,90.1 276.2,91.2 273.8,92.3 271.8,93.4 270.2,94.6 269.0,95.7 268.2,96.8 268.0,97.9 268.3,99.0 269.0,100.2 270.2,101.3 271.9,102.4 274.0,103.5 276.3,104.6 279.0,105.8 281.8,106.9 284.8,108.0 287.8,109.1 290.7,110.2 293.6,111.4 296.2,112.5 298.5,113.6 300.5,114.7 302.0,115.8 303.2,117.0 303.8,118.1 304.0,119.2 303.7,120.3 302.8,121.4 301.5,122.6 299.8,123.7 297.7,124.8 295.3,125.9 292.6,127.0 289.7,128.2 286.7,129.3 283.7,130.4 280.8,131.5 278.0,132.6 275.5,133.8 273.2,134.9 271.3,136.0"/><polyline class="a-hl-line" points="286.0,24.0 283.0,25.1 280.1,26.2 277.4,27.4 274.9,28.5 272.7,29.6 270.9,30.7 269.4,31.8 268.5,33.0 268.0,34.1 268.1,35.2 268.6,36.3 269.6,37.4 271.1,38.6 273.0,39.7 275.2,40.8 277.8,41.9 280.5,43.0 283.5,44.2 286.5,45.3 289.4,46.4 292.3,47.5 295.0,48.6 297.5,49.8 299.6,50.9 301.4,52.0 302.7,53.1 303.6,54.2 304.0,55.4 303.9,56.5 303.3,57.6 302.2,58.7 300.6,59.8 298.7,61.0 296.4,62.1 293.8,63.2 291.0,64.3 288.1,65.4 285.1,66.6 282.1,67.7 279.3,68.8 276.6,69.9 274.2,71.0 272.1,72.2 270.4,73.3 269.1,74.4 268.3,75.5 268.0,76.6 268.2,77.8 268.9,78.9 270.0,80.0 271.6,81.1 273.6,82.2 276.0,83.4 278.6,84.5 281.4,85.6 284.4,86.7 287.4,87.8 290.3,89.0 293.2,90.1 295.8,91.2 298.2,92.3 300.2,93.4 301.8,94.6 303.0,95.7 303.8,96.8 304.0,97.9 303.7,99.0 303.0,100.2 301.8,101.3 300.1,102.4 298.0,103.5 295.7,104.6 293.0,105.8 290.2,106.9 287.2,108.0 284.2,109.1 281.3,110.2 278.4,111.4 275.8,112.5 273.5,113.6 271.5,114.7 270.0,115.8 268.8,117.0 268.2,118.1 268.0,119.2 268.3,120.3 269.2,121.4 270.5,122.6 272.2,123.7 274.3,124.8 276.7,125.9 279.4,127.0 282.3,128.2 285.3,129.3 288.3,130.4 291.2,131.5 294.0,132.6 296.5,133.8 298.8,134.9 300.7,136.0"/></svg>
+                        <span class="blog-kicker">Chatbots</span>
                     </div>
-            <h1 class="post-title">Circassian DNA Chatbot</h1>
-            <div class="post-meta"><span>Aug 30, 2025</span><span>1 min read</span></div>
+            <h1 class="post-title">A Retrieval Chatbot for the Circassian DNA Project</h1>
+            <div class="post-meta"><span>Nov 28, 2026</span><span>8 min read</span></div>
             <div class="post-body">
-                <p>A hands-on guide to building a production-ready chatbot on the Circassian DNA project—illustrating how robust MLOps pipelines power each stage from training to deployment. Learn how we streamlined model management, versioning, and continuous integration for real-time, culturally-aware interactions. (in progress)</p>
+                <p>I built a question-answering chatbot for <a href="https://www.circassiandna.com" target="_blank" rel="noopener noreferrer">www.circassiandna.com</a>, the site of the Circassian DNA Project. It is a small retrieval-augmented system: a Flask API, a Pinecone index over a hand-written knowledge base, and one call to an OpenAI chat model. It is also a small project, and I want to state its limits first.</p>
+                <p>The last commit in the public repository is dated 28 August 2025, and the history starts on 9 August 2025: 37 commits and 11 version tags, the latest <code>v2.0.0</code>. I have no usage figures, no evaluation set and no measured answer quality, so this post does not contain any. The prompt does not forbid the model from answering outside the knowledge base, so the answers are only partly grounded. The repository is at <a href="https://github.com/kabartay/circassiandna-chatbot" target="_blank" rel="noopener noreferrer">kabartay/circassiandna-chatbot</a> under GPL-3.0.</p>
+
+                <h2>What the project is, and why a chatbot</h2>
+                <p>The site is a genetics and genealogy site. Its visible posts cover Y-DNA haplogroup clusters (R1a1, J2a1 and E1b1 among them) and archaeological cultures such as Maykop and Srubnaya, and it has a blog, forum, FAQ and links to a FamilyTreeDNA group. The home page does not state the project's aims or audience, so I will not describe them beyond that.</p>
+                <p>The reason for a chatbot is practical. Visitors ask the same kinds of question: what a haplogroup is, how a FamilyTreeDNA test works, which feature shows what. A forum answers slowly and a FAQ page has to be searched. A chat box over a curated set of answers gives a faster first reply, and it can point to the project when the question is about the project. The repository's README describes the scope as questions about DNA testing, haplogroups and Circassian ancestry.</p>
+
+                <h2>Architecture</h2>
+                <p>A question travels from the browser to a Flask endpoint, is embedded, matched against the index, and the top three entries go into a prompt for <code>gpt-4o-mini</code>. The same Flask app runs under gunicorn in Docker or, through <code>apig-wsgi</code>, as an AWS Lambda function.</p>
+                <figure class="post-figure">
+                  <svg viewBox="0 0 720 250" role="img" aria-labelledby="fig-cdc-title">
+                    <title id="fig-cdc-title">Request path from the WordPress widget to the Flask API, Pinecone and the OpenAI model</title>
+                    <defs><marker id="arr-cdc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+                    <rect class="d-box" x="20" y="30" width="150" height="56" rx="8"/>
+                    <text class="d-text" x="95" y="55" text-anchor="middle">WordPress page</text>
+                    <text class="d-small" x="95" y="73" text-anchor="middle">PHP + JS widget</text>
+                    <rect class="d-accent" x="285" y="30" width="150" height="56" rx="8"/>
+                    <text class="d-text" x="360" y="55" text-anchor="middle">Flask API</text>
+                    <text class="d-small" x="360" y="73" text-anchor="middle">POST /api/chat</text>
+                    <rect class="d-box" x="550" y="30" width="150" height="56" rx="8"/>
+                    <text class="d-text" x="625" y="55" text-anchor="middle">OpenAI</text>
+                    <text class="d-small" x="625" y="73" text-anchor="middle">embed, then chat</text>
+                    <rect class="d-box" x="285" y="150" width="150" height="56" rx="8"/>
+                    <text class="d-text" x="360" y="175" text-anchor="middle">Pinecone index</text>
+                    <text class="d-small" x="360" y="193" text-anchor="middle">top 3 entries</text>
+                    <rect class="d-box" x="20" y="150" width="150" height="56" rx="8"/>
+                    <text class="d-text" x="95" y="175" text-anchor="middle">knowledgebase.json</text>
+                    <text class="d-small" x="95" y="193" text-anchor="middle">built from data/</text>
+                    <line class="d-line" x1="170" y1="58" x2="285" y2="58" marker-end="url(#arr-cdc)"/>
+                    <line class="d-line" x1="435" y1="58" x2="550" y2="58" marker-end="url(#arr-cdc)"/>
+                    <line class="d-line" x1="360" y1="86" x2="360" y2="150" marker-end="url(#arr-cdc)"/>
+                    <line class="d-dash" x1="170" y1="178" x2="285" y2="178" marker-end="url(#arr-cdc)"/>
+                    <text class="d-small" x="228" y="168" text-anchor="middle">build</text>
+                  </svg>
+                  <figcaption>Figure 1. Request path (solid) and the offline index build (dashed). The reply returns along the same path.</figcaption>
+                </figure>
+                <p>The same code deploys two ways. <code>serverless.yml</code> packages it as a Python 3.11 Lambda function behind an HTTP API, and the Dockerfile runs it under gunicorn for container hosts such as Render. Keeping one Flask app for both meant I could move between them without touching the application code.</p>
+
+                <h2>The knowledge base</h2>
+                <p>The knowledge base is one JSON object of question-to-answer pairs. The combined <code>knowledgebase.json</code> has 10,103 entries, of which 4,777 have Cyrillic keys. It comes from 22 source files under <code>data/en</code> and <code>data/ru</code>, named by topic: base, ftdna, hg, archeology, history, projects, tree, genealogy, general, order and miscellaneous. Some files are empty at present (five of the 22 hold no entries yet).</p>
+                <p>An English entry reads like this, from <code>data/en/ftdna_en.json</code>:</p>
+<pre><code>"What is FamilyTreeDNA?": "FamilyTreeDNA is a commercial genetic
+testing company based in Houston, Texas, offering Y-DNA, mtDNA,
+and autosomal DNA testing services for genealogical purposes."</code></pre>
+                <p>Splitting by topic and language keeps edits small and reviewable. <code>combine_jsons.py</code> merges the pieces. It needs <code>en</code> and <code>ru</code> subdirectories, skips missing files with a warning, strips trailing commas with a regex from <code>utils.py</code>, rejects files whose top level is not an object, and writes the result with <code>ensure_ascii=False</code> so Russian stays readable.</p>
+<pre><code>fixed_text = remove_trailing_commas(read_raw_text)
+data = json.loads(fixed_text)
+if not isinstance(data, dict):
+    LOGGER.warning("Skipping %s: not a JSON object", filepath)
+    continue
+combined_data.update(data)</code></pre>
+                <p>(Excerpt from <code>combine_jsons.py</code>, lightly shortened.) Two limits follow from <code>dict.update</code>. A key that appears in two files silently overwrites the earlier one: the sources hold 10,127 entries and the output 10,103, so 24 were collapsed that way. Some are true duplicates; any that are real conflicts lose an answer without warning. And nothing checks that an English and a Russian entry say the same thing. That is manual work.</p>
+                <p>Validation has two layers. <code>validate-json.sh</code> runs <code>jq '.'</code> over the root and <code>data/</code> JSON files, rewrites valid files in canonical form and stages them, and prints an error for files jq cannot parse. In CI, <code>json.yml</code> runs <code>jq empty</code>, <code>jsonlint</code> and a Prettier check on JSON changes. The pre-commit configuration runs the combine script on every commit, plus black, isort and pylint. <code>validate-json.sh</code> is not part of that configuration; I run it by hand.</p>
+
+                <h2>Retrieval and the model call</h2>
+                <p><code>app.py</code> embeds each entry as the question and answer joined by a newline, using <code>text-embedding-3-small</code> (1,536 dimensions), and upserts the vectors into a cosine-metric Pinecone index in batches of 50, with the title and text as metadata. At query time it embeds the question and asks for the top three matches.</p>
+                <p>If Pinecone is unreachable, the key is missing, or the index does not exist, <code>query_index</code> falls back to a substring search over the local dictionary. The fallback matches only when the whole question appears inside a key or an answer, so in practice it returns little. It is there so that the service degrades rather than fails.</p>
+                <p>The prompt, as written in <code>app.py</code>:</p>
+<pre><code>"You are a helpful assistant for Circassian DNA.\n"
+"First, check the knowledge base entries below.\n"
+"If you find a relevant answer, use it directly.\n"
+"If the knowledge base does not have a clear answer, "
+"you may use your own knowledge.\n"
+"Always prefer the knowledge base if there is a match.\n\n"</code></pre>
+                <p>The two sentences about "your own knowledge" are the decision that matters most. I chose them so the bot would not refuse general DNA questions that my entries do not cover. The cost is that the model can answer from memory on Circassian history and haplogroup details, where I cannot vouch for it. There is no score threshold either, so three weakly related entries still go into the prompt.</p>
+
+                <h2>Serving: the widget and the Lambda wrapper</h2>
+                <p><code>chat-widget.js</code> (106 lines) renders an input row and posts <code>{question}</code> to the API. On the site, <code>chatbot-widget-global-web.php</code> registers a <code>wp_footer</code> action that injects a floating "Chat" button, the styles and the script on every WordPress page, so the chatbot needs no theme change. The widget sends only the current question. There is no conversation memory, so a follow-up such as "and what about its subclades?" arrives without context.</p>
+                <p><code>lambda_handler.py</code> is two lines of logic:</p>
+<pre><code>from apig_wsgi import make_lambda_handler
+from app import app
+handler = make_lambda_handler(app)</code></pre>
+                <p>It handles both API Gateway event formats. A hand-written <code>awsgi2</code> handler is still in the file as commented-out code with a TODO, which I would remove. <code>serverless.yml</code> routes <code>/</code> and <code>POST /api/chat</code> to that handler and puts dependencies in a Lambda layer built from <code>requirements-lambda.txt</code>, because the unzipped package must stay under the 250 MB limit the README cites. Keys come from the deploying shell's environment through <code>${env:...}</code>, not from the repository.</p>
+                <p>CORS is limited to the project's two site origins and three localhost ports. The app logs questions and retrieved contexts, and its error responses are more detailed than a public endpoint needs. Both are on my list to tighten.</p>
+
+                <h2>MLOps: tests, CI, packaging, configuration</h2>
+                <p>There are ten tests in <code>tests/test_app.py</code>, all with OpenAI and Pinecone mocked: embedding success and failure, index creation and batched upserts, Pinecone and fallback queries, context formatting, and the Flask routes (index, a successful chat, a missing question, invalid JSON). Three sample API Gateway events (v1 GET, v1 POST, v2 POST) under <code>tests/events/</code> support <code>serverless invoke local</code>. None of this tests answer quality, because no step calls a real model or measures retrieval hit rate.</p>
+                <p>There are eight workflows in <code>.github/workflows/</code>. Two weaknesses are visible in them. First, the Makefile prefixes the <code>lint</code> and <code>test</code> commands with <code>-</code>, so a failing pytest or pylint run does not fail <code>make check</code>, and therefore does not fail CI. Second, <code>deploy-docs-json.yml</code> watches <code>kb/*.json</code>, a directory a later commit removed to avoid duplication, so I expect it never triggers.</p>
+                <div class="post-table"><table><thead><tr><th>Component</th><th>File</th><th>What it does</th><th>Known gap</th></tr></thead><tbody>
+                <tr><td data-label="Component">API</td><td data-label="File"><code>app.py</code></td><td data-label="What it does">Embed, retrieve, prompt, answer</td><td data-label="Known gap">No score threshold; model may use own knowledge</td></tr>
+                <tr><td data-label="Component">Knowledge base</td><td data-label="File"><code>data/</code>, <code>combine_jsons.py</code></td><td data-label="What it does">Merge topic files into one JSON</td><td data-label="Known gap">Duplicate keys overwrite; no EN/RU consistency check</td></tr>
+                <tr><td data-label="Component">JSON checks</td><td data-label="File"><code>validate-json.sh</code>, <code>json.yml</code></td><td data-label="What it does">jq, jsonlint, Prettier</td><td data-label="Known gap">Syntax only, not content</td></tr>
+                <tr><td data-label="Component">Lambda entry</td><td data-label="File"><code>lambda_handler.py</code>, <code>serverless.yml</code></td><td data-label="What it does">WSGI to API Gateway, layer packaging</td><td data-label="Known gap">Live host not stated in repo</td></tr>
+                <tr><td data-label="Component">Container</td><td data-label="File"><code>Dockerfile</code></td><td data-label="What it does">Python 3.11 slim, gunicorn on <code>$PORT</code></td><td data-label="Known gap">Installs dev requirements too</td></tr>
+                <tr><td data-label="Component">Widget</td><td data-label="File"><code>chat-widget.js</code>, PHP file</td><td data-label="What it does">Floating chat on every WordPress page</td><td data-label="Known gap">No conversation memory</td></tr>
+                <tr><td data-label="Component">CI</td><td data-label="File"><code>.github/workflows/</code></td><td data-label="What it does">Format, lint, test, docs, release</td><td data-label="Known gap">Lint and tests cannot fail the build</td></tr>
+                </tbody></table></div>
+                <p>For packaging, a tag matching <code>v*.*.*</code> triggers <code>release.yml</code>, which runs <code>python -m build</code> and publishes the files as a GitHub release. Docs are Sphinx pages built with warnings as errors and deployed to GitHub Pages at <a href="https://kabartay.github.io/circassiandna-chatbot/" target="_blank" rel="noopener noreferrer">kabartay.github.io/circassiandna-chatbot</a>. Dependencies are pinned in three requirement files (dev, Lambda, docs). They are not fully consistent: <code>pyproject.toml</code> lists <code>awsgi</code> while the Lambda file uses <code>apig-wsgi</code>, and the Lambda file pins both <code>pinecone</code> and <code>pinecone-client</code>.</p>
+                <p>Configuration is entirely environment variables: the OpenAI key, the Pinecone key, index, environment, cloud, region and namespace, and the port. The app refuses to start without the OpenAI key and falls back to keyword search without the Pinecone key. The README suggests several broad AWS managed policies for the deploying user, including full access to IAM and CloudFormation. I would scope those down.</p>
+
+                <h2>Grounding and limits</h2>
+                <p>Grounding here means three things: retrieval of curated entries, a prompt that prefers them, and a small context (three entries). It does not mean the answer is checked against the entries. A response can add a claim that no entry contains, and nothing in the pipeline flags it. For a genetics and heritage topic that is the main risk, since a fluent wrong statement about ancestry reads as fact.</p>
+                <p>Language is the second limit. Roughly half of the keys are Russian, and the embedding model is multilingual in practice, but I have not measured cross-language retrieval. A Russian question may retrieve an English entry, or the reverse, and I do not know how often. The knowledge base also contains a few redirect entries, for example mapping a mistaken project name to the Circassian DNA Project, which shows how the base patches questions I have seen rather than covering a domain.</p>
+                <p>The third limit is scope. Entries are my own writing and curation, so the answers inherit my choices and gaps. A fact about a haplogroup or a site's history is only as good as the entry, and the entries carry no sources or dates. If I rebuilt this, I would add a source field to every entry, a retrieval threshold with a "not in the knowledge base" reply, a small fixed question set with expected entries, and make CI fail on test errors.</p>
+
+                <h2>Running it locally</h2>
+                <p>The README describes this path, which needs Python 3.11 or later and your own OpenAI and Pinecone accounts. Use placeholders for keys and keep them out of the repository.</p>
+<pre><code>make                      # venv, dev + Lambda + docs deps
+source venv/bin/activate
+export OPENAI_API_KEY=...        # your own key
+export PINECONE_API_KEY=...      # your own key
+export PINECONE_INDEX=circassiandna-knowledgebase
+python app.py build       # embed entries, upsert to Pinecone
+python app.py             # serve the Flask app
+PYTHONPATH=. pytest tests/test_app.py</code></pre>
+                <p>The app reads <code>PORT</code> and defaults to 8080 (the README still says 5000, which I need to fix). Building the index sends every entry to the OpenAI embeddings API, which costs money for 10,103 entries. Because the build only upserts and uses the entry's position as its id, a shrinking knowledge base can leave stale vectors in the index. For Docker, the README gives <code>docker build -t circassian-chatbot .</code> and <code>docker run --env-file .env -p 8080:8080 circassian-chatbot</code>.</p>
+                <p>If you want the longer version of the pipeline ideas, my posts on <a href="/blog/kubeflow-mlops">Kubeflow</a> and <a href="/blog/kserve-meets-vllm">KServe with vLLM</a> cover heavier serving setups than this one needs.</p>
+
+                <h2>Sources</h2>
+                <ul class="post-sources">
+                    <li><a href="https://github.com/kabartay/circassiandna-chatbot" target="_blank" rel="noopener noreferrer">circassiandna-chatbot repository</a>: README, <code>app.py</code>, <code>lambda_handler.py</code>, <code>utils.py</code>, <code>combine_jsons.py</code>, <code>validate-json.sh</code>, <code>serverless.yml</code>, <code>Dockerfile</code>, <code>Makefile</code>, requirement files, <code>tests/</code>, <code>.github/workflows/</code>, widget files, git log and tags.</li>
+                    <li><a href="https://www.circassiandna.com" target="_blank" rel="noopener noreferrer">www.circassiandna.com</a>: topics and sections visible on the home page.</li>
+                    <li><a href="https://kabartay.github.io/circassiandna-chatbot/" target="_blank" rel="noopener noreferrer">Project documentation (Sphinx)</a>, linked from the README.</li>
+                </ul>
             </div>
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/ethical-ai-bias-detection"><span>Newer</span>Ethical AI: Bias Detection</a><a class="post-pager-link post-pager-link--older" href="/blog/vllm-throughput"><span>Older</span>Ultimate Throughput with vLLM</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/future-of-agi"><span>Previous</span>The Future of AGI: Definitions, Evidence and Open Problems</a></nav>
         </article>
     </section>
     </main>

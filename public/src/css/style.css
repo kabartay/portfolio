@@ -1627,6 +1627,8 @@ a.logo { text-decoration: none; }
     transition: transform var(--transition);
 }
 .blog-card:hover .blog-art { transform: scale(1.04); }
+/* Leave the top strip to the topic label so it never sits on the drawing */
+.blog-image .blog-art { box-sizing: border-box; padding: 34px 10px 8px; }
 .blog-kicker {
     position: absolute; z-index: 2; left: 14px; top: 12px;
     padding: 0.2rem 0.6rem;
@@ -1967,6 +1969,8 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 }
 .post-body li::marker { color: var(--primary-color); }
 .post-body strong { color: var(--text-primary); font-weight: 600; }
+.post-body p, .post-body li { overflow-wrap: break-word; }
+.post-body p code, .post-body li code { overflow-wrap: anywhere; }
 .post-body code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.9em;
@@ -2479,3 +2483,27 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
     .kaggle-list .kaggle-of { display: block; }   /* "/3,308" under the rank */
     .kaggle-list .kaggle-year { font-size: 0.72rem; }
 }
+
+/* Blog: older posts behind a "More posts" disclosure under the main grid (works without scripts) */
+.blog-more { margin-top: 2.5rem; }
+.blog-more-toggle {
+    display: flex; justify-content: center;
+    list-style: none; cursor: pointer;
+    width: max-content; margin: 0 auto;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--primary-rgb), 0.25);
+    background: var(--bg-primary);
+    color: var(--primary-color);
+    font-weight: 600; font-size: 0.95rem;
+    transition: border-color var(--transition), transform var(--transition);
+}
+.blog-more-toggle::-webkit-details-marker { display: none; }
+.blog-more-toggle::after { content: '▾'; margin-left: 0.5rem; transition: transform var(--transition); }
+.blog-more[open] .blog-more-toggle::after { transform: rotate(180deg); }
+.blog-more-toggle:hover { border-color: var(--primary-color); transform: translateY(-1px); }
+.blog-more-toggle:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+.blog-more-close, .blog-more[open] .blog-more-open { display: none; }
+.blog-more[open] .blog-more-close { display: inline; }
+.blog-grid--more { margin-top: 2rem; }
+[data-theme="dark"] .blog-more-toggle { background: var(--surface); color: var(--accent-text); border-color: rgba(255,255,255,0.16); }
