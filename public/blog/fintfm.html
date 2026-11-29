@@ -8,15 +8,15 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/fintfm">
-    <meta property="og:title" content="FinTFM: A Synthetic-Data Tabular Foundation Model for Credit Risk · Mukharbek Organokov">
+    <meta property="og:title" content="FinTFM: A Synthetic-Data Foundation Model for Credit Risk · Mukharbek Organokov">
     <meta property="og:description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored, what failed, and the closed TabArena submission.">
     <meta property="og:image" content="https://www.organokov.com/assets/og-card.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="FinTFM: A Synthetic-Data Tabular Foundation Model for Credit Risk · Mukharbek Organokov">
+    <meta name="twitter:title" content="FinTFM: A Synthetic-Data Foundation Model for Credit Risk · Mukharbek Organokov">
     <meta name="twitter:description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored, what failed, and the closed TabArena submission.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og-card.png">
-    <title>FinTFM: A Synthetic-Data Tabular Foundation Model for Credit Risk - Mukharbek Organokov</title>
+    <title>FinTFM: A Synthetic-Data Foundation Model for Credit Risk - Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/fintfm" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" href="/assets/favicon.svg">
@@ -61,7 +61,7 @@
                         <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-solid" x="58" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="88" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="118" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="148" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="178" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="208" y="34" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="54" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="74" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="94" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="114" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="114" width="24" height="14" rx="3"/><path class="a-dash" d="M244 81 L 270 81"/><circle class="a-node" cx="292" cy="81" r="20"/><circle class="a-hl" cx="292" cy="81" r="7"/><text class="a-tx a-tx--muted" x="292" y="122" text-anchor="middle">P(default)</text></svg>
                         <span class="blog-kicker">Foundation models</span>
                     </div>
-            <h1 class="post-title">FinTFM: A Synthetic-Data Tabular Foundation Model for Credit Risk</h1>
+            <h1 class="post-title">FinTFM: A Synthetic-Data Foundation Model for Credit Risk</h1>
             <div class="post-meta"><span>Nov 28, 2026</span><span>12 min read</span></div>
             <div class="post-body">
                 <p>FinTFM is a tabular foundation model for corporate credit risk, pretrained only on synthetic data, and it loses to gradient boosting on real credit panels. On the full V4FinBench panel the zero-shot model scores 0.1986 mean average precision (AP) against 0.4005 for CatBoost at library defaults. I submitted it to TabArena, and a TabArena collaborator closed the pull request on 2026-11-19, citing competitiveness and protocol. Version 1.0.0, released the same day, is the final release, and active development has stopped.</p>
