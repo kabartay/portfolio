@@ -2536,3 +2536,6 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 @media (max-width: 640px) {
     .kaggle-list .kaggle-row { grid-template-columns: 2.4rem 3.9rem minmax(0, 1fr) 1.6rem; gap: 0.5rem; }
 }
+/* Competition names link to Kaggle without changing colour; underline on hover */
+.kaggle-list a.kaggle-name { color: var(--text-primary); text-decoration: none; }
+.kaggle-list a.kaggle-name:hover, .kaggle-list a.kaggle-name:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
