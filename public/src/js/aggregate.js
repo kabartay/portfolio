@@ -37,8 +37,9 @@ async function fetchSection({ id, url, title }) {
                 // Fallback hero content
                 section.innerHTML = `
                     <div class="hero-content">
+                        <img class="hero-photo" src="/assets/photo-320.webp" srcset="/assets/photo-320.webp 1x, /assets/photo-640.webp 2x" alt="Mukharbek Organokov" width="150" height="150" fetchpriority="high">
                         <h1>Mukharbek Organokov</h1>
-                        <p>Senior ML Engineer</p>
+                        <p>Senior Machine Learning Engineer</p>
                         <div class="hero-now">Currently Senior ML Engineer at a stealth startup · Paris, France</div>
                         <div class="cta-buttons">
                             <a href="/projects" class="cta-button">Discover My Work</a>
