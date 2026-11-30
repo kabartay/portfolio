@@ -13,6 +13,8 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/fintfm</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>I built a tabular foundation model for corporate credit risk and pretrained it on synthetic data alone. It loses to gradient boosting on real credit panels, the TabArena submission was closed, and 1.0.0 is the final release.</description>
+      <category>Machine learning</category>
+      <category>Side projects</category>
     </item>
     <item>
       <title>Jile: A Y-Chromosome Tree Dated with Ancient DNA</title>
@@ -20,6 +22,8 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/jile-tree</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>Jile is a Y-chromosome tree and dating platform I am building from public ancient and modern genomes, still in development. This post sets out the pipeline, the data, the validation figures and the problems that remain, gaps first.</description>
+      <category>Genomics</category>
+      <category>Side projects</category>
     </item>
     <item>
       <title>Free ML Courses: Open University Courses on One Page</title>
@@ -27,6 +31,8 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/free-ml-courses</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>University machine-learning courses are free but scattered, and move to a new address every year. Free ML Courses puts 58 of them from 7 universities on one searchable page, with every edition linked: what it is, how it works, who it is for and how to use it.</description>
+      <category>Machine learning</category>
+      <category>Side projects</category>
     </item>
     <item>
       <title>Developing VS Code Extensions for Own Workflows</title>
@@ -34,6 +40,8 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/vscode-extensions</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>I built three single-purpose VS Code extensions for Claude Code quota, Hugging Face Jobs spend and Zenodo citation files. This post covers what each does, where it can fail, and what the three share.</description>
+      <category>Developer tools</category>
+      <category>Side projects</category>
     </item>
     <item>
       <title>Kestrel: Quantitative Research for Daily Stock Selection</title>
@@ -41,6 +49,8 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/kestrel</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>Kestrel is my private system for daily cross-sectional stock selection through Interactive Brokers, still in paper trading. This post covers its architecture, the validation discipline, the safety design and what is still open.</description>
+      <category>Machine learning</category>
+      <category>Side projects</category>
     </item>
     <item>
       <title>Aava: A Godot 4 Game for My Children, Made with Claude</title>
@@ -48,6 +58,7 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/aava-game</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>Aava is a 3D exploration-and-building game I am writing in GDScript on Godot 4.7, with an Android build. This post covers the architecture, the engine lessons, the Android limits and what is still unmeasured.</description>
+      <category>Side projects</category>
     </item>
     <item>
       <title>A Retrieval Chatbot for the Circassian DNA Project</title>
@@ -55,6 +66,9 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/circassian-dna-chatbot</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>A walk through the chatbot I built for the Circassian DNA Project site: a hand-written knowledge base, retrieval, one model call and a WordPress widget. It states what the repository shows about testing, CI and deployment, and where answers are not grounded.</description>
+      <category>LLMs</category>
+      <category>Genomics</category>
+      <category>Side projects</category>
     </item>
     <item>
       <title>The Future of AGI: Definitions, Evidence and Open Problems</title>
@@ -62,6 +76,7 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/future-of-agi</guid>
       <pubDate>Mon, 15 Sep 2025 00:00:00 +0000</pubDate>
       <description>There is no agreed definition of AGI, and most disagreement about progress comes from that. This post compares the main definitions, reviews the evidence and open problems, and reports a large researcher survey with its conditions.</description>
+      <category>AI research</category>
     </item>
     <item>
       <title>Ethical AI: Identifying and Mitigating Algorithmic Bias</title>
@@ -69,6 +84,8 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/ethical-ai-bias-detection</guid>
       <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
       <description>Where bias enters a model, how the main fairness metrics are defined, and why they cannot all hold at once. A Fairlearn run on the Adult dataset shows what mitigation costs in accuracy.</description>
+      <category>Machine learning</category>
+      <category>AI research</category>
     </item>
     <item>
       <title>Maximizing LLM Inference Throughput with vLLM</title>
@@ -76,6 +93,8 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/vllm-throughput</guid>
       <pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
       <description>LLM serving is limited by KV cache memory, and vLLM changes how that memory is stored and scheduled. This post works through the numbers, the main features and their trade-offs, and how to benchmark fairly.</description>
+      <category>LLMs</category>
+      <category>MLOps</category>
     </item>
     <item>
       <title>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</title>
@@ -83,6 +102,8 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/kserve-meets-vllm</guid>
       <pubDate>Fri, 22 Aug 2025 00:00:00 +0000</pubDate>
       <description>KServe handles scheduling, routing and autoscaling while vLLM keeps each replica efficient. This post covers the modes, a manifest from the 0.21 docs, what to scale on, and where cold starts bite.</description>
+      <category>LLMs</category>
+      <category>MLOps</category>
     </item>
     <item>
       <title>Kubeflow: Production-Grade ML on Kubernetes</title>
@@ -90,6 +111,7 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/kubeflow-mlops</guid>
       <pubDate>Wed, 20 Aug 2025 00:00:00 +0000</pubDate>
       <description>Kubeflow's component list has changed: Hub replaces Model Registry, Trainer replaces the Training Operator, and Katib is deprecated. This post walks through the lifecycle, a typed KFP 2 pipeline, a comparison with MLflow and what it costs to run.</description>
+      <category>MLOps</category>
     </item>
   </channel>
 </rss>
