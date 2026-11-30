@@ -61,6 +61,11 @@ Deeper developer docs live in [`docs/`](docs/README.md):
     │        ├── menu.js               # Mobile menu on every page (bound before the home sections load)
     │        └── theme-config.js       # Theme behaviour: default palette, toggle on/off, palette list
     ├── assets-src/logos/              # Full-size logo originals (not deployed; make 192px copies for public/)
+    ├── scripts/                       # Generators and checks
+    │  ├── build_feed.py               # Writes public/feed.xml from the blog cards
+    │  ├── build_post_schema.py        # Writes the JSON-LD block into each blog post
+    │  ├── check_site.py               # Local pre-merge checks (see docs/CONTRIBUTING.md)
+    │  └── pre-push                    # Runs check_site.py before every push
     ├── render.yml                     # Render Static Site blueprint (routes/rewrites + headers/caching)
     └── serve.json                     # Local dev config for `npx serve` (headers/spa/caching; optional)
 

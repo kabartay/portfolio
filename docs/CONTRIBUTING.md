@@ -176,7 +176,45 @@ is assembled from the standalone pages at runtime. So:
 
 ---
 
+## Checks before merging
+
+Run the static checks from the repo root:
+
+```bash
+python3 scripts/check_site.py
+```
+
+It prints one PASS or FAIL line per check, with `file:line` for each problem, and
+exits 0 only when everything passes. The checks are: HTML tag balance, internal
+links and `#fragment` targets (clean URLs must be in [render.yml](../render.yml)
+and the file must exist), no em or en dashes in visible text, `feed.xml` and the
+docs, valid JSON-LD, generated files up to date, the sitemap, and per-page meta
+(title, description, canonical, `og:image`).
+
+The generated-files check runs each `scripts/build_*.py`, fails if it changed
+anything under `public/`, and restores the files, so it never leaves the tree
+modified. To fix a failure, run the named generator yourself and commit the result.
+A new generator is picked up automatically; to list one that does not follow the
+`build_*.py` name, add it to `GENERATORS` in the script.
+
+Optional browser check (needs `pip install playwright` and `playwright install
+chromium`; prints SKIP if Playwright is missing):
+
+```bash
+npx serve public -l 3047 -c ../serve.json &
+python3 scripts/check_site.py --browser            # http://localhost:3047
+python3 scripts/check_site.py --browser http://localhost:PORT
+```
+
+`scripts/pre-push` runs the static checks and blocks a push when they fail. The
+global git pre-push hook hands off to a repo's `scripts/pre-push` automatically,
+so there is nothing to install.
+
+---
+
 ## Pre-merge checklist
+
+- [ ] `python3 scripts/check_site.py` passes.
 
 - [ ] Page works **standalone** (`/about`) **and** on the **homepage** (`/#about`).
 - [ ] **Light and dark** mode both look right (toggle the 🌙 button).
