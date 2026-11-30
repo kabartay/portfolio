@@ -2528,7 +2528,6 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 
 /* Spoken languages under the About text */
 .about-text .about-languages { font-size: 0.9rem; color: var(--text-secondary); }
-.about-text .about-languages:has(+ .about-languages) { margin-bottom: 0.35rem; }   /* the two short lines sit together */
 
 /* Hero photo, above the name */
 .hero-photo {
