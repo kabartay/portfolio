@@ -49,6 +49,7 @@ Deeper developer docs live in [`docs/`](docs/README.md):
     │  ├── 404.html                    # Custom not-found page (shown on broken routes)
     │  ├── robots.txt                  # Crawler rules; points to sitemap.xml
     │  ├── sitemap.xml                 # SEO sitemap of canonical “pretty” URLs
+    │  ├── feed.xml                    # RSS feed of blog posts (scripts/build_feed.py)
     │  └── src/                        # Versioned static assets (cache-busted by path)
     │     ├── css/                     # Stylesheets
     │     │  ├── style.css             # Site-wide layout + component styles (imports theme.css)

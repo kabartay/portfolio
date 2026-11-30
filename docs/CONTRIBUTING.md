@@ -130,6 +130,9 @@ Each post is a card in [blog.html](../public/blog.html) plus its own page in
 4. Add a rewrite to `render.yml` (`/blog/<slug>` → `/blog/<slug>.html`) and an entry
    to `sitemap.xml`.
 5. Give every `target="_blank"` link `rel="noopener noreferrer"`.
+6. Rebuild the RSS feed from the cards: `python3 scripts/build_feed.py` writes
+   `public/feed.xml`. New post pages keep the `rel="alternate"` feed link from the
+   page they were copied from.
 
 ### Add or change a colour palette
 

@@ -2539,3 +2539,6 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 /* Competition names link to Kaggle without changing colour; underline on hover */
 .kaggle-list a.kaggle-name { color: var(--text-primary); text-decoration: none; }
 .kaggle-list a.kaggle-name:hover, .kaggle-list a.kaggle-name:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Spoken languages under the About text */
+.about-text .about-languages { font-size: 0.9rem; color: var(--text-secondary); }
