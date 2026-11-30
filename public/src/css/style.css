@@ -1508,7 +1508,7 @@ a.logo { text-decoration: none; }
     width: 34px; height: 34px;
     padding: 0;
     cursor: pointer;
-    font-size: 0;            /* hide any text node — the colour is the indicator */
+    font-size: 0;            /* hide any text node: the colour is the indicator */
     transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
     line-height: 1; flex-shrink: 0;
 }
@@ -1688,8 +1688,8 @@ a.logo { text-decoration: none; }
     --bg-primary: #0f172a;
     --bg-secondary: #1e293b;
     --bg-dark: #020617;
-    --surface: #1e293b;        /* card surface — overridden per palette */
-    --nav-bg: 15, 23, 42;      /* navbar bg channels — overridden per palette */
+    --surface: #1e293b;        /* card surface, overridden per palette */
+    --nav-bg: 15, 23, 42;      /* navbar bg channels, overridden per palette */
     --shadow-card: 0 2px 8px rgba(0,0,0,0.4), 0 0 0 1px rgba(var(--primary-rgb),0.15);
     --shadow: 0 4px 16px rgba(0,0,0,0.4);
     --shadow-hover: 0 12px 36px rgba(var(--primary-rgb),0.35), 0 4px 12px rgba(0,0,0,0.4);
