@@ -107,7 +107,7 @@ out the meaningful content:
   `main` with inline styles stripped).
 - on failure → a visible error card, so a broken page never blanks the site.
 
-**3. Progressive load** — the hero is already on the page; all other section
+**3. Progressive load**: the hero is already on the page; all other section
 fetches start at once and are appended in page order as each arrives, then the
 loading marker under them is hidden. The mobile menu is bound by `menu.js` at
 parse time, so it works while sections load.
