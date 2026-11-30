@@ -38,7 +38,7 @@ async function fetchSection({ id, url, title }) {
                 section.innerHTML = `
                     <div class="hero-content">
                         <h1>Mukharbek Organokov</h1>
-                        <p>Senior AI Stack Engineer</p>
+                        <p>Senior ML Engineer</p>
                         <div class="hero-now">Currently Senior ML Engineer at a stealth startup · Paris, France</div>
                         <div class="cta-buttons">
                             <a href="/projects" class="cta-button">Discover My Work</a>
