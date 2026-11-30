@@ -1,7 +1,5 @@
-/* Colour palettes (default + alternates) live in theme.css — imported first
-   so its custom properties are available to every rule below. */
-@import url('theme.css');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+/* Colour palettes (default + alternates) live in theme.css, which every page links
+   before this file so its custom properties are available to every rule below. */
 
 * {
     margin: 0;
@@ -2560,3 +2558,42 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 
 /* Hero buttons: labels centred vertically even when the pair stretches to one height */
 .cta-button, .cta-button-secondary { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Skip link: hidden until a keyboard user tabs to it, then shown above the navbar */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 2000;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-full);
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.15s ease;
+}
+.skip-link:focus { top: 0.75rem; }
+main[tabindex="-1"]:focus { outline: none; }
+
+/* Mobile menu: 44px tap targets for the toggle and the links */
+@media (max-width: 1024px) {
+    .mobile-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .nav-links.active a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+/* Narrow phones: a smaller name so it keeps clear of the header buttons */
+@media (max-width: 400px) {
+    .logo { font-size: 1.15rem; }
+    .nav-actions { gap: 0.35rem; margin-left: 0.5rem; }
+}

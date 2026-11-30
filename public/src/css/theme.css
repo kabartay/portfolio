@@ -2,7 +2,7 @@
    THEME — COLOUR PALETTES                                  v2.0.0
    ---------------------------------------------------------------------
    This is the single place to edit colours or add new palettes.
-   It is pulled into style.css via:   @import url('theme.css');
+   Every page links it before style.css.
 
    • :root                 → the DEFAULT palette (indigo / violet)
    • [data-palette="alt"]  → the ALTERNATE palette (Castleton green)

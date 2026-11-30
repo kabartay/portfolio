@@ -6,35 +6,8 @@
         document.documentElement.setAttribute('data-theme', 'dark');
 })();
 
-// Mobile menu toggle
-const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-const navLinks = document.getElementById('navLinks');
-
-if (mobileMenuToggle && navLinks) {
-    mobileMenuToggle.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('active');
-        mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-
-    // Close mobile menu when clicking on a link
-    navLinks.addEventListener('click', (e) => {
-        if (e.target.tagName === 'A') {
-            navLinks.classList.remove('active');
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        }
-    });
-
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', (e) => {
-        if (!navLinks.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
-            navLinks.classList.remove('active');
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        }
-    });
-}
-
-// Smooth scrolling for navigation links (for long.html)
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+// Smooth scrolling for in-page links (the skip link keeps the browser's default, which moves focus)
+document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
@@ -162,15 +135,6 @@ if (scrollProgress) {
         scrollProgress.style.width = pct + '%';
     }, { passive: true });
 }
-
-// Keyboard navigation support
-document.addEventListener('keydown', (e) => {
-    // Handle Escape key for mobile menu
-    if (e.key === 'Escape' && navLinks && navLinks.classList.contains('active')) {
-        navLinks.classList.remove('active');
-        mobileMenuToggle?.setAttribute('aria-expanded', 'false');
-    }
-});
 
 // Lazy loading for images (if you add images later)
 if ('IntersectionObserver' in window) {
