@@ -137,6 +137,12 @@ Each post is a card in [blog.html](../public/blog.html) plus its own page in
    generated `POST-SCHEMA` block (BlogPosting and BreadcrumbList JSON-LD, article dates)
    in every post from its title, description, canonical URL and `.post-meta` dates.
    Rerun it after changing a post's title, description or dates.
+8. Add the post to `scripts/posts.json` with its tags (reuse existing tags where one
+   fits; `start_here` lists the three posts in the Start here box), then run
+   `python3 scripts/build_post_extras.py`. It rewrites the generated tag chips, Contents,
+   Related posts and Start here blocks, adds ids to `h2` headings that lack one, and is
+   safe to rerun. Rerun `build_feed.py` afterwards, since the feed carries the tags as
+   categories.
 
 ### Add or change a colour palette
 

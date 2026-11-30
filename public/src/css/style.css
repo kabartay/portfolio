@@ -2600,3 +2600,92 @@ main[tabindex="-1"]:focus { outline: none; }
 
 /* Home: the hero is static, so the loading marker below it only needs a short band */
 #all-sections + .loading { min-height: 30vh; }
+
+/* =============================================
+   BLOG DISCOVERY: tags, filter, Start here, Contents, Related posts
+   (markup written by scripts/build_post_extras.py and public/src/js/blog-filter.js)
+   ============================================= */
+.tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.tag-list li {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-full);
+    color: var(--primary-color);
+    background: rgba(var(--primary-rgb), 0.08);
+    border: 1px solid rgba(var(--primary-rgb), 0.16);
+}
+.blog-content .tag-list { margin: 0 0 1rem; }
+.post-tags { margin: -0.9rem 0 2rem; }
+
+.blog-card[hidden] { display: none; }
+.tag-filter { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+.tag-filter-btn {
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: 1px solid rgba(var(--primary-rgb), 0.3);
+    border-radius: var(--radius-full);
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.tag-filter-btn:hover { border-color: var(--primary-color); }
+.tag-filter-btn[aria-pressed="true"] {
+    color: #fff;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+[data-theme="dark"] .tag-filter-btn[aria-pressed="true"] { color: var(--bg-primary); }
+.tag-filter-btn:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 2px; }
+.tag-filter-status { min-height: 1.4em; margin: 0 0 1rem; font-size: 0.85rem; color: var(--text-secondary); }
+
+.start-here {
+    margin: 1.5rem 0 2rem;
+    padding: 1.5rem;
+    background: var(--surface, var(--bg-primary));
+    border: 1px solid rgba(var(--primary-rgb), 0.14);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+.start-here h2 { font-size: 1.3rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem; }
+.start-here-intro { color: var(--text-secondary); margin: 0 0 1rem; }
+.start-here ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
+.start-here h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; margin: 0 0 0.4rem; }
+.start-here h3 a { color: var(--primary-color); text-underline-offset: 2px; }
+.start-here li p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
+@media (max-width: 900px) { .start-here ul { grid-template-columns: 1fr; } }
+
+.post-toc {
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(var(--primary-rgb), 0.14);
+    border-radius: var(--radius);
+}
+.post-toc-title { margin: 0 0 0.5rem; font-weight: 700; font-size: 1rem; color: var(--text-primary); }
+.post-toc ol { margin: 0; padding-left: 1.4rem; }
+.post-toc li { margin: 0.25rem 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-secondary); }
+.post-toc a { color: var(--primary-color); text-underline-offset: 2px; }
+.post-body h2 { scroll-margin-top: 5rem; }
+
+.post-related {
+    margin: 3rem 0 2rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface, var(--bg-primary));
+    border: 1px solid rgba(var(--primary-rgb), 0.14);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+.post-related h2 { font-size: 1.3rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.75rem; }
+.post-related > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.post-related > ul > li { display: grid; gap: 0.35rem; }
+.post-related > ul > li > a { font-weight: 600; color: var(--primary-color); text-underline-offset: 2px; }
+.blog-more[hidden] { display: none; }
+.blog-more.is-filtering { margin-top: 0; }
+.blog-more.is-filtering > summary { display: none; }
+.blog-more.is-filtering .blog-grid--more { margin-top: 2rem; }
