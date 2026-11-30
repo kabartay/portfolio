@@ -1,0 +1,17 @@
+{
+  "start_here": ["fintfm", "vllm-throughput", "kubeflow-mlops"],
+  "posts": {
+    "fintfm": {"tags": ["Machine learning", "Side projects"]},
+    "jile-tree": {"tags": ["Genomics", "Side projects"]},
+    "free-ml-courses": {"tags": ["Machine learning", "Side projects"]},
+    "vllm-throughput": {"tags": ["LLMs", "MLOps"]},
+    "kserve-meets-vllm": {"tags": ["LLMs", "MLOps"]},
+    "kubeflow-mlops": {"tags": ["MLOps"]},
+    "vscode-extensions": {"tags": ["Developer tools", "Side projects"]},
+    "kestrel": {"tags": ["Machine learning", "Side projects"]},
+    "aava-game": {"tags": ["Side projects"]},
+    "circassian-dna-chatbot": {"tags": ["LLMs", "Genomics", "Side projects"]},
+    "ethical-ai-bias-detection": {"tags": ["Machine learning", "AI research"]},
+    "future-of-agi": {"tags": ["AI research"]}
+  }
+}

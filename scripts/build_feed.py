@@ -6,12 +6,14 @@ Run from the repo root after adding or retitling a post:
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import unescape
+import json
 from pathlib import Path
 import re
 from xml.sax.saxutils import escape
 
 SITE = "https://www.organokov.com"
 ROOT = Path(__file__).resolve().parent.parent / "public"
+POSTS = json.loads((Path(__file__).resolve().parent / "posts.json").read_text())["posts"]
 CARD = re.compile(
     r'<article class="blog-card.*?href="(?P<href>/blog/[^"]+)">(?P<title>.*?)</a>.*?'
     r'<p class="blog-excerpt[^"]*">(?P<excerpt>.*?)</p>.*?'
@@ -29,7 +31,7 @@ def main() -> None:
     posts = []
     for m in CARD.finditer((ROOT / "blog.html").read_text()):
         date = datetime.strptime(m["date"].strip(), "%b %d, %Y").replace(tzinfo=timezone.utc)
-        posts.append((date, text(m["title"]), SITE + m["href"], text(m["excerpt"])))
+        posts.append((date, text(m["title"]), SITE + m["href"], text(m["excerpt"]), POSTS.get(m["href"].rsplit("/", 1)[1], {}).get("tags", [])))
     if not posts:
         raise SystemExit("no blog cards found in public/blog.html")
     posts.sort(key=lambda p: p[0], reverse=True)
@@ -40,9 +42,9 @@ def main() -> None:
       <link>{url}</link>
       <guid isPermaLink="true">{url}</guid>
       <pubDate>{format_datetime(date)}</pubDate>
-      <description>{escape(excerpt)}</description>
+      <description>{escape(excerpt)}</description>{"".join(f"{chr(10)}      <category>{escape(t)}</category>" for t in tags)}
     </item>"""
-        for date, title, url, excerpt in posts
+        for date, title, url, excerpt, tags in posts
     )
     feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">

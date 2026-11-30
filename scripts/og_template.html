@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;font-family:Inter,sans-serif;color:#fff;position:relative;overflow:hidden;
+background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 50%,#0e7490 100%)}
+body:before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 60px),repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 60px)}
+.mono{position:absolute;left:90px;top:70px;width:96px;height:96px;border-radius:20px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:34px}
+.label{position:absolute;left:214px;top:98px;font-size:30px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.time{position:absolute;right:90px;top:98px;font-size:26px;font-weight:600;color:rgba(255,255,255,.8)}
+h1{position:absolute;left:90px;top:215px;width:1020px;height:276px;display:flex;align-items:center;font-size:76px;line-height:1.12;font-weight:800;letter-spacing:-1px}
+h1 span{display:block}
+.foot{position:absolute;left:90px;bottom:62px;font-size:26px;font-weight:600;color:rgba(255,255,255,.85)}
+</style></head><body>
+<div class="mono">MO</div><div class="label">Blog</div>{{TIME}}
+<h1><span id="t">{{TITLE}}</span></h1>
+<div class="foot">Mukharbek Organokov · organokov.com</div>
+<script>
+document.fonts.ready.then(function () {
+  var s = document.getElementById("t"), size = 76, max = 3;
+  s.style.fontSize = size + "px";
+  while (size > 34 && s.getBoundingClientRect().height > size * 1.12 * max + 2) {
+    size -= 2;
+    s.style.fontSize = size + "px";
+  }
+});
+</script></body></html>

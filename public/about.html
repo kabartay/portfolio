@@ -67,7 +67,7 @@
                 <div class="about-text fade-in">
                     <p>I build ML systems that run in production, and the platforms that keep them running. A physicist by training (<strong>PhD in astrophysics</strong>), I have spent <strong>seven years</strong> shipping ML across the whole stack: models, MLOps platforms and inference runtimes. I built fraud detection for Deutsche Bank and OneSpan at sense4data, and helped scale real-time inference over millions of videos and posts at Integral Ad Science. At <strong>Cisco</strong> I set up and led the <strong>MLOps practice on Kubeflow</strong> and worked on threat detection for cloud-native applications. There I co-invented a <strong>published US patent application</strong> in cybersecurity and co-wrote a <strong>peer-reviewed paper</strong> with a PhD intern I supervised. At FlexAI I moved down to the AI runtime, building a Go integration with KServe and prototyping observability in Rust. At Temelion I owned a <strong>Document AI</strong> platform and took <strong>LLM</strong> features from research to production: RAG, AI agents and structured extraction.</p>
                     <p>Outside work, I compete on <strong>Kaggle</strong>, with silver and bronze medals. I build my own tools and games too: FinTFM, an open-source tabular foundation model for credit risk, plus VS Code extensions and 3D games in Godot. I also lead <strong>Circassian DNA</strong>, a non-profit helping the Circassian diaspora trace shared ancestry through genetic genealogy. Alongside it, I am building my own dated Y-chromosome tree from over 20,000 ancient and modern genomes. Across all of it, my aim is the same: ML that holds up outside the notebook.</p>
-                    <p class="about-languages">Languages: English, Russian.</p>
+                    <p class="about-languages"><strong>Core stack</strong>: Python, PyTorch, Rust, Kubernetes, Kubeflow, MLflow, KServe, vLLM, RAG, Temporal, Vertex AI.&nbsp; <strong>Languages</strong>: English, Russian.</p>
                 </div>
                 <h2 class="visually-hidden">Skills</h2>
                 <div class="skills fade-in">
@@ -90,7 +90,7 @@
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
                             <h3>Data Engineering</h3>
                         </div>
-                        <ul class="skill-tags"><li>NumPy</li><li>SciPy</li><li>Pandas</li><li>Dask</li><li>PyArrow</li><li>Parquet</li><li>PostgreSQL</li><li>SQLite</li><li>Polars</li><li>JupyterLab</li><li>Pydantic</li><li>DVC</li><li>DuckDB</li><li>ArangoDB</li></ul>
+                        <ul class="skill-tags"><li>NumPy</li><li>SciPy</li><li>Pandas</li><li>Dask</li><li>PyArrow</li><li>Parquet</li><li>PostgreSQL</li><li>SQLite</li><li>Polars</li><li>JupyterLab</li><li>NetworkX</li><li>DVC</li><li>Pydantic</li><li>DuckDB</li><li>ArangoDB</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
@@ -104,7 +104,7 @@
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg></span>
                             <h3>Deep Learning</h3>
                         </div>
-                        <ul class="skill-tags"><li>PyTorch</li><li>JAX</li><li>TensorFlow</li><li>Keras</li><li>Transformers</li><li>NLP</li><li>PyG</li><li>GNN</li><li>NetworkX</li><li>UNet</li><li>LSTM</li><li>GRU</li><li>Neural surrogates</li><li>TensorRT</li><li>CUDA</li><li>DDP</li></ul>
+                        <ul class="skill-tags"><li>PyTorch</li><li>JAX</li><li>TensorFlow</li><li>Keras</li><li>Transformers</li><li>BERT</li><li>NLP</li><li>PyG</li><li>GNN</li><li>LSTM</li><li>GRU</li><li>UNet</li><li>RL</li><li>TensorRT</li><li>CUDA</li><li>DDP</li><li>Foundation model</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
@@ -143,22 +143,22 @@
                     <li class="approach-step">
                         <span class="approach-num">01</span>
                         <h3>Start from the decision</h3>
-                        <p>Frame each problem by the decision it informs and what a wrong answer costs. That sets the metric, the baseline and the bar for good enough before anything is trained.</p>
+                        <p>Frame each problem by the decision it informs and the cost of being wrong. That sets the metric, the baseline and the bar before any training.</p>
                     </li>
                     <li class="approach-step">
                         <span class="approach-num">02</span>
                         <h3>Make trade-offs explicit</h3>
-                        <p>Design plans written as OpenSpec proposals, with tasks that state how each will be verified, before any code. Decision records keep settled questions settled and reversals cheap.</p>
+                        <p>Every design starts as an OpenSpec proposal with a verification step per task. Decision records keep settled questions settled and reversals cheap.</p>
                     </li>
                     <li class="approach-step">
                         <span class="approach-num">03</span>
                         <h3>Ship early, measure honestly</h3>
-                        <p>A simple version in use first, with monitoring and cost tracking from day one. Held-out results published where the model loses as well as wins, then optimize where the numbers point.</p>
+                        <p>Use a simple version first, monitored and cost-tracked from day one. Publish held-out results, losses included, and optimize where they point.</p>
                     </li>
                     <li class="approach-step">
                         <span class="approach-num">04</span>
                         <h3>Raise the bar for the team</h3>
-                        <p>Every incident becomes a written rule, a test or a CI check, so nobody learns the same lesson twice. I mentor through reviews and pairing, not hand-offs.</p>
+                        <p>Every incident becomes a written rule, a test or a CI check, so no lesson is learned twice. I mentor through reviews and pairing, not hand-offs.</p>
                     </li>
                 </ol>
             </div>
