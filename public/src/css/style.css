@@ -1210,6 +1210,11 @@ section {
         display: flex;
     }
 
+    /* Dark mode: the dropdown uses the navbar's dark surface, not white */
+    [data-theme="dark"] .nav-links {
+        background: rgba(var(--nav-bg), 0.98);
+    }
+
     .nav-links.active a {
         display: flex;
         align-items: center;
@@ -1440,27 +1445,6 @@ section {
         padding-left: 16px;
     }
 }
-
-/* ============================================
-   RESPECT REDUCED MOTION
-   ============================================ */
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-
-    .fade-in {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-
-    .hero::before {
-        animation: none !important;
-    }
-}
-
 
 /* =============================================
    CUSTOM SCROLLBAR
@@ -2141,11 +2125,6 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 /* Hidden on screen, read by screen readers (keeps the heading outline complete) */
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* Dark mode: the collapsed dropdown menu uses the navbar's dark surface, not white */
-@media (max-width: 1024px) {
-    [data-theme="dark"] .nav-links { background: rgba(var(--nav-bg), 0.98); }
-}
-
 /* =============================================
    ACHIEVEMENTS: headline figures, patents, publications, Kaggle
    ============================================= */
@@ -2678,3 +2657,25 @@ main[tabindex="-1"]:focus { outline: none; }
 .blog-more.is-filtering { margin-top: 0; }
 .blog-more.is-filtering > summary { display: none; }
 .blog-more.is-filtering .blog-grid--more { margin-top: 2rem; }
+
+/* =============================================
+   RESPECT REDUCED MOTION
+   The only !important left in this file: these must beat every animation, transition and
+   scroll-reveal state declared above, whatever its specificity. Keep this block last.
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .fade-in {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .hero::before {
+        animation: none !important;
+    }
+}
