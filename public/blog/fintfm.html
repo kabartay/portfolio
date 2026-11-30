@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="/src/css/style.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.js"></script>
+    <link rel="alternate" type="application/rss+xml" title="Mukharbek Organokov · Blog" href="/feed.xml">
 </head>
 
 <body>
@@ -244,6 +245,8 @@ clf.fit(X_train, y_train)   # stores context; no training
 pd_estimates = clf.predict_proba(X_test)[:, 1]</code></pre>
 
                 <p>Encode categorical columns first with <code>fintfm.inference.categorical.CategoricalTargetEncoder</code>. A <code>FinancialTFMRegressor</code> exists, and the README covers the multiclass and regression checkpoints, but only binary is declared as a supported problem type (§121).</p>
+
+                <p>For a worked example on public data, a <a href="https://www.kaggle.com/code/muhakabartay/fintfm-starter-playground-series-s6e11" target="_blank" rel="noopener noreferrer">Kaggle starter notebook</a> applies FinTFM as a single model to the Playground Series S6E11 credit-card fraud competition.</p>
 
                 <h2>Limits, and where this leaves it</h2>
 
