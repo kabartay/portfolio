@@ -2658,28 +2658,6 @@ main[tabindex="-1"]:focus { outline: none; }
 .blog-more.is-filtering > summary { display: none; }
 .blog-more.is-filtering .blog-grid--more { margin-top: 2rem; }
 
-/* Skills: the tools used most are filled chips, explained by a one-line legend */
-.skills-legend {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    max-width: 1000px;   /* lines up with the skills grid below */
-    margin: 2rem auto -1rem;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-}
-.skills-legend-chip {
-    width: 1.6rem;
-    height: 0.9rem;
-    border-radius: var(--radius-full);
-    background: var(--gradient-dot);
-}
-.skill-tags li.skill-main {
-    background: var(--gradient-dot);
-    color: #fff;
-}
-
 /* =============================================
    RESPECT REDUCED MOTION
    The only !important left in this file: these must beat every animation, transition and
