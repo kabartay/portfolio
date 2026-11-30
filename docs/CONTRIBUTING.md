@@ -133,6 +133,10 @@ Each post is a card in [blog.html](../public/blog.html) plus its own page in
 6. Rebuild the RSS feed from the cards: `python3 scripts/build_feed.py` writes
    `public/feed.xml`. New post pages keep the `rel="alternate"` feed link from the
    page they were copied from.
+7. Rebuild the article schema: `python3 scripts/build_post_schema.py` rewrites the
+   generated `POST-SCHEMA` block (BlogPosting and BreadcrumbList JSON-LD, article dates)
+   in every post from its title, description, canonical URL and `.post-meta` dates.
+   Rerun it after changing a post's title, description or dates.
 
 ### Add or change a colour palette
 

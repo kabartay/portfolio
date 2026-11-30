@@ -360,7 +360,7 @@ section {
     color: var(--primary-color);
 }
 
-.skill-card h3 {
+.skill-card :is(h3, h4) {
     color: var(--text-primary);
     font-size: 1.1rem;
     font-weight: 700;
@@ -438,7 +438,7 @@ section {
     margin-bottom: 0.35rem;
 }
 
-.approach-step h3 {
+.approach-step :is(h3, h4) {
     font-size: 1.02rem;
     font-weight: 700;
     color: var(--text-primary);
@@ -664,7 +664,7 @@ section {
     gap: 4rem;
 }
 
-.contact-info h3 {
+.contact-info :is(h2, h3) {
     margin-bottom: 1rem;
     font-size: 1.5rem;
 }
@@ -1103,7 +1103,7 @@ section {
 .education-logo--bleed,
 .timeline-logo--bleed { padding: 0; object-fit: cover; }   /* logos that already fill their square */
 
-.education-info h3 {
+.education-info :is(h2, h3) {
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--text-primary);
@@ -1316,7 +1316,7 @@ section {
         align-self: flex-start;
     }
 
-    .education-info h3 {
+    .education-info :is(h2, h3) {
         font-size: 1.25rem;
     }
 
@@ -1363,7 +1363,7 @@ section {
         padding: 1.5rem;
     }
 
-    .education-info h3 {
+    .education-info :is(h2, h3) {
         font-size: 1.1rem;
     }
 
@@ -1701,7 +1701,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .blog-meta { border-top-color: rgba(255,255,255,0.07); color: var(--text-secondary); }
 [data-theme="dark"] .education-section { background: var(--bg-secondary); }
 [data-theme="dark"] .education-content { background: var(--surface); border-color: rgba(var(--primary-rgb),0.14); }
-[data-theme="dark"] .education-info h3 { color: var(--text-primary); }
+[data-theme="dark"] .education-info :is(h2, h3) { color: var(--text-primary); }
 [data-theme="dark"] .institution { color: var(--accent-text); }
 [data-theme="dark"] .education-logo { border-color: rgba(255,255,255,0.12); }
 [data-theme="dark"] .highlight-item { background: rgba(var(--primary-rgb),0.14); color: var(--tag-text); }
@@ -2597,3 +2597,6 @@ main[tabindex="-1"]:focus { outline: none; }
     .logo { font-size: 1.15rem; }
     .nav-actions { gap: 0.35rem; margin-left: 0.5rem; }
 }
+
+/* Home: the hero is static, so the loading marker below it only needs a short band */
+#all-sections + .loading { min-height: 30vh; }

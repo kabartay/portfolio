@@ -101,14 +101,16 @@ const pages = [
 **2. `fetchSection()`** — fetches a page, parses it with `DOMParser`, and pulls
 out the meaningful content:
 
-- `home` → the `.hero` block (with a hard-coded fallback if missing).
-- everything else → `main section` (falls back to the first `section`, then to
+- `home` is not fetched: the hero is static HTML in `index.html`, so crawlers and
+  readers without JS see the name, title and links.
+- every other page → `main section` (falls back to the first `section`, then to
   `main` with inline styles stripped).
 - on failure → a visible error card, so a broken page never blanks the site.
 
-**3. Progressive load** — the hero loads first and the loading indicator is
-hidden immediately; the remaining sections stream in sequentially so the page is
-interactive fast.
+**3. Progressive load**: the hero is already on the page; all other section
+fetches start at once and are appended in page order as each arrives, then the
+loading marker under them is hidden. The mobile menu is bound by `menu.js` at
+parse time, so it works while sections load.
 
 **4. `setupSmoothScrolling()`** — an `IntersectionObserver` highlights the active
 nav link as you scroll; nav clicks smooth-scroll and update the hash with
@@ -205,10 +207,11 @@ Render rewrite /about → /about.html
 index.html shell paints (theme set in <head>, same as above)
   └─ aggregate.js runs
        ├─ strips any stale #hash (fresh loads start at top)
-       ├─ fetch index.html → mount .hero, hide loader
-       ├─ fetch about/experience/education/projects/achievements/blog/contact → mount <section>s
+       ├─ hero is static in index.html (typed-name effect only)
+       ├─ fetch about/experience/education/projects/achievements/blog/contact in parallel
+       │    → append <section>s in page order, hide loader
        ├─ setupSmoothScrolling()  (scroll-spy nav, replaceState hash)
-       ├─ setupInteractions()     (fade-in, mobile menu, back-to-top, blog toggles)
+       ├─ setupInteractions()     (fade-in, back-to-top, blog toggles; menu is menu.js)
        ├─ setupPaletteToggle()    (colour swatch)
        └─ setupThemeToggle()      (🌙 dark mode)
 ```
@@ -255,9 +258,8 @@ for `/src/**` and `/assets/**`, short for `*.html`.
   duplicate a little logic on purpose (e.g. both have a theme toggle). If you
   change a global behaviour, check **both** files — this is exactly why the dark
   mode toggle once worked on sub-pages but not the homepage.
-- **Open Graph image path.** Pages reference `assets/og-card.png` while the file
-  in the repo is `og-card.svg`. Some scrapers don't render SVG OG images — add a
-  PNG (or update the `og:image` paths) if social previews matter.
+- **Open Graph image.** Pages reference `assets/og-card.png` (1200x630, Cobalt).
+  `og-card.svg` is an older vector version and is not referenced.
 - **Adding a section to the homepage** means adding it to the `pages` array in
   `aggregate.js` **and** creating the standalone page — the standalone file alone
   won't appear on the homepage.

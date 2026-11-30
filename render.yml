@@ -79,16 +79,20 @@ services:
       - path: /*
         name: Strict-Transport-Security
         value: max-age=31536000; includeSubDomains
-      # Cache static assets
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+      # Cache static assets. File names carry no content hash, so keep lifetimes short:
+      # "immutable" for a year would keep old CSS and JS in browsers after a deploy.
       - path: /src/css/*
         name: Cache-Control
-        value: public, max-age=31536000, immutable
+        value: public, max-age=3600
       - path: /src/js/*
         name: Cache-Control
-        value: public, max-age=31536000, immutable
+        value: public, max-age=3600
       - path: /assets/*
         name: Cache-Control
-        value: public, max-age=31536000, immutable
+        value: public, max-age=86400
       # Cache HTML lightly
       - path: /*.html
         name: Cache-Control
