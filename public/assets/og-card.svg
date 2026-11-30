@@ -25,7 +25,7 @@
 
   <!-- title -->
   <text x="232" y="302" font-family="Arial, sans-serif" font-size="28"
-        fill="rgba(255,255,255,0.85)">Senior AI Stack Engineer</text>
+        fill="rgba(255,255,255,0.85)">Senior Machine Learning Engineer</text>
 
   <!-- divider -->
   <rect x="80" y="340" width="560" height="3" rx="2" fill="rgba(255,255,255,0.25)"/>

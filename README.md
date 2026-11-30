@@ -52,12 +52,13 @@ Deeper developer docs live in [`docs/`](docs/README.md):
     │  ├── feed.xml                    # RSS feed of blog posts (scripts/build_feed.py)
     │  └── src/                        # Versioned static assets (cache-busted by path)
     │     ├── css/                     # Stylesheets
-    │     │  ├── style.css             # Site-wide layout + component styles (imports theme.css)
+    │     │  ├── style.css             # Site-wide layout + component styles (pages link theme.css first)
     │     │  └── theme.css             # Colour palettes (single source of truth for colours)
     │     └── js/                      # JavaScript for UX and dynamic assembly
     │        ├── aggregate.js          # Fetches each page, extracts main sections, and mounts them
     │        ├── contact-form.js       # Formspree submit handler (loaded by contact.html and the homepage)
     │        ├── main.js               # Global UI on standalone pages (nav, theme, animations)
+    │        ├── menu.js               # Mobile menu on every page (bound before the home sections load)
     │        └── theme-config.js       # Theme behaviour: default palette, toggle on/off, palette list
     ├── assets-src/logos/              # Full-size logo originals (not deployed; make 192px copies for public/)
     ├── render.yml                     # Render Static Site blueprint (routes/rewrites + headers/caching)
@@ -202,7 +203,7 @@ Colours and behaviour live in two files:
 
 | File | Responsibility |
 | --- | --- |
-| `public/src/css/theme.css` | All colour **values** — one CSS block per palette (`:root` = Indigo, `[data-palette="cobalt"]` = Cobalt, `[data-palette="alt"]` = Castleton Green, plus a few experimental greens), each with a dark-mode block. `style.css` imports it first. |
+| `public/src/css/theme.css` | All colour **values** — one CSS block per palette (`:root` = Indigo, `[data-palette="cobalt"]` = Cobalt, `[data-palette="alt"]` = Castleton Green, plus a few experimental greens), each with a dark-mode block. Every page links it before `style.css`. |
 | `public/src/js/theme-config.js` | All colour **behaviour** — which palettes exist, the default, and whether the switch is shown. |
 
 Edit the `window.SITE_THEME` object in `theme-config.js`:

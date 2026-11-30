@@ -177,7 +177,7 @@ copy-paste config and instructions to add or lock a palette.
 | [public/index.html](../public/index.html) | Homepage **shell** — empty mount + `aggregate.js` |
 | `public/{about,experience,education,projects,achievements,blog,contact,privacy}.html` | Standalone pages; content lives in `<main><section>` |
 | [public/404.html](../public/404.html) | Custom not-found page (`noindex`) |
-| [public/src/css/style.css](../public/src/css/style.css) | Layout + component styles; `@import`s `theme.css` first |
+| [public/src/css/style.css](../public/src/css/style.css) | Layout + component styles; every page links `theme.css` before it |
 | [public/src/css/theme.css](../public/src/css/theme.css) | All colour values; one block per palette |
 | [public/src/js/aggregate.js](../public/src/js/aggregate.js) | Homepage loader + all homepage interactions |
 | [public/src/js/main.js](../public/src/js/main.js) | Sub-page UI + delegated contact-form handler |

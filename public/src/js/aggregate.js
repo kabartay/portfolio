@@ -12,10 +12,9 @@ const pages = [
 const mount = document.getElementById('all-sections');
 const loadingIndicator = document.getElementById('loading-indicator');
 
+// Fetches one page and returns its content as a <section>; on failure the section says so.
 async function fetchSection({ id, url, title }) {
     try {
-        console.log(`Loading ${title} from ${url}`);
-
         const response = await fetch(url);
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}: ${response.statusText}`);
@@ -93,8 +92,7 @@ async function fetchSection({ id, url, title }) {
             h.replaceWith(h2);
         });
 
-        mount.appendChild(section);
-        console.log(`Successfully loaded ${title}`);
+        return section;
 
     } catch (error) {
         console.error(`Failed to load ${title}:`, error);
@@ -111,7 +109,7 @@ async function fetchSection({ id, url, title }) {
                 </p>
             </div>
         `;
-        mount.appendChild(section);
+        return section;
     }
 }
 
@@ -133,7 +131,6 @@ function setupSmoothScrolling() {
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links a');
 
-    console.log(`Found ${sections.length} sections and ${navLinks.length} nav links`);
 
     // Active link and address follow the scroll: the current section is the last one whose top
     // has passed a third of the way down the screen. (An intersection threshold never fired for
@@ -214,24 +211,7 @@ function setupInteractions() {
         }, { passive: true });
     }
 
-    // Mobile menu functionality
-    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    if (mobileMenuToggle && navLinks) {
-        mobileMenuToggle.addEventListener('click', () => {
-            const isOpen = navLinks.classList.toggle('active');
-            mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-
-        // Close mobile menu when clicking on a link
-        navLinks.addEventListener('click', (e) => {
-            if (e.target.tagName === 'A') {
-                navLinks.classList.remove('active');
-                mobileMenuToggle.setAttribute('aria-expanded', 'false');
-            }
-        });
-    }
+    // The mobile menu is bound by menu.js as soon as the page is parsed.
 
     // Back to top button
     const backToTopBtn = document.getElementById('backToTop');
@@ -271,8 +251,6 @@ function typeHeroTitle() {
 
 // Main initialization
 async function init() {
-    console.log('Starting portfolio loader...');
-
     // An old "/#projects" link: remember the section, scroll there once everything has loaded,
     // and show the clean address. Any other hash is dropped so the page starts at the top.
     const linkedSection = sectionFromHref(window.location.hash);
@@ -282,17 +260,15 @@ async function init() {
 
     try {
 
-        // Load Home section first (pages[0])
-        await fetchSection(pages[0]);
+        // Start every fetch at once, then append the sections in page order as each arrives.
+        const loads = pages.map((page) => fetchSection(page));
 
-        // Hide loading indicator
+        mount.appendChild(await loads[0]);
         loadingIndicator.style.display = 'none';
         typeHeroTitle();
 
-        // Load the rest sequentially (no artificial delay)
-        for (const page of pages.slice(1)) {
-            await fetchSection(page);
-            // removed: await new Promise(r => setTimeout(r, 100));
+        for (const load of loads.slice(1)) {
+            mount.appendChild(await load);
         }
 
         // Setup all functionality
@@ -302,8 +278,6 @@ async function init() {
             document.getElementById(linkedSection)?.scrollIntoView({ block: 'start' });
             showPath(linkedSection);
         }
-
-        console.log('Portfolio loaded successfully!');
 
     } catch (error) {
         console.error('Error loading portfolio:', error);
