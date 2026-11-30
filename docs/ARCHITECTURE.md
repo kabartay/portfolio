@@ -1,7 +1,7 @@
 # Architecture
 
 How this portfolio is put together and why. The site is intentionally a
-**plain static site** — no framework, no bundler, no build step — so the whole
+**plain static site**: no framework, no bundler, no build step, so the whole
 thing can be understood by reading a handful of files.
 
 - [Goals & constraints](#goals--constraints)
@@ -57,7 +57,7 @@ duplicating content, it contains an empty mount point:
 ```
 
 At runtime, [aggregate.js](../public/src/js/aggregate.js) fetches each standalone
-page, extracts its `<main section>`, and appends it to `#all-sections` — turning
+page, extracts its `<main section>`, and appends it to `#all-sections`, turning
 six separate documents into one long scrolling homepage.
 
 ```
@@ -83,7 +83,7 @@ same theme bootstrap.
 
 [aggregate.js](../public/src/js/aggregate.js) drives the homepage. Key pieces:
 
-**1. The page manifest** — the ordered list of sections to stitch together:
+**1. The page manifest**: the ordered list of sections to stitch together:
 
 ```js
 const pages = [
@@ -98,7 +98,7 @@ const pages = [
 ];
 ```
 
-**2. `fetchSection()`** — fetches a page, parses it with `DOMParser`, and pulls
+**2. `fetchSection()`**: fetches a page, parses it with `DOMParser`, and pulls
 out the meaningful content:
 
 - `home` is not fetched: the hero is static HTML in `index.html`, so crawlers and
@@ -112,16 +112,16 @@ fetches start at once and are appended in page order as each arrives, then the
 loading marker under them is hidden. The mobile menu is bound by `menu.js` at
 parse time, so it works while sections load.
 
-**4. `setupSmoothScrolling()`** — an `IntersectionObserver` highlights the active
+**4. `setupSmoothScrolling()`**: an `IntersectionObserver` highlights the active
 nav link as you scroll; nav clicks smooth-scroll and update the hash with
 `history.replaceState` (not `pushState`), so the back button isn't polluted with
 one entry per section.
 
-**5. `setupInteractions()`** — wires up the post-load UI: fade-in animations,
+**5. `setupInteractions()`**: wires up the post-load UI: fade-in animations,
 the navbar scroll effect, the mobile menu, the back-to-top button, and the blog
 "Read more / Show less" toggles.
 
-**6. Toggles** — `setupThemeToggle()` and `setupPaletteToggle()` wire the navbar
+**6. Toggles**: `setupThemeToggle()` and `setupPaletteToggle()` wire the navbar
 🌙 dark-mode button and the colour swatch (see [Theming](#theming-two-independent-axes)).
 
 > Because the homepage content is injected **after** load, anything that touches
@@ -144,18 +144,18 @@ avoid a flash of the wrong colours.
 
 **Where the values live:**
 
-- [public/src/css/theme.css](../public/src/css/theme.css) — **colour values only**.
+- [public/src/css/theme.css](../public/src/css/theme.css): **colour values only**.
   One block per palette (`:root`, `[data-palette="alt"]`, plus commented-out
   experimental greens), and per-palette dark-mode overrides
   (`[data-theme="dark"][data-palette="alt"]`). All gradients/tints auto-derive
   from a small set of `--*-rgb` channel tokens, so a palette only needs to
   redefine ~10 variables.
-- [public/src/js/theme-config.js](../public/src/js/theme-config.js) — **behaviour
+- [public/src/js/theme-config.js](../public/src/js/theme-config.js): **behaviour
   only**: which palettes exist (`window.SITE_THEME.palettes`), the default, and
   whether the swatch is shown (`enablePaletteToggle`). It exposes
   `__applyPalette()`, `__cyclePalette()`, and `__paletteLabel()` for the toggle.
 
-**Pre-paint bootstrap** — every page's `<head>` contains, in order:
+**Pre-paint bootstrap**: every page's `<head>` contains, in order:
 
 ```html
 <!-- 1. dark/light, inline so it runs before CSS applies -->
@@ -176,7 +176,7 @@ copy-paste config and instructions to add or lock a palette.
 
 | File | Responsibility |
 | --- | --- |
-| [public/index.html](../public/index.html) | Homepage **shell** — empty mount + `aggregate.js` |
+| [public/index.html](../public/index.html) | Homepage **shell**: empty mount + `aggregate.js` |
 | `public/{about,experience,education,projects,achievements,blog,contact,privacy}.html` | Standalone pages; content lives in `<main><section>` |
 | [public/404.html](../public/404.html) | Custom not-found page (`noindex`) |
 | [public/src/css/style.css](../public/src/css/style.css) | Layout + component styles; every page links `theme.css` before it |
@@ -233,8 +233,9 @@ routes:
 
 Always use **root-relative** links in HTML (`/about`, not `about.html`) so links
 work identically from any path. The same `render.yml` also sets security headers
-(HSTS, `X-Frame-Options`, `nosniff`, referrer policy) and caching — long/immutable
-for `/src/**` and `/assets/**`, short for `*.html`.
+(HSTS, `X-Frame-Options`, `nosniff`, referrer policy) and caching: one hour for `/src/**`, one day for `/assets/**`, short for
+`*.html`. File names are not hashed, so long immutable caching would keep old
+CSS and JS in browsers after a deploy.
 
 ---
 
@@ -256,12 +257,12 @@ for `/src/**` and `/assets/**`, short for `*.html`.
   the element directly.
 - **Two JS entry points.** `main.js` (sub-pages) and `aggregate.js` (homepage)
   duplicate a little logic on purpose (e.g. both have a theme toggle). If you
-  change a global behaviour, check **both** files — this is exactly why the dark
+  change a global behaviour, check **both** files; this is exactly why the dark
   mode toggle once worked on sub-pages but not the homepage.
 - **Open Graph image.** Pages reference `assets/og-card.png` (1200x630, Cobalt).
   `og-card.svg` is an older vector version and is not referenced.
   Each blog post has its own card at `assets/og/<slug>.png`, generated by
   `scripts/build_og_images.py` (hash manifest in `assets/og/manifest.json`).
 - **Adding a section to the homepage** means adding it to the `pages` array in
-  `aggregate.js` **and** creating the standalone page — the standalone file alone
+  `aggregate.js` **and** creating the standalone page; the standalone file alone
   won't appear on the homepage.

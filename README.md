@@ -6,7 +6,7 @@
 
 A fast, static portfolio site for AI/ML & MLOps work. Built with plain **HTML/CSS/JS**, deployed as a **Static Site** on Render with pretty URLs, SEO basics, and a no-backend contact form via **Formspree**. Helped to setup your own website? You can buy me a coffee to support my work ☕️.
 
-- © 2025–2026 Mukharbek Organokov  
+- © 2025-2026 Mukharbek Organokov  
 - 🌐 Website: [www.organokov.com](https://www.organokov.com)  
 - 📜 License: GNU General Public License v3.0  
 
@@ -14,8 +14,8 @@ A fast, static portfolio site for AI/ML & MLOps work. Built with plain **HTML/CS
 
 Deeper developer docs live in [`docs/`](docs/README.md):
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the site works: the dual-page model, the homepage aggregate loader, and the two-axis theming system.
-- [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) — local dev, the branch/PR workflow, and step-by-step guides (add a page, blog post, or palette).
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the site works, covering the dual-page model, the homepage aggregate loader, and the two-axis theming system.
+- [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md): local dev, the branch/PR workflow, and step-by-step guides (add a page, blog post, or palette).
 
 ## Content
 
@@ -75,7 +75,7 @@ Deeper developer docs live in [`docs/`](docs/README.md):
 - **Pretty URLs** (`/about`, `/experience`, `/blog` etc.) via Render rewrites
 - **Dynamic “aggregate” loader** that assembles sections into a single page
 - **Dark mode** with system-preference detection and a navbar toggle (persisted to `localStorage`, applied before first paint to avoid a flash)
-- **Config-driven colour palettes** — switch between Castleton Green and Indigo from the navbar; palettes and behaviour are defined in `theme.css` + `theme-config.js`
+- **Config-driven colour palettes**: switch between Castleton Green and Indigo from the navbar; palettes and behaviour are defined in `theme.css` + `theme-config.js`
 - **Contact form** wired to **Formspree** (no server code by decision)
 - **Resilient UX:** custom `404.html`, smooth scrolling, mobile nav
 - **Accessibility:** semantic landmarks, `aria-label`s on controls, keyboard-friendly nav
@@ -95,7 +95,7 @@ npx serve public -l 3000
 ```
 
 Any static server is fine (`python -m http.server`, VS Code Live Server, etc.).
-The site is entirely static — no build step required.
+The site is entirely static: no build step is required.
 
 ## Contact Form
 
@@ -208,8 +208,8 @@ Colours and behaviour live in two files:
 
 | File | Responsibility |
 | --- | --- |
-| `public/src/css/theme.css` | All colour **values** — one CSS block per palette (`:root` = Indigo, `[data-palette="cobalt"]` = Cobalt, `[data-palette="alt"]` = Castleton Green, plus a few experimental greens), each with a dark-mode block. Every page links it before `style.css`. |
-| `public/src/js/theme-config.js` | All colour **behaviour** — which palettes exist, the default, and whether the switch is shown. |
+| `public/src/css/theme.css` | All colour **values**: one CSS block per palette (`:root` = Indigo, `[data-palette="cobalt"]` = Cobalt, `[data-palette="alt"]` = Castleton Green, plus a few experimental greens), each with a dark-mode block. Every page links it before `style.css`. |
+| `public/src/js/theme-config.js` | All colour **behaviour**: which palettes exist, the default, and whether the switch is shown. |
 
 Edit the `window.SITE_THEME` object in `theme-config.js`:
 
@@ -231,7 +231,7 @@ Cobalt (deep cobalt `#1e3a8a` to cyan `#0e7490`) and Indigo (deep indigo `#3730a
 ## Deployment
 
 Deployed on **Render** (Static Site) using `render.yml`. Render is configured
-to watch the `main` branch — every merge to `main` triggers an automatic deploy
+to watch the `main` branch: every merge to `main` triggers an automatic deploy
 with no manual steps needed.
 
 ### Local

@@ -1,7 +1,7 @@
 # Contributing
 
-A practical guide to working on this site. It's a static HTML/CSS/JS project —
-**no build step** — so the loop is fast: edit a file, refresh the browser.
+A practical guide to working on this site. It's a static HTML/CSS/JS project
+with **no build step**, so the loop is fast: edit a file, refresh the browser.
 
 - [Prerequisites](#prerequisites)
 - [Local development](#local-development)
@@ -14,7 +14,7 @@ A practical guide to working on this site. It's a static HTML/CSS/JS project —
   - [Edit content that appears on the homepage](#edit-content-that-appears-on-the-homepage)
 - [Pre-merge checklist](#pre-merge-checklist)
 
-If you haven't yet, skim [ARCHITECTURE.md](ARCHITECTURE.md) first — most tasks
+If you haven't yet, skim [ARCHITECTURE.md](ARCHITECTURE.md) first; most tasks
 below make more sense once you know the dual-page / aggregate-loader model.
 
 ---
@@ -40,7 +40,7 @@ npx serve public -l 3000
 python -m http.server -d public 3000
 ```
 
-There is no compile step — what's in `public/` is exactly what ships. Edit and
+There is no compile step: what's in `public/` is exactly what ships. Edit and
 hard-refresh (⌘⇧R) to bypass the long cache headers during development.
 
 ---
@@ -63,7 +63,7 @@ gh pr create --fill --base main                 # or pass --title/--body
 gh pr merge --squash --delete-branch
 ```
 
-Merging to `main` automatically triggers a **Render deploy** — no manual steps
+Merging to `main` automatically triggers a **Render deploy**; no manual steps
 needed (Render watches `main` directly).
 
 > **Heads-up on squash merges.** Because PRs are squash-merged, a feature branch's
@@ -75,7 +75,7 @@ needed (Render watches `main` directly).
 
 ## Commit conventions
 
-[Conventional Commits](https://www.conventionalcommits.org/) — `<type>(<scope>): <summary>`:
+[Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <summary>`:
 
 | Type | Use for |
 | --- | --- |
@@ -99,7 +99,7 @@ Examples from this repo: `fix(dark): hide education card separator lines in dark
    [about.html](../public/about.html)) so you inherit the `<head>` boilerplate:
    charset/viewport, Open Graph + Twitter meta, `canonical`, favicon,
    `theme-color`, the stylesheet link, the dark-mode IIFE, and `theme-config.js`.
-2. Put the real content inside a single `<main><section>…</section></main>` —
+2. Put the real content inside a single `<main><section>…</section></main>`,
    the aggregate loader extracts exactly this.
 3. **Add a Render rewrite** in [render.yml](../render.yml):
 
@@ -147,12 +147,12 @@ Each post is a card in [blog.html](../public/blog.html) plus its own page in
 
 Two files, in this order:
 
-1. **Colours** — in [theme.css](../public/src/css/theme.css), copy the
+1. **Colours**: in [theme.css](../public/src/css/theme.css), copy the
    `[data-palette="alt"]` block, rename the selector (e.g. `[data-palette="ocean"]`),
    and edit the tokens. You mainly need the `--*-rgb` channel triples; gradients
    and tints derive from them. Add a matching
    `[data-theme="dark"][data-palette="ocean"]` block for dark-mode backgrounds.
-2. **Behaviour** — in [theme-config.js](../public/src/js/theme-config.js), add an
+2. **Behaviour**: in [theme-config.js](../public/src/js/theme-config.js), add an
    entry to `window.SITE_THEME.palettes`:
 
    ```js
@@ -170,7 +170,7 @@ is assembled from the standalone pages at runtime. So:
 - Editing `about.html` updates **both** `/about` and the About section of `/`.
 - A **new** section won't show on the homepage until it's in the `pages` array in
   [aggregate.js](../public/src/js/aggregate.js).
-- Content injected into the homepage is added **after** load — any new JS that
+- Content injected into the homepage is added **after** load, any new JS that
   manipulates it must use event delegation or run inside `setupInteractions()`,
   otherwise it won't see the injected markup.
 
