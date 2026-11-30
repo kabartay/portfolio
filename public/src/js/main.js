@@ -193,7 +193,7 @@ if ('IntersectionObserver' in window) {
 }
 
 console.log('%c MO ', 'background:linear-gradient(135deg,#6366f1,#a855f7);color:white;font-size:18px;font-weight:900;border-radius:6px;padding:2px 8px;');
-console.log('%cMukharbek Organokov — Senior AI Stack Engineer', 'color:#6366f1;font-size:13px;font-weight:600;');
+console.log('%cMukharbek Organokov · Senior ML Engineer', 'color:#6366f1;font-size:13px;font-weight:600;');
 console.log('%cCode → https://github.com/kabartay', 'color:#94a3b8;font-size:12px;');
 
 // Initialize everything when DOM is loaded
