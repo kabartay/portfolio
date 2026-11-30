@@ -888,46 +888,46 @@ section {
 
 /* Smooth scrolling */
 .smooth-scroll-page main {
-    padding-top: 0 !important;
+    padding-top: 0;
 }
 
 .smooth-scroll-page #all-sections {
-    padding: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
-    width: 100% !important;
+    padding: 0;
+    max-width: none;
+    margin: 0;
+    width: 100%;
 }
 
 .smooth-scroll-page section {
-    min-height: 100vh !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 100% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    scroll-margin-top: 80px !important;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-margin-top: 80px;
 }
 
 .smooth-scroll-page section .container,
 .smooth-scroll-page section .hero-content {
-    max-width: 1200px !important;
-    width: 100% !important;
-    margin: 0 auto !important;
-    padding: 2rem !important;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
 }
 
 .smooth-scroll-page section .hero-content {
-    text-align: center !important;
-    position: relative !important;
-    z-index: 2 !important;
+    text-align: center;
+    position: relative;
+    z-index: 2;
 }
 
 .smooth-scroll-page section#home {
-    background: var(--gradient) !important;
-    color: white !important;
-    position: relative !important;
-    overflow: hidden !important;
+    background: var(--gradient);
+    color: white;
+    position: relative;
+    overflow: hidden;
 }
 
 .smooth-scroll-page section#home::before {
@@ -954,42 +954,42 @@ section {
 }
 
 .smooth-scroll-page section#home h1 {
-    font-size: 3.5rem !important;
-    font-weight: 700 !important;
-    margin-bottom: 1rem !important;
-    line-height: 1.1 !important;
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    animation: none;
+    opacity: 1;
+    transform: none;
 }
 
 .smooth-scroll-page section#home p {
-    font-size: 1.5rem !important;
-    margin-bottom: 2rem !important;
-    opacity: 0.9 !important;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
 }
 
 .smooth-scroll-page section#about {
-    background: var(--bg-secondary) !important;
+    background: var(--bg-secondary);
 }
 
 .smooth-scroll-page section#experience {
-    background: var(--bg-primary) !important;
+    background: var(--bg-primary);
 }
 
 .smooth-scroll-page section#blog {
-    background: var(--bg-secondary) !important;
+    background: var(--bg-secondary);
 }
 
 .smooth-scroll-page section#contact {
-    background: var(--bg-dark) !important;
-    color: white !important;
+    background: var(--bg-dark);
+    color: white;
 }
 
 .smooth-scroll-page section#contact .section-title,
 .smooth-scroll-page section#contact h2,
 .smooth-scroll-page section#contact h3 {
-    color: white !important;
+    color: white;
 }
 
 .consent {
@@ -1264,7 +1264,11 @@ section {
 
     .timeline-content {
         width: calc(100% - 60px);
-        margin-left: 40px !important;
+    }
+
+    /* three classes, to beat the odd/even margins above without */
+    .timeline .timeline-item .timeline-content {
+        margin-left: 40px;
     }
 
     .timeline-header {
@@ -1315,16 +1319,16 @@ section {
     }
 
     .smooth-scroll-page section#home h1 {
-        font-size: 2.5rem !important;
+        font-size: 2.5rem;
     }
 
     .smooth-scroll-page section#home p {
-        font-size: 1.3rem !important;
+        font-size: 1.3rem;
     }
 
     .smooth-scroll-page section .container,
     .smooth-scroll-page section .hero-content {
-        padding: 1rem !important;
+        padding: 1rem;
     }
 
     /* Education Mobile */
@@ -1417,8 +1421,11 @@ section {
 
     .timeline-content {
         width: calc(100% - 16px);
-        margin-left: 16px !important;
         padding: 1.25rem;
+    }
+
+    .timeline .timeline-item .timeline-content {
+        margin-left: 16px;
     }
 
     .education-timeline::before {
@@ -1530,8 +1537,8 @@ a.logo { text-decoration: none; }
    NAVBAR SCROLLED STATE
    ============================================= */
 .navbar.scrolled {
-    background: rgba(255, 255, 255, 0.98) !important;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07) !important;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
 }
 
 /* =============================================
@@ -1709,8 +1716,8 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
                 border-color 0.3s ease, box-shadow 0.3s ease;
 }
 [data-theme="dark"] body { background: var(--bg-primary); color: var(--text-primary); }
-[data-theme="dark"] .navbar { background: rgba(var(--nav-bg),0.88) !important; border-bottom-color: rgba(var(--primary-rgb),0.15); }
-[data-theme="dark"] .navbar.scrolled { background: rgba(var(--nav-bg),0.98) !important; box-shadow: 0 2px 20px rgba(0,0,0,0.3) !important; }
+[data-theme="dark"] .navbar { background: rgba(var(--nav-bg),0.88); border-bottom-color: rgba(var(--primary-rgb),0.15); }
+[data-theme="dark"] .navbar.scrolled { background: rgba(var(--nav-bg),0.98); box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
 [data-theme="dark"] .nav-links a { color: var(--text-secondary); }
 [data-theme="dark"] .nav-links a:hover,
 [data-theme="dark"] .nav-links a.active { color: var(--primary-color); background: rgba(var(--primary-rgb),0.12); }
@@ -1739,16 +1746,16 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .section-title { color: var(--text-primary); }
 [data-theme="dark"] .loading { background: var(--bg-primary); }
 [data-theme="dark"] .footer { color: rgba(255,255,255,0.45); }
-[data-theme="dark"] .smooth-scroll-page section#about     { background: var(--bg-secondary) !important; }
-[data-theme="dark"] .smooth-scroll-page section#experience { background: var(--bg-primary)   !important; }
-[data-theme="dark"] .smooth-scroll-page section#education  { background: var(--bg-secondary) !important; }
-[data-theme="dark"] .smooth-scroll-page section#blog       { background: var(--bg-secondary) !important; }
+[data-theme="dark"] .smooth-scroll-page section#about { background: var(--bg-secondary); }
+[data-theme="dark"] .smooth-scroll-page section#experience { background: var(--bg-primary); }
+[data-theme="dark"] .smooth-scroll-page section#education { background: var(--bg-secondary); }
+[data-theme="dark"] .smooth-scroll-page section#blog { background: var(--bg-secondary); }
 /* =============================================
    PROJECTS SECTION
    Three columns: own work on the first row, VS Code extensions on the second.
    ============================================= */
 .projects { background: var(--bg-primary); }
-.smooth-scroll-page section#projects { background: var(--bg-primary) !important; }
+.smooth-scroll-page section#projects { background: var(--bg-primary); }
 
 .projects-intro {
     text-align: center;
@@ -2143,7 +2150,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
    ACHIEVEMENTS: headline figures, patents, publications, Kaggle
    ============================================= */
 .achievements { background: var(--bg-secondary); }
-.smooth-scroll-page section#achievements { background: var(--bg-secondary) !important; }
+.smooth-scroll-page section#achievements { background: var(--bg-secondary); }
 
 .ach-stats {
     display: grid;
@@ -2383,7 +2390,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .kaggle-list .kaggle-of { display: inline; font-size: 0.78rem; }
 .kaggle-list .kaggle-stack { display: flex; gap: 0.3rem; white-space: nowrap; overflow: hidden; }
 .kaggle-stack .highlight-item { font-size: 0.72rem; padding: 0.1rem 0.55rem; white-space: nowrap; }   /* tech stack as tag pills */
-.kaggle-row--head { padding-top: 0; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
+.kaggle-row--head { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
 .kaggle-row--head .kaggle-stack { font-size: 0.72rem; }
 .kaggle-row--head .kaggle-top { font-size: 0.72rem; }
 .kaggle-year { font-size: 0.85rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
