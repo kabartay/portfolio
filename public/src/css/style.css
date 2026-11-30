@@ -1370,6 +1370,33 @@ section {
     .highlight-item {
         font-size: 0.76rem;
     }
+
+    /* Narrow phones: a thin rail at the edge and no dots, so the card text gets the width */
+    .timeline::before {
+        left: 3px;
+    }
+
+    .timeline-dot {
+        display: none;
+    }
+
+    .timeline-content {
+        width: calc(100% - 16px);
+        margin-left: 16px !important;
+        padding: 1.25rem;
+    }
+
+    .education-timeline::before {
+        left: 3px;
+    }
+
+    .education-dot {
+        display: none;
+    }
+
+    .education-item {
+        padding-left: 16px;
+    }
 }
 
 /* ============================================
