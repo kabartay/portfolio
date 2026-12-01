@@ -12,6 +12,7 @@
     "vllm-throughput": {"tags": ["LLM", "MLOps", "Evaluation"]},
     "credit-card-fraud-honest-cv": {"tags": ["ML", "Side projects", "Evaluation", "Finance"]},
     "solar-filament-segmentation": {"tags": ["ML", "Side projects", "Evaluation"]},
+    "kagglex-mentorship-melanoma": {"tags": ["ML", "Side projects"]},
     "understanding-clouds-segmentation": {"tags": ["ML", "Side projects"]},
     "kserve-meets-vllm": {"tags": ["LLM", "MLOps"]},
     "kubeflow-mlops": {"tags": ["MLOps"]},
