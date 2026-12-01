@@ -373,7 +373,7 @@ def check_recall(grid: AwardGrid, source: dict[int, str]) -&gt; list[str]:
                 <h2 id="routing-and-logging">Routing and logging</h2>
                 <p>Different failures deserve different actions. The function <code>run</code> above returns one of three routes:</p>
                 <ul>
-                    <li><strong>Retry</strong> for schema and semantic failures. The error message is precise ("sub-criteria sum to 55.0, parent is 60.0"), so it can be fed back to the model in a second attempt, with a cap on attempts. A workflow engine can own the cap and the review queue, as in <a href="/blog/temporal-llm-pipelines">Temporal for LLM and Document Pipelines</a>.</li>
+                    <li><strong>Retry</strong> for schema and semantic failures. The error message is precise ("sub-criteria sum to 55.0, parent is 60.0"), so it can be fed back to the model in a second attempt, with a cap on attempts. A workflow engine can own the cap and the review queue, as in <a href="/blog/temporal-llm-pipelines">Temporal for Durable LLM and Document Pipelines</a>.</li>
                     <li><strong>Review</strong> for grounding failures, approximate quotes and disagreement between passes. A retry is unlikely to settle these, because the model may repeat its mistake with the same confidence.</li>
                     <li><strong>Accept</strong> only when every layer passes.</li>
                 </ul>
@@ -864,12 +864,12 @@ if __name__ == "__main__":
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
                     <li><a href="/blog/reproducible-llm-evaluation-mlflow">Making LLM Evaluation Reproducible with MLflow</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Evaluation</li></ul></li>
-                    <li><a href="/blog/zero-label-document-classification">Classifying Documents Without Labelled Data</a><ul class="tag-list" aria-label="Tags"><li>Document AI</li><li>ML</li><li>Evaluation</li></ul></li>
+                    <li><a href="/blog/zero-label-document-classification">Classifying Documents Without Labelled Training Data</a><ul class="tag-list" aria-label="Tags"><li>Document AI</li><li>ML</li><li>Evaluation</li></ul></li>
                     <li><a href="/blog/vllm-throughput">Maximizing LLM Inference Throughput with vLLM</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Evaluation</li></ul></li>
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kestrel"><span>Previous</span>Kestrel: Quantitative Research for Daily Stock Selection</a><a class="post-pager-link post-pager-link--older" href="/blog/pdf-tables-to-spreadsheets"><span>Next</span>PDF Tables to Spreadsheets: The Hard Parts</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kestrel"><span>Previous</span>Kestrel: Quantitative Research for Daily Stock Selection</a><a class="post-pager-link post-pager-link--older" href="/blog/pdf-tables-to-spreadsheets"><span>Next</span>Getting PDF Tables into Clean Spreadsheets: The Hard Parts</a></nav>
         </article>
     </section>
     </main>
