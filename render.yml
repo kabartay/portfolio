@@ -39,6 +39,9 @@ services:
         source: /blog/temporal-llm-pipelines
         destination: /blog/temporal-llm-pipelines.html
       - type: rewrite
+        source: /blog/understanding-clouds-segmentation
+        destination: /blog/understanding-clouds-segmentation.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
