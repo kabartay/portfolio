@@ -49,6 +49,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.organokov.com/blog/turing-data-study-groups</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.organokov.com/blog/llm-service-vertex-ai</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
