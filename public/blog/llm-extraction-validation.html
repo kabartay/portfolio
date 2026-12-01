@@ -448,7 +448,7 @@ fuzzy quote          -&gt; review grounding: quote matched only approximately
                 <p>Note which layer stops each case. The invented quote, the wrong value and the date outside the source all satisfy the schema and the arithmetic, so only grounding catches them. The disagreement case is a valid record in both passes: only the comparison sees the problem.</p>
 
                 <h2 id="which-layer-catches-which-error">Which layer catches which error</h2>
-                <p>The nine cases above show that each layer fires, not what each buys. The suite below injects 15 error types into random synthetic tenders, 30 records per type (450 in all), and records the first layer to flag each, in the order schema, semantic, grounding (exact, then approximate), count check, consistency. Documents have three to five criteria (weights in multiples of 5, summing to 100), half of the larger rows split into two sub-criteria, a zero-weight pass or fail row in 40 per cent, and a verbatim annex in 30 per cent. The second pass is simulated as correct and independent, or as an exact repeat of the error; real passes fall between. To reproduce, save the first two code blocks as <code>pipeline.py</code> and the next as <code>suite.py</code>, then run <code>python suite.py</code> (seed 7, so counts are deterministic; timings are not).</p>
+                <p>The nine cases above show that each layer fires, not what each buys. The suite below injects 15 error types into random synthetic tenders, 30 records per type (450 in all), and records the first layer to flag each, in the order schema, semantic, grounding (exact, then approximate), count check, consistency. Documents have three to five criteria (weights in multiples of 5, summing to 100), half of the larger rows split into two sub-criteria, a zero-weight pass or fail row in 40 per cent, and a verbatim annex in 30 per cent. The second pass is simulated in two ways: as the ground truth, so any error differs from it by construction and the flag counts are an upper bound, or as an exact repeat of the error; real passes, with their own mistakes, fall between. To reproduce, save the first two code blocks as <code>pipeline.py</code> and the next as <code>suite.py</code>, then run <code>python suite.py</code> (seed 7, so counts are deterministic; timings are not).</p>
 <pre><code>"""Perturbation suite: which layer flags which injected error (synthetic data, no model calls).
 
 Needs pipeline.py (the first two code blocks of the post). Run: python suite.py
@@ -806,7 +806,7 @@ if __name__ == "__main__":
                 <ul>
                     <li>Layers 2 to 4 flagged 355 of 450, with no false alarms on 100 clean records: grounding 173, sum and date rules 94, schema 60, approximate quotes 28.</li>
                     <li>The count check flagged all 30 dropped zero-weight rows, which no sum can see.</li>
-                    <li>Only a second pass flagged the 60 records with a deadline swapped for another real date or weights swapped under one broad quote. If it repeats the error they stay missed (65 missed in total).</li>
+                    <li>Only a second pass, simulated as correct, flagged the 60 records with a deadline swapped for another real date or weights swapped under one broad quote. If it repeats the error they stay missed (65 missed in total).</li>
                     <li>The 5 records missed regardless are wrong pages where an annex repeats the quote: the value is right, the provenance link is not.</li>
                     <li>All 50 clean records with one simulated OCR slip went to review: on scans, review load follows text quality.</li>
                 </ul>
@@ -821,7 +821,7 @@ if __name__ == "__main__":
                     <tr><td data-label="Stage">Consistency compare</td><td data-label="Median (µs)">12</td><td data-label="95th percentile (µs)">19</td></tr>
                     </tbody>
                 </table></div>
-                <p>Medians over 400 documents with 5 repeats (100 for the fuzzy path), on one machine. The fuzzy scan is over a hundred times slower than an exact match and grows with page length times quote length (quadratic in the worst case, per the <code>difflib</code> documentation), so run it only after an exact match fails.</p>
+                <p>Medians over 400 documents with 5 repeats (100 for the fuzzy path), from one run on one machine. A second run differed by up to a third, so read these as indicative. The fuzzy scan is over a hundred times slower than an exact match and grows with page length times quote length (quadratic in the worst case, per the <code>difflib</code> documentation), so run it only after an exact match fails.</p>
                 <h3 id="when-to-use-what">When to use what</h3>
                 <div class="post-table"><table>
                     <thead><tr><th>Situation</th><th>Add</th></tr></thead>

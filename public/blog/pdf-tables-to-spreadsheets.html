@@ -129,7 +129,7 @@
             <div class="post-body">
                 <p>A table in a PDF looks like a table to a person and like a pile of drawing instructions to a program. That gap is the whole difficulty of getting a bill of quantities, a price schedule or any other tabular document out of a PDF and into a spreadsheet. The extraction step is rarely the end: the numbers feed estimates and comparisons, so a silent error costs money.</p>
                 <p>I have built a PDF-to-Excel pipeline for construction pricing documents as part of a document-intelligence platform. This post is a general discussion of the problem, not a description of that system: why PDF tables are hard, what the main tools do, and how to check the result. The code runs on a synthetic document generated in the post.</p>
-                <p><strong>Version notice.</strong> Written and run on 1 December 2026 with Python 3.13.7, PyMuPDF 2.2 (the latest release on PyPI, 25 November 2026), pdfplumber 0.11.11, reportlab 5.1.3 and openpyxl 3.1.5. Camelot, Docling, Tesseract, PaddleOCR and vision-language models are described from their documentation, not run.</p>
+                <p><strong>Version notice.</strong> Written and run on 1 December 2026 with Python 3.13.7, PyMuPDF 2.2 (the latest release on PyPI, 25 November 2026, with its <code>pymupdf_layout</code> dependency), pdfplumber 0.11.11, reportlab 5.1.3 and openpyxl 3.1.5. Camelot, Docling, Tesseract, PaddleOCR and vision-language models are described from their documentation, not run.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -234,7 +234,7 @@
                     <thead><tr><th>Input</th><th>Start with</th><th>Verify first</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Input">Digital, ruled</td><td data-label="Start with">PyMuPDF or pdfplumber, <code>lines</code></td><td data-label="Verify first">Table and row counts, arithmetic</td></tr>
-                        <tr><td data-label="Input">Digital, borderless</td><td data-label="Start with">The default first; tune <code>text</code> or fix columns if it fails</td><td data-label="Verify first">Split wrapped rows, cells per row</td></tr>
+                        <tr><td data-label="Input">Digital, borderless</td><td data-label="Start with">The default first (on the synthetic pages it relied on PyMuPDF's layout model); tune <code>text</code> or fix columns if it fails</td><td data-label="Verify first">Split wrapped rows, cells per row</td></tr>
                         <tr><td data-label="Input">Scanned or mixed</td><td data-label="Start with">Text-layer test per page, then OCR plus a structure model</td><td data-label="Verify first">Arithmetic, low-confidence cells</td></tr>
                     </tbody>
                 </table></div>
@@ -411,10 +411,10 @@ PROBLEMS:
 # read-back of the highlighted workbook rows (openpyxl)
 B3 (92, 141.5, 13081) page 1 bbox (45.0, 270.0, 550.0, 288.0)</code></pre>
                 <p>Both relations caught the typo: the line check flagged B3 and the subtotal check flagged section B, by 63.00, which is 13,081.00 minus 13,018.00.</p>
-                <p>The line check has a one-cent tolerance because printed amounts are rounded. Without it the check is wrong on good data: on the 300 correctly extracted item lines of the ruled benchmark documents below, exact equality failed on 167 and a tolerance of 0.01 on none (<code>rounding.py</code>). Subtotals are compared exactly here; a document that totals unrounded values needs a tolerance there too.</p>
+                <p>The line check has a one-cent tolerance because the printed amount is the product of quantity and rate rounded to the cent (both carry two decimals, so the product has up to four). Without it the check is wrong on good data: on the 300 correctly extracted item lines of the ruled benchmark documents below, exact equality failed on 167 and a tolerance of 0.01 on none (<code>rounding.py</code>). Subtotals are compared exactly here; a document that totals unrounded values needs a tolerance there too.</p>
 
                 <h2 id="two-libraries-three-layouts">Two libraries, three layouts, measured</h2>
-                <p>The generator was extended to seeded documents: 10 per layout, 30 items over 3 pages each (300 item rows, 30 pages per layout). The layouts are the ruled grid above; the same table with no lines or fills (borderless); and a ruled table with a two-row header, <em>Quantity</em> over <em>Unit</em> and <em>Qty</em> and <em>Value</em> over <em>Rate</em> and <em>Amount</em>. Four settings ran with default parameters: PyMuPDF <code>find_tables</code> and pdfplumber <code>extract_tables</code>, each with the <code>lines</code> and <code>text</code> strategies. A cell counts if it matches the ground truth exactly after whitespace normalisation.</p>
+                <p>The generator was extended to seeded documents: 10 per layout, 30 items over 3 pages each (300 item rows, 30 pages per layout). The layouts are the ruled grid above; the same table with no lines or fills (borderless); and a ruled table with a two-row header, <em>Quantity</em> over <em>Unit</em> and <em>Qty</em> and <em>Value</em> over <em>Rate</em> and <em>Amount</em>. Five settings ran with default parameters: PyMuPDF <code>find_tables</code> and pdfplumber <code>extract_tables</code>, each with the <code>lines</code> and <code>text</code> strategies, plus PyMuPDF <code>lines</code> with <code>use_layout=False</code>. A cell counts if it matches the ground truth exactly after whitespace normalisation.</p>
                 <pre><code># excerpt from bench.py: the settings compared and the metric
 import pdfplumber
 import pymupdf
@@ -456,83 +456,95 @@ def score(extracted, truth):
                 got[cells[0]] = (cells + [""] * 6)[:6]
     hit = sum(sum(a == b for a, b in zip(got[k], want[k])) for k in want if k in got)
     return len(want), sum(k in got for k in want), hit</code></pre>
-                <p>Time is the median of 5 runs per page on freshly opened documents (parsing included), on a laptop shared with other work: pdfplumber took 16 to 17 ms per page with <code>lines</code> against 84 to 94 ms for PyMuPDF, which is one machine and one kind of page, not a ranking. Problems raised counts the pipeline's messages without <code>merge_wrapped</code>, including rows without 6 cells.</p>
+                <p>Time is the median of 5 runs per page on freshly opened documents (parsing included), on a laptop shared with other work: pdfplumber took 16 to 17 ms per page with <code>lines</code> against 76 to 85 ms for PyMuPDF with default settings and 14 to 15 ms with <code>use_layout=False</code> (the default adds the layout model, explained below). These timings are indicative, from one run on one machine and one kind of page, not a ranking. Problems raised counts the pipeline's messages without <code>merge_wrapped</code>, including rows without 6 cells.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Layout</th><th>Setting</th><th>Cells right</th><th>Problems raised</th><th>ms per page</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Layout">Ruled</td><td data-label="Setting">PyMuPDF lines</td><td data-label="Cells right">100.0%</td><td data-label="Problems raised">0</td><td data-label="ms per page">94</td></tr>
-                        <tr><td data-label="Layout">Ruled</td><td data-label="Setting">PyMuPDF text</td><td data-label="Cells right">17.1%</td><td data-label="Problems raised">416</td><td data-label="ms per page">90</td></tr>
+                        <tr><td data-label="Layout">Ruled</td><td data-label="Setting">PyMuPDF lines</td><td data-label="Cells right">100.0%</td><td data-label="Problems raised">0</td><td data-label="ms per page">77</td></tr>
+                        <tr><td data-label="Layout">Ruled</td><td data-label="Setting">PyMuPDF lines, <code>use_layout=False</code></td><td data-label="Cells right">100.0%</td><td data-label="Problems raised">0</td><td data-label="ms per page">15</td></tr>
+                        <tr><td data-label="Layout">Ruled</td><td data-label="Setting">PyMuPDF text</td><td data-label="Cells right">17.1%</td><td data-label="Problems raised">416</td><td data-label="ms per page">87</td></tr>
                         <tr><td data-label="Layout">Ruled</td><td data-label="Setting">pdfplumber lines</td><td data-label="Cells right">100.0%</td><td data-label="Problems raised">0</td><td data-label="ms per page">17</td></tr>
                         <tr><td data-label="Layout">Ruled</td><td data-label="Setting">pdfplumber text</td><td data-label="Cells right">17.1%</td><td data-label="Problems raised">416</td><td data-label="ms per page">23</td></tr>
-                        <tr><td data-label="Layout">Borderless</td><td data-label="Setting">PyMuPDF lines</td><td data-label="Cells right">97.7%</td><td data-label="Problems raised">65</td><td data-label="ms per page">86</td></tr>
-                        <tr><td data-label="Layout">Borderless</td><td data-label="Setting">PyMuPDF text</td><td data-label="Cells right">17.1%</td><td data-label="Problems raised">416</td><td data-label="ms per page">91</td></tr>
+                        <tr><td data-label="Layout">Borderless</td><td data-label="Setting">PyMuPDF lines</td><td data-label="Cells right">97.7%</td><td data-label="Problems raised">65</td><td data-label="ms per page">85</td></tr>
+                        <tr><td data-label="Layout">Borderless</td><td data-label="Setting">PyMuPDF lines, <code>use_layout=False</code></td><td data-label="Cells right">0.0% (no table found)</td><td data-label="Problems raised">0</td><td data-label="ms per page">9</td></tr>
+                        <tr><td data-label="Layout">Borderless</td><td data-label="Setting">PyMuPDF text</td><td data-label="Cells right">17.1%</td><td data-label="Problems raised">416</td><td data-label="ms per page">84</td></tr>
                         <tr><td data-label="Layout">Borderless</td><td data-label="Setting">pdfplumber lines</td><td data-label="Cells right">0.0% (no table found)</td><td data-label="Problems raised">0</td><td data-label="ms per page">11</td></tr>
                         <tr><td data-label="Layout">Borderless</td><td data-label="Setting">pdfplumber text</td><td data-label="Cells right">17.1%</td><td data-label="Problems raised">416</td><td data-label="ms per page">22</td></tr>
-                        <tr><td data-label="Layout">Merged header</td><td data-label="Setting">PyMuPDF lines</td><td data-label="Cells right">100.0%</td><td data-label="Problems raised">0</td><td data-label="ms per page">85</td></tr>
-                        <tr><td data-label="Layout">Merged header</td><td data-label="Setting">PyMuPDF text</td><td data-label="Cells right">17.2%</td><td data-label="Problems raised">447</td><td data-label="ms per page">88</td></tr>
+                        <tr><td data-label="Layout">Merged header</td><td data-label="Setting">PyMuPDF lines</td><td data-label="Cells right">100.0%</td><td data-label="Problems raised">0</td><td data-label="ms per page">76</td></tr>
+                        <tr><td data-label="Layout">Merged header</td><td data-label="Setting">PyMuPDF lines, <code>use_layout=False</code></td><td data-label="Cells right">100.0%</td><td data-label="Problems raised">0</td><td data-label="ms per page">14</td></tr>
+                        <tr><td data-label="Layout">Merged header</td><td data-label="Setting">PyMuPDF text</td><td data-label="Cells right">17.2%</td><td data-label="Problems raised">447</td><td data-label="ms per page">82</td></tr>
                         <tr><td data-label="Layout">Merged header</td><td data-label="Setting">pdfplumber lines</td><td data-label="Cells right">100.0%</td><td data-label="Problems raised">0</td><td data-label="ms per page">16</td></tr>
-                        <tr><td data-label="Layout">Merged header</td><td data-label="Setting">pdfplumber text</td><td data-label="Cells right">17.2%</td><td data-label="Problems raised">447</td><td data-label="ms per page">22</td></tr>
+                        <tr><td data-label="Layout">Merged header</td><td data-label="Setting">pdfplumber text</td><td data-label="Cells right">17.2%</td><td data-label="Problems raised">447</td><td data-label="ms per page">21</td></tr>
                     </tbody>
                 </table></div>
 
                 <figure class="post-figure">
-                    <svg viewBox="0 0 720 434" role="img" aria-labelledby="fig-pt2-title fig-pt2-desc">
-                    <title id="fig-pt2-title">Cell-level accuracy of four table extractor settings on three synthetic layouts</title>
-                    <desc id="fig-pt2-desc">Horizontal bars. With ruling lines, or a ruled grid with a two-row merged header, the lines strategy of PyMuPDF and pdfplumber scores 100 per cent and the text strategy 17 per cent. On the borderless layout PyMuPDF lines scores 97.7 per cent and pdfplumber lines finds no table.</desc>
-                    <line class="d-dash" x1="230" y1="10" x2="230" y2="382"/>
-                    <text class="d-small" x="230" y="400" text-anchor="middle">0</text>
-                    <line class="d-dash" x1="430.0" y1="10" x2="430.0" y2="382"/>
-                    <text class="d-small" x="430.0" y="400" text-anchor="middle">50</text>
-                    <line class="d-dash" x1="630" y1="10" x2="630" y2="382"/>
-                    <text class="d-small" x="630" y="400" text-anchor="middle">100</text>
+                    <svg viewBox="0 0 720 500" role="img" aria-labelledby="fig-pt2-title fig-pt2-desc">
+                    <title id="fig-pt2-title">Cell-level accuracy of five table extractor settings on three synthetic layouts</title>
+                    <desc id="fig-pt2-desc">Horizontal bars. With ruling lines, or a ruled grid with a two-row merged header, the lines strategy of PyMuPDF and pdfplumber scores 100 per cent and the text strategy 17 per cent. On the borderless layout PyMuPDF lines scores 97.7 per cent, while PyMuPDF lines without its layout model and pdfplumber lines find no table.</desc>
+                    <line class="d-dash" x1="230" y1="10" x2="230" y2="448"/>
+                    <text class="d-small" x="230" y="466" text-anchor="middle">0</text>
+                    <line class="d-dash" x1="430.0" y1="10" x2="430.0" y2="448"/>
+                    <text class="d-small" x="430.0" y="466" text-anchor="middle">50</text>
+                    <line class="d-dash" x1="630" y1="10" x2="630" y2="448"/>
+                    <text class="d-small" x="630" y="466" text-anchor="middle">100</text>
                     <text class="d-head" x="10" y="36">Ruled grid</text>
                     <text class="d-text" x="26" y="61">PyMuPDF lines</text>
                     <rect class="d-accent" x="230" y="48" width="400.0" height="16" rx="2"/>
                     <text class="d-small" x="636.0" y="61">100.0</text>
-                    <text class="d-text" x="26" y="83">PyMuPDF text</text>
-                    <rect class="d-accent" x="230" y="70" width="68.4" height="16" rx="2"/>
-                    <text class="d-small" x="304.4" y="83">17.1</text>
-                    <text class="d-text" x="26" y="105">pdfplumber lines</text>
-                    <rect class="d-box" x="230" y="92" width="400.0" height="16" rx="2"/>
-                    <text class="d-small" x="636.0" y="105">100.0</text>
-                    <text class="d-text" x="26" y="127">pdfplumber text</text>
-                    <rect class="d-box" x="230" y="114" width="68.4" height="16" rx="2"/>
-                    <text class="d-small" x="304.4" y="127">17.1</text>
-                    <text class="d-head" x="10" y="166">Borderless</text>
-                    <text class="d-text" x="26" y="191">PyMuPDF lines</text>
-                    <rect class="d-accent" x="230" y="178" width="390.7" height="16" rx="2"/>
-                    <text class="d-small" x="626.7" y="191">97.7</text>
-                    <text class="d-text" x="26" y="213">PyMuPDF text</text>
-                    <rect class="d-accent" x="230" y="200" width="68.4" height="16" rx="2"/>
-                    <text class="d-small" x="304.4" y="213">17.1</text>
-                    <text class="d-text" x="26" y="235">pdfplumber lines</text>
-                    <rect class="d-box" x="230" y="222" width="1.5" height="16" rx="2"/>
+                    <text class="d-text" x="26" y="83">PyMuPDF lines, no layout</text>
+                    <rect class="d-accent" x="230" y="70" width="400.0" height="16" rx="2"/>
+                    <text class="d-small" x="636.0" y="83">100.0</text>
+                    <text class="d-text" x="26" y="105">PyMuPDF text</text>
+                    <rect class="d-accent" x="230" y="92" width="68.4" height="16" rx="2"/>
+                    <text class="d-small" x="304.4" y="105">17.1</text>
+                    <text class="d-text" x="26" y="127">pdfplumber lines</text>
+                    <rect class="d-box" x="230" y="114" width="400.0" height="16" rx="2"/>
+                    <text class="d-small" x="636.0" y="127">100.0</text>
+                    <text class="d-text" x="26" y="149">pdfplumber text</text>
+                    <rect class="d-box" x="230" y="136" width="68.4" height="16" rx="2"/>
+                    <text class="d-small" x="304.4" y="149">17.1</text>
+                    <text class="d-head" x="10" y="188">Borderless</text>
+                    <text class="d-text" x="26" y="213">PyMuPDF lines</text>
+                    <rect class="d-accent" x="230" y="200" width="390.7" height="16" rx="2"/>
+                    <text class="d-small" x="626.7" y="213">97.7</text>
+                    <text class="d-text" x="26" y="235">PyMuPDF lines, no layout</text>
+                    <rect class="d-accent" x="230" y="222" width="1.5" height="16" rx="2"/>
                     <text class="d-small" x="237.5" y="235">0.0 (no table on any page)</text>
-                    <text class="d-text" x="26" y="257">pdfplumber text</text>
-                    <rect class="d-box" x="230" y="244" width="68.4" height="16" rx="2"/>
+                    <text class="d-text" x="26" y="257">PyMuPDF text</text>
+                    <rect class="d-accent" x="230" y="244" width="68.4" height="16" rx="2"/>
                     <text class="d-small" x="304.4" y="257">17.1</text>
-                    <text class="d-head" x="10" y="296">Ruled grid, two-row merged header</text>
-                    <text class="d-text" x="26" y="321">PyMuPDF lines</text>
-                    <rect class="d-accent" x="230" y="308" width="400.0" height="16" rx="2"/>
-                    <text class="d-small" x="636.0" y="321">100.0</text>
-                    <text class="d-text" x="26" y="343">PyMuPDF text</text>
-                    <rect class="d-accent" x="230" y="330" width="68.7" height="16" rx="2"/>
-                    <text class="d-small" x="304.7" y="343">17.2</text>
-                    <text class="d-text" x="26" y="365">pdfplumber lines</text>
-                    <rect class="d-box" x="230" y="352" width="400.0" height="16" rx="2"/>
+                    <text class="d-text" x="26" y="279">pdfplumber lines</text>
+                    <rect class="d-box" x="230" y="266" width="1.5" height="16" rx="2"/>
+                    <text class="d-small" x="237.5" y="279">0.0 (no table on any page)</text>
+                    <text class="d-text" x="26" y="301">pdfplumber text</text>
+                    <rect class="d-box" x="230" y="288" width="68.4" height="16" rx="2"/>
+                    <text class="d-small" x="304.4" y="301">17.1</text>
+                    <text class="d-head" x="10" y="340">Ruled grid, two-row merged header</text>
+                    <text class="d-text" x="26" y="365">PyMuPDF lines</text>
+                    <rect class="d-accent" x="230" y="352" width="400.0" height="16" rx="2"/>
                     <text class="d-small" x="636.0" y="365">100.0</text>
-                    <text class="d-text" x="26" y="387">pdfplumber text</text>
-                    <rect class="d-box" x="230" y="374" width="68.7" height="16" rx="2"/>
-                    <text class="d-small" x="304.7" y="387">17.2</text>
-                    <text class="d-small" x="430.0" y="428" text-anchor="middle">Cells exactly right, per cent of 1,800 item-row cells per layout (10 documents, default settings)</text>
+                    <text class="d-text" x="26" y="387">PyMuPDF lines, no layout</text>
+                    <rect class="d-accent" x="230" y="374" width="400.0" height="16" rx="2"/>
+                    <text class="d-small" x="636.0" y="387">100.0</text>
+                    <text class="d-text" x="26" y="409">PyMuPDF text</text>
+                    <rect class="d-accent" x="230" y="396" width="68.7" height="16" rx="2"/>
+                    <text class="d-small" x="304.7" y="409">17.2</text>
+                    <text class="d-text" x="26" y="431">pdfplumber lines</text>
+                    <rect class="d-box" x="230" y="418" width="400.0" height="16" rx="2"/>
+                    <text class="d-small" x="636.0" y="431">100.0</text>
+                    <text class="d-text" x="26" y="453">pdfplumber text</text>
+                    <rect class="d-box" x="230" y="440" width="68.7" height="16" rx="2"/>
+                    <text class="d-small" x="304.7" y="453">17.2</text>
+                    <text class="d-small" x="430.0" y="494" text-anchor="middle">Cells exactly right, per cent of 1,800 item-row cells per layout (10 documents, default settings)</text>
                     </svg>
                     <figcaption>Figure 2. Cell accuracy by layout and setting, on synthetic documents. PyMuPDF bars are tinted, pdfplumber bars outlined.</figcaption>
                 </figure>
 
                 <ul>
                     <li><strong>Ruling lines are the easy case.</strong> With <code>lines</code>, both libraries were exact on the ruled and merged-header layouts.</li>
-                    <li><strong>The untuned <code>text</code> strategy is not usable here.</strong> It put every number in the right row but cut columns inside words and returned 8 cells per row, so column-wise parsing failed. Tolerances and fixed column positions are the documented remedy and were not run.</li>
-                    <li><strong>Borderless needs a check on rows.</strong> The pages have no vector drawings (<code>get_drawings()</code> was empty on every page of the first document) and the PyMuPDF documentation says <code>lines</code> uses vector graphics, yet PyMuPDF returned a table with 97.7 per cent of cells right. Every miss was a wrapped description whose second line became its own row; read as a subtotal, it broke the running sum, so the checks raised 65 problems. With <code>merge_wrapped</code> the result was 100 per cent and 0 problems. pdfplumber <code>lines</code> found no table on 30 of 30 pages without an error, and its 0 problems mean only that no rows were left to check. Count the rows.</li>
+                    <li><strong>The untuned <code>text</code> strategy is not usable here.</strong> It put every number in the right row but cut columns inside words and returned 7 to 11 cells per row instead of 6, so column-wise parsing failed. Only the item code column was right (300 of 1,800 cells, plus 8 descriptions, 17 per cent). Tolerances and fixed column positions are the documented remedy and were not run.</li>
+                    <li><strong>Borderless needs a check on rows.</strong> The borderless pages have no vector drawings at all (<code>get_drawings()</code> returned an empty list on page 1 of the first document, against 34 drawings on the ruled one), so no header underline or fill can have supplied edges. PyMuPDF still returned a table, because version 2.2 installs a layout model (<code>pymupdf_layout</code>) and <code>find_tables</code> has <code>use_layout=True</code> by default, which lets layout analysis supply table regions. With <code>use_layout=False</code> PyMuPDF found no table on 30 of 30 borderless pages and was unchanged on the ruled ones. With the default, 97.7 per cent of cells were right. Every miss was a wrapped description whose second line became its own row; read as a subtotal, it broke the running sum, so the checks raised 65 problems. With <code>merge_wrapped</code> the result was 100 per cent and 0 problems. pdfplumber <code>lines</code> found no table on 30 of 30 pages without an error, and its 0 problems mean only that no rows were left to check. Count the rows. This depends on the PyMuPDF version and its optional layout model, so the borderless result may differ on other versions.</li>
                 </ul>
                 <p>Three failures, on the first generated documents:</p>
                 <pre><code>"""Three concrete failures on the first synthetic document (seed 0)."""

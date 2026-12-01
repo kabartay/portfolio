@@ -135,8 +135,8 @@
                     <p>In short</p>
                     <ul>
                         <li>Zero-label classification is mostly label design: mutually exclusive classes, a catch-all "other", and a short description for each.</li>
-                        <li>Embedding similarity is cheap and fast; NLI zero-shot and LLMs cost more per document, so use them only where the cheap pass is unsure. On a synthetic set, three examples per class beat descriptions alone (accuracy 0.91 against 0.80).</li>
-                        <li>Abstaining on low-margin cases trades coverage for precision; the unsure pile goes to a human. Dev-chosen thresholds lost precision on test, so set them on data you did not tune on and expect shrinkage.</li>
+                        <li>Embedding similarity is cheap and fast; NLI zero-shot and LLMs cost more per document, so use them only where the cheap pass is unsure. On a synthetic set, three examples per class scored 0.91 against 0.80 for descriptions alone, within noise.</li>
+                        <li>Abstaining on low-margin cases trades coverage for precision; the unsure pile goes to a human. Description precision fell short of its dev targets on test, so set thresholds on untuned data and expect shrinkage.</li>
                         <li>Hand-label a small stratified set, report per-class precision and recall, and graduate to a trained model only once weak labels and the evaluation set justify it.</li>
                     </ul>
                 </div>
@@ -338,7 +338,7 @@ coverage 18/22, accuracy on answered 0.94</code></pre>
                 <p>The weak class is "other": recall 0.33, because a catch-all has no characteristic content to match. "Unsure" is a safer home for it than a wrong class, but abstention is a coverage trade, not a free gain.</p>
 
                 <h2 id="measured-scoring-and-thresholds">Measured: scoring choice and thresholds</h2>
-                <p>Two questions the toy set cannot answer: do a few example documents beat label descriptions, and what does a threshold chosen on one split do on another? A seeded generator produced 120 synthetic snippets, 20 per class, from slot-filled templates; 30 per cent carry one extra sentence from a confusable class. A stratified split gave 60 dev and 60 test snippets. A prototype is the mean embedding of three dev snippets per class, removed from dev when thresholds are chosen (otherwise they score themselves), leaving 42. Thresholds: the grid pair with the highest dev coverage whose dev precision reaches a target. The generator was corrected once after a first run (a template bug, a doubled full stop); no method or threshold was chosen from test numbers.</p>
+                <p>Two questions the toy set cannot answer: do a few example documents beat label descriptions, and what does a threshold chosen on one split do on another? A seeded generator produced 120 synthetic snippets, 20 per class, from slot-filled templates; 30 per cent carry one extra sentence from a confusable class. A stratified split gave 60 dev and 60 test snippets. A prototype is the mean embedding of three dev snippets per class, removed from dev when thresholds are chosen (otherwise they score themselves), leaving 42. Thresholds: the grid pair with the highest dev coverage whose dev precision reaches a target.</p>
                 <p>The code is <code>sweep.py</code> (generator folded, then the rest) and <code>report.py</code>, beside <code>demo.py</code> from above.</p>
                 <details>
                     <summary>sweep.py, part 1: the synthetic generator and split</summary>
@@ -587,17 +587,17 @@ description + prototype k=3  dev n=42  test coverage 0.96 (sd 0.05)  test precis
 description                  dev n=42  test coverage 0.70 (sd 0.00)  test precision 0.93 (sd 0.00)  [1 draws]
 prototype k=3                dev n=42  test coverage 0.82 (sd 0.15)  test precision 0.97 (sd 0.03)  [20 draws]
 description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precision 0.96 (sd 0.04)  [20 draws]</code></pre>
-                <p>Table 1: test accuracy with no abstention; prototype rows are means over 20 draws of the shots from dev.</p>
+                <p>Table 1: test accuracy with no abstention; prototype rows are means over 20 draws of the shots from dev. Wilson intervals treat each mean as one 60-document result; sd and range reflect the shot draw only.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Scoring (no abstention)</th><th>Test accuracy</th><th>Spread</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Scoring">Label descriptions</td><td data-label="Test accuracy">0.80 (48 of 60)</td><td data-label="Spread">95% Wilson interval 0.68 to 0.88</td></tr>
-                        <tr><td data-label="Scoring">Prototype, 1 shot per class</td><td data-label="Test accuracy">0.77</td><td data-label="Spread">sd 0.07, range 0.63 to 0.87</td></tr>
-                        <tr><td data-label="Scoring">Prototype, 3 shots per class</td><td data-label="Test accuracy">0.91</td><td data-label="Spread">sd 0.04, range 0.83 to 0.97</td></tr>
-                        <tr><td data-label="Scoring">Prototype, 5 shots per class</td><td data-label="Test accuracy">0.95</td><td data-label="Spread">sd 0.04, range 0.88 to 0.98</td></tr>
+                        <tr><td data-label="Scoring">Prototype, 1 shot per class</td><td data-label="Test accuracy">0.77</td><td data-label="Spread">sd 0.07, range 0.63 to 0.87; Wilson 0.65 to 0.86</td></tr>
+                        <tr><td data-label="Scoring">Prototype, 3 shots per class</td><td data-label="Test accuracy">0.91</td><td data-label="Spread">sd 0.04, range 0.83 to 0.97; Wilson 0.81 to 0.96</td></tr>
+                        <tr><td data-label="Scoring">Prototype, 5 shots per class</td><td data-label="Test accuracy">0.95</td><td data-label="Spread">sd 0.04, range 0.88 to 0.98; Wilson 0.86 to 0.98</td></tr>
                     </tbody>
                 </table></div>
-                <p>One shot is no better than the description; three is a clear gain. Table 2: the dev-chosen operating point scored on test (brackets: sd across 20 draws).</p>
+                <p>One shot is no better than the description. Three and five shots score higher, but the intervals overlap, so 0.91 against 0.95 or against 0.80 is within noise on 60 documents. Table 2: the dev-chosen operating point scored on test (brackets: sd across 20 draws).</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Scoring</th><th>Target 0.90: test coverage</th><th>Target 0.90: test precision</th><th>Target 0.95: test coverage</th><th>Target 0.95: test precision</th></tr></thead>
                     <tbody>
@@ -606,7 +606,7 @@ description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precis
                         <tr><td data-label="Scoring">Description + prototype</td><td data-label="Target 0.90: coverage">0.96 (0.05)</td><td data-label="Target 0.90: precision">0.91 (0.03)</td><td data-label="Target 0.95: coverage">0.85 (0.10)</td><td data-label="Target 0.95: precision">0.96 (0.04)</td></tr>
                     </tbody>
                 </table></div>
-                <p>The description row shows shrinkage: dev targets of 0.90 and 0.95 gave 0.86 and 0.93 on test (39 of 42, Wilson interval 0.81 to 0.98). The prototype rows hide a cost: coverage at target 0.95 varies by 0.15 between draws, because thresholds depend on which three documents were the shots and on a small dev set. Pick shots on purpose; use as large a dev set as labelling allows.</p>
+                <p>The description row falls below both dev targets: 0.90 and 0.95 gave 0.86 (44 of 51, Wilson interval 0.74 to 0.93) and 0.93 (39 of 42, 0.81 to 0.98) on test. Both intervals contain the targets, so this is consistent with shrinkage, not proof. The prototype rows met their targets, but coverage at target 0.95 has a standard deviation of 0.15 across draws, because thresholds depend on which three documents were the shots. Pick shots on purpose; use as large a dev set as labelling allows.</p>
                 <figure class="post-figure">
                 <svg viewBox="0 0 720 370" role="img" aria-labelledby="fig-cov-title">
                 <title id="fig-cov-title">Coverage against precision on the synthetic test split for description scoring and prototype scoring, with the operating point chosen on the dev split marked on each curve</title>
@@ -653,7 +653,7 @@ description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precis
                     </tbody>
                 </table></div>
                 <p>The catch-all differs most. A description of "none of the above" has nothing to match (one of ten "other" snippets answered); the prototype absorbed the examples' vocabulary (recall 0.90). That flatters it: the generator has five "other" templates and real catch-alls are far more varied. The prototype pays elsewhere: schedule recall is 0.50. Compare methods at equal coverage on Figure 2, not by totals at different thresholds.</p>
-                <p>Not shown: the data are template-built and easy, classes are balanced, the encoder is static (its card does not state languages), and cost and latency were not measured. The ordering of methods is a hypothesis to retest; the shrinkage is the part that transfers.</p>
+                <p>Not shown: the data are template-built and easy, classes are balanced, the encoder is static (its card does not state languages), and cost and latency were not measured. The ordering of methods is a hypothesis to retest; checking thresholds on held-out data is the part that transfers.</p>
 
                 <h2 id="decision-guide">Decision guide</h2>
                 <div class="post-table"><table>
@@ -780,7 +780,7 @@ LLM calls: 4 of 22</code></pre>
                     <li><strong>The top score.</strong> A low top similarity means the document resembles none of the descriptions. This is how "other" gets caught.</li>
                     <li><strong>The margin.</strong> The gap between the best and second-best labels. A small gap means two labels compete, as with a contract that contains specification clauses.</li>
                 </ul>
-                <p>Both are specific to the encoder, the label descriptions and the truncation length, so retune them whenever any of those change. Set both from a hand-labelled development split by choosing the pair that reaches a target precision, and then read off the coverage you pay for it; expect test precision to come in below the dev target, as in Table 2. Report them together: "94 per cent accurate" is meaningless without "on 82 per cent of documents". The unsure pile is a review queue, and what reviewers decide there becomes labelled data.</p>
+                <p>Both are specific to the encoder, the label descriptions and the truncation length, so retune them whenever any of those change. Set both from a hand-labelled development split by choosing the pair that reaches a target precision, and then read off the coverage you pay for it; test precision can come in below the dev target, as for the description scorer in Table 2. Report them together: "94 per cent accurate" is meaningless without "on 82 per cent of documents". The unsure pile is a review queue, and what reviewers decide there becomes labelled data.</p>
 
                 <h2 id="build-an-honest-evaluation-set">Build an honest evaluation set</h2>
                 <p>Without labels you cannot tell a good classifier from a lucky one, so build a small test set by hand and protect it.</p>
@@ -799,7 +799,7 @@ LLM calls: 4 of 22</code></pre>
 
                 <h2 id="limits">Limits</h2>
                 <ul>
-                    <li><strong>The numbers are synthetic.</strong> The 22 toy snippets had thresholds tuned on the same set; the 120 generated ones are template-built, balanced and easy, with a five-template catch-all. They illustrate the mechanics and the shrinkage, not the accuracy you should expect.</li>
+                    <li><strong>The numbers are synthetic.</strong> The 22 toy snippets had thresholds tuned on the same set; the 120 generated ones are template-built, balanced and easy, with a five-template catch-all. They illustrate the mechanics, not the accuracy you should expect.</li>
                     <li><strong>The NLI pipeline and the LLM were not run.</strong> Their behaviour is described from documentation. Their cost and accuracy on your documents must be measured. Embedding cost and latency were not measured.</li>
                     <li><strong>Text only.</strong> Layout, tables and scans are ignored; a scan needs OCR first, and its errors flow into classification.</li>
                     <li><strong>One label per document.</strong> A file merging a contract and its specification must be split before classifying.</li>
