@@ -6,7 +6,51 @@
     <atom:link href="https://www.organokov.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Posts on production ML, MLOps, LLM serving, and my own projects.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Trustworthy LLM Extraction: Layered Validation</title>
+      <link>https://www.organokov.com/blog/llm-extraction-validation</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/llm-extraction-validation</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Structured output from an LLM can be well formed and still wrong. This post stacks five checks, from provider schemas to source grounding, on a tender scoring grid, with runnable Pydantic code that routes failures to retry or human review.</description>
+      <category>Document AI</category>
+      <category>LLMs</category>
+    </item>
+    <item>
+      <title>From PDF Tables to Spreadsheets: What Makes It Hard</title>
+      <link>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/pdf-tables-to-spreadsheets</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A PDF stores positioned text and lines, not tables. This post covers the hard cases in pricing documents, how PyMuPDF, pdfplumber, Camelot, Docling and OCR tools differ, and how arithmetic checks and provenance make the spreadsheet trustworthy.</description>
+      <category>Document AI</category>
+    </item>
+    <item>
+      <title>Classifying Documents Without Labelled Data</title>
+      <link>https://www.organokov.com/blog/zero-label-document-classification</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/zero-label-document-classification</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How do you classify documents when you have no labelled data? This post covers label design, embedding similarity, NLI and LLM scoring, abstaining on low-margin cases, a hand-checked evaluation set, and when to train on weak labels. It includes a runnable toy example.</description>
+      <category>Document AI</category>
+      <category>Machine learning</category>
+    </item>
+    <item>
+      <title>Temporal for LLM and Document Pipelines</title>
+      <link>https://www.organokov.com/blog/temporal-llm-pipelines</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/temporal-llm-pipelines</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Long LLM and document jobs fail in the middle, and a retry should not repeat paid work. How Temporal's workflows, activities, replay, retry policies, idempotent writes and signals handle that, with a runnable Python example and an honest comparison with Celery, Prefect, Airflow and Step Functions.</description>
+      <category>Document AI</category>
+      <category>MLOps</category>
+    </item>
+    <item>
+      <title>Making LLM Evaluation Reproducible with MLflow</title>
+      <link>https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Six things silently change an LLM evaluation: prompt, model, sampling, dataset, judge and glue code. How to pin each one, and what MLflow 3.18 offers, with a runnable local example that compares two prompt versions and applies a regression gate.</description>
+      <category>LLMs</category>
+      <category>MLOps</category>
+    </item>
     <item>
       <title>FinTFM: A Synthetic-Data Foundation Model for Credit Risk</title>
       <link>https://www.organokov.com/blog/fintfm</link>

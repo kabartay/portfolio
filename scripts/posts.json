@@ -1,6 +1,11 @@
 {
   "start_here": ["fintfm", "vllm-throughput", "kubeflow-mlops"],
   "posts": {
+    "temporal-llm-pipelines": {"tags": ["Document AI", "MLOps"]},
+    "llm-extraction-validation": {"tags": ["Document AI", "LLMs"]},
+    "pdf-tables-to-spreadsheets": {"tags": ["Document AI"]},
+    "zero-label-document-classification": {"tags": ["Document AI", "Machine learning"]},
+    "reproducible-llm-evaluation-mlflow": {"tags": ["LLMs", "MLOps"]},
     "fintfm": {"tags": ["Machine learning", "Side projects"]},
     "jile-tree": {"tags": ["Genomics", "Side projects"]},
     "free-ml-courses": {"tags": ["Machine learning", "Side projects"]},
