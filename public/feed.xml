@@ -29,25 +29,6 @@
       <category>MLOps</category>
     </item>
     <item>
-      <title>Pseudonymising Personal Data Before It Reaches an LLM</title>
-      <link>https://www.organokov.com/blog/pseudonymising-personal-data-llm</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/pseudonymising-personal-data-llm</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Swap names, emails, card numbers and IBANs for tokens before a prompt leaves, and restore them in the answer. Patterns with checksums, a zero-shot NER model, sealed token tables, and what text masking cannot cover.</description>
-      <category>LLM</category>
-      <category>Security</category>
-      <category>Evaluation</category>
-    </item>
-    <item>
-      <title>Decision Models vs LLMs: Lessons from Testing Jev</title>
-      <link>https://www.organokov.com/blog/decision-models-jev</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/decision-models-jev</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Jev and the new decision models return a probability per answer instead of text. How they work, what the first studies found, the open alternatives, and what a decision-model-first, LLM-fallback test taught me.</description>
-      <category>LLM</category>
-      <category>Evaluation</category>
-    </item>
-    <item>
       <title>Trustworthy LLM Extraction: Layered Validation</title>
       <link>https://www.organokov.com/blog/llm-extraction-validation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/llm-extraction-validation</guid>
@@ -58,12 +39,32 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>Getting PDF Tables into Clean Spreadsheets: The Hard Parts</title>
-      <link>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/pdf-tables-to-spreadsheets</guid>
+      <title>Pseudonymising Personal Data Before It Reaches an LLM</title>
+      <link>https://www.organokov.com/blog/pseudonymising-personal-data-llm</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/pseudonymising-personal-data-llm</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Why PDF tables are hard to extract, what the main tools do, and how arithmetic checks catch silent errors. Tested on synthetic bills of quantities.</description>
-      <category>Document AI</category>
+      <description>Swap names, emails, card numbers and IBANs for tokens before a prompt leaves, and restore them in the answer. Patterns with checksums, a zero-shot NER model, sealed token tables, and what text masking cannot cover.</description>
+      <category>LLM</category>
+      <category>Security</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
+      <title>Turing Data Study Groups: Four Challenges in Six Years</title>
+      <link>https://www.organokov.com/blog/turing-data-study-groups</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/turing-data-study-groups</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Four week-long challenges at the Alan Turing Institute: network reliability, 3D point clouds, machining signals and seabed seismic images. What each team found, and what the published reports have in common.</description>
+      <category>ML</category>
+      <category>AI research</category>
+    </item>
+    <item>
+      <title>Decision Models vs LLMs: Lessons from Testing Jev</title>
+      <link>https://www.organokov.com/blog/decision-models-jev</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/decision-models-jev</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Jev and the new decision models return a probability per answer instead of text. How they work, what the first studies found, the open alternatives, and what a decision-model-first, LLM-fallback test taught me.</description>
+      <category>LLM</category>
+      <category>Evaluation</category>
     </item>
     <item>
       <title>Classifying Documents Without Labelled Training Data</title>
@@ -76,6 +77,16 @@
       <category>Evaluation</category>
     </item>
     <item>
+      <title>Making LLM Evaluation Reproducible with MLflow</title>
+      <link>https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Six inputs make an LLM evaluation score irreproducible, and how to pin each with MLflow 3.x. Simulations show how many rows it takes to tell a real change from noise.</description>
+      <category>LLM</category>
+      <category>MLOps</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
       <title>Temporal for Durable LLM and Document Pipelines</title>
       <link>https://www.organokov.com/blog/temporal-llm-pipelines</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/temporal-llm-pipelines</guid>
@@ -85,14 +96,12 @@
       <category>MLOps</category>
     </item>
     <item>
-      <title>Making LLM Evaluation Reproducible with MLflow</title>
-      <link>https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</guid>
+      <title>Getting PDF Tables into Clean Spreadsheets: The Hard Parts</title>
+      <link>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/pdf-tables-to-spreadsheets</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Six inputs make an LLM evaluation score irreproducible, and how to pin each with MLflow 3.x. Simulations show how many rows it takes to tell a real change from noise.</description>
-      <category>LLM</category>
-      <category>MLOps</category>
-      <category>Evaluation</category>
+      <description>Why PDF tables are hard to extract, what the main tools do, and how arithmetic checks catch silent errors. Tested on synthetic bills of quantities.</description>
+      <category>Document AI</category>
     </item>
     <item>
       <title>An LLM Service on Vertex AI, Now Agent Platform</title>
@@ -125,29 +134,20 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>Mentoring at KaggleX: From Melanoma to a PhD</title>
-      <link>https://www.organokov.com/blog/kagglex-mentorship-melanoma</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/kagglex-mentorship-melanoma</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Advising in Kaggle's 2021 BIPOC Grant Program with material from our SIIM-ISIC melanoma silver medal, a mentee's path to a PhD and to mentoring others, and what melanoma detection says about health AI.</description>
-      <category>ML</category>
-      <category>Projects</category>
-    </item>
-    <item>
-      <title>Turing Data Study Groups: Four Challenges in Six Years</title>
-      <link>https://www.organokov.com/blog/turing-data-study-groups</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/turing-data-study-groups</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Four week-long challenges at the Alan Turing Institute: network reliability, 3D point clouds, machining signals and seabed seismic images. What each team found, and what the published reports have in common.</description>
-      <category>ML</category>
-      <category>AI research</category>
-    </item>
-    <item>
       <title>Segmenting Cloud Patterns from Satellite Images</title>
       <link>https://www.organokov.com/blog/understanding-clouds-segmentation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/understanding-clouds-segmentation</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>A retrospective on our entry to the Understanding Clouds Kaggle competition: a two-stage U-Net with pseudo-labels, finishing 95th of 1,538. It records where our poster, slides and README disagree.</description>
+      <category>ML</category>
+      <category>Projects</category>
+    </item>
+    <item>
+      <title>Mentoring at KaggleX: From Melanoma to a PhD</title>
+      <link>https://www.organokov.com/blog/kagglex-mentorship-melanoma</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/kagglex-mentorship-melanoma</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Advising in Kaggle's 2021 BIPOC Grant Program with material from our SIIM-ISIC melanoma silver medal, a mentee's path to a PhD and to mentoring others, and what melanoma detection says about health AI.</description>
       <category>ML</category>
       <category>Projects</category>
     </item>
@@ -183,6 +183,25 @@
       <category>Finance</category>
     </item>
     <item>
+      <title>A Retrieval Chatbot for the Circassian DNA Project</title>
+      <link>https://www.organokov.com/blog/circassian-dna-chatbot</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/circassian-dna-chatbot</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <description>A Flask, Pinecone and OpenAI chatbot for the Circassian DNA Project: its knowledge base, serving and CI, and the limits of its grounding.</description>
+      <category>LLM</category>
+      <category>Genomics</category>
+      <category>Projects</category>
+    </item>
+    <item>
+      <title>VS Code Extensions for My Own Workflows</title>
+      <link>https://www.organokov.com/blog/vscode-extensions</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/vscode-extensions</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Three small VS Code status-bar extensions: Tokenwatch for Claude Code quota, Jobwatch for Hugging Face Jobs spend and Citewatch for Zenodo citation files. The post covers how each gets its data, what they share and where they can break.</description>
+      <category>Tools</category>
+      <category>Projects</category>
+    </item>
+    <item>
       <title>Free University ML Courses on One Page</title>
       <link>https://www.organokov.com/blog/free-ml-courses</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/free-ml-courses</guid>
@@ -198,25 +217,6 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/aava-game</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>Notes on Aava, a 3D exploration-and-building game I am writing for my children in Godot 4.7, with an Android build as the first target. It covers the design, the seeded world, the Android build and the workflow of writing it with Claude Code.</description>
-      <category>Projects</category>
-    </item>
-    <item>
-      <title>VS Code Extensions for My Own Workflows</title>
-      <link>https://www.organokov.com/blog/vscode-extensions</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/vscode-extensions</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Three small VS Code status-bar extensions: Tokenwatch for Claude Code quota, Jobwatch for Hugging Face Jobs spend and Citewatch for Zenodo citation files. The post covers how each gets its data, what they share and where they can break.</description>
-      <category>Tools</category>
-      <category>Projects</category>
-    </item>
-    <item>
-      <title>A Retrieval Chatbot for the Circassian DNA Project</title>
-      <link>https://www.organokov.com/blog/circassian-dna-chatbot</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/circassian-dna-chatbot</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A Flask, Pinecone and OpenAI chatbot for the Circassian DNA Project: its knowledge base, serving and CI, and the limits of its grounding.</description>
-      <category>LLM</category>
-      <category>Genomics</category>
       <category>Projects</category>
     </item>
     <item>
