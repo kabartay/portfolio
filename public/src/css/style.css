@@ -2034,6 +2034,8 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
     background: var(--bg-secondary);
 }
 .post-figure svg { display: block; width: 100%; height: auto; color: var(--text-primary); }
+.post-figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.post-figure img.post-figure-narrow { max-width: 520px; margin: 0 auto; }
 .post-figure figcaption { margin-top: 0.9rem; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); text-align: center; }
 @media (max-width: 640px) {
     /* Keep diagram labels readable on phones: the diagram scrolls inside its frame */

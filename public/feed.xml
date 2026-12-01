@@ -55,6 +55,16 @@
       <category>Evaluation</category>
     </item>
     <item>
+      <title>Segmenting Solar Filaments in H-alpha Images</title>
+      <link>https://www.organokov.com/blog/solar-filament-segmentation</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/solar-filament-segmentation</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>My entry to the 2026 Solar Filament Segmentation Challenge on Kaggle: a U-Net, a tree of candidates and crop refiners, 297th on the private board. Why the annotators set the ceiling, and the lessons I would keep.</description>
+      <category>ML</category>
+      <category>Side projects</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
       <title>Segmenting Cloud Patterns from Satellite Images</title>
       <link>https://www.organokov.com/blog/understanding-clouds-segmentation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/understanding-clouds-segmentation</guid>

@@ -10,6 +10,7 @@
     "temporal-llm-pipelines": {"tags": ["Document AI", "MLOps"]},
     "reproducible-llm-evaluation-mlflow": {"tags": ["LLM", "MLOps", "Evaluation"]},
     "vllm-throughput": {"tags": ["LLM", "MLOps", "Evaluation"]},
+    "solar-filament-segmentation": {"tags": ["ML", "Side projects", "Evaluation"]},
     "understanding-clouds-segmentation": {"tags": ["ML", "Side projects"]},
     "kserve-meets-vllm": {"tags": ["LLM", "MLOps"]},
     "kubeflow-mlops": {"tags": ["MLOps"]},
