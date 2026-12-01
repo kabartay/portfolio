@@ -24,6 +24,24 @@ services:
         source: /blog
         destination: /blog.html
       - type: rewrite
+        source: /blog/llm-extraction-validation
+        destination: /blog/llm-extraction-validation.html
+      - type: rewrite
+        source: /blog/reproducible-llm-evaluation-mlflow
+        destination: /blog/reproducible-llm-evaluation-mlflow.html
+      - type: rewrite
+        source: /blog/zero-label-document-classification
+        destination: /blog/zero-label-document-classification.html
+      - type: rewrite
+        source: /blog/pdf-tables-to-spreadsheets
+        destination: /blog/pdf-tables-to-spreadsheets.html
+      - type: rewrite
+        source: /blog/temporal-llm-pipelines
+        destination: /blog/temporal-llm-pipelines.html
+      - type: rewrite
+        source: /blog/understanding-clouds-segmentation
+        destination: /blog/understanding-clouds-segmentation.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite

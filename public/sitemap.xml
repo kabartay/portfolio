@@ -49,6 +49,42 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.organokov.com/blog/understanding-clouds-segmentation</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/temporal-llm-pipelines</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/zero-label-document-classification</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/llm-extraction-validation</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.organokov.com/blog/free-ml-courses</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>

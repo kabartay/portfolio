@@ -2,13 +2,19 @@
   "aava-game": "7ea4b161b1e5a90440ae30058a45fabe39ac24d0dd49960b595ed7b6568e4400",
   "circassian-dna-chatbot": "063188b2bcf4e693eaf38af7d698a565dcb01268c47e96eae040a997fd0f3c91",
   "ethical-ai-bias-detection": "2d3de51892dfa44676f6029d6860c8e6e84369e3733778a610644e359906c737",
-  "fintfm": "8fcf1e10801b4d4e484d3b123eab685a5a030d12f031dfdba0023dd1b5e5995e",
-  "free-ml-courses": "099b372fad1f02fcc8dabb5fe436da6d25aa896d9110b36dbecd950bcb000761",
+  "fintfm": "49b49add5c3a3f2f079e466cda957f0a622ebc003683f9c28764425ec2fee620",
+  "free-ml-courses": "d479e25e925c370dcdb461755fb1e699203ea539f894b7631c2b600c5a135f0a",
   "future-of-agi": "39b34f1c685f849d51b7205aa163b2677dbf845937e686292b5002a5f3fdb6bd",
   "jile-tree": "03b007c5549c9ae7d0cee292e9793553a8d24cfe506b81df1a583de363c39220",
   "kestrel": "436f3d4ea5f3fd85bef83ccf50262e373a5014a26ec6ed00e4acd194815ed097",
   "kserve-meets-vllm": "5319d41ece5fb679533378b5ac42c174a4d7bcbba3792ee121a44b2a1274f504",
   "kubeflow-mlops": "9ebefa760a97ccc7cf6d614e65c47effb17487e9e55aac31459e4ea75bf8b2da",
+  "llm-extraction-validation": "b71e664b162b28a07986ae6b338b081640109d8fb30407ba978636beb421fe5a",
+  "pdf-tables-to-spreadsheets": "f6a1cd36e672699ad3789fd093fcec435cb864272a0696928086a16047d61727",
+  "reproducible-llm-evaluation-mlflow": "9e2545343127c405791e17d027e76ac0c744ec4b8a5341cbc2487aa777955701",
+  "temporal-llm-pipelines": "02045a04a53c4aabf852da492eb2b80a8fb6fc32334637066b0f23ea38934b00",
+  "understanding-clouds-segmentation": "a6ea8c43eb61afaad7b5386a384677cc0d19fb9e71d2d2344f5aa03b1998e30a",
   "vllm-throughput": "bc8c6bf12a38c0af1aa62ac81752707f6f09c733f1bd5decb86cec81ec161faa",
-  "vscode-extensions": "b3531152907166df81e23a6b071a390727a85f171ab814e694d86180e235aeed"
+  "vscode-extensions": "9fef36506c7c8bcd348ee9cdec0c2f0bbb6721ee23e6e70bfba100ce8b19f979",
+  "zero-label-document-classification": "246565bf18174bd27690f826916af0d79c5ab423e799f0c8b87852c017a089c3"
 }

@@ -7,7 +7,8 @@ Each generated block sits between marker comments and is replaced on every run:
                            before the first h2) and POST-RELATED (three posts sharing the
                            most tags, ties broken by newest date, never the post itself).
                            Every h2 in .post-body also gets an id (slug of its text) if it
-                           has none; existing ids are kept.
+                           has none; existing ids are kept. The Previous/Next pager at
+                           the end of the article follows the card order in blog.html.
   public/blog.html         BLOG-START-HERE (three posts from "start_here" with their meta
                            descriptions) and one BLOG-CARD-TAGS chip list per card.
 
@@ -144,11 +145,37 @@ def article_end(html: str, start: int) -> int:
     return min(ends)
 
 
-def build_post(post: Post, posts: dict[str, Post]) -> str:
+def card_order(blog_html: str) -> list[str]:
+    """Return post slugs in the order their cards appear in blog.html (newest first)."""
+    html = strip_block("BLOG-START-HERE", blog_html)
+    order: list[str] = []
+    for m in re.finditer(r'<article class="blog-card.*?href="/blog/([^"]+)"', html, re.S):
+        if m.group(1) not in order:
+            order.append(m.group(1))
+    return order
+
+
+def pager_line(post: Post, posts: dict[str, Post], order: list[str], indent: str) -> str:
+    """Return the Previous/Next nav for `post`, linking its neighbours in `order`."""
+    i = order.index(post.slug)
+    links = []
+    if i > 0:
+        p = posts[order[i - 1]]
+        links.append(f'<a class="post-pager-link post-pager-link--newer" href="{p.href}">'
+                     f"<span>Previous</span>{escape(p.title, quote=False)}</a>")
+    if i < len(order) - 1:
+        n = posts[order[i + 1]]
+        links.append(f'<a class="post-pager-link post-pager-link--older" href="{n.href}">'
+                     f"<span>Next</span>{escape(n.title, quote=False)}</a>")
+    return f'{indent}{PAGER} aria-label="More posts">{"".join(links)}</nav>\n'
+
+
+def build_post(post: Post, posts: dict[str, Post], order: list[str]) -> str:
     """Return the page HTML for `post` with all generated blocks refreshed."""
     html = post.path.read_text()
     for name in ("POST-TAGS", "POST-TOC", "POST-RELATED"):
         html = strip_block(name, html)
+    html = re.sub(r"^[ \t]*" + re.escape(PAGER) + r".*?</nav>\n", "", html, flags=re.M | re.S)
 
     start = html.find('<div class="post-body">')
     if start == -1:
@@ -160,7 +187,9 @@ def build_post(post: Post, posts: dict[str, Post]) -> str:
     end = article_end(html, start)
     line = html.rfind("\n", 0, end) + 1
     indent = re.match(r"[ \t]*", html[line:]).group(0)
-    html = html[:line] + related_block(post, posts, indent) + html[line:]
+    if html[line + len(indent):].startswith("</article>"):
+        indent += "    "   # one level inside the article
+    html = html[:line] + related_block(post, posts, indent) + pager_line(post, posts, order, indent) + html[line:]
 
     # Contents, before the first h2 of the body.
     first = re.search(r"^([ \t]*)<h2\b", html[start:], re.M)
@@ -224,8 +253,12 @@ def main() -> None:
     missing = [s for s in data["start_here"] if s not in posts]
     if missing:
         raise SystemExit(f"start_here names unknown posts: {', '.join(missing)}")
+    order = card_order((ROOT / "blog.html").read_text())
+    unlisted = [s for s in posts if s not in order]
+    if unlisted:
+        raise SystemExit(f"blog.html has no card for: {', '.join(unlisted)}")
     for post in posts.values():
-        post.path.write_text(build_post(post, posts))
+        post.path.write_text(build_post(post, posts, order))
     (ROOT / "blog.html").write_text(build_blog(posts, data["start_here"]))
     print(f"post extras: {len(posts)} posts and blog.html")
 

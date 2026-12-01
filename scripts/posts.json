@@ -1,17 +1,23 @@
 {
-  "start_here": ["fintfm", "vllm-throughput", "kubeflow-mlops"],
+  "start_here": ["fintfm", "vllm-throughput", "llm-extraction-validation"],
   "posts": {
-    "fintfm": {"tags": ["Machine learning", "Side projects"]},
+    "fintfm": {"tags": ["ML", "Side projects", "Evaluation", "Finance"]},
     "jile-tree": {"tags": ["Genomics", "Side projects"]},
-    "free-ml-courses": {"tags": ["Machine learning", "Side projects"]},
-    "vllm-throughput": {"tags": ["LLMs", "MLOps"]},
-    "kserve-meets-vllm": {"tags": ["LLMs", "MLOps"]},
+    "kestrel": {"tags": ["ML", "Side projects", "Evaluation", "Finance"]},
+    "llm-extraction-validation": {"tags": ["Document AI", "LLM", "Evaluation"]},
+    "pdf-tables-to-spreadsheets": {"tags": ["Document AI"]},
+    "zero-label-document-classification": {"tags": ["Document AI", "ML", "Evaluation"]},
+    "temporal-llm-pipelines": {"tags": ["Document AI", "MLOps"]},
+    "reproducible-llm-evaluation-mlflow": {"tags": ["LLM", "MLOps", "Evaluation"]},
+    "vllm-throughput": {"tags": ["LLM", "MLOps", "Evaluation"]},
+    "understanding-clouds-segmentation": {"tags": ["ML", "Side projects"]},
+    "kserve-meets-vllm": {"tags": ["LLM", "MLOps"]},
     "kubeflow-mlops": {"tags": ["MLOps"]},
-    "vscode-extensions": {"tags": ["Developer tools", "Side projects"]},
-    "kestrel": {"tags": ["Machine learning", "Side projects"]},
+    "free-ml-courses": {"tags": ["ML", "Side projects", "Tools"]},
     "aava-game": {"tags": ["Side projects"]},
-    "circassian-dna-chatbot": {"tags": ["LLMs", "Genomics", "Side projects"]},
-    "ethical-ai-bias-detection": {"tags": ["Machine learning", "AI research"]},
+    "vscode-extensions": {"tags": ["Tools", "Side projects"]},
+    "circassian-dna-chatbot": {"tags": ["LLM", "Genomics", "Side projects"]},
+    "ethical-ai-bias-detection": {"tags": ["ML", "AI research", "Evaluation"]},
     "future-of-agi": {"tags": ["AI research"]}
   }
 }
