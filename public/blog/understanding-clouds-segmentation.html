@@ -244,7 +244,7 @@ print("empty vs non-empty truth:", dice(empty, truth))
                 <p>Two things stand out. Removing the speckle lifted this toy score from 0.942 to 0.954. And the speckle alone against an empty truth scores 0.0, whereas predicting nothing would have scored 1.0. On a real image set in which many label slots are empty, false positives are expensive and false negatives are expensive too, which is why the ratio of empty predictions becomes a tuning target later.</p>
 
                 <h2 id="the-approach-two-stages-and-pseudo-labels">The approach: two stages and pseudo-labels</h2>
-                <p>The team treated the task as semantic segmentation with four output channels and used a U-Net with an EfficientNet encoder, implemented with the <code>segmentation_models.pytorch</code> library and the Catalyst training framework (the README credits the former and runs experiments with <code>catalyst-dl</code>). The <a href="https://arxiv.org/abs/1905.11946" target="_blank" rel="noopener noreferrer">EfficientNet</a> family scales network depth, width and input resolution together, and the family runs from the small B0 to larger variants. The DS3 slides say the setup used B0 and that larger encoders did not work because of overfitting, yet the final blend described in the README also includes B2 and B5 models, a B1 and a se_resnext50 in one component. The sources differ in emphasis: most likely B0 was the main experimental encoder and larger ones were added to the ensemble.</p>
+                <p>The team treated the task as semantic segmentation with four output channels and used a U-Net with an EfficientNet encoder, implemented with the <code>segmentation_models.pytorch</code> library and the Catalyst training framework (the README credits the former and runs experiments with <code>catalyst-dl</code>). The <a href="https://arxiv.org/abs/1905.11946" target="_blank" rel="noopener noreferrer">EfficientNet</a> family scales network depth, width and input resolution together, and the family runs from the small B0 to larger variants. The DS3 slides say the setup used B0 and that larger encoders did not work because of overfitting. Yet the final blend described in the README also includes B2 and B5 models, a B1 and a se_resnext50 in one component. The sources differ in emphasis: most likely B0 was the main experimental encoder and larger ones were added to the ensemble.</p>
 
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 200" role="img" aria-labelledby="fig-cl-pipe-title">
@@ -348,7 +348,7 @@ print("empty vs non-empty truth:", dice(empty, truth))
                 <ul>
                     <li><strong>Library churn.</strong> The Albumentations repository used for augmentation in this entry was archived on 10 July 2025 and points to a successor, AlbumentationsX, under AGPL-3.0 or a commercial licence (<a href="https://github.com/albumentations-team/albumentations" target="_blank" rel="noopener noreferrer">repository</a>). Check the licence before moving a project over.</li>
                     <li><strong>More architectures behind one interface.</strong> The <a href="https://github.com/qubvel-org/segmentation_models.pytorch" target="_blank" rel="noopener noreferrer">segmentation_models.pytorch</a> README now lists 12 architectures, including Segformer, UPerNet and DPT alongside U-Net, and hundreds of encoders including timm backbones.</li>
-                    <li><strong>Transformer segmenters.</strong> <a href="https://arxiv.org/abs/2105.15203" target="_blank" rel="noopener noreferrer">SegFormer</a> (NeurIPS 2021) pairs a transformer encoder with a light decoder, and its authors say it avoids interpolating positional encodings, which they report hurts accuracy when test and training resolutions differ, which bears on the resolution experiments above.</li>
+                    <li><strong>Transformer segmenters.</strong> <a href="https://arxiv.org/abs/2105.15203" target="_blank" rel="noopener noreferrer">SegFormer</a> (NeurIPS 2021) pairs a transformer encoder with a light decoder, and its authors say it avoids interpolating positional encodings, which they report hurts accuracy when test and training resolutions differ. That bears on the resolution experiments above.</li>
                     <li><strong>Self-supervised backbones.</strong> <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener noreferrer">DINOv3</a> reports high-quality dense features that perform well on many tasks without fine-tuning. Whether such features help with subjective cloud patterns is an open empirical question.</li>
                 </ul>
 
@@ -370,11 +370,11 @@ print("empty vs non-empty truth:", dice(empty, truth))
 
                 <h2 id="limits-of-this-retrospective">Limits of this retrospective</h2>
                 <ul>
-                    <li>The metric and data descriptions rest on the team's poster and the organisers' paper rather than on the Kaggle page, whose content could not be retrieved. The host and year come from the Max Planck Institute for Meteorology announcement.</li>
+                    <li>The metric and data descriptions rest on the team's poster and the organisers' paper rather than on the Kaggle page. The host and year come from the Max Planck Institute for Meteorology announcement.</li>
                     <li>No competition imagery is reproduced here. The figures are schematic drawings, and the data licence was not checked.</li>
                     <li>The sources disagree on several settings: first-stage resolution, post-processing threshold and size, the pseudo-label confidence cut-offs, and the number of labellers. The post has said which source says what and has not chosen between them.</li>
                     <li>The poster does not say which leaderboard its Table 1 reports, and the README gives no explanation for the gap between private and public scores.</li>
-                    <li>The code was not re-run. The only code executed for this post is the toy example above.</li>
+                    <li>The code was not re-run. The only code executed is the toy example above.</li>
                 </ul>
 
                 <h2 id="sources">Sources</h2>
