@@ -55,6 +55,17 @@
       <category>Evaluation</category>
     </item>
     <item>
+      <title>Card Fraud on Kaggle: Picking by Honest CV</title>
+      <link>https://www.organokov.com/blog/credit-card-fraud-honest-cv</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/credit-card-fraud-honest-cv</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>My Playground S6E11 credit-card fraud entry: reused-value signal, shallow trees started from a regression, nested stacks and a simulation of the public board. 358th of 3,769, with a look back at a Home Credit bronze.</description>
+      <category>ML</category>
+      <category>Side projects</category>
+      <category>Evaluation</category>
+      <category>Finance</category>
+    </item>
+    <item>
       <title>Segmenting Solar Filaments in H-alpha Images</title>
       <link>https://www.organokov.com/blog/solar-filament-segmentation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/solar-filament-segmentation</guid>
