@@ -18,7 +18,7 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>PDF Tables to Spreadsheets: The Hard Parts</title>
+      <title>Getting PDF Tables into Clean Spreadsheets: The Hard Parts</title>
       <link>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/pdf-tables-to-spreadsheets</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
@@ -26,7 +26,7 @@
       <category>Document AI</category>
     </item>
     <item>
-      <title>Classifying Documents Without Labelled Data</title>
+      <title>Classifying Documents Without Labelled Training Data</title>
       <link>https://www.organokov.com/blog/zero-label-document-classification</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/zero-label-document-classification</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
@@ -36,7 +36,7 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>Temporal for LLM and Document Pipelines</title>
+      <title>Temporal for Durable LLM and Document Pipelines</title>
       <link>https://www.organokov.com/blog/temporal-llm-pipelines</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/temporal-llm-pipelines</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
@@ -55,7 +55,7 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>Card Fraud on Kaggle: Picking by Honest CV</title>
+      <title>Card Fraud on Kaggle: Picking Models by Honest CV</title>
       <link>https://www.organokov.com/blog/credit-card-fraud-honest-cv</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/credit-card-fraud-honest-cv</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
