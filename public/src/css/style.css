@@ -2600,7 +2600,7 @@ main[tabindex="-1"]:focus { outline: none; }
 .tag-filter { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
 .tag-filter-btn {
     min-height: 44px;
-    padding: 0.5rem 1.1rem;
+    padding: 0.5rem 0.9rem;
     font: inherit;
     font-size: 0.9rem;
     font-weight: 600;
