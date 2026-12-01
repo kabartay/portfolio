@@ -55,6 +55,15 @@
       <category>Evaluation</category>
     </item>
     <item>
+      <title>An LLM Service on Vertex AI, Now Agent Platform</title>
+      <link>https://www.organokov.com/blog/llm-service-vertex-ai</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/llm-service-vertex-ai</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>One service between features and models on Google's platform: three layers of failure, retries that do not multiply, generation settings, open models, capacity choices and cost per feature with Langfuse.</description>
+      <category>LLM</category>
+      <category>MLOps</category>
+    </item>
+    <item>
       <title>Card Fraud on Kaggle: Picking Models by Honest CV</title>
       <link>https://www.organokov.com/blog/credit-card-fraud-honest-cv</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/credit-card-fraud-honest-cv</guid>
