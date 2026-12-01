@@ -8,13 +8,24 @@
     <language>en</language>
     <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Catching Cloud-Native Attacks with Graphs and XGBoost</title>
+      <link>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/cloud-native-threat-detection-graphs</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How we turned container system activity into graphs, built features at five levels, and matched eight deep models with XGBoost. Plus unseen attacks, graph embeddings and the real-time loop.</description>
+      <category>ML</category>
+      <category>Security</category>
+      <category>Evaluation</category>
+      <category>MLOps</category>
+    </item>
+    <item>
       <title>Pseudonymising Personal Data Before It Reaches an LLM</title>
       <link>https://www.organokov.com/blog/pseudonymising-personal-data-llm</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/pseudonymising-personal-data-llm</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>Swap names, emails, card numbers and IBANs for tokens before a prompt leaves, and restore them in the answer. Patterns with checksums, a zero-shot NER model, sealed token tables, and what text masking cannot cover.</description>
       <category>LLM</category>
-      <category>Privacy</category>
+      <category>Security</category>
       <category>Evaluation</category>
     </item>
     <item>

@@ -63,6 +63,9 @@ services:
         source: /blog/pseudonymising-personal-data-llm
         destination: /blog/pseudonymising-personal-data-llm.html
       - type: rewrite
+        source: /blog/cloud-native-threat-detection-graphs
+        destination: /blog/cloud-native-threat-detection-graphs.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
