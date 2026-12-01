@@ -12,6 +12,7 @@
   "kserve-meets-vllm": "5319d41ece5fb679533378b5ac42c174a4d7bcbba3792ee121a44b2a1274f504",
   "kubeflow-mlops": "9ebefa760a97ccc7cf6d614e65c47effb17487e9e55aac31459e4ea75bf8b2da",
   "llm-extraction-validation": "b71e664b162b28a07986ae6b338b081640109d8fb30407ba978636beb421fe5a",
+  "llm-service-vertex-ai": "329b70f049875a477e292cedcda97327085d122c2ed4058e4082079b70a7ebf0",
   "pdf-tables-to-spreadsheets": "f6a1cd36e672699ad3789fd093fcec435cb864272a0696928086a16047d61727",
   "reproducible-llm-evaluation-mlflow": "9e2545343127c405791e17d027e76ac0c744ec4b8a5341cbc2487aa777955701",
   "solar-filament-segmentation": "7c00a2da5992bb1aa28111a42bee0a346f040a13c425f8232a00285e9f924d7c",

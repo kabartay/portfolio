@@ -9,6 +9,7 @@
     "zero-label-document-classification": {"tags": ["Document AI", "ML", "Evaluation"]},
     "temporal-llm-pipelines": {"tags": ["Document AI", "MLOps"]},
     "reproducible-llm-evaluation-mlflow": {"tags": ["LLM", "MLOps", "Evaluation"]},
+    "llm-service-vertex-ai": {"tags": ["LLM", "MLOps"]},
     "vllm-throughput": {"tags": ["LLM", "MLOps", "Evaluation"]},
     "credit-card-fraud-honest-cv": {"tags": ["ML", "Side projects", "Evaluation", "Finance"]},
     "solar-filament-segmentation": {"tags": ["ML", "Side projects", "Evaluation"]},
