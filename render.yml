@@ -48,6 +48,9 @@ services:
         source: /blog/credit-card-fraud-honest-cv
         destination: /blog/credit-card-fraud-honest-cv.html
       - type: rewrite
+        source: /blog/kagglex-mentorship-melanoma
+        destination: /blog/kagglex-mentorship-melanoma.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
