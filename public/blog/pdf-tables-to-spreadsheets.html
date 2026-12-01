@@ -185,7 +185,7 @@
                         <text class="d-small" x="555" y="122" text-anchor="middle">arithmetic</text>
                         <rect class="d-box" x="630" y="80" width="80" height="56" rx="8"/>
                         <text class="d-text" x="670" y="104" text-anchor="middle">.xlsx</text>
-                        <text class="d-small" x="670" y="122" text-anchor="middle">+ provenance</text>
+                        <text class="d-small" x="670" y="122" text-anchor="middle">provenance</text>
                         <line class="d-line" x1="110" y1="98" x2="150" y2="54" marker-end="url(#arr-pt)"/>
                         <line class="d-line" x1="110" y1="118" x2="150" y2="162" marker-end="url(#arr-pt)"/>
                         <line class="d-line" x1="300" y1="54" x2="340" y2="98" marker-end="url(#arr-pt)"/>
@@ -216,9 +216,9 @@
                 <div class="post-table"><table>
                     <thead><tr><th>Tool</th><th>Reads</th><th>Strength</th><th>Trade-off</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Tool">PyMuPDF <code>find_tables</code></td><td data-label="Reads">Digital PDFs</td><td data-label="Strength">Strategies <code>lines</code> (default), <code>lines_strict</code> and <code>text</code>; returns row and cell bounding boxes; a single dependency</td><td data-label="Trade-off">Dual-licensed AGPL 3.0 or Artifex commercial licence, which matters for proprietary products</td></tr>
+                        <tr><td data-label="Tool">PyMuPDF <code>find_tables</code></td><td data-label="Reads">Digital PDFs</td><td data-label="Strength">Strategies <code>lines</code> (default), <code>lines_strict</code> and <code>text</code>; returns row and cell bounding boxes</td><td data-label="Trade-off">Dual-licensed AGPL 3.0 or Artifex commercial licence, which matters for proprietary products</td></tr>
                         <tr><td data-label="Tool">pdfplumber</td><td data-label="Reads">Digital PDFs</td><td data-label="Strength">Strategies <code>lines</code>, <code>lines_strict</code>, <code>text</code> and <code>explicit</code>; good debugging view of how the table was found</td><td data-label="Trade-off">The README says it works best on machine-generated PDFs and lists OCR as not provided</td></tr>
-                        <tr><td data-label="Tool">Camelot</td><td data-label="Reads">Digital PDFs (and an ML flavour)</td><td data-label="Strength">Lattice flavour for ruled tables, Stream for whitespace-separated ones</td><td data-label="Trade-off">Lattice and Stream need a text layer; the <code>ml</code> flavour uses a Table Transformer model for structure</td></tr>
+                        <tr><td data-label="Tool">Camelot</td><td data-label="Reads">Digital PDFs</td><td data-label="Strength">Lattice flavour for ruled tables, Stream for whitespace-separated ones</td><td data-label="Trade-off">Lattice and Stream need a text layer; an optional <code>ml</code> flavour (needs PyTorch) uses a Table Transformer model for structure</td></tr>
                         <tr><td data-label="Tool">Tesseract</td><td data-label="Reads">Images</td><td data-label="Strength">Mature OCR engine with an LSTM recogniser; outputs text, hOCR, TSV and more</td><td data-label="Trade-off">The README makes no statement about tables, so plan to rebuild rows from word positions yourself</td></tr>
                         <tr><td data-label="Tool">PaddleOCR</td><td data-label="Reads">Images and PDFs</td><td data-label="Strength">OCR plus PP-StructureV3, which outputs Markdown or JSON with table cell coordinates</td><td data-label="Trade-off">Deep-learning models, so check install size and hardware first</td></tr>
                         <tr><td data-label="Tool">Docling</td><td data-label="Reads">PDFs, images, office files</td><td data-label="Strength">Layout analysis, TableFormer for table structure, OCR for scans, MIT licence</td><td data-label="Trade-off">Pulls a deep-learning stack, a larger install than the geometry libraries</td></tr>
@@ -308,7 +308,7 @@ def read_rows(path: str) -&gt; list[Row]:
     return rows
 </code></pre>
                 <p>The number parser is the small piece that prevents the factor-of-1,000 error: it takes the decimal separator as an explicit argument and returns <code>None</code> rather than guessing. On the toy inputs it gave <code>1240.00</code> for <code>1,240.00</code>, <code>1240.50</code> for both <code>1.240,50</code> and <code>1 240,50</code> with a comma as the decimal separator, and <code>None</code> for <code>abc</code>.</p>
-                <p>One caution: a three-row test table generated while writing this post returned no table at all from <code>find_tables</code>, and the cause was not investigated. A silent empty result is a failure mode too, so count the tables and rows you expect per page.</p>
+                <p>One caution: <code>find_tables</code> can return no table at all, with no error. A silent empty result is a failure mode too, so count the tables and rows you expect per page.</p>
 
                 <h2 id="checking-the-arithmetic">Checking the arithmetic</h2>
                 <p>An extractor cannot tell you that it misread a digit. A bill of quantities, though, is redundant by construction: each amount should equal quantity times rate, each subtotal should equal the sum of its items, and the grand total should equal the sum of the subtotals. Those three relations catch most reading errors, including ones made by an OCR engine or a VLM. Use <code>Decimal</code>, not floats, so equality is exact. The block also holds <code>write_xlsx</code>, used in the next section.</p>
