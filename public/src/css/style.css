@@ -1381,6 +1381,19 @@ section {
     }
 }
 
+/* Blog cards: two columns until three can hold each title in two lines */
+@media (min-width: 993px) and (max-width: 1180px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .blog-title {
+        font-size: 1.05rem;
+    }
+}
+
 @media (min-width: 769px) and (max-width: 992px) {
     .blog-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -2519,12 +2532,6 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .post-summary li { font-size: 1rem; margin-bottom: 0.45rem; }
 [data-theme="dark"] .post-summary { background: rgba(255,255,255,0.04); border-left-color: var(--accent-text); }
 [data-theme="dark"] .post-summary > p:first-child { color: var(--accent-text); }
-
-/* Three columns are narrow here, so some titles wrap to three lines: give every
-   title three lines so the excerpts stay aligned across a row. */
-@media (min-width: 993px) and (max-width: 1279px) {
-    .blog-grid .blog-title { min-height: 3.6em; margin-bottom: 0.5rem; }
-}
 
 /* Spoken languages under the About text */
 .about-text .about-languages { font-size: 0.9rem; color: var(--text-secondary); }
