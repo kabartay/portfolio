@@ -128,8 +128,8 @@
             <!-- /POST-TAGS -->
                                     <div class="post-body">
                 <p>Most document classifiers start with a labelled dataset. Many real projects start with a folder of PDFs and a request to sort them. A construction bundle is typical: specifications, drawing registers, bills of quantities, contracts and programmes arrive together, untagged. Waiting for labels can block the whole pipeline.</p>
-                <p>A classifier that needs no labelled training data is possible, but it is a design problem more than a model problem. For construction documents, I have built a zero-shot classifier that needs no labelled data. This post is a general discussion of the technique: the label set, the scoring options, abstention, evaluation, and the point where training becomes worthwhile.</p>
-                <p><strong>Version notice.</strong> The code was run with Python 3.13, model2vec 0.11.0, numpy 2.5.5 and scikit-learn 1.9.1 (installed, but only its documentation is cited here). The model is <code>minishlab/potion-base-8M</code>. All figures below come from synthetic snippets (a 22-snippet toy set and a 120-snippet generated set), not from real documents.</p>
+                <p>A classifier that needs no labelled training data is possible, but it is a design problem more than a model problem. In earlier work on a document-intelligence platform for construction, I built a zero-shot document classifier that needs no labelled data. This post is general technique, not a description of that system: the label set, the scoring options, abstention, evaluation, and the point where training becomes worthwhile.</p>
+                <p><strong>Version notice.</strong> Written and run with Python 3.13, model2vec 0.11.0, numpy 2.5.5 and scikit-learn 1.9.1 (installed, but only its documentation is cited here). The model is <code>minishlab/potion-base-8M</code>. All figures below come from synthetic snippets (a 22-snippet toy set and a 120-snippet generated set), not from real documents.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -338,7 +338,7 @@ coverage 18/22, accuracy on answered 0.94</code></pre>
                 <p>The weak class is "other": recall 0.33, because a catch-all has no characteristic content to match. "Unsure" is a safer home for it than a wrong class, but abstention is a coverage trade, not a free gain.</p>
 
                 <h2 id="measured-scoring-and-thresholds">Measured: scoring choice and thresholds</h2>
-                <p>Two questions the toy set cannot answer: do a few example documents beat label descriptions, and what does a threshold chosen on one split do on another? A seeded generator produced 120 synthetic snippets, 20 per class, from slot-filled templates; 30 per cent carry one extra sentence from a confusable class. A stratified split gave 60 dev and 60 test snippets. A prototype is the mean embedding of three dev snippets per class, removed from dev when thresholds are chosen (otherwise they score themselves), leaving 42. Thresholds: the grid pair with the highest dev coverage whose dev precision reaches a target.</p>
+                <p>Two questions the toy set cannot answer: do a few example documents beat label descriptions, and what does a threshold chosen on one split do on another? A seeded generator produced 120 synthetic snippets, 20 per class, from slot-filled templates; 30 per cent carry one extra sentence from a confusable class. A stratified split gave 60 dev and 60 test snippets. A prototype is the mean embedding of three dev snippets per class, removed from dev when thresholds are chosen (otherwise they score themselves), leaving 42. Thresholds are the grid pair with the highest dev coverage whose dev precision reaches a target.</p>
                 <p>The code is <code>sweep.py</code> (generator folded, then the rest) and <code>report.py</code>, beside <code>demo.py</code> from above.</p>
                 <details>
                     <summary>sweep.py, part 1: the synthetic generator and split</summary>
@@ -587,7 +587,7 @@ description + prototype k=3  dev n=42  test coverage 0.96 (sd 0.05)  test precis
 description                  dev n=42  test coverage 0.70 (sd 0.00)  test precision 0.93 (sd 0.00)  [1 draws]
 prototype k=3                dev n=42  test coverage 0.82 (sd 0.15)  test precision 0.97 (sd 0.03)  [20 draws]
 description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precision 0.96 (sd 0.04)  [20 draws]</code></pre>
-                <p>Table 1: test accuracy with no abstention; prototype rows are means over 20 draws of the shots from dev. Wilson intervals treat each mean as one 60-document result; sd and range reflect the shot draw only.</p>
+                <p>Table 1. Test accuracy with no abstention; prototype rows are means over 20 draws of the shots from dev. Wilson intervals treat each mean as one 60-document result; sd and range reflect the shot draw only.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Scoring (no abstention)</th><th>Test accuracy</th><th>Spread</th></tr></thead>
                     <tbody>
@@ -597,7 +597,7 @@ description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precis
                         <tr><td data-label="Scoring">Prototype, 5 shots per class</td><td data-label="Test accuracy">0.95</td><td data-label="Spread">sd 0.04, range 0.88 to 0.98; Wilson 0.86 to 0.98</td></tr>
                     </tbody>
                 </table></div>
-                <p>One shot is no better than the description. Three and five shots score higher, but the intervals overlap, so 0.91 against 0.95 or against 0.80 is within noise on 60 documents. Table 2: the dev-chosen operating point scored on test (brackets: sd across 20 draws).</p>
+                <p>One shot is no better than the description. Three and five shots score higher, but the intervals overlap, so 0.91 against 0.95 or against 0.80 is within noise on 60 documents. Table 2. The dev-chosen operating point scored on test (brackets: sd across 20 draws).</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Scoring</th><th>Target 0.90: test coverage</th><th>Target 0.90: test precision</th><th>Target 0.95: test coverage</th><th>Target 0.95: test precision</th></tr></thead>
                     <tbody>
@@ -638,9 +638,9 @@ description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precis
                 <line class="d-line" x1="110" y1="238" x2="146" y2="238" style="stroke:var(--primary-color);stroke-width:2.4"/><text class="d-text" x="156" y="243">prototype, 3 shots per class (mean of 20 draws)</text>
                 <circle class="d-accent" cx="128" cy="264" r="6"/><text class="d-text" x="156" y="269">operating point chosen on dev (target 0.95)</text>
                 </svg>
-                    <figcaption>Figure 2. Synthetic data, 60 test snippets. Each curve sweeps the margin threshold alone (top-score threshold 0); the prototype curve is the mean over 20 draws of three shots per class. Markers: the dev-chosen operating points for target 0.95 from Table 2.</figcaption>
+                    <figcaption>Figure 1. Synthetic data, 60 test snippets. Each curve sweeps the margin threshold alone (top-score threshold 0); the prototype curve is the mean over 20 draws of three shots per class. Markers: the dev-chosen operating points for target 0.95 from Table 2.</figcaption>
                 </figure>
-                <p>Table 3: per-class test numbers at the target-0.95 point, for the description and the first shot draw (<code>report.py</code> prints them). An abstained document counts against recall, not precision.</p>
+                <p>Table 3. Per-class test numbers at the target-0.95 point, for the description and the first shot draw (<code>report.py</code> prints them). An abstained document counts against recall, not precision.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Class (n = 10)</th><th>Description: precision</th><th>Description: recall</th><th>Prototype: precision</th><th>Prototype: recall</th></tr></thead>
                     <tbody>
@@ -652,7 +652,7 @@ description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precis
                         <tr><td data-label="Class">other</td><td data-label="Description: precision">1.00 (1/1)</td><td data-label="Description: recall">0.10</td><td data-label="Prototype: precision">1.00 (9/9)</td><td data-label="Prototype: recall">0.90</td></tr>
                     </tbody>
                 </table></div>
-                <p>The catch-all differs most. A description of "none of the above" has nothing to match (one of ten "other" snippets answered); the prototype absorbed the examples' vocabulary (recall 0.90). That flatters it: the generator has five "other" templates and real catch-alls are far more varied. The prototype pays elsewhere: schedule recall is 0.50. Compare methods at equal coverage on Figure 2, not by totals at different thresholds.</p>
+                <p>The catch-all differs most. A description of "none of the above" has nothing to match (one of ten "other" snippets answered); the prototype absorbed the examples' vocabulary (recall 0.90). That flatters it: the generator has five "other" templates and real catch-alls are far more varied. The prototype pays elsewhere: schedule recall is 0.50. Compare methods at equal coverage on Figure 1, not by totals at different thresholds.</p>
                 <p>Not shown: the data are template-built and easy, classes are balanced, the encoder is static (its card does not state languages), and cost and latency were not measured. The ordering of methods is a hypothesis to retest; checking thresholds on held-out data is the part that transfers.</p>
 
                 <h2 id="decision-guide">Decision guide</h2>
@@ -700,7 +700,7 @@ description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precis
                         <text class="d-small" x="338" y="140" text-anchor="middle">low margin</text>
                         <text class="d-small" x="582" y="118" text-anchor="middle">invalid reply</text>
                     </svg>
-                    <figcaption>Figure 1. Cheap pass first; the LLM sees only what the cheap pass could not decide, and anything still unresolved reaches a person.</figcaption>
+                    <figcaption>Figure 2. Cheap pass first; the LLM sees only what the cheap pass could not decide, and anything still unresolved reaches a person.</figcaption>
                 </figure>
                 <p>The cascade spends the expensive call where it can change the answer: in the toy run, four of 22 documents would reach the LLM. The code builds the prompt from the same label descriptions, parses the reply and rejects any label outside the set. The client is a fake with canned replies so the demo runs offline; they exercise the validation and say nothing about real model accuracy.</p>
 <pre><code>"""Cascade: cheap embedding pass first, an LLM only for 'unsure' cases.
@@ -771,7 +771,7 @@ schedule            -&gt; LLM: unsure              'Four-week look-ahead: roofin
 other               -&gt; LLM: unsure              'Minutes of progress meeting 7. Present: '
 other               -&gt; LLM: other               'Health and safety induction leaflet for '
 LLM calls: 4 of 22</code></pre>
-                <p>Two of the four stay "unsure" because the stub returned a malformed reply and an out-of-set label. That is the pattern to keep: a reply that cannot be parsed or validated is never guessed at. Even with constrained decoding, keep the check, because the label set can change faster than the schema. The same rule, validate the reply and never repair it silently, is developed in <a href="/blog/llm-extraction-validation">Trustworthy LLM Extraction: Layered Validation</a>.</p>
+                <p>Two of the four stay "unsure" because the fake client returned a malformed reply and an out-of-set label. That is the pattern to keep: a reply that cannot be parsed or validated is never guessed at. Even with constrained decoding, keep the check, because the label set can change faster than the schema. The same rule, validate the reply and never repair it silently, is developed in <a href="/blog/llm-extraction-validation">Trustworthy LLM Extraction: Layered Validation</a>.</p>
 
                 <h2 id="calibration-and-abstaining">Calibration and abstaining</h2>
                 <p>A score is calibrated if it matches how often the answer is right: among documents scored 0.9, about 90 per cent should be correct. <a href="https://arxiv.org/abs/1706.04599" target="_blank" rel="noopener noreferrer">Guo et al. (2017)</a> showed that modern neural networks are often miscalibrated, and that temperature scaling, a one-parameter rescaling of the logits, usually repairs it on labelled validation data. Cosine similarities are not probabilities, so treat raw scores as a ranking, not as confidence.</p>
@@ -780,14 +780,14 @@ LLM calls: 4 of 22</code></pre>
                     <li><strong>The top score.</strong> A low top similarity means the document resembles none of the descriptions. This is how "other" gets caught.</li>
                     <li><strong>The margin.</strong> The gap between the best and second-best labels. A small gap means two labels compete, as with a contract that contains specification clauses.</li>
                 </ul>
-                <p>Both are specific to the encoder, the label descriptions and the truncation length, so retune them whenever any of those change. Set both from a hand-labelled development split by choosing the pair that reaches a target precision, and then read off the coverage you pay for it; test precision can come in below the dev target, as for the description scorer in Table 2. Report them together: "94 per cent accurate" is meaningless without "on 82 per cent of documents". The unsure pile is a review queue, and what reviewers decide there becomes labelled data.</p>
+                <p>Both are specific to the encoder, the label descriptions and the truncation length, so retune them whenever any of those change. Set both from a hand-labelled development split by choosing the pair that reaches a target precision, and then read off the coverage you pay for it. Test precision can come in below the dev target, as for the description scorer in Table 2. Report them together: "94 per cent accurate" is meaningless without "on 82 per cent of documents". The unsure pile is a review queue, and what reviewers decide there becomes labelled data.</p>
 
                 <h2 id="build-an-honest-evaluation-set">Build an honest evaluation set</h2>
                 <p>Without labels you cannot tell a good classifier from a lucky one, so build a small test set by hand and protect it.</p>
                 <ol>
                     <li><strong>Sample by stratum.</strong> Draw documents per predicted label and per source (project, author, scan quality), not at random. A random sample of a skewed bundle contains almost no examples of the rare classes you most need to measure.</li>
                     <li><strong>Label twice.</strong> Two people label independently, then reconcile. Disagreement shows where the label definitions are ambiguous, which is often a design flaw and not an annotation error.</li>
-                    <li><strong>Hold the set out.</strong> Do not tune descriptions, templates or thresholds on it. Split it: a development part for tuning, a test part you look at once. Prototype examples come from the development part and are excluded when thresholds are chosen. Repeating the evaluation and bootstrapping intervals are covered in <a href="/blog/reproducible-llm-evaluation-mlflow">Reproducible LLM Evaluation with MLflow</a>.</li>
+                    <li><strong>Hold the set out.</strong> Do not tune descriptions, templates or thresholds on it. Split it: a development part for tuning, a test part you look at once. Prototype examples come from the development part and are excluded when thresholds are chosen. Repeating the evaluation and bootstrapping intervals are covered in <a href="/blog/reproducible-llm-evaluation-mlflow">Making LLM Evaluation Reproducible with MLflow</a>.</li>
                     <li><strong>Report per class.</strong> Overall accuracy hides a collapsed rare class. Use precision (of what was predicted, how much was right) and recall (of what exists, how much was found) per class, plus the confusion matrix. The scikit-learn <code>classification_report</code> gives precision, recall, F1 and support per class; set <code>zero_division</code> explicitly, because the default ("warn") scores a class with no predictions or no members as 0 and only warns.</li>
                     <li><strong>Count the abstentions.</strong> Report coverage beside every precision figure.</li>
                 </ol>

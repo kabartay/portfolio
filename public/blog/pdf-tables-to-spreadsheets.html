@@ -128,7 +128,7 @@
             <!-- /POST-TAGS -->
             <div class="post-body">
                 <p>A table in a PDF looks like a table to a person and like a pile of drawing instructions to a program. That gap is the whole difficulty of getting a bill of quantities, a price schedule or any other tabular document out of a PDF and into a spreadsheet. The extraction step is rarely the end: the numbers feed estimates and comparisons, so a silent error costs money.</p>
-                <p>I have built a PDF-to-Excel pipeline for construction pricing documents as part of a document-intelligence platform. This post is a general discussion of the problem, not a description of that system: why PDF tables are hard, what the main tools do, and how to check the result. The code runs on a synthetic document generated in the post.</p>
+                <p>In earlier work on a document-intelligence platform for construction, I built a PDF-to-Excel pipeline for pricing documents. This post is general technique, not a description of that system: why PDF tables are hard, what the main tools do, and how to check the result. The code runs on a synthetic document generated in the post.</p>
                 <p><strong>Version notice.</strong> Written and run on 1 December 2026 with Python 3.13.7, PyMuPDF 2.2 (the latest release on PyPI, 25 November 2026, with its <code>pymupdf_layout</code> dependency), pdfplumber 0.11.11, reportlab 5.1.3 and openpyxl 3.1.5. Camelot, Docling, Tesseract, PaddleOCR and vision-language models are described from their documentation, not run.</p>
 
                 <div class="post-summary">
@@ -456,7 +456,7 @@ def score(extracted, truth):
                 got[cells[0]] = (cells + [""] * 6)[:6]
     hit = sum(sum(a == b for a, b in zip(got[k], want[k])) for k in want if k in got)
     return len(want), sum(k in got for k in want), hit</code></pre>
-                <p>Time is the median of 5 runs per page on freshly opened documents (parsing included), on a laptop shared with other work: pdfplumber took 16 to 17 ms per page with <code>lines</code> against 76 to 85 ms for PyMuPDF with default settings and 14 to 15 ms with <code>use_layout=False</code> (the default adds the layout model, explained below). These timings are indicative, from one run on one machine and one kind of page, not a ranking. Problems raised counts the pipeline's messages without <code>merge_wrapped</code>, including rows without 6 cells.</p>
+                <p>Time is the median of 5 runs per page on freshly opened documents (parsing included), on a laptop shared with other work. pdfplumber took 16 to 17 ms per page with <code>lines</code> against 76 to 85 ms for PyMuPDF with default settings and 14 to 15 ms with <code>use_layout=False</code> (the default adds the layout model, explained below). These timings are indicative, from one run on one machine and one kind of page, not a ranking. Problems raised counts the pipeline's messages without <code>merge_wrapped</code>, including rows without 6 cells.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Layout</th><th>Setting</th><th>Cells right</th><th>Problems raised</th><th>ms per page</th></tr></thead>
                     <tbody>
