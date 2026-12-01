@@ -12,7 +12,7 @@
   "llm-extraction-validation": "b71e664b162b28a07986ae6b338b081640109d8fb30407ba978636beb421fe5a",
   "pdf-tables-to-spreadsheets": "f6a1cd36e672699ad3789fd093fcec435cb864272a0696928086a16047d61727",
   "reproducible-llm-evaluation-mlflow": "9e2545343127c405791e17d027e76ac0c744ec4b8a5341cbc2487aa777955701",
-  "solar-filament-segmentation": "d4f8990740c64628f47d395fc159860b782306648e409f235e8c0a687e3fb7d7",
+  "solar-filament-segmentation": "7c00a2da5992bb1aa28111a42bee0a346f040a13c425f8232a00285e9f924d7c",
   "temporal-llm-pipelines": "02045a04a53c4aabf852da492eb2b80a8fb6fc32334637066b0f23ea38934b00",
   "understanding-clouds-segmentation": "a6ea8c43eb61afaad7b5386a384677cc0d19fb9e71d2d2344f5aa03b1998e30a",
   "vllm-throughput": "bc8c6bf12a38c0af1aa62ac81752707f6f09c733f1bd5decb86cec81ec161faa",
