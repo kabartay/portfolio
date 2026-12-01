@@ -127,7 +127,7 @@
             <ul class="tag-list post-tags" aria-label="Tags"><li>Document AI</li></ul>
             <!-- /POST-TAGS -->
             <div class="post-body">
-                <p>A table in a PDF looks like a table to a person and like a pile of drawing instructions to a program. That gap is the whole difficulty of getting a bill of quantities, a price schedule or any other tabular document out of a PDF and into a spreadsheet. The extraction step is rarely the end: the numbers feed estimates and comparisons, so a silent error costs money.</p>
+                <p>A table in a PDF looks like a table to a person and like a pile of drawing instructions to a program. That gap is the main difficulty in getting a bill of quantities, a price schedule or any other tabular document out of a PDF and into a spreadsheet. The extraction step is rarely the end: the numbers feed estimates and comparisons, so a silent error costs money.</p>
                 <p>In earlier work on a document-intelligence platform for construction, I built a PDF-to-Excel pipeline for pricing documents. This post is general technique, not a description of that system: why PDF tables are hard, what the main tools do, and how to check the result. The code runs on a synthetic document generated in the post.</p>
                 <p><strong>Version notice.</strong> Written and run on 1 December 2026 with Python 3.13.7, PyMuPDF 2.2 (the latest release on PyPI, 25 November 2026, with its <code>pymupdf_layout</code> dependency), pdfplumber 0.11.11, reportlab 5.1.3 and openpyxl 3.1.5. Camelot, Docling, Tesseract, PaddleOCR and vision-language models are described from their documentation, not run.</p>
 
@@ -147,7 +147,7 @@
                     <ol>
                         <li><a href="#why-a-pdf-has-no-tables">Why a PDF has no tables</a></li>
                         <li><a href="#the-hard-cases">The hard cases</a></li>
-                        <li><a href="#the-tool-landscape">The tool landscape</a></li>
+                        <li><a href="#the-tool-landscape">The tools</a></li>
                         <li><a href="#tableformer-docling-and-vision-language-models">TableFormer, Docling and vision-language models</a></li>
                         <li><a href="#a-synthetic-bill-of-quantities">A synthetic bill of quantities</a></li>
                         <li><a href="#extracting-with-pymupdf">Extracting with PyMuPDF</a></li>
@@ -163,7 +163,7 @@
                 <!-- /POST-TOC -->
                 <h2 id="why-a-pdf-has-no-tables">Why a PDF has no tables</h2>
                 <p>A PDF page is a list of drawing operations: place this glyph at these coordinates, stroke a line between these two points, fill this rectangle. There is no row element and no cell element in the page content. What looks like a grid is lines drawn near text that happens to be aligned.</p>
-                <p>This gives two kinds of document. A <strong>digital</strong> PDF, exported from a word processor or a pricing system, carries a text layer with exact characters and positions. A <strong>scanned</strong> PDF is a photograph of a page: pixels only, with no characters at all unless OCR (optical character recognition, which turns pixels into text) has added a hidden text layer. Many files are mixed, so the pipeline has to decide per page.</p>
+                <p>There are two kinds of document. A <strong>digital</strong> PDF, exported from a word processor or a pricing system, carries a text layer with exact characters and positions. A <strong>scanned</strong> PDF is a photograph of a page: pixels only, with no characters at all unless OCR (optical character recognition, which turns pixels into text) has added a hidden text layer. Many files are mixed, so the pipeline has to decide per page.</p>
                 <p>The libraries below recover structure in two ways. The <em>lines</em> approach uses ruling lines and rectangle edges as cell borders. The <em>text</em> approach infers column and row boundaries from where words sit. Ruled tables suit the first; borderless tables force the second, which is a heuristic and fails more often.</p>
 
                 <figure class="post-figure">
@@ -199,7 +199,7 @@
                 </figure>
 
                 <h2 id="the-hard-cases">The hard cases</h2>
-                <p>Every row of a pricing document carries money, so these recurring failure modes matter.</p>
+                <p>Every row of a pricing document carries money, and these failure modes recur.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Case</th><th>What goes wrong</th><th>Usual remedy</th></tr></thead>
                     <tbody>
@@ -214,12 +214,12 @@
                     </tbody>
                 </table></div>
 
-                <h2 id="the-tool-landscape">The tool landscape</h2>
+                <h2 id="the-tool-landscape">The tools</h2>
                 <p>The tools split by what they read: geometry libraries read the text layer and drawn lines of a digital PDF, OCR engines turn pixels into text, and table-structure models predict rows and columns from an image.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Tool</th><th>Reads</th><th>Strength</th><th>Trade-off</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Tool">PyMuPDF <code>find_tables</code></td><td data-label="Reads">Digital PDFs</td><td data-label="Strength">Strategies <code>lines</code> (default), <code>lines_strict</code> and <code>text</code>; returns row and cell bounding boxes</td><td data-label="Trade-off">Dual-licensed AGPL 3.0 or Artifex commercial licence, which matters for proprietary products</td></tr>
+                        <tr><td data-label="Tool">PyMuPDF <code>find_tables</code></td><td data-label="Reads">Digital PDFs</td><td data-label="Strength">Strategies <code>lines</code> (default), <code>lines_strict</code> and <code>text</code>; returns row and cell bounding boxes</td><td data-label="Trade-off">Dual-licensed AGPL 3.0 or Artifex commercial licence; check it before using it in a proprietary product</td></tr>
                         <tr><td data-label="Tool">pdfplumber</td><td data-label="Reads">Digital PDFs</td><td data-label="Strength">Strategies <code>lines</code>, <code>lines_strict</code>, <code>text</code> and <code>explicit</code>; good debugging view of how the table was found</td><td data-label="Trade-off">The README says it works best on machine-generated PDFs and lists OCR as not provided</td></tr>
                         <tr><td data-label="Tool">Camelot</td><td data-label="Reads">Digital PDFs</td><td data-label="Strength">Lattice flavour for ruled tables, Stream for whitespace-separated ones</td><td data-label="Trade-off">Lattice and Stream need a text layer; an optional <code>ml</code> flavour (needs PyTorch) uses a Table Transformer model for structure</td></tr>
                         <tr><td data-label="Tool">Tesseract</td><td data-label="Reads">Images</td><td data-label="Strength">Mature OCR engine with an LSTM recogniser; outputs text, hOCR, TSV and more</td><td data-label="Trade-off">The README makes no statement about tables, so plan to rebuild rows from word positions yourself</td></tr>
@@ -241,7 +241,7 @@
 
                 <h2 id="tableformer-docling-and-vision-language-models">TableFormer, Docling and vision-language models</h2>
                 <p><strong>TableFormer</strong> is a transformer model that predicts table structure from an image. Its paper reports TEDS (tree-edit-distance-based similarity, a score for table structure) gains over the earlier PubTabNet model from 91 to 98.5 per cent on simple tables and from 88.7 to 95 per cent on complex ones. Those are the authors' figures on their benchmark, not a promise for your documents. The paper also says the model has a cell-detection decoder so that, for programmatic PDFs, cell content can be taken from the PDF directly rather than through OCR.</p>
-                <p><strong>Docling</strong> packages this. Its technical report describes an MIT-licensed converter that uses a layout model trained on DocLayNet and TableFormer for table structure, and its documentation lists OCR for scans, several export formats, and support for vision-language models such as GraniteDocling. It was not run: it pulls a deep-learning framework, a reason to prefer a geometry library for clean digital PDFs.</p>
+                <p><strong>Docling</strong> packages this. Its technical report describes an MIT-licensed converter that uses a layout model trained on DocLayNet and TableFormer for table structure, and its documentation lists OCR for scans, several export formats, and support for vision-language models such as GraniteDocling. It pulls a deep-learning framework, a reason to prefer a geometry library for clean digital PDFs.</p>
                 <p>A <strong>vision-language model</strong> (VLM) reads the page image and writes the table directly. It handles messy layouts without per-layout tuning. The cost is that it can produce a plausible value that is not on the page. That is a reason for the checks in the next sections, not a reason to avoid VLMs; <a href="/blog/llm-extraction-validation">Trustworthy LLM Extraction: Layered Validation</a> covers the wider validation stack.</p>
 
                 <h2 id="a-synthetic-bill-of-quantities">A synthetic bill of quantities</h2>
@@ -544,10 +544,10 @@ def score(extracted, truth):
                 <ul>
                     <li><strong>Ruling lines are the easy case.</strong> With <code>lines</code>, both libraries were exact on the ruled and merged-header layouts.</li>
                     <li><strong>The untuned <code>text</code> strategy is not usable here.</strong> It put every number in the right row but cut columns inside words and returned 7 to 11 cells per row instead of 6, so column-wise parsing failed. Only the item code column was right (300 of 1,800 cells, plus 8 descriptions, 17 per cent). Tolerances and fixed column positions are the documented remedy and were not run.</li>
-                    <li><strong>Borderless needs a check on rows.</strong> The borderless pages have no vector drawings at all (<code>get_drawings()</code> returned an empty list on page 1 of the first document, against 34 drawings on the ruled one), so no header underline or fill can have supplied edges. PyMuPDF still returned a table, because version 2.2 installs a layout model (<code>pymupdf_layout</code>) and <code>find_tables</code> has <code>use_layout=True</code> by default, which lets layout analysis supply table regions. With <code>use_layout=False</code> PyMuPDF found no table on 30 of 30 borderless pages and was unchanged on the ruled ones. With the default, 97.7 per cent of cells were right. Every miss was a wrapped description whose second line became its own row; read as a subtotal, it broke the running sum, so the checks raised 65 problems. With <code>merge_wrapped</code> the result was 100 per cent and 0 problems. pdfplumber <code>lines</code> found no table on 30 of 30 pages without an error, and its 0 problems mean only that no rows were left to check. Count the rows. This depends on the PyMuPDF version and its optional layout model, so the borderless result may differ on other versions.</li>
+                    <li><strong>Borderless needs a check on rows.</strong> The borderless pages have no vector drawings at all (<code>get_drawings()</code> returned an empty list on page 1 of the first document, against 34 drawings on the ruled one), so no header underline or fill can have supplied edges. PyMuPDF still returned a table, because version 2.2 installs a layout model (<code>pymupdf_layout</code>) and <code>find_tables</code> has <code>use_layout=True</code> by default, which lets layout analysis supply table regions. With <code>use_layout=False</code> PyMuPDF found no table on 30 of 30 borderless pages and was unchanged on the ruled ones. With the default, 97.7 per cent of cells were right. Every miss was a wrapped description whose second line became its own row; read as a subtotal, it broke the running sum, so the checks raised 65 problems. With <code>merge_wrapped</code> the result was 100 per cent and 0 problems. pdfplumber <code>lines</code> found no table on 30 of 30 pages without an error, and its 0 problems mean only that no rows were left to check. Count the rows. This depends on the PyMuPDF version and its optional layout model.</li>
                 </ul>
                 <p>Three failures, on the first generated documents:</p>
-                <pre><code>"""Three concrete failures on the first synthetic document (seed 0)."""
+                <pre><code>"""Three failures on the first synthetic document (seed 0)."""
 import pdfplumber
 import pymupdf
 

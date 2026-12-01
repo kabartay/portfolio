@@ -128,7 +128,7 @@
             <!-- /POST-TAGS -->
                                     <div class="post-body">
                 <p>Most document classifiers start with a labelled dataset. Many real projects start with a folder of PDFs and a request to sort them. A construction bundle is typical: specifications, drawing registers, bills of quantities, contracts and programmes arrive together, untagged. Waiting for labels can block the whole pipeline.</p>
-                <p>A classifier that needs no labelled training data is possible, but it is a design problem more than a model problem. In earlier work on a document-intelligence platform for construction, I built a zero-shot document classifier that needs no labelled data. This post is general technique, not a description of that system: the label set, the scoring options, abstention, evaluation, and the point where training becomes worthwhile.</p>
+                <p>A classifier that needs no labelled training data is possible, but it is more a design problem than a model problem. In earlier work on a document-intelligence platform for construction, I built a zero-shot document classifier that needs no labelled data. This post is general technique, not a description of that system: the label set, the scoring options, abstention, evaluation, and the point where training becomes worthwhile.</p>
                 <p><strong>Version notice.</strong> Written and run with Python 3.13, model2vec 0.11.0, numpy 2.5.5 and scikit-learn 1.9.1 (installed, but only its documentation is cited here). The model is <code>minishlab/potion-base-8M</code>. All figures below come from synthetic snippets (a 22-snippet toy set and a 120-snippet generated set), not from real documents.</p>
 
                 <div class="post-summary">
@@ -153,7 +153,7 @@
                         <li><a href="#use-the-structure-not-the-whole-document">Use the structure, not the whole document</a></li>
                         <li><a href="#a-cascade-cheap-first-llm-for-the-unsure">A cascade: cheap first, LLM for the unsure</a></li>
                         <li><a href="#calibration-and-abstaining">Calibration and abstaining</a></li>
-                        <li><a href="#build-an-honest-evaluation-set">Build an honest evaluation set</a></li>
+                        <li><a href="#build-an-honest-evaluation-set">Build a hand-checked evaluation set</a></li>
                         <li><a href="#when-to-train-a-classifier">When to train a classifier</a></li>
                         <li><a href="#limits">Limits</a></li>
                         <li><a href="#a-checklist">A checklist</a></li>
@@ -182,7 +182,7 @@
                         <tr><td data-label="Method">Cascade</td><td data-label="How it scores">Embedding pass first; LLM only on low-margin cases</td><td data-label="Cost per document">Cheap for most, dear for few</td><td data-label="Main weakness">Two systems to evaluate and maintain</td></tr>
                     </tbody>
                 </table></div>
-                <p>Embedding similarity builds on the idea that a sentence encoder maps text to vectors that can be compared with cosine similarity; <a href="https://arxiv.org/abs/1908.10084" target="_blank" rel="noopener noreferrer">Sentence-BERT</a> made that practical for sentence encoders. A prototype can replace the description once you have a few trusted examples, because it reflects your documents' vocabulary. The measured comparison is below.</p>
+                <p>Embedding similarity builds on the idea that a sentence encoder maps text to vectors that can be compared with cosine similarity; <a href="https://arxiv.org/abs/1908.10084" target="_blank" rel="noopener noreferrer">Sentence-BERT</a> made that practical for sentence encoders. A prototype can replace the description once you have a few trusted examples, because it reflects your documents' vocabulary.</p>
                 <p>NLI means natural language inference: deciding whether a premise entails a hypothesis. <a href="https://arxiv.org/abs/1909.00161" target="_blank" rel="noopener noreferrer">Yin, Hay and Roth (2019)</a> framed zero-shot text classification as an entailment task. The Hugging Face <code>zero-shot-classification</code> pipeline implements it: per its documentation, "each combination will be posed as a premise/hypothesis pair and passed to the pretrained model". The default hypothesis template is "This example is {}." With <code>multi_label=False</code> the scores are softmaxed across labels and sum to 1. The cost follows: documents times labels model passes, each on a transformer far larger than a static embedding table.</p>
                 <p>For LLM classification, constrain the output. Provider structured-output features restrict the reply to a JSON schema; Anthropic's documentation describes "constrained decoding" with <code>enum</code> support for strings. Constrained decoding guarantees a valid label, not a correct one.</p>
 
@@ -335,7 +335,7 @@ other                 1.00    0.33   3
 
 coverage 18/22, accuracy on answered 0.94</code></pre>
                 <p>Without abstention, the same code answered all 22 snippets at accuracy 0.86 (19 of 22); the errors were a contract read as a specification and two "other" documents forced into "bill_of_quantities" and "contract". With the two thresholds it answered 18 of 22 at 0.94 (17 of 18) and sent four to the unsure pile. The thresholds were picked by hand on this same set, which flatters the result. The next section does it properly, on a larger set with a dev/test split.</p>
-                <p>The weak class is "other": recall 0.33, because a catch-all has no characteristic content to match. "Unsure" is a safer home for it than a wrong class, but abstention is a coverage trade, not a free gain.</p>
+                <p>The weak class is "other": recall 0.33, because a catch-all has no characteristic content to match. "Unsure" is a safer home for it than a wrong class, but abstention costs coverage.</p>
 
                 <h2 id="measured-scoring-and-thresholds">Measured: scoring choice and thresholds</h2>
                 <p>Two questions the toy set cannot answer: do a few example documents beat label descriptions, and what does a threshold chosen on one split do on another? A seeded generator produced 120 synthetic snippets, 20 per class, from slot-filled templates; 30 per cent carry one extra sentence from a confusable class. A stratified split gave 60 dev and 60 test snippets. A prototype is the mean embedding of three dev snippets per class, removed from dev when thresholds are chosen (otherwise they score themselves), leaving 42. Thresholds are the grid pair with the highest dev coverage whose dev precision reaches a target.</p>
@@ -597,7 +597,8 @@ description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precis
                         <tr><td data-label="Scoring">Prototype, 5 shots per class</td><td data-label="Test accuracy">0.95</td><td data-label="Spread">sd 0.04, range 0.88 to 0.98; Wilson 0.86 to 0.98</td></tr>
                     </tbody>
                 </table></div>
-                <p>One shot is no better than the description. Three and five shots score higher, but the intervals overlap, so 0.91 against 0.95 or against 0.80 is within noise on 60 documents. Table 2. The dev-chosen operating point scored on test (brackets: sd across 20 draws).</p>
+                <p>One shot is no better than the description. Three and five shots score higher, but the intervals overlap, so 0.91 against 0.95 or against 0.80 is within noise on 60 documents.</p>
+                <p>Table 2. The dev-chosen operating point scored on test (brackets: sd across 20 draws).</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Scoring</th><th>Target 0.90: test coverage</th><th>Target 0.90: test precision</th><th>Target 0.95: test coverage</th><th>Target 0.95: test precision</th></tr></thead>
                     <tbody>
@@ -653,7 +654,7 @@ description + prototype k=3  dev n=42  test coverage 0.85 (sd 0.10)  test precis
                     </tbody>
                 </table></div>
                 <p>The catch-all differs most. A description of "none of the above" has nothing to match (one of ten "other" snippets answered); the prototype absorbed the examples' vocabulary (recall 0.90). That flatters it: the generator has five "other" templates and real catch-alls are far more varied. The prototype pays elsewhere: schedule recall is 0.50. Compare methods at equal coverage on Figure 1, not by totals at different thresholds.</p>
-                <p>Not shown: the data are template-built and easy, classes are balanced, the encoder is static (its card does not state languages), and cost and latency were not measured. The ordering of methods is a hypothesis to retest; checking thresholds on held-out data is the part that transfers.</p>
+                <p>Not shown: the data are template-built and easy, classes are balanced, and the encoder is static (its card does not state languages). The ordering of methods is a hypothesis to retest; checking thresholds on held-out data is the part that transfers.</p>
 
                 <h2 id="decision-guide">Decision guide</h2>
                 <div class="post-table"><table>
@@ -780,9 +781,9 @@ LLM calls: 4 of 22</code></pre>
                     <li><strong>The top score.</strong> A low top similarity means the document resembles none of the descriptions. This is how "other" gets caught.</li>
                     <li><strong>The margin.</strong> The gap between the best and second-best labels. A small gap means two labels compete, as with a contract that contains specification clauses.</li>
                 </ul>
-                <p>Both are specific to the encoder, the label descriptions and the truncation length, so retune them whenever any of those change. Set both from a hand-labelled development split by choosing the pair that reaches a target precision, and then read off the coverage you pay for it. Test precision can come in below the dev target, as for the description scorer in Table 2. Report them together: "94 per cent accurate" is meaningless without "on 82 per cent of documents". The unsure pile is a review queue, and what reviewers decide there becomes labelled data.</p>
+                <p>Both are specific to the encoder, the label descriptions and the truncation length, so retune them whenever any of those change. Set both from a hand-labelled development split by choosing the pair that reaches a target precision, and then read off the coverage you pay for it. Test precision can come in below the dev target, as for the description scorer in Table 2. Report coverage beside precision: "94 per cent accurate" means little without "on 82 per cent of documents". The unsure pile is a review queue, and what reviewers decide there becomes labelled data.</p>
 
-                <h2 id="build-an-honest-evaluation-set">Build an honest evaluation set</h2>
+                <h2 id="build-an-honest-evaluation-set">Build a hand-checked evaluation set</h2>
                 <p>Without labels you cannot tell a good classifier from a lucky one, so build a small test set by hand and protect it.</p>
                 <ol>
                     <li><strong>Sample by stratum.</strong> Draw documents per predicted label and per source (project, author, scan quality), not at random. A random sample of a skewed bundle contains almost no examples of the rare classes you most need to measure.</li>
