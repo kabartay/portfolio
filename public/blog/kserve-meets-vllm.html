@@ -127,7 +127,7 @@
             <ul class="tag-list post-tags" aria-label="Tags"><li>LLM</li><li>MLOps</li></ul>
             <!-- /POST-TAGS -->
             <div class="post-body">
-                <p>vLLM makes one replica efficient. It does not decide how many replicas exist, where they run, how traffic reaches them or how a new model version is rolled out. On Kubernetes, <a href="https://kserve.github.io/website/" target="_blank" rel="noopener noreferrer">KServe</a> takes that job, and its Hugging Face runtime has used <a href="/blog/vllm-throughput">vLLM</a> as the generative backend since 2024. I have not run this manifest on a cluster; it is checked against the docs, not a deployment.</p>
+                <p>vLLM makes one replica efficient. It does not decide how many replicas exist, where they run, how traffic reaches them or how a new model version is rolled out. On Kubernetes, <a href="https://kserve.github.io/website/" target="_blank" rel="noopener noreferrer">KServe</a> takes that job, and its Hugging Face runtime has used <a href="/blog/vllm-throughput">vLLM</a> as the generative backend since 2024. I have not run this manifest on a cluster; I checked it against the docs only.</p>
                 <p><strong>Version notice.</strong> Written against KServe 0.21. The latest stable release is v0.21.0 (25 September 2026), and v0.22.0-rc0 is a pre-release from 28 November 2026 (<a href="https://github.com/kserve/kserve/releases" target="_blank" rel="noopener noreferrer">release list</a>). Check the manifests against the version you install.</p>
 
                 <div class="post-summary">
@@ -163,7 +163,7 @@
                     <li><strong>Scale-to-zero and GPU LLMs do not mix well.</strong> Scale-to-zero exists only in Knative mode, and the docs list cold-start latency for that mode. A model with tens of gigabytes of weights pays that cost on the first request after idle.</li>
                     <li><strong>KEDA autoscaling is Standard mode only.</strong> The docs state "Autoscaling using KEDA is only available in Standard mode." Standard mode has no scale-to-zero, so in the documented setups you get KEDA metric scaling or scale-to-zero, not both; the KEDA examples keep <code>minReplicas: 1</code>.</li>
                     <li><strong>The newest LLM API is alpha.</strong> <code>LLMInferenceService</code> is <code>v1alpha1</code>; <code>InferenceService</code> is <code>v1beta1</code>.</li>
-                    <li><strong>Extra moving parts.</strong> KServe adds controllers, a gateway and often Prometheus and KEDA. For one model on one machine, run vLLM directly.</li>
+                    <li><strong>Extra moving parts.</strong> KServe adds controllers, a gateway and often Prometheus and KEDA.</li>
                 </ul>
 
                 <h2 id="what-kserve-is">What KServe is</h2>
@@ -175,7 +175,7 @@
                 <p>A separate LocalModel controller caches models on nodes. In an <code>InferenceService</code>, the <code>predictor</code> section names the model format and storage location, and the docs pick a matching runtime.</p>
 
                 <h3>Standard or Knative</h3>
-                <p>The same page describes two deployment modes and recommends Standard Deployment for LLMs. Older manifests and posts call the two modes <code>RawDeployment</code> and <code>Serverless</code>; the KServe source now marks those names as deprecated in favour of <code>Standard</code> and <code>Knative</code>, and <code>Standard</code> is the default, so the annotation in the manifest below only makes the choice explicit.</p>
+                <p>The same page describes two deployment modes and recommends Standard Deployment for LLMs. Older manifests and posts call the two modes <code>RawDeployment</code> and <code>Serverless</code>; the KServe source now marks those names deprecated in favour of <code>Standard</code> and <code>Knative</code>. <code>Standard</code> is the default, so the annotation in the manifest below only makes the choice explicit.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Property</th><th>Standard Deployment</th><th>Knative</th></tr></thead>
                     <tbody>
@@ -223,7 +223,7 @@
                 <p>The <code>openai</code> prefix can be changed or removed with the <code>KSERVE_OPENAI_ROUTE_PREFIX</code> environment variable. The runtime accepts vLLM engine arguments; KServe picks the CUDA image if the resources include <code>nvidia.com/gpu</code>, otherwise the CPU image.</p>
 
                 <h2 id="what-the-later-releases-added">What the later releases added</h2>
-                <p>The <a href="https://www.cncf.io/blog/2025/06/18/announcing-kserve-v0-15-advancing-generative-ai-model-serving/" target="_blank" rel="noopener noreferrer">0.15 announcement</a> (18 June 2025) listed several LLM features, five of which are below. It gives no benchmark figures, so none appear here.</p>
+                <p>The <a href="https://www.cncf.io/blog/2025/06/18/announcing-kserve-v0-15-advancing-generative-ai-model-serving/" target="_blank" rel="noopener noreferrer">0.15 announcement</a> (18 June 2025) listed several LLM features; five are below. It gives no benchmark figures.</p>
                 <ul>
                     <li><strong>LMCache</strong> for offloading and sharing KV tensors across requests and instances, aimed at reduced time to first token.</li>
                     <li><strong>KEDA autoscaling</strong> on vLLM metrics such as <code>vllm:num_requests_running</code>.</li>
@@ -231,7 +231,7 @@
                     <li><strong>Envoy AI Gateway</strong>, initial support, with token-based rate limiting and model routing listed as capabilities.</li>
                     <li><strong>LocalModelCache</strong> with support for multiple node groups.</li>
                 </ul>
-                <p>The v0.22.0-rc0 notes, still a release candidate, mention for <code>LLMInferenceService</code> an opt-in DisaggregatedSet backend for prefill/decode services, KEDA autoscaling for those roles and a fix for CPU-only KV cache offloading. The same release adds SGLang as an alternative inference runtime, removes the <code>spec.trustRemoteCode</code> field from <code>LLMInferenceService</code> and deprecates WVA autoscaling support for it, so check existing manifests.</p>
+                <p>The v0.22.0-rc0 notes (still a release candidate) mention, for <code>LLMInferenceService</code>, an opt-in DisaggregatedSet backend for prefill/decode services, KEDA autoscaling for those roles and a fix for CPU-only KV cache offloading. The same release adds SGLang as an alternative inference runtime, removes the <code>spec.trustRemoteCode</code> field from <code>LLMInferenceService</code> and deprecates WVA autoscaling support for it, so check existing manifests.</p>
                 <p>The <a href="https://kserve.github.io/website/docs/model-serving/generative-inference/llmisvc/llmisvc-overview" target="_blank" rel="noopener noreferrer">LLMInferenceService overview</a> says it is built on llm-d and gives <code>spec.model</code>, <code>spec.template</code>, <code>spec.worker</code> (multi-node, via LeaderWorkerSet), <code>spec.prefill</code>, <code>spec.router</code> and <code>spec.parallelism</code>. It says <code>InferenceService</code> can serve LLMs only in basic single-node deployments. I use <code>InferenceService</code> below as the more mature, better-documented path.</p>
 
                 <h2 id="a-manifest-and-a-client-call">A manifest and a client call</h2>
@@ -282,7 +282,7 @@ reply = client.chat.completions.create(
 print(reply.choices[0].message.content)</code></pre>
 
                 <h2 id="vllm-alone-and-under-kserve">vLLM alone and under KServe</h2>
-                <p>vLLM alone serves an OpenAI-compatible API and Prometheus metrics at <code>/metrics</code> (the <a href="https://docs.vllm.ai/en/latest/design/metrics.html" target="_blank" rel="noopener noreferrer">vLLM metrics docs</a> show <code>curl http://0.0.0.0:8000/metrics</code>). The table separates what KServe adds, per its docs, from what you would build yourself.</p>
+                <p>vLLM alone serves an OpenAI-compatible API and Prometheus metrics at <code>/metrics</code> (the <a href="https://docs.vllm.ai/en/latest/design/metrics.html" target="_blank" rel="noopener noreferrer">vLLM metrics docs</a> show <code>curl http://0.0.0.0:8000/metrics</code>). The table separates what KServe adds from what you would build yourself.</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Concern</th><th>vLLM alone</th><th>vLLM under KServe</th></tr></thead>
                     <tbody>
@@ -296,7 +296,7 @@ print(reply.choices[0].message.content)</code></pre>
                 </table></div>
 
                 <h2 id="autoscaling-what-to-scale-on">Autoscaling: what to scale on</h2>
-                <p>CPU utilisation is a poor signal for an LLM replica: the work is on the GPU, so CPU load can stay low while requests queue. The KServe autoscaling docs scale on vLLM request metrics. The docs example scales on <code>vllm:num_requests_running</code>, with a target of 2 per pod for the Prometheus method and 4 for the OpenTelemetry method; 6 requests at target 2 gives 3 replicas. vLLM also exposes <code>vllm:kv_cache_usage_perc</code>, the fraction of used KV cache blocks (0 to 1). The KServe docs do not use it as a scaling metric, so check it yourself.</p>
+                <p>CPU utilisation is a poor signal for an LLM replica: the work is on the GPU, so CPU load can stay low while requests queue. The KServe autoscaling docs scale on vLLM request metrics instead. Their example uses <code>vllm:num_requests_running</code>, with a target of 2 per pod for the Prometheus method and 4 for the OpenTelemetry method; 6 requests at target 2 gives 3 replicas. vLLM also exposes <code>vllm:kv_cache_usage_perc</code>, the fraction of used KV cache blocks (0 to 1). The KServe docs do not use it as a scaling metric, so check it yourself.</p>
                 <p>The relevant parts of the <a href="https://kserve.github.io/website/docs/model-serving/generative-inference/autoscaling" target="_blank" rel="noopener noreferrer">docs example</a> (KEDA, Prometheus method):</p>
 <pre><code>metadata:
   annotations:
@@ -317,7 +317,7 @@ spec:
             target:
               type: Value
               value: "2"</code></pre>
-                <p>The docs example also sets Prometheus scrape annotations. Merge these fields into your resource rather than applying the fragment alone. Derive your target from load tests of your own model and GPU; the docs values are examples.</p>
+                <p>The docs example also sets Prometheus scrape annotations, so merge these fields into your resource instead of applying the fragment alone. The docs values are examples; derive your target from load tests of your own model and GPU.</p>
 
                 <h2 id="cold-start-and-model-loading">Cold start and model loading</h2>
                 <p>A new replica must pull the image, fetch the weights, load them into GPU memory and start the engine. With <code>storageUri</code>, a storage initialiser downloads the model when the pod starts. The <a href="https://kserve.github.io/website/docs/model-serving/generative-inference/modelcache/localmodel" target="_blank" rel="noopener noreferrer">LocalModelCache docs</a> describe pre-downloading to each node's local disk in a job, so pods read from a local volume instead. The docs say startup can be greatly improved but give no figures.</p>

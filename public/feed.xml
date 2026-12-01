@@ -12,7 +12,7 @@
       <link>https://www.organokov.com/blog/llm-extraction-validation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/llm-extraction-validation</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Structured output from an LLM can be well formed and still wrong. This post stacks five checks, from provider schemas to source grounding, on a tender scoring grid, with runnable Pydantic code that routes failures to retry or human review.</description>
+      <description>Five cheap checks, run in order, each catch a different kind of error when an LLM extracts a table. Runnable code and a 450-record synthetic test show which layer catches which error.</description>
       <category>Document AI</category>
       <category>LLM</category>
       <category>Evaluation</category>
@@ -22,7 +22,7 @@
       <link>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/pdf-tables-to-spreadsheets</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A PDF stores positioned text and lines, not tables. This post covers the hard cases in pricing documents, how PyMuPDF, pdfplumber, Camelot, Docling and OCR tools differ, and how arithmetic checks and provenance make the spreadsheet trustworthy.</description>
+      <description>Why PDF tables are hard to extract, what the main tools do, and how arithmetic checks catch silent errors. Tested on synthetic bills of quantities.</description>
       <category>Document AI</category>
     </item>
     <item>
@@ -30,7 +30,7 @@
       <link>https://www.organokov.com/blog/zero-label-document-classification</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/zero-label-document-classification</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>How do you classify documents when you have no labelled data? This post covers label design, embedding similarity, NLI and LLM scoring, abstaining on low-margin cases, a hand-checked evaluation set, and when to train on weak labels. It includes a runnable toy example.</description>
+      <description>How to sort documents with no labelled data: label design, embedding similarity, abstention and evaluation. Runnable code on synthetic snippets.</description>
       <category>Document AI</category>
       <category>ML</category>
       <category>Evaluation</category>
@@ -40,7 +40,7 @@
       <link>https://www.organokov.com/blog/temporal-llm-pipelines</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/temporal-llm-pipelines</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Long LLM and document jobs fail in the middle, and a retry should not repeat paid work. How Temporal's workflows, activities, replay, retry policies, idempotent writes and signals handle that, with a runnable Python example and an honest comparison with Celery, Prefect, Airflow and Step Functions.</description>
+      <description>How durable execution handles long LLM and document jobs: retries, heartbeats, idempotent writes and history limits. Includes a toy pipeline that runs with no Docker and no API key.</description>
       <category>Document AI</category>
       <category>MLOps</category>
     </item>
@@ -49,7 +49,7 @@
       <link>https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Six things silently change an LLM evaluation: prompt, model, sampling, dataset, judge and glue code. How to pin each one, and what MLflow 3.18 offers, with a runnable local example that compares two prompt versions and applies a regression gate.</description>
+      <description>Six inputs make an LLM evaluation score irreproducible, and how to pin each with MLflow 3.x. Simulations show how many rows it takes to tell a real change from noise.</description>
       <category>LLM</category>
       <category>MLOps</category>
       <category>Evaluation</category>
@@ -59,7 +59,7 @@
       <link>https://www.organokov.com/blog/understanding-clouds-segmentation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/understanding-clouds-segmentation</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A look back at the Kaggle Understanding Clouds competition, entered by a team of two: how scientists' subjective labels of Sugar, Flower, Fish and Gravel shaped the task, what the two-stage U-Net, pseudo-labels and blending did, and the 95th of 1,538 finish.</description>
+      <description>A retrospective on our entry to the Understanding Clouds Kaggle competition: a two-stage U-Net with pseudo-labels, finishing 95th of 1,538. It records where our poster, slides and README disagree.</description>
       <category>ML</category>
       <category>Side projects</category>
     </item>
@@ -88,7 +88,7 @@
       <link>https://www.organokov.com/blog/kestrel</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kestrel</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Kestrel is my private system for daily cross-sectional stock selection through Interactive Brokers, still in paper trading. This post covers its architecture, the validation discipline, the safety design and what is still open.</description>
+      <description>A private stock-ranking system in paper trading, and the research tooling built to test whether the ranking carries any information. So far there is no evidence that it does, and nothing here is investment advice.</description>
       <category>ML</category>
       <category>Side projects</category>
       <category>Evaluation</category>
@@ -99,7 +99,7 @@
       <link>https://www.organokov.com/blog/free-ml-courses</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/free-ml-courses</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>University machine-learning courses are free but scattered, and move to a new address every year. Free ML Courses puts 58 of them from 7 universities on one searchable page, with every edition linked: what it is, how it works, who it is for and how to use it.</description>
+      <description>A searchable list of 58 free university machine-learning courses, with every yearly edition linked and lecture recordings marked. It is built from YAML files, validated on every build, and a weekly job checks every link.</description>
       <category>ML</category>
       <category>Side projects</category>
       <category>Tools</category>
@@ -109,7 +109,7 @@
       <link>https://www.organokov.com/blog/aava-game</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/aava-game</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Aava is a 3D exploration-and-building game I am writing in GDScript on Godot 4.7, with an Android build. This post covers the architecture, the engine lessons, the Android limits and what is still unmeasured.</description>
+      <description>Notes on Aava, a 3D exploration-and-building game I am writing for my children in Godot 4.7, with an Android build as the first target. It covers the design, the seeded world, the Android build and the workflow of writing it with Claude Code.</description>
       <category>Side projects</category>
     </item>
     <item>
@@ -117,7 +117,7 @@
       <link>https://www.organokov.com/blog/vscode-extensions</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vscode-extensions</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>I built three single-purpose VS Code extensions for Claude Code quota, Hugging Face Jobs spend and Zenodo citation files. This post covers what each does, where it can fail, and what the three share.</description>
+      <description>Three small VS Code status-bar extensions: Tokenwatch for Claude Code quota, Jobwatch for Hugging Face Jobs spend and Citewatch for Zenodo citation files. The post covers how each gets its data, what they share and where they can break.</description>
       <category>Tools</category>
       <category>Side projects</category>
     </item>
@@ -126,7 +126,7 @@
       <link>https://www.organokov.com/blog/circassian-dna-chatbot</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/circassian-dna-chatbot</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A walk through the chatbot I built for the Circassian DNA Project site: a hand-written knowledge base, retrieval, one model call and a WordPress widget. It states what the repository shows about testing, CI and deployment, and where answers are not grounded.</description>
+      <description>A Flask, Pinecone and OpenAI chatbot for the Circassian DNA Project: its knowledge base, serving and CI, and the limits of its grounding.</description>
       <category>LLM</category>
       <category>Genomics</category>
       <category>Side projects</category>
@@ -136,7 +136,7 @@
       <link>https://www.organokov.com/blog/future-of-agi</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/future-of-agi</guid>
       <pubDate>Mon, 15 Sep 2025 00:00:00 +0000</pubDate>
-      <description>There is no agreed definition of AGI, and most disagreement about progress comes from that. This post compares the main definitions, reviews the evidence and open problems, and reports a large researcher survey with its conditions.</description>
+      <description>A survey of the competing definitions of AGI, what scaling and benchmarks do and do not show, and what researchers forecast. It makes no prediction of its own and ends with questions for reading AGI claims.</description>
       <category>AI research</category>
     </item>
     <item>
@@ -144,7 +144,7 @@
       <link>https://www.organokov.com/blog/ethical-ai-bias-detection</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/ethical-ai-bias-detection</guid>
       <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
-      <description>Where bias enters a model, how the main fairness metrics are defined, and why they cannot all hold at once. A Fairlearn run on the Adult dataset shows what mitigation costs in accuracy.</description>
+      <description>Where algorithmic bias comes from, how the fairness metrics conflict, and what three mitigation methods did on the Adult dataset across five splits. Includes an audit checklist.</description>
       <category>ML</category>
       <category>AI research</category>
       <category>Evaluation</category>
@@ -154,7 +154,7 @@
       <link>https://www.organokov.com/blog/vllm-throughput</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vllm-throughput</guid>
       <pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
-      <description>LLM serving is limited by KV cache memory, and vLLM changes how that memory is stored and scheduled. This post works through the numbers, the main features and their trade-offs, and how to benchmark fairly.</description>
+      <description>How PagedAttention and continuous batching raise LLM serving throughput, with a KV-cache sizing example, the key flags and how to benchmark fairly. Based on vLLM 0.34.0.</description>
       <category>LLM</category>
       <category>MLOps</category>
       <category>Evaluation</category>
@@ -164,7 +164,7 @@
       <link>https://www.organokov.com/blog/kserve-meets-vllm</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kserve-meets-vllm</guid>
       <pubDate>Fri, 22 Aug 2025 00:00:00 +0000</pubDate>
-      <description>KServe handles scheduling, routing and autoscaling while vLLM keeps each replica efficient. This post covers the modes, a manifest from the 0.21 docs, what to scale on, and where cold starts bite.</description>
+      <description>What KServe adds on top of vLLM on Kubernetes: manifests, autoscaling, cold starts and the limits of each deployment mode. Checked against the KServe 0.21 docs, not run on a cluster.</description>
       <category>LLM</category>
       <category>MLOps</category>
     </item>
@@ -173,7 +173,7 @@
       <link>https://www.organokov.com/blog/kubeflow-mlops</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kubeflow-mlops</guid>
       <pubDate>Wed, 20 Aug 2025 00:00:00 +0000</pubDate>
-      <description>Kubeflow's component list has changed: Hub replaces Model Registry, Trainer replaces the Training Operator, and Katib is deprecated. This post walks through the lifecycle, a typed KFP 2 pipeline, a comparison with MLflow and what it costs to run.</description>
+      <description>Which Kubeflow components are current, what Katib’s deprecation changes, and when MLflow is the smaller choice. Includes a KFP pipeline compiled locally.</description>
       <category>MLOps</category>
     </item>
   </channel>

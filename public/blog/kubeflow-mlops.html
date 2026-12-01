@@ -127,7 +127,7 @@
             <ul class="tag-list post-tags" aria-label="Tags"><li>MLOps</li></ul>
             <!-- /POST-TAGS -->
             <div class="post-body">
-                <p>Most of a machine-learning system is not machine learning. Sculley et al. made the case in 2015 in <a href="https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener noreferrer">Hidden Technical Debt in Machine Learning Systems</a>. They argue that the quick wins of building a prediction system are not free, because real-world systems accrue large ongoing maintenance costs. Notebooks that run on one laptop, hand-started training and a deployment step that lives in someone's head are the everyday form of that debt.</p>
+                <p>Most of a machine-learning system is not machine learning. Sculley et al. made the case in 2015 in <a href="https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener noreferrer">Hidden Technical Debt in Machine Learning Systems</a>. Their argument is that the quick wins of building a prediction system carry large ongoing maintenance costs. Notebooks that run on one laptop, hand-started training and a deployment step that lives in someone's head are the everyday form of that debt.</p>
                 <p><a href="https://www.kubeflow.org/" target="_blank" rel="noopener noreferrer">Kubeflow</a> is a set of projects for paying it down on Kubernetes.</p>
                 <div class="post-summary">
                     <p>In short</p>
@@ -158,7 +158,7 @@
                 <!-- /POST-TOC -->
                 <h2 id="what-is-current-and-what-has-changed">What is current, and what has changed</h2>
                 <p>The <a href="https://www.kubeflow.org/docs/components/" target="_blank" rel="noopener noreferrer">components page</a> now lists Kubeflow SDK, Spark Operator, Notebooks, Workspaces, Trainer, MCP Server, Katib, Hub, Pipelines, Dashboard and Kale. Hub is described there as "formerly Model Registry". The docs banner says Kubeflow is now a CNCF graduated project, and the <a href="https://www.cncf.io/projects/kubeflow/" target="_blank" rel="noopener noreferrer">CNCF page</a> gives the dates: accepted on 25 July 2023 at the Incubating level, moved to Graduated on 24 July 2026.</p>
-                <p>Two changes matter in practice. First, the <a href="https://www.kubeflow.org/docs/components/katib/" target="_blank" rel="noopener noreferrer">Katib docs</a> state that Katib is deprecated and tell users to migrate to the OptimizationJob APIs in Kubeflow Trainer, behind an alpha feature gate. The <a href="https://www.kubeflow.org/docs/started/installing-kubeflow/" target="_blank" rel="noopener noreferrer">installation page</a> gives 1 November 2026 for the deprecation and 1 November 2027 for archiving, and says development is halted. Second, Trainer succeeds the old Training Operator (V1), which its docs now call legacy; older material may still describe V1, so follow the migration guide rather than mixing the two.</p>
+                <p>Two changes stand out. First, the <a href="https://www.kubeflow.org/docs/components/katib/" target="_blank" rel="noopener noreferrer">Katib docs</a> state that Katib is deprecated and tell users to migrate to the OptimizationJob APIs in Kubeflow Trainer, behind an alpha feature gate. The <a href="https://www.kubeflow.org/docs/started/installing-kubeflow/" target="_blank" rel="noopener noreferrer">installation page</a> gives 1 November 2026 for the deprecation and 1 November 2027 for archiving, and says development is halted. Second, Trainer succeeds the old Training Operator (V1), which its docs now call legacy; older material may still describe V1, so follow the migration guide rather than mixing the two.</p>
                 <p>Serving is not in that list. <a href="/blog/kserve-meets-vllm">KServe</a> began inside Kubeflow and is now a separate project, so the diagram below shows it beside Kubeflow. The CNCF accepted it at the Incubating level on 29 September 2025 and <a href="https://www.cncf.io/blog/2025/11/11/kserve-becomes-a-cncf-incubating-project/" target="_blank" rel="noopener noreferrer">announced it</a> on 11 November 2025.</p>
 
                 <figure class="post-figure">
@@ -207,13 +207,11 @@
 
                 <h2 id="pipelines-v2">Pipelines v2</h2>
                 <p>A pipeline is a directed acyclic graph of components. Each component runs as one container execution. The pipeline function is not run directly: it is compiled to IR YAML, which the backend converts into instructions to launch Kubernetes Pods, with <a href="https://www.kubeflow.org/docs/components/pipelines/concepts/pipeline/" target="_blank" rel="noopener noreferrer">steps running in parallel by default</a> when no dependency exists. The <a href="https://www.kubeflow.org/docs/components/pipelines/overview/" target="_blank" rel="noopener noreferrer">overview</a> describes the IR YAML as platform-neutral and names Google Cloud Vertex AI Pipelines as another KFP-conformant backend that can run it.</p>
-                <p>On the open-source backend, the <a href="https://github.com/kubeflow/pipelines" target="_blank" rel="noopener noreferrer">repository README</a> says that Kubeflow Pipelines uses Argo Workflows by default under the hood to orchestrate Kubernetes resources, and that execution uses the Argo Emissary executor.</p>
-                <ul>
-                    <li><strong>Typed artifacts.</strong> A component declares <code>Input[Dataset]</code> or <code>Output[Model]</code>. Inside the function, <code>.path</code> is a local file you read or write, <code>.uri</code> is the storage location, and <code>.metadata</code> is a dictionary stored with the artifact. The <a href="https://www.kubeflow.org/docs/components/pipelines/user-guides/data-handling/artifacts/" target="_blank" rel="noopener noreferrer">artifacts guide</a> says input artifacts should be treated as immutable, and that a component declaring an <code>Output[...]</code> artifact should not return the artifact instance.</li>
-                </ul>
+                <p>On the open-source backend, the <a href="https://github.com/kubeflow/pipelines" target="_blank" rel="noopener noreferrer">repository README</a> says Kubeflow Pipelines orchestrates Kubernetes resources with Argo Workflows by default, using the Argo Emissary executor.</p>
+                <p><strong>Typed artifacts.</strong> A component declares <code>Input[Dataset]</code> or <code>Output[Model]</code>. Inside the function, <code>.path</code> is a local file you read or write, <code>.uri</code> is the storage location, and <code>.metadata</code> is a dictionary stored with the artifact. The <a href="https://www.kubeflow.org/docs/components/pipelines/user-guides/data-handling/artifacts/" target="_blank" rel="noopener noreferrer">artifacts guide</a> says input artifacts should be treated as immutable, and that a component declaring an <code>Output[...]</code> artifact should not return the artifact instance.</p>
 
                 <h3>A pipeline that trains a scikit-learn model</h3>
-                <p>Written against KFP 2.18.2 (the latest on <a href="https://pypi.org/project/kfp/" target="_blank" rel="noopener noreferrer">PyPI</a> on 28 November 2026). It compiles to IR YAML with <code>sdkVersion: kfp-2.18.2</code>, and both function bodies run locally against scikit-learn. I have not run the compiled pipeline on a KFP backend. The pins in <code>packages_to_install</code> are the versions the function bodies were run with; scikit-learn 1.9.1 and pandas 3.1.1 need Python 3.11 or later, as the base image provides.</p>
+                <p>Written against KFP 2.18.2 (the latest on <a href="https://pypi.org/project/kfp/" target="_blank" rel="noopener noreferrer">PyPI</a> on 28 November 2026). It compiles to IR YAML with <code>sdkVersion: kfp-2.18.2</code>, and both function bodies run locally against scikit-learn, but I have not run the compiled pipeline on a KFP backend. The pins in <code>packages_to_install</code> are the versions the function bodies were run with; scikit-learn 1.9.1 and pandas 3.1.1 need Python 3.11 or later, which the base image provides.</p>
 <pre><code>from kfp import compiler, dsl
 from kfp.dsl import Dataset, Input, Metrics, Model, Output
 
@@ -324,7 +322,7 @@ for logline in TrainerClient().get_job_logs(job_id, follow=True):
                 </tbody></table></div>
 
                 <h2 id="what-it-costs-to-run">What it costs to run</h2>
-                <p>The cost is operational. The <a href="https://www.kubeflow.org/docs/started/installing-kubeflow/" target="_blank" rel="noopener noreferrer">installation page</a> offers three routes:</p>
+                <p>The cost is operational; the <a href="https://www.kubeflow.org/docs/started/installing-kubeflow/" target="_blank" rel="noopener noreferrer">installation page</a> offers three routes:</p>
                 <ul>
                     <li><strong>Standalone subprojects.</strong> Subprojects can be deployed as standalone services; the Pipelines README also describes a standalone deployment.</li>
                     <li><strong>The community distribution.</strong> Installed from the kubeflow/community-distribution repository; the page recommends the latest stable release.</li>
@@ -333,7 +331,7 @@ for logline in TrainerClient().get_job_logs(job_id, follow=True):
                 <p>The page gives no Kubernetes version, resource requirements or upgrade policy; take those from each subproject's docs.</p>
 
                 <h2 id="do-you-need-kubeflow">Do you need Kubeflow?</h2>
-                <p>This table reads the comparison above; it is not a benchmark.</p>
+                <p>This table summarises the comparison above; it is not a benchmark.</p>
                 <div class="post-table"><table><thead><tr><th>Your situation</th><th>Choice</th><th>Why</th></tr></thead><tbody>
                 <tr><td data-label="Your situation">No Kubernetes cluster, or no one to operate one</td><td data-label="Choice">MLflow, or neither</td><td data-label="Why">The Kubeflow components are Kubernetes services; MLflow runs locally or as a single tracking server</td></tr>
                 <tr><td data-label="Your situation">You need run tracking and a model registry only</td><td data-label="Choice">MLflow</td><td data-label="Why">It covers both without a cluster</td></tr>
@@ -345,12 +343,11 @@ for logline in TrainerClient().get_job_logs(job_id, follow=True):
                 </tbody></table></div>
 
                 <h2 id="pitfalls">Pitfalls</h2>
-                <p>Gotchas the documentation states or lets you verify.</p>
-                <ul>
+                                <ul>
                     <li><strong>The cache key is undocumented.</strong> Caching is on by default. The <a href="https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/caching/" target="_blank" rel="noopener noreferrer">caching guide</a> says outputs are reused if a component runs again with the same inputs and parameters and the output is still available, but not whether the component code or image is part of the key. For steps whose code changes often, disable caching with <code>task.set_caching_options(False)</code>.</li>
                     <li><strong>Lightweight components install at runtime.</strong> <code>packages_to_install</code> runs before your function, which must be self-contained: imports go inside its body. The <a href="https://www.kubeflow.org/docs/components/pipelines/user-guides/components/lightweight-python-components/" target="_blank" rel="noopener noreferrer">docs</a> recommend containerised Python components for production, to avoid that install step.</li>
                     <li><strong>KFP 2.x and 3.0 differ in Argo support.</strong> The README says the 3.0 branch supports Argo Workflows 4.0.x and 4.1.x and not 3.x, so operators must upgrade their controller to a supported 4.x release first. The 2.x branches, including the 2.18.2 used above, have their own documented compatibility; read the matching branch before you install.</li>
-                    <li><strong>Standalone is smaller, not free.</strong> The Pipelines README lists MySQL and Argo Workflows among its dependencies even for a standalone deployment.</li>
+                    <li><strong>Standalone still has dependencies.</strong> The Pipelines README lists MySQL and Argo Workflows among its dependencies even for a standalone deployment.</li>
                     <li><strong>The MLflow integration is experimental.</strong> The installation page lists it among the experimental projects with the status "Progressing" and warns that such projects may not be ready for wider adoption. Test it first.</li>
                 </ul>
 
