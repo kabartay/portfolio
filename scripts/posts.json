@@ -1,7 +1,8 @@
 {
   "start_here": ["fintfm", "vllm-throughput", "llm-extraction-validation"],
   "posts": {
-    "pseudonymising-personal-data-llm": {"tags": ["LLM", "Privacy", "Evaluation"]},
+    "cloud-native-threat-detection-graphs": {"tags": ["ML", "Security", "Evaluation", "MLOps"]},
+    "pseudonymising-personal-data-llm": {"tags": ["LLM", "Security", "Evaluation"]},
     "decision-models-jev": {"tags": ["LLM", "Evaluation"]},
     "fintfm": {"tags": ["ML", "Projects", "Evaluation", "Finance"]},
     "jile-tree": {"tags": ["Genomics", "Projects"]},
