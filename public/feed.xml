@@ -8,6 +8,16 @@
     <language>en</language>
     <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Pseudonymising Personal Data Before It Reaches an LLM</title>
+      <link>https://www.organokov.com/blog/pseudonymising-personal-data-llm</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/pseudonymising-personal-data-llm</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Swap names, emails, card numbers and IBANs for tokens before a prompt leaves, and restore them in the answer. Patterns with checksums, a zero-shot NER model, sealed token tables, and what text masking cannot cover.</description>
+      <category>LLM</category>
+      <category>Privacy</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
       <title>Decision Models vs LLMs: Lessons from Testing Jev</title>
       <link>https://www.organokov.com/blog/decision-models-jev</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/decision-models-jev</guid>
