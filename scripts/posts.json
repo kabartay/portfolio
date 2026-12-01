@@ -1,6 +1,7 @@
 {
   "start_here": ["fintfm", "vllm-throughput", "llm-extraction-validation"],
   "posts": {
+    "decision-models-jev": {"tags": ["LLM", "Evaluation"]},
     "fintfm": {"tags": ["ML", "Side projects", "Evaluation", "Finance"]},
     "jile-tree": {"tags": ["Genomics", "Side projects"]},
     "kestrel": {"tags": ["ML", "Side projects", "Evaluation", "Finance"]},

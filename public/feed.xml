@@ -8,6 +8,15 @@
     <language>en</language>
     <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Decision Models vs LLMs: Lessons from Testing Jev</title>
+      <link>https://www.organokov.com/blog/decision-models-jev</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/decision-models-jev</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Jev and the new decision models return a probability per answer instead of text. How they work, what the first studies found, the open alternatives, and what a decision-model-first, LLM-fallback test taught me.</description>
+      <category>LLM</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
       <title>Trustworthy LLM Extraction: Layered Validation</title>
       <link>https://www.organokov.com/blog/llm-extraction-validation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/llm-extraction-validation</guid>
