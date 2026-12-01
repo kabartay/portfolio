@@ -267,7 +267,7 @@
 
                 <h2 id="the-one-idea-that-matters-two-trees">The one idea that matters: two trees</h2>
                 <p>Everything else follows from keeping intent and truth apart. <code>changes/</code> is a queue of things you mean to do, each with its reasoning. <code>specs/</code> is the answer to "what does this system guarantee today?", which neither a backlog nor a pile of design documents can give you. My Jile repository adopted OpenSpec for exactly that reason: its planning file had 59 numbered items, 31 of them open, whose status could only be read "by scanning prose for words like DONE, DECIDED, SWEPT and NOT ACTIONABLE".</p>
-                <p>The fintfm README states the rule I now apply everywhere: a change that lands "updates the spec it touches in the same commit", because "a change that leaves the spec stale has not really landed, and the specs stop being trustworthy the first time that is allowed."</p>
+                <p>The fintfm README states the rule I aim for everywhere: a change that lands "updates the spec it touches in the same commit", because "a change that leaves the spec stale has not really landed, and the specs stop being trustworthy the first time that is allowed."</p>
 
                 <h2 id="proposals-that-can-be-proved-wrong">Proposals that can be proved wrong</h2>
                 <p>OpenSpec's default proposal has four sections: Why, What Changes, Capabilities and Impact. I keep the first two and add four of my own, each forcing a decision before the agent starts typing:</p>
@@ -316,7 +316,7 @@ The system SHALL NOT print a total beside a breakdown that counts a different po
                 <p>Decision rules belong here too. In a Kaggle entry, my adoption rule for a new controller is a requirement: a change that improves the validation scenarios but gets worse on a set of conditions no training scenario covers "SHALL NOT be submitted without the owner's explicit decision". In an evaluation harness I work on, moving any acceptance threshold needs a proposal with a measurement attached and a version bump, because, as its notes put it, a threshold moved after an outcome is seen "will arrive looking like a small, reasonable, well-argued edit made on a deadline".</p>
 
                 <h2 id="a-context-file-every-session-reads">A context file every session reads</h2>
-                <p><code>openspec/config.yaml</code> has a <code>context</code> block, which OpenSpec injects into every workflow run. I treat it as the project's constitution: short, specific, and full of rules that would otherwise be re-argued in every session.</p>
+                <p><code>openspec/config.yaml</code> has a <code>context</code> block, which OpenSpec injects into every workflow run. I treat it as the project's rulebook: short, specific, and full of rules that would otherwise be argued again in every session.</p>
                 <ul>
                     <li><strong>Where the truth lives.</strong> Specs for current behaviour, changes for intent, and named documents for decisions, findings and mistakes.</li>
                     <li><strong>What counts as evidence.</strong> In my Kaggle entries: full-length runs, compared in pairs against the current best, adopted only when a bootstrap interval excludes zero. Every number carries a label: MEASURED, SUBSAMPLE or ESTIMATED.</li>
@@ -337,7 +337,7 @@ The system SHALL NOT print a total beside a breakdown that counts a different po
                         <tr><td data-label="What">An idea found mid-session</td><td data-label="Where it goes">A new proposal, before it is implemented</td></tr>
                     </tbody>
                 </table></div>
-                <p>Each repository's <code>CLAUDE.md</code> carries the one rule that starts the loop: every non-trivial piece of work is an OpenSpec change, validated with <code>openspec validate --strict</code> and archived when done.</p>
+                <p>The <code>CLAUDE.md</code> of each repository carries the rule that starts the loop: every non-trivial piece of work is an OpenSpec change, validated before it is built and archived when it is done.</p>
 
                 <h2 id="checking-the-conventions-in-code">Checking the conventions in code</h2>
                 <p>Agents follow instructions most of the time. Conventions that matter need a check that fails, so my two longest-running repositories, Jile and fintfm, run a small validator in their test suites; the younger Kaggle entries rely on <code>openspec validate --strict</code> and my review. Jile's validator lists the four failures it exists to catch, all of them silent:</p>
@@ -540,7 +540,7 @@ exit 1</code></pre>
                     </svg>
                     <figcaption>Figure 5. Archived against open changes. Archiving is the habit that slips.</figcaption>
                 </figure>
-                <p>Three patterns stand out. "Falsified by" follows the kind of work: it appears in none of the Jile and CircassianDNA proposals, which are mostly pipeline and website work, in most of fintfm's, and in every proposal of the five Kaggle entries, where nearly every change is an experiment. The verification habit stuck early: 91 per cent of tasks name a check or record a result. That figure comes from a simple text match, so it slightly undercounts tasks that record evidence in free prose. And archiving is where discipline slips. Two Kaggle entries, smart buildings and CASMI, archived every finished change. fintfm, which I stopped after its final release, still lists 39 open changes: 30 hold deferred tasks, kept open on purpose so nobody mistakes them for done, but 9 are finished and were never archived, because its convention marked them DONE in place. Nine finished changes sitting next to live ones is exactly the drift the Thoughtworks warning describes.</p>
+                <p>Three patterns stand out. "Falsified by" follows the kind of work: it appears in none of the Jile and CircassianDNA proposals, which are mostly pipeline and website work, in most of fintfm's, and in every proposal of the five Kaggle entries, where nearly every change is an experiment. The verification habit stuck early: 91 per cent of tasks name a check or record a result. That figure comes from a simple text match, so it slightly undercounts tasks that record evidence in free prose. And archiving is where discipline slips. Two Kaggle entries, smart buildings and CASMI, archived every finished change. fintfm, which I stopped after its final release, still lists 39 open changes. Thirty hold deferred tasks, kept open on purpose so nobody mistakes them for done. Nine are finished and were never archived: its README says a finished proposal keeps a DONE header instead, yet none of the nine got one, so only their task lists show they are complete. That is exactly the drift the Thoughtworks warning describes, in a repository whose README warned against it.</p>
 
                 <h2 id="what-goes-wrong">What goes wrong</h2>
                 <div class="post-table"><table>
@@ -551,7 +551,7 @@ exit 1</code></pre>
                         <tr><td data-label="Problem">Ceremony</td><td data-label="What it looks like">A full proposal for a one-line fix</td><td data-label="What I do">A change only when the work needs a why or a falsifier; small fixes go straight to a commit</td></tr>
                         <tr><td data-label="Problem">Ticked but not done</td><td data-label="What it looks like"><code>[x]</code> with nothing behind it</td><td data-label="What I do">No tick without a recorded result; the validator enforces it</td></tr>
                         <tr><td data-label="Problem">Spec as prose</td><td data-label="What it looks like">Requirements nobody can test</td><td data-label="What I do">SHALL plus WHEN/THEN, and a named test where possible</td></tr>
-                        <tr><td data-label="Problem">Tool drift</td><td data-label="What it looks like">An old CLI version, skills in the old folders</td><td data-label="What I do">Upgrade, then run <code>openspec update</code> in each repository</td></tr>
+                        <tr><td data-label="Problem">Tool drift</td><td data-label="What it looks like">An old CLI and skills in old folders; mine was a major version behind while I wrote this</td><td data-label="What I do">Upgrade, then run <code>openspec update</code> in each repository</td></tr>
                     </tbody>
                 </table></div>
                 <p>The Radar entry names the cost plainly: "spec files are Markdown that agents generate prolifically", and the same issue puts "AI-driven documentation sprawl" under Caution. A spec framework makes documents cheap to produce. The value is in the few lines that constrain the next change, not in volume.</p>
