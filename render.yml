@@ -84,6 +84,9 @@ services:
         source: /blog/llm-observability
         destination: /blog/llm-observability.html
       - type: rewrite
+        source: /blog/clean-architecture-python-rust-typescript
+        destination: /blog/clean-architecture-python-rust-typescript.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite

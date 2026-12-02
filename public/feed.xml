@@ -8,6 +8,15 @@
     <language>en</language>
     <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Clean Architecture Tested in Python, Rust and TypeScript</title>
+      <link>https://www.organokov.com/blog/clean-architecture-python-rust-typescript</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/clean-architecture-python-rust-typescript</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The same model registry built flat and layered, then measured: test speed, imports, the cost of two changes, and how Python, Rust and TypeScript each enforce the Dependency Rule.</description>
+      <category>Tools</category>
+      <category>MLOps</category>
+    </item>
+    <item>
       <title>Prompts Are Code: Versioning, Caching and Tracing LLM Calls</title>
       <link>https://www.organokov.com/blog/prompts-caching-tracing</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/prompts-caching-tracing</guid>
