@@ -36,3 +36,6 @@ logs
 # Temporary files
 *.tmp
 *.temp
+# Python bytecode caches
+__pycache__/
+*.pyc
