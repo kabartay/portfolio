@@ -87,6 +87,7 @@ flowchart LR
 │   ├── build_post_extras.py      Tags, table of contents, related posts, pager
 │   ├── build_post_schema.py      BlogPosting and breadcrumb JSON-LD in each post
 │   ├── build_feed.py             public/feed.xml
+│   ├── build_sitemap.py          Post dates in sitemap.xml, from each post's JSON-LD
 │   ├── build_og_images.py        Share card per post, from og_template.html
 │   ├── build_brand_images.py     og-site.jpg and the PNG icons, from og_site.html
 │   ├── posts.json                Tags per post and the three start-here posts
@@ -96,7 +97,7 @@ flowchart LR
 ├── .github/workflows/release.yml Release with a zip of public/ on every v*.*.* tag
 ├── render.yml                    Render blueprint: rewrites and headers
 ├── serve.json                    Local config for `serve`
-└── package.json                  `npm run dev` and the `serve` dependency
+└── package.json                  `npm run dev`; no dependencies
 ```
 
 ## Run it locally
@@ -104,8 +105,7 @@ flowchart LR
 Requires Node 18 or later.
 
 ```bash
-npm ci
-npm run dev        # serves public/ at http://localhost:3000
+npm run dev        # fetches serve 14 with npx and serves public/ at http://localhost:3000
 ```
 
 Any static server works, for example `python3 -m http.server -d public`, but `serve` also maps clean URLs such as `/about` to `about.html`, as Render's rewrites do. The Python scripts need Python 3 (tested on 3.11 and 3.13) and no packages for the checks; rendering share images also needs Google Chrome and Pillow.
@@ -119,7 +119,7 @@ flowchart TD
     W["Write public/blog/slug.html<br/>add its card to blog.html<br/>tags to scripts/posts.json"] --> GEN
     subgraph GEN [Generators]
         direction LR
-        g1[build_blog_grid.py] --> g2[build_post_extras.py] --> g3[build_og_images.py] --> g4[build_post_schema.py] --> g5[build_feed.py]
+        g1[build_blog_grid.py] --> g2[build_post_extras.py] --> g3[build_og_images.py] --> g4[build_post_schema.py] --> g5[build_sitemap.py] --> g6[build_feed.py]
     end
     GEN --> C[check_site.py]
     C -->|pass| PR[Pull request, squash merge]
@@ -132,6 +132,7 @@ flowchart TD
 | `build_post_extras.py` | Tag chips, a contents list, three related posts and the previous/next pager in each post; the start-here block and card tags in `blog.html` |
 | `build_og_images.py` | `assets/og/<slug>.png` and each post's `og:image` and `twitter:image`; unchanged cards are skipped |
 | `build_post_schema.py` | BlogPosting and BreadcrumbList JSON-LD and article date tags in each post |
+| `build_sitemap.py` | Each post's `<lastmod>` in `sitemap.xml`, from its JSON-LD dates; `/blog` gets the newest |
 | `build_feed.py` | `feed.xml`, RSS 2.0, from the cards in `blog.html` |
 
 Run them from the repo root in the order above after adding or retitling a post. [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) has the full steps.
@@ -227,9 +228,9 @@ The submit handler is in `public/src/js/contact-form.js`. It is bound once to `d
 
 ## Deployment
 
-Render deploys `main` automatically after every merge; there is no build command. Releases are tags (`v*.*.*`): the release workflow attaches a zip of `public/` to a GitHub release.
+Render deploys `main` automatically after every merge. Nothing needs building: the dashboard's build command (`npm install; npm run build`) installs nothing and only prints a message, and only `public/` is published. Releases are tags (`v*.*.*`): the release workflow attaches a zip of `public/` to a GitHub release.
 
-**Headers.** `render.yml` declares security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, HSTS) and long caching for `/src/**` and `/assets/**`. On 2 December 2026 the live site sent `X-Content-Type-Options` but not the other security headers, and `cache-control: public, max-age=0, s-maxage=300` for CSS. The settings in the Render dashboard appear to take precedence; check them before relying on `render.yml`.
+**Headers.** `render.yml` declares security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, HSTS) and short cache lifetimes: one hour for CSS, JS and HTML, one day for `/assets/*`, because file names carry no content hash. On 2 December 2026 the live site sent `X-Content-Type-Options` but not the other security headers, and `cache-control: public, max-age=0, s-maxage=300` for CSS. The settings in the Render dashboard appear to take precedence; check them before relying on `render.yml`.
 
 **Domain.** `www.organokov.com` is a CNAME to the Render subdomain; the apex `organokov.com` points to Render with an A record (or ALIAS/ANAME). Render issues the TLS certificates.
 

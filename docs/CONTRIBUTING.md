@@ -29,19 +29,18 @@ below make more sense once you know the dual-page / aggregate-loader model.
 ## Local development
 
 ```bash
-npm ci                    # install the single dev dep (serve)
-npm run dev               # serve public/ at http://localhost:3000
+npm run dev               # fetches serve 14 with npx; serves public/ at http://localhost:3000
 ```
 
 Any static server works just as well:
 
 ```bash
-npx serve public -l 3000
-python -m http.server -d public 3000
+npx --yes serve@14 public -l 3000
+python3 -m http.server -d public 3000
 ```
 
 There is no compile step: what's in `public/` is exactly what ships. Edit and
-hard-refresh (⌘⇧R) to bypass the long cache headers during development.
+hard-refresh (⌘⇧R) to bypass the browser cache during development.
 
 ---
 
@@ -129,7 +128,8 @@ Each post is a card in [blog.html](../public/blog.html) plus its own page in
 3. The Newer/Older links (`.post-pager`) are generated from the card order by
    `scripts/build_post_extras.py` (step 8); do not edit them by hand.
 4. Add a rewrite to `render.yml` (`/blog/<slug>` → `/blog/<slug>.html`) and an entry
-   to `sitemap.xml`.
+   to `sitemap.xml`; its `<lastmod>` is filled in by `scripts/build_sitemap.py` after
+   the schema step.
 5. Give every `target="_blank"` link `rel="noopener noreferrer"`.
 6. Rebuild the RSS feed from the cards: `python3 scripts/build_feed.py` writes
    `public/feed.xml`. New post pages keep the `rel="alternate"` feed link from the
@@ -142,7 +142,8 @@ Each post is a card in [blog.html](../public/blog.html) plus its own page in
 7. Rebuild the article schema: `python3 scripts/build_post_schema.py` rewrites the
    generated `POST-SCHEMA` block (BlogPosting and BreadcrumbList JSON-LD, article dates)
    in every post from its title, description, canonical URL and `.post-meta` dates.
-   Rerun it after changing a post's title, description or dates.
+   Rerun it after changing a post's title, description or dates, then run
+   `python3 scripts/build_sitemap.py` to copy the post dates into `sitemap.xml`.
 8. Add the post to `scripts/posts.json` with its tags (reuse existing tags where one
    fits; `start_here` lists the three posts in the Start here box), then run
    `python3 scripts/build_post_extras.py`. It rewrites the generated tag chips, Contents,
