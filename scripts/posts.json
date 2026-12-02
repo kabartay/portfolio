@@ -1,6 +1,7 @@
 {
-  "start_here": ["fintfm", "vllm-throughput", "llm-extraction-validation"],
+  "start_here": ["cloud-native-threat-detection-graphs", "fintfm", "llm-extraction-validation"],
   "posts": {
+    "openspec-coding-agents": {"tags": ["LLM", "Tools", "MLOps"]},
     "cloud-native-threat-detection-graphs": {"tags": ["ML", "Security", "Evaluation", "MLOps"]},
     "pseudonymising-personal-data-llm": {"tags": ["LLM", "Security", "Evaluation"]},
     "decision-models-jev": {"tags": ["LLM", "Evaluation"]},

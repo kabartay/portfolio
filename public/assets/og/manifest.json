@@ -15,6 +15,7 @@
   "kubeflow-mlops": "9ebefa760a97ccc7cf6d614e65c47effb17487e9e55aac31459e4ea75bf8b2da",
   "llm-extraction-validation": "b71e664b162b28a07986ae6b338b081640109d8fb30407ba978636beb421fe5a",
   "llm-service-vertex-ai": "b82ca183cc71f1400a17b56beabac8ef9dab240d5e95d42ff58cac46763b5d14",
+  "openspec-coding-agents": "e6fa899e00fbf47f57684a85752ee0d9992f022e9ec6ba7b07fa67fdefe48414",
   "pdf-tables-to-spreadsheets": "e2ba36f0e03953ea437a5d2dd9de3a67f7f7fb1dcd232a63969ae12fb0b65657",
   "pseudonymising-personal-data-llm": "2aa3e9f07700c9685ab3a2003e7f212717e446f96b0b66f320d5391ec4654d7e",
   "reproducible-llm-evaluation-mlflow": "9e2545343127c405791e17d027e76ac0c744ec4b8a5341cbc2487aa777955701",
