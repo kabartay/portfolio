@@ -96,6 +96,9 @@ services:
         source: /blog/agent-harness-engineering
         destination: /blog/agent-harness-engineering.html
       - type: rewrite
+        source: /blog/neutrinos-from-flaring-blazars
+        destination: /blog/neutrinos-from-flaring-blazars.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
