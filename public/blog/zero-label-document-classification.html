@@ -772,7 +772,7 @@ schedule            -&gt; LLM: unsure              'Four-week look-ahead: roofin
 other               -&gt; LLM: unsure              'Minutes of progress meeting 7. Present: '
 other               -&gt; LLM: other               'Health and safety induction leaflet for '
 LLM calls: 4 of 22</code></pre>
-                <p>Two of the four stay "unsure" because the fake client returned a malformed reply and an out-of-set label. That is the pattern to keep: a reply that cannot be parsed or validated is never guessed at. Even with constrained decoding, keep the check: refusals, truncated replies and capitalisation differences can still break the schema, and the label set can change faster than the schema. The same rule, validate the reply and never repair it silently, is developed in <a href="/blog/llm-extraction-validation">Trustworthy LLM Extraction: Layered Validation</a>.</p>
+                <p>Two of the four stay "unsure" because the fake client returned a malformed reply and an out-of-set label. That is the pattern to keep: a reply that cannot be parsed or validated is never guessed at. Even with constrained decoding, keep the check: refusals, truncated replies and capitalisation differences can still break the schema, and the label set can change faster than the schema. The same rule, validate the reply and never repair it silently, is developed in <a href="/blog/llm-extraction-validation">Trustworthy LLM Table Extraction: Layered Validation</a>.</p>
 
                 <h2 id="calibration-and-abstaining">Calibration and abstaining</h2>
                 <p>A score is calibrated if it matches how often the answer is right: among documents scored 0.9, about 90 per cent should be correct. <a href="https://arxiv.org/abs/1706.04599" target="_blank" rel="noopener noreferrer">Guo et al. (2017)</a> showed that modern neural networks are often miscalibrated, and that temperature scaling, a one-parameter rescaling of the logits, usually repairs it on labelled validation data. Cosine similarities are not probabilities, so treat raw scores as a ranking, not as confidence.</p>
@@ -837,9 +837,9 @@ LLM calls: 4 of 22</code></pre>
             <section class="post-related" aria-labelledby="related-heading">
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
-                    <li><a href="/blog/cloud-native-threat-detection-graphs">Catching Cloud-Native Attacks with Graphs in Real Time</a><ul class="tag-list" aria-label="Tags"><li>ML</li><li>Security</li><li>Evaluation</li><li>MLOps</li></ul></li>
+                    <li><a href="/blog/cloud-native-threat-detection-graphs">Catching Cloud-Native Cyber Attacks with Graphs in Real Time</a><ul class="tag-list" aria-label="Tags"><li>ML</li><li>Security</li><li>Evaluation</li><li>MLOps</li></ul></li>
                     <li><a href="/blog/credit-card-fraud-honest-cv">Card Fraud on Kaggle: Picking Models by Honest CV</a><ul class="tag-list" aria-label="Tags"><li>ML</li><li>Projects</li><li>Evaluation</li><li>Finance</li></ul></li>
-                    <li><a href="/blog/llm-extraction-validation">Trustworthy LLM Extraction: Layered Validation</a><ul class="tag-list" aria-label="Tags"><li>Document AI</li><li>LLM</li><li>Evaluation</li></ul></li>
+                    <li><a href="/blog/llm-extraction-validation">Trustworthy LLM Table Extraction: Layered Validation</a><ul class="tag-list" aria-label="Tags"><li>Document AI</li><li>LLM</li><li>Evaluation</li></ul></li>
                 </ul>
             </section>
             <!-- /POST-RELATED -->
