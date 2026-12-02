@@ -133,7 +133,7 @@
                 <div class="post-summary">
                     <p>In short</p>
                     <ul>
-                        <li>Size concurrency by the scarcest resource, usually memory for document workers: in a 1 GiB container, six concurrent 150 MiB tasks peaked at 932 MiB and seven were killed. Arithmetic from the measured memory per task predicts that cut-off.</li>
+                        <li>Size concurrency by the scarcest resource, usually memory for document workers: in a 1 GiB container, six concurrent 150 MiB tasks peaked at 932 MiB and seven were killed. Arithmetic from the measured memory per task reproduces that cut-off.</li>
                         <li>For CPU-bound Python, threads gave no consistent speed-up; two processes did, and processes beyond the two CPUs the cgroup allowed gave nothing more.</li>
                         <li>Against a simulated provider that allowed 40 requests per second, any limit above 8 added rejections and no throughput. An adaptive limit tracked the capacity, including a sudden halving, with about 20 rejections where fixed limits had thousands.</li>
                         <li>Bounded fan-out cut 30 serial downloads from 3.0 to 0.4 seconds. Parallelism can also change results when steps relied on order, so compare the parallel path with the sequential one.</li>
@@ -473,7 +473,7 @@ async def gather_bounded(fn: Callable[[T], Awaitable[R]], items: Iterable[T], li
                     </svg>
                     <figcaption>Figure 6. Past rate times latency, a higher limit buys only rejections.</figcaption>
                 </figure>
-                <p>Throughput rose with the limit until about 8 requests in flight, then stayed at 41.5 per second however high the limit went, while rejections rose from 142 to 9,200 per second. Little's law locates the knee: 41.5 per second times the mean latency of about 0.17 seconds is 7.2 requests in flight. Throughput is slightly above 40 because the bucket starts full. A client that retries at once is the worst case; the next post covers retrying properly. Past the knee, a larger limit adds load on both sides and no output.</p>
+                <p>Throughput rose with the limit until about 8 requests in flight, then stayed at 41.5 per second however high the limit went, while rejections rose from 142 to 9,200 per second. Little's law locates the knee: 41.5 per second times the mean latency of 0.173 seconds is 7.2 requests in flight. Throughput is slightly above 40 because the bucket starts full. A client that retries at once is the worst case; the next post covers retrying properly. Past the knee, a larger limit adds load on both sides and no output.</p>
                 <p>The knee also moves. Limits differ by model and tier, other traffic shares them, and providers slow down under load. So the limit should be found at run time, as TCP congestion control does it. Netflix's concurrency-limits library takes the same approach. It offers loss-based AIMD next to latency-based algorithms such as Vegas and Gradient, and notes that "we can use latency measurements to determine when queuing happens". The simplest version is loss-based: additive increase, multiplicative decrease.</p>
                 <pre><code class="language-python">&quot;&quot;&quot;An additive-increase, multiplicative-decrease concurrency limit, as TCP does for its congestion window.&quot;&quot;&quot;
 

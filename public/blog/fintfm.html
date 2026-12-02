@@ -285,11 +285,11 @@
 
                 <p>I disclosed both grounds in the pull request, including the cross-validation deviation. The 1,000 Elo bar the entry cleared was my own estimate of what TabArena would accept, not a threshold TabArena stated. The comment adds that a resubmission is welcome if the method is accepted at a peer-reviewed venue, and that the Lite numbers remain a valid comparison. The method has not been published at a venue.</p>
 
-                <p>The matched control says more than the rank does. A decision tree with a logistic regression per leaf on the raw features, using none of the network's representation, scores 1,009 Elo on binary tasks against 997 for an earlier version of the entry. The representation is better on 24 of 30 binary datasets (p &lt; 0.01), so the binary Elo is not evidence for FinTFM's representation (§239). On regression it is the other way round: the control scores 537 against 689 for that version, worse on 12 of 13 datasets (§240).</p>
+                <p>The matched control says more than the rank does. A decision tree with a logistic regression per leaf on the raw features, using none of the network's representation, scores 1,009 Elo on binary tasks against 997 for an earlier version of the entry. The representation is better on 24 of 30 binary datasets (p &lt; 0.01) but loses on the small, noisy tables that move Elo most, so the binary Elo is not evidence for FinTFM's representation (§239). On regression it is the other way round: the control scores 537 against 689 for that version, worse on 12 of 13 datasets (§240).</p>
 
                 <h2 id="what-worked-and-what-did-not">What worked and what did not</h2>
 
-                <p>Apart from cell attention, partitioned contexts and the encoding above, everything I measured did nothing or made things worse:</p>
+                <p>Apart from cell attention, partitioned contexts and the encoding above, most of what I measured did nothing or made things worse:</p>
 
                 <div class="post-table"><table><thead><tr><th>Change</th><th>Result</th></tr></thead><tbody>
                     <tr><td data-label="Lever">Parameter scale</td><td data-label="Result">-0.0049 mean ROC-AUC on 27 TabArena binary datasets at 5.7 times the parameters on matched task volume, null (§114)</td></tr>

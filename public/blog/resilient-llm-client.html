@@ -507,6 +507,7 @@ def create(client: anthropic.Anthropic, deadline: float, *, idle_timeout: float 
                         <tr><td data-label="Scenario">The same stall, with the SDK's defaults</td><td data-label="Requests sent">1</td><td data-label="Time">30.0&nbsp;s</td><td data-label="Outcome">An empty message with <code>stop_reason=None</code>, no exception</td></tr>
                     </tbody>
                 </table></div>
+                <p>"Would not fit" applies the rule in the code above: a retry goes ahead only if its wait still leaves the 5 s margin and a 10 s minimum attempt before the deadline.</p>
                 <p>Four results changed the code. The first two showed up in the first test run. The last two came from a later review of the code, and the fake reproduced each before it was fixed.</p>
                 <ul>
                     <li><strong>A stalled stream raised the wrong exception.</strong> When the stream stalled after its first event, the read timeout surfaced as the HTTP library's own <code>ReadTimeout</code>, not the SDK's <code>APITimeoutError</code>. The SDK maps errors that happen before the response starts, and its documentation says "the SDK doesn't retry an error in a stream". A client that catches only SDK exceptions misses the hung stream.</li>

@@ -99,7 +99,7 @@ class Session:
                     self.index[(kind, norm)] = token
                     break
         if (kind, norm) not in self.index:
-            n = 1 + sum(1 for k, _ in self.index if k == kind)
+            n = 1 + sum(1 for t in self.table if t.startswith(f"[{kind}_"))  # aliases add no table entry
             token = f"[{kind}_{n}]"
             self.index[(kind, norm)] = token
             self.table[token] = value

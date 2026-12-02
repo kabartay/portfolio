@@ -445,7 +445,7 @@ def read_pressure(cgroup: Path = CGROUP) -&gt; dict[str, float]:
                 <p>A trap for monitoring: Docker marked the container <code>OOMKilled: true</code> although it exited normally, because the cgroup recorded an OOM kill of the child. Alerting on that flag alone would page someone for a run that succeeded.</p>
 
                 <h2 id="admission-do-not-allocate-what-you-will-refuse">Admission: do not allocate what you will refuse</h2>
-                <p>The cheapest memory is memory never allocated. One spreadsheet in the lab was 12.7 KB on disk: 300 rows of five numbers, plus one empty but formatted cell in the last column, XFD. Its declared box is 300 rows by 16,384 columns, 4,915,200 cells. Loading it took 27 MiB; walking every cell of that box, as code that loops over <code>max_row</code> and <code>max_column</code> does, was killed at the 512 MiB limit. Reading only the stored values, in openpyxl's read-only mode, took 27 MiB and 0.27 seconds.</p>
+                <p>The cheapest memory is memory never allocated. One spreadsheet in the lab was 12.7 KB on disk: 300 rows of five numbers, plus one empty but formatted cell in the last column, XFD. Its declared box is 300 rows by 16,384 columns, 4,915,200 cells. Loading it took 27 MiB; walking every cell of that box, as code that loops over <code>max_row</code> and <code>max_column</code> does, was killed at the 512 MiB limit. Reading only the stored values, in openpyxl's read-only mode, also took 27 MiB and 0.27 seconds.</p>
                 <p>The defence is a check before the load: read each sheet's declared size from the file's XML and refuse anything past a budget.</p>
                 <pre><code class="language-python">&quot;&quot;&quot;Refuse a spreadsheet before loading it: read each sheet&#x27;s declared box from the XML, not from a load.&quot;&quot;&quot;
 import re
@@ -489,7 +489,7 @@ def admit(path: str) -&gt; list[str]:
         elif cells &gt; MAX_CELLS:
             raise ValueError(f&quot;{sheet}: declared box of {cells:,} cells exceeds {MAX_CELLS:,}&quot;)
     return unknown</code></pre>
-                <p>It refused the 4.9 million-cell sheet and admitted the normal one. But the declared box is written by whatever produced the file and can be missing or wrong. A copy of the normal file with the element removed was admitted and returned for checking after the load. So this is a cheap first filter, not a proof: keep a bound after the load as a backstop, and read only the cells that hold values.</p>
+                <p>It refused the 4.9 million-cell sheet and admitted the normal one. But the declared box is written by whatever produced the file and can be missing or wrong. A copy of the normal file with its dimension element removed was admitted, because it declared no size, and the check returned it in its list of sheets to bound after the load. So this is a cheap first filter, not a proof: keep a bound after the load as a backstop, and read only the cells that hold values.</p>
 
                 <h2 id="so-is-a-memory-guard-a-smell">So, is a memory guard a smell?</h2>
                 <p>First, what each control catches and what it costs:</p>

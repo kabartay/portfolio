@@ -29,7 +29,7 @@
   "temporal-llm-pipelines": "866425baed45ffafc76d3731e295ed8d45df44ca5977b53c1637c0506c43c62c",
   "turing-data-study-groups": "407d9fd3451285c5aa5c7d1430fa4561d7af5d2402fb49f1b40564dfd7b0ccc9",
   "understanding-clouds-segmentation": "a6ea8c43eb61afaad7b5386a384677cc0d19fb9e71d2d2344f5aa03b1998e30a",
-  "vllm-throughput": "bc8c6bf12a38c0af1aa62ac81752707f6f09c733f1bd5decb86cec81ec161faa",
+  "vllm-throughput": "2d729bf74f13a411809b0d318503994cccb047886cc1e21f92a7e66b189622c5",
   "vscode-extensions": "9fef36506c7c8bcd348ee9cdec0c2f0bbb6721ee23e6e70bfba100ce8b19f979",
   "zero-label-document-classification": "1ec16e8b57953846e600cc7feabfdd41dce9a4952477a64b57d16a29d86d5f6b"
 }
