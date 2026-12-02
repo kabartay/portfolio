@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from typing import Callable
 
 SITE = "https://www.organokov.com"
 REPO = Path(__file__).resolve().parent.parent
@@ -67,22 +68,31 @@ def shrink(raw: Path, target: Path) -> None:
         ).save(target, optimize=True)
 
 
-def render(template: str, title: str, minutes: str, target: Path) -> None:
-    """Render one card with headless Chrome and write it to `target` as a PNG."""
-    time_html = f'<div class="time">{escape(minutes)}</div>' if minutes else ""
-    page = template.replace("{{TITLE}}", escape(title)).replace("{{TIME}}", time_html)
+def render_page(page: str, target: Path, width: int = 1200, height: int = 630,
+                save: Callable[[Path, Path], None] = shrink, transparent: bool = False) -> None:
+    """Screenshot an HTML page with headless Chrome at the given size; `save` writes it to `target`.
+
+    With `transparent`, the page background outside the content is left transparent.
+    """
     with tempfile.TemporaryDirectory(prefix="og-render-") as tmp:
         src, raw = Path(tmp) / "card.html", Path(tmp) / "card.png"
         src.write_text(page)
+        flags = ["--default-background-color=00000000"] if transparent else []
         subprocess.run(
-            [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-             f"--user-data-dir={Path(tmp) / 'profile'}", "--window-size=1200,630",
+            [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", *flags,
+             f"--user-data-dir={Path(tmp) / 'profile'}", f"--window-size={width},{height}",
              "--virtual-time-budget=10000", f"--screenshot={raw}", src.as_uri()],
             check=True, capture_output=True, timeout=120,
         )
         if not raw.exists():
             raise SystemExit(f"{target.name}: Chrome produced no screenshot")
-        shrink(raw, target)
+        save(raw, target)
+
+
+def render(template: str, title: str, minutes: str, target: Path) -> None:
+    """Render one post card from the template and write it to `target` as a PNG."""
+    time_html = f'<div class="time">{escape(minutes)}</div>' if minutes else ""
+    render_page(template.replace("{{TITLE}}", escape(title)).replace("{{TIME}}", time_html), target)
 
 
 def set_meta(html: str, attr: str, name: str, content: str) -> str:

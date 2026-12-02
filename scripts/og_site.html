@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;font-family:Inter,sans-serif;color:#fff;position:relative;overflow:hidden;
+background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 50%,#0e7490 100%)}
+body:before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 60px),repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 60px)}
+.photo{position:absolute;left:80px;top:175px;width:280px;height:280px;border-radius:50%;object-fit:cover;border:6px solid rgba(255,255,255,.85);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.text{position:absolute;left:410px;top:0;bottom:0;right:50px;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:60px;white-space:nowrap;line-height:1.08;font-weight:800;letter-spacing:-1px}
+.role{margin-top:16px;font-size:30px;font-weight:600;color:rgba(255,255,255,.88)}
+.tags{margin-top:32px;display:flex;gap:12px}
+.tags span{white-space:nowrap;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);font-size:21px;font-weight:600}
+.foot{position:absolute;right:90px;bottom:62px;font-size:26px;font-weight:600;color:rgba(255,255,255,.85)}
+</style></head><body>
+<img class="photo" src="{{PHOTO}}" alt="">
+<div class="text">
+<h1>Mukharbek Organokov</h1>
+<div class="role">Senior Machine Learning Engineer</div>
+<div class="tags"><span>MLOps</span><span>LLM systems</span><span>Forecasting</span><span>Document AI</span></div>
+</div>
+<div class="foot">organokov.com</div>
+</body></html>
