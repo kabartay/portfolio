@@ -90,6 +90,9 @@ services:
         source: /blog/claude-md-in-practice
         destination: /blog/claude-md-in-practice.html
       - type: rewrite
+        source: /blog/agent-skills-in-practice
+        destination: /blog/agent-skills-in-practice.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
