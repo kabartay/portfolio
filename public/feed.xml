@@ -8,6 +8,16 @@
     <language>en</language>
     <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Prompts Are Code: Versioning, Caching and Tracing LLM Calls</title>
+      <link>https://www.organokov.com/blog/prompts-caching-tracing</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/prompts-caching-tracing</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Treat prompts as code. Live measurements from 103 Claude calls show where caching saves 20 times the cost, what silently breaks it, why latency barely moved, and how a registry like Langfuse fits.</description>
+      <category>LLM</category>
+      <category>MLOps</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
       <title>How I Use OpenSpec with Coding Agents</title>
       <link>https://www.organokov.com/blog/openspec-coding-agents</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/openspec-coding-agents</guid>

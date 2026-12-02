@@ -1,6 +1,7 @@
 {
   "start_here": ["cloud-native-threat-detection-graphs", "fintfm", "llm-extraction-validation"],
   "posts": {
+    "prompts-caching-tracing": {"tags": ["LLM", "MLOps", "Evaluation"]},
     "openspec-coding-agents": {"tags": ["LLM", "Tools", "MLOps"]},
     "cloud-native-threat-detection-graphs": {"tags": ["ML", "Security", "Evaluation", "MLOps"]},
     "pseudonymising-personal-data-llm": {"tags": ["LLM", "Security", "Evaluation"]},
