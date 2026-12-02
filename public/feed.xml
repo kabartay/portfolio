@@ -8,13 +8,13 @@
     <language>en</language>
     <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Clean Architecture Tested in Python, Rust and TypeScript</title>
-      <link>https://www.organokov.com/blog/clean-architecture-python-rust-typescript</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/clean-architecture-python-rust-typescript</guid>
+      <title>Agent Harnesses: The Model Decides, the Code Enforces</title>
+      <link>https://www.organokov.com/blog/agent-harness-engineering</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/agent-harness-engineering</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>The same model registry built flat and layered, then measured: test speed, imports, the cost of two changes, and how Python, Rust and TypeScript each enforce the Dependency Rule.</description>
+      <description>The model decides; the harness enforces. A tested minimal harness measures context policies, tool output and permission checks, alongside the published evidence on harnesses.</description>
       <category>Tools</category>
-      <category>MLOps</category>
+      <category>LLM</category>
     </item>
     <item>
       <title>CLAUDE.md in Practice: What It Controls and What It Costs</title>
@@ -33,6 +33,15 @@
       <description>What a skill is, what each level costs in context, what 106 published skills show, why the description decides everything, and a validated release-notes skill with a tested script.</description>
       <category>Tools</category>
       <category>LLM</category>
+    </item>
+    <item>
+      <title>Clean Architecture Tested in Python, Rust and TypeScript</title>
+      <link>https://www.organokov.com/blog/clean-architecture-python-rust-typescript</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/clean-architecture-python-rust-typescript</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The same model registry built flat and layered, then measured: test speed, imports, the cost of two changes, and how Python, Rust and TypeScript each enforce the Dependency Rule.</description>
+      <category>Tools</category>
+      <category>MLOps</category>
     </item>
     <item>
       <title>Prompts Are Code: Versioning, Caching and Tracing LLM Calls</title>

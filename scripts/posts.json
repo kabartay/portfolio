@@ -1,6 +1,7 @@
 {
   "start_here": ["cloud-native-threat-detection-graphs", "fintfm", "llm-extraction-validation"],
   "posts": {
+    "agent-harness-engineering": {"tags": ["Tools", "LLM"]},
     "agent-skills-in-practice": {"tags": ["Tools", "LLM"]},
     "claude-md-in-practice": {"tags": ["Tools", "LLM"]},
     "clean-architecture-python-rust-typescript": {"tags": ["Tools", "MLOps"]},
