@@ -37,6 +37,15 @@
       <category>Document AI</category>
     </item>
     <item>
+      <title>How Many at Once? Concurrency for AI Workers</title>
+      <link>https://www.organokov.com/blog/concurrency-limits-ai-workers</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/concurrency-limits-ai-workers</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Concurrency is a budget, not a speed knob. Measured: memory peaks per task, threads against processes, bulkheads, bounded fan-out, and an adaptive limit that tracks a provider's capacity.</description>
+      <category>MLOps</category>
+      <category>LLM</category>
+    </item>
+    <item>
       <title>Catching Cloud-Native Attacks with Graphs in Real Time</title>
       <link>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/cloud-native-threat-detection-graphs</guid>

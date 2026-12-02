@@ -75,6 +75,9 @@ services:
         source: /blog/memory-guards-python-workers
         destination: /blog/memory-guards-python-workers.html
       - type: rewrite
+        source: /blog/concurrency-limits-ai-workers
+        destination: /blog/concurrency-limits-ai-workers.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
