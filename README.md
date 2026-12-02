@@ -95,7 +95,7 @@ flowchart LR
 │   └── pre-push                  Runs check_site.py before every push
 ├── assets-src/logos/             Full-size logo originals (not deployed)
 ├── .github/workflows/release.yml Release with a zip of public/ on every v*.*.* tag
-├── render.yml                    Render blueprint: rewrites and headers
+├── render.yml                    Render blueprint: clean-URL rewrites; intended headers (see Render settings)
 ├── serve.json                    Local config for `serve`
 └── package.json                  `npm run dev`; no dependencies
 ```
@@ -230,7 +230,31 @@ The submit handler is in `public/src/js/contact-form.js`. It is bound once to `d
 
 Render deploys `main` automatically after every merge. Nothing needs building: the dashboard's build command (`npm install; npm run build`) installs nothing and only prints a message, and only `public/` is published. Releases are tags (`v*.*.*`): the release workflow attaches a zip of `public/` to a GitHub release.
 
-**Headers.** `render.yml` declares security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, HSTS) and short cache lifetimes: one hour for CSS, JS and HTML, one day for `/assets/*`, because file names carry no content hash. On 2 December 2026 the live site sent `X-Content-Type-Options` but not the other security headers, and `cache-control: public, max-age=0, s-maxage=300` for CSS. The settings in the Render dashboard appear to take precedence; check them before relying on `render.yml`.
+### Render settings
+
+Render applies the settings in its dashboard; the deploy log shows the dashboard's build command, not the one in `render.yml`, and the headers below came into effect only when they were added there. `render.yml` keeps the clean-URL rewrites and a record of the intended headers, but the dashboard is the source of truth. As of 2 December 2026:
+
+| Setting | Where | Value |
+| --- | --- | --- |
+| Build command | Dashboard → Settings | `npm install; npm run build` (installs nothing, prints a message) |
+| Publish directory | Dashboard → Settings | `public` |
+| Auto-deploy | Dashboard → Settings | On, from `main` |
+| `X-Frame-Options` | Dashboard → Headers, path `/*` | `DENY` |
+| `Referrer-Policy` | Dashboard → Headers, path `/*` | `strict-origin-when-cross-origin` |
+| `Strict-Transport-Security` | Dashboard → Headers, path `/*` | `max-age=31536000; includeSubDomains` |
+| `X-Content-Type-Options` | Already sent before the dashboard headers were added | `nosniff` |
+| Cache | Live value, not set in this repo or the dashboard headers | `public, max-age=0, s-maxage=300`: browsers revalidate, the CDN keeps a copy for five minutes |
+| `/openunivcourses` rules | Dashboard → Redirects/Rewrites | See [Free ML Courses](#free-ml-courses-at-openunivcourses) |
+
+`render.yml` also lists a `Permissions-Policy` header and one-hour and one-day cache lifetimes; none of them are live. The live default is safe for files without a content hash, so a deploy reaches visitors within minutes. HSTS tells browsers to use HTTPS for organokov.com and every subdomain for a year; keep every subdomain on HTTPS.
+
+Check the live headers with:
+
+```bash
+curl -sI https://www.organokov.com/ | grep -iE 'x-frame|referrer|strict-transport|nosniff|cache-control'
+```
+
+If an old file keeps being served after it was deleted from the repo, use **Manual Deploy → Clear build cache & deploy**.
 
 **Domain.** `www.organokov.com` is a CNAME to the Render subdomain; the apex `organokov.com` points to Render with an A record (or ALIAS/ANAME). Render issues the TLS certificates.
 
