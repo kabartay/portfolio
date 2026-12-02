@@ -1,6 +1,7 @@
 {
   "start_here": ["cloud-native-threat-detection-graphs", "fintfm", "llm-extraction-validation"],
   "posts": {
+    "claude-md-in-practice": {"tags": ["Tools", "LLM"]},
     "clean-architecture-python-rust-typescript": {"tags": ["Tools", "MLOps"]},
     "llm-observability": {"tags": ["LLM", "MLOps"]},
     "resilient-llm-client": {"tags": ["LLM", "MLOps"]},
