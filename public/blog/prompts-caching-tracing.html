@@ -163,7 +163,7 @@
                     <thead><tr><th>Concern</th><th>Question it answers</th><th>Typical tools</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Concern">Managing prompts</td><td data-label="Question it answers">Which text is live, who changed it, and can we roll back?</td><td data-label="Typical tools">Git, or a prompt registry with versions and labels</td></tr>
-                        <tr><td data-label="Concern">Caching</td><td data-label="Question it answers">How do we avoid paying for, and waiting on, the same tokens twice?</td><td data-label="Typical tools">The provider's prefix cache; response, retrieval and template caches</td></tr>
+                        <tr><td data-label="Concern">Caching</td><td data-label="Question it answers">How do we avoid paying for, and waiting on, the same tokens twice?</td><td data-label="Typical tools">The provider's prefix cache; response, embedding and prompt registry caches</td></tr>
                         <tr><td data-label="Concern">Observing</td><td data-label="Question it answers">What did the model see, what did it cost, did quality hold after a change?</td><td data-label="Typical tools">Tracing on OpenTelemetry, evaluation datasets, LLM judges</td></tr>
                     </tbody>
                 </table></div>
@@ -546,7 +546,7 @@ with langfuse.start_as_current_observation(
                 </ul>
 
                 <h2 id="why-this-is-worth-the-effort">Why this is worth the effort</h2>
-                <p>Prompt engineering is usually described as the craft of wording. In production, most of the value is elsewhere: in prompts that are assembled the same way every time, tested like code, versioned in one place and traced to their effect. The measurements make the economics concrete. On the 7,800-token prompt, where one timestamp sat decided an elevenfold difference in cost per call; on the 152,000-token prompt, a cold call cost 24 times a cached one. That is a cheap fix to make once, and an expensive one to discover on an invoice.</p>
+                <p>Prompt engineering is usually described as the craft of wording. In production, most of the value is elsewhere: in prompts that are assembled the same way every time, tested like code, versioned in one place and traced to their effect. The measurements make the economics concrete. On the 7,800-token prompt, the position of one timestamp decided a roughly tenfold difference in cost per call; on the 152,000-token prompt, a cold call cost 24 times a cached one. That is a cheap fix to make once, and an expensive one to discover on an invoice.</p>
 
                 <h2 id="sources">Sources</h2>
                 <ul class="post-sources">
@@ -567,12 +567,12 @@ with langfuse.start_as_current_observation(
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
                     <li><a href="/blog/reproducible-llm-evaluation-mlflow">Making LLM Evaluation Reproducible with MLflow</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Evaluation</li></ul></li>
-                    <li><a href="/blog/vllm-throughput">Maximizing LLM Inference Throughput with vLLM</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Evaluation</li></ul></li>
+                    <li><a href="/blog/vllm-throughput">Maximising LLM Inference Throughput with vLLM</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Evaluation</li></ul></li>
                     <li><a href="/blog/concurrency-limits-ai-workers">How Many at Once? Concurrency for AI Workers</a><ul class="tag-list" aria-label="Tags"><li>MLOps</li><li>LLM</li></ul></li>
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/llm-extraction-validation"><span>Previous</span>Trustworthy LLM Table Extraction: Layered Validation</a><a class="post-pager-link post-pager-link--older" href="/blog/vllm-throughput"><span>Next</span>Maximizing LLM Inference Throughput with vLLM</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/llm-extraction-validation"><span>Previous</span>Trustworthy LLM Table Extraction: Layered Validation</a><a class="post-pager-link post-pager-link--older" href="/blog/vllm-throughput"><span>Next</span>Maximising LLM Inference Throughput with vLLM</a></nav>
         </article>
     </section>
     </main>

@@ -135,7 +135,7 @@
                     <p>In short</p>
                     <ul>
                         <li>Zero-label classification is mostly label design: mutually exclusive classes, a catch-all "other", and a short description for each.</li>
-                        <li>Embedding similarity is cheap and fast; NLI zero-shot and LLMs cost more per document, so use them only where the cheap pass is unsure. On a synthetic set, three examples per class scored 0.91 against 0.80 for descriptions alone, within noise.</li>
+                        <li>Embedding similarity needs one small local model and no API calls; NLI zero-shot and LLMs cost more per document, so use them only where the cheap pass is unsure. On a synthetic set, three examples per class scored 0.91 against 0.80 for descriptions alone, within noise.</li>
                         <li>Abstaining on low-margin cases trades coverage for precision; the unsure pile goes to a human. Description precision fell short of both dev targets on test, so choose thresholds on a dev split, check them on a separate test split, and expect shrinkage.</li>
                         <li>Hand-label a small stratified set, report per-class precision and recall, and graduate to a trained model only once weak labels and the evaluation set justify it.</li>
                     </ul>
@@ -778,7 +778,7 @@ LLM calls: 4 of 22</code></pre>
                 <p>A score is calibrated if it matches how often the answer is right: among documents scored 0.9, about 90 per cent should be correct. <a href="https://arxiv.org/abs/1706.04599" target="_blank" rel="noopener noreferrer">Guo et al. (2017)</a> showed that modern neural networks are often miscalibrated, and that temperature scaling, a one-parameter rescaling of the logits, usually repairs it on labelled validation data. Cosine similarities are not probabilities, so treat raw scores as a ranking, not as confidence.</p>
                 <p>Two quantities are worth thresholding.</p>
                 <ul>
-                    <li><strong>The top score.</strong> A low top similarity means the document resembles none of the descriptions. This is how "other" gets caught.</li>
+                    <li><strong>The top score.</strong> A low top similarity means the document resembles none of the descriptions. This is how "other" can be caught, although in Table 3 the descriptions alone caught only one of ten.</li>
                     <li><strong>The margin.</strong> The gap between the best and second-best labels. A small gap means two labels compete, as with a contract that contains specification clauses.</li>
                 </ul>
                 <p>Both are specific to the encoder, the label descriptions and the truncation length, so retune them whenever any of those change. Set both from a hand-labelled development split by choosing the pair that reaches a target precision, and then read off the coverage you pay for it. Test precision can come in below the dev target, as for the description scorer in Table 2. Report coverage beside precision: "94 per cent accurate" means little without "on 82 per cent of documents". The unsure pile is a review queue, and what reviewers decide there becomes labelled data.</p>

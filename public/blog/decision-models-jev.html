@@ -483,7 +483,7 @@ def decide(text):
                     </svg>
                     <figcaption>Figure 6. Robustness to an instruction injected into the judged text, across 14 decision models, from Subramanian (arXiv 2611.00505). Robustness belongs to the model, not to the design.</figcaption>
                 </figure>
-                <p>The pattern is consistent. Decision models match or come close to LLMs on bounded decisions that the text can settle, at a fraction of the cost and latency. They fall behind on specialist knowledge, holistic judgment and long chains of decisions, and their calibration varies by task, so a threshold has to be set on your own data.</p>
+                <p>The pattern is consistent. Decision models match or come close to LLMs on bounded decisions that the text can settle, at a fraction of the cost and latency. They fall behind on specialist knowledge, holistic judgement and long chains of decisions, and their calibration varies by task, so a threshold has to be set on your own data.</p>
 
                 <h2 id="beyond-jev">Beyond Jev</h2>
                 <p>Jev is closed and hosted. Within weeks, others released decision models with open weights:</p>
@@ -524,7 +524,7 @@ def decide(text):
                     </svg>
                     <figcaption>Figure 7. The hybrid I tested: decision model first, LLM fallback. Most texts took the upper branch.</figcaption>
                 </figure>
-                <p>On the labelled set, the hybrid was exactly as accurate as the LLM alone, and most texts never reached the LLM.</p>
+                <p>On the labelled set, the hybrid matched the LLM alone on accuracy, with a threshold tuned on that same set, and most texts never reached the LLM.</p>
                 <ul>
                     <li><strong>Confidence did the work.</strong> Wrong answers came with low confidence, so one high threshold separated answers to keep from answers to escalate. Categories the model handled poorly showed up as low confidence rather than confident mistakes, and the LLM took them over.</li>
                     <li><strong>One call is enough.</strong> The same text gave the same answer on repeated runs, so voting over several calls added nothing.</li>
@@ -606,7 +606,7 @@ def classify(text, ask_llm, threshold):
                         <tr><td data-label="The task">Extract values, summarise, explain, write or code</td><td data-label="Better fit">LLM</td><td data-label="Why">The answer is text, not a choice</td></tr>
                         <tr><td data-label="The task">Counting, dates, exact calculation</td><td data-label="Better fit">Code, or an LLM with tools</td><td data-label="Why">TypeSafe's own advice: "Keep the arithmetic in code"</td></tr>
                         <tr><td data-label="The task">Long multi-step agent workflows</td><td data-label="Better fit">LLM</td><td data-label="Why">Small errors compound over many steps</td></tr>
-                        <tr><td data-label="The task">Holistic judgments under attack, such as phishing</td><td data-label="Better fit">Test both on your data</td><td data-label="Why">Results differ sharply by task and model</td></tr>
+                        <tr><td data-label="The task">Holistic judgements under attack, such as phishing</td><td data-label="Better fit">Test both on your data</td><td data-label="Why">Results differ sharply by task and model</td></tr>
                     </tbody>
                 </table></div>
                 <p>The test left me with one question to ask before reaching for an LLM: does this step need to write anything? Many steps in a production pipeline only need to choose. For those, a model built to choose is faster, cheaper and easier to reason about, and the LLM can stay where language is the product. Versions, prices and rankings here are as of 1 December 2026.</p>

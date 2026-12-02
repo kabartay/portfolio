@@ -512,7 +512,7 @@ entities = model.predict_entities(text, labels, threshold=0.5)</code></pre>
                     </svg>
                     <figcaption>Figure 6. Median detection time per message on the clean invented set, laptop CPU, model loaded and warm. Log scale.</figcaption>
                 </figure>
-                <p>Invented messages are easier than real documents, so read these numbers as the shape of the trade-off, not as rates to expect. Hand-written hard cases show where the combination still struggles:</p>
+                <p>Invented messages are easier than real documents, so read these numbers as the shape of the trade-off, not as rates to expect. Hand-written hard cases show where the combination struggles and where it copes:</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Input</th><th>Result</th></tr></thead>
                     <tbody>
@@ -545,7 +545,7 @@ class Session:
                     self.index[(kind, norm)] = token
                     break
         if (kind, norm) not in self.index:
-            n = 1 + sum(1 for k, _ in self.index if k == kind)
+            n = 1 + sum(1 for t in self.table if t.startswith(f&quot;[{kind}_&quot;))  # aliases add no table entry
             token = f&quot;[{kind}_{n}]&quot;
             self.index[(kind, norm)] = token
             self.table[token] = value
@@ -684,7 +684,7 @@ wrong key: InvalidTag</code></pre>
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/vllm-throughput"><span>Previous</span>Maximizing LLM Inference Throughput with vLLM</a><a class="post-pager-link post-pager-link--older" href="/blog/openspec-coding-agents"><span>Next</span>How I Use OpenSpec with Coding Agents</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/vllm-throughput"><span>Previous</span>Maximising LLM Inference Throughput with vLLM</a><a class="post-pager-link post-pager-link--older" href="/blog/openspec-coding-agents"><span>Next</span>How I Use OpenSpec with Coding Agents</a></nav>
         </article>
     </section>
     </main>

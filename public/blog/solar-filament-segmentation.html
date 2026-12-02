@@ -326,7 +326,7 @@
                 <p>One explanation covers most of the list. The models share their errors because the errors come from the annotators. Two equally good networks disagree with the labels in the same places, so averaging them gives the score of the better one. Apart from the move to 1536 px, the gains came from changes that targeted the metric's structure: which candidates to submit, and redrawing the ones near the IoU 0.5 line.</p>
 
                 <h2 id="where-the-remaining-pq-is-lost">Where the remaining PQ is lost</h2>
-                <p>An error count on every third out-of-fold image (236 images), run with the first refiner version (submission 7), found 1,629 true positives, 769 false positives and 1,141 false negatives. Of the false negatives, 661 overlapped no prediction at all, and 341 were near misses with IoU between 0.3 and 0.5. About a quarter of predicted filaments matched no annotator.</p>
+                <p>An error count on every third out-of-fold image (236 images), run with the first refiner version (submission 7), found 1,629 true positives, 769 false positives and 1,141 false negatives. Of the false negatives, 661 overlapped no prediction at all, and 341 were near misses with IoU between 0.3 and 0.5. So 769 of the 2,398 predicted filaments, 32 per cent, matched no annotation at the IoU threshold of 0.5.</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 236" role="img" aria-labelledby="fig-fil-recall-title">
                         <title id="fig-fil-recall-title">Bar chart of recall by filament area: 0.16 under 300 px, 0.39 at 300 to 500 px, 0.57 at 500 to 1,000 px, 0.70 at 1,000 to 2,000 px</title>
@@ -373,7 +373,7 @@
                 <h2 id="lessons-i-would-keep">Lessons I would keep</h2>
                 <ol>
                     <li><strong>Measure the label ceiling first.</strong> Scoring annotator against annotator needs no model, and it explained why bigger models and ensembles bought little.</li>
-                    <li><strong>Read the scorer's code, not only its formula.</strong> It revealed the missing one-to-one matching. A probe with empty masks scored 0.00, which confirmed the board was real PQ by then.</li>
+                    <li><strong>Read the scorer's code, not only its formula.</strong> It revealed the missing one-to-one matching. A probe with empty masks scored 0.00, which confirmed that by then the board computed a real PQ.</li>
                     <li><strong>Optimise what the metric pays for.</strong> With every false positive adding 0.5 to the denominator, choosing which instances to submit paid off most. The learned selection beat the hand rule on every fold.</li>
                     <li><strong>Fix the adoption rule before the result.</strong> A pre-registered paired test rejected a change that looked better by 0.002, and kept the work honest about noise.</li>
                     <li><strong>Trust a stable gap, not a noisy board.</strong> Out of fold sat 0.06 to 0.07 above public throughout, and as out of fold rose, the private score never fell.</li>

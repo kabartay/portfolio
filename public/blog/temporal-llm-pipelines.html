@@ -548,7 +548,7 @@ class Patched:
         return await workflow.execute_activity(
             "validate_v1", doc_id, start_to_close_timeout=timedelta(seconds=30)
         )</code></pre>
-                <p>This file was compiled and imported, not run against a server. It shows heartbeat with resume, batched fan-out with continue-as-new, and a patch.</p>
+                <p>Unlike the toy example above, this file was only compiled and imported, not run. It shows heartbeat with resume, batched fan-out with continue-as-new, and a patch.</p>
 
                 <h2 id="humans-and-versioning">Humans and versioning</h2>
                 <p>Review steps are where durable timers earn their place. The <a href="https://docs.temporal.io/develop/python/workflows/message-passing" target="_blank" rel="noopener noreferrer">message-passing docs</a> define three handler types. A <strong>query</strong> reads state and must not change it. A <strong>signal</strong> changes state and returns nothing. An <strong>update</strong> changes state, returns a result, and can reject bad input with a validator. Use a signal for a plain approve button, an update when the caller needs an answer, and a query to list pending sections. <code>workflow.wait_condition</code> waits for a flag with an optional timeout, as the example does.</p>

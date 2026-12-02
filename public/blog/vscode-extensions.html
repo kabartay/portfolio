@@ -166,8 +166,8 @@
 
                 <ol>
                     <li><strong>One purpose.</strong> One question per tool keeps the settings list short and the security document auditable.</li>
-                    <li><strong>Choose the poll interval from the endpoint's limit.</strong> Tokenwatch moved from 60 to 180 seconds after frequent 429s; Jobwatch polls every 60 seconds only while a job is active.</li>
-                    <li><strong>Back off from your own rule, not only from the header.</strong> Tokenwatch's server sends <code>Retry-After: 0</code>, so it waits the longer of that value and 180 seconds.</li>
+                    <li><strong>Choose the poll interval from the endpoint's limit.</strong> Tokenwatch moved from 60 to 180 seconds after frequent 429s; Jobwatch polls every 60 seconds only while a job is queued or running.</li>
+                    <li><strong>Back off from your own rule, not only from the header.</strong> The usage endpoint Tokenwatch calls sends <code>Retry-After: 0</code>, so Tokenwatch waits the longer of that value and 180 seconds.</li>
                     <li><strong>Give stale numbers a deadline.</strong> Tokenwatch keeps the last numbers for 30 minutes and persists them across a reload.</li>
                     <li><strong>Show unknown, not off.</strong> Citewatch shows unknown when it cannot read a webhook, and Jobwatch shows a labelled upper bound for a cancelled job.</li>
                     <li><strong>Enforce the layering with a lint rule.</strong> It keeps the rest testable without an editor.</li>
