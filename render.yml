@@ -81,6 +81,9 @@ services:
         source: /blog/resilient-llm-client
         destination: /blog/resilient-llm-client.html
       - type: rewrite
+        source: /blog/llm-observability
+        destination: /blog/llm-observability.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
