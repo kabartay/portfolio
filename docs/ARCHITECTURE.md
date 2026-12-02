@@ -184,7 +184,7 @@ copy-paste config and instructions to add or lock a palette.
 | [public/src/js/aggregate.js](../public/src/js/aggregate.js) | Homepage loader + all homepage interactions |
 | [public/src/js/main.js](../public/src/js/main.js) | Sub-page UI + delegated contact-form handler |
 | [public/src/js/theme-config.js](../public/src/js/theme-config.js) | Palette list, default, toggle behaviour |
-| [render.yml](../render.yml) | Render blueprint: rewrites, security + cache headers |
+| [render.yml](../render.yml) | Render blueprint: clean-URL rewrites; intended headers (the dashboard's apply) |
 | [serve.json](../serve.json) | Local `npx serve` config (optional) |
 
 ---
@@ -232,10 +232,10 @@ routes:
 ```
 
 Always use **root-relative** links in HTML (`/about`, not `about.html`) so links
-work identically from any path. The same `render.yml` also sets security headers
-(HSTS, `X-Frame-Options`, `nosniff`, referrer policy) and caching: one hour for `/src/**`, one day for `/assets/**`, short for
-`*.html`. File names are not hashed, so long immutable caching would keep old
-CSS and JS in browsers after a deploy.
+work identically from any path. `render.yml` also lists security headers and cache
+lifetimes, but Render applies the headers set in its dashboard: see "Render settings"
+in the [README](../README.md#render-settings) for what is live. File names are not
+hashed, so long immutable caching would keep old CSS and JS in browsers after a deploy.
 
 ---
 
