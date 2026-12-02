@@ -26,6 +26,15 @@
       <category>LLM</category>
     </item>
     <item>
+      <title>SKILL.md in Practice: Reusable Workflows for Coding Agents</title>
+      <link>https://www.organokov.com/blog/agent-skills-in-practice</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/agent-skills-in-practice</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>What a skill is, what each level costs in context, what 106 published skills show, why the description decides everything, and a validated release-notes skill with a tested script.</description>
+      <category>Tools</category>
+      <category>LLM</category>
+    </item>
+    <item>
       <title>Prompts Are Code: Versioning, Caching and Tracing LLM Calls</title>
       <link>https://www.organokov.com/blog/prompts-caching-tracing</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/prompts-caching-tracing</guid>
