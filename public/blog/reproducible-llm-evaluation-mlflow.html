@@ -136,7 +136,7 @@
                     <ul>
                         <li>Six things silently change an LLM evaluation: the prompt, the model, sampling, the dataset, the judge and the glue code. Pin all six, record them on every run, and report scores with intervals: on a synthetic 50-row set the 95 per cent range is 22 points wide.</li>
                         <li>MLflow 3.18 covers most of it: a prompt registry with numbered versions, evaluation datasets, <code>mlflow.genai.evaluate</code> with code-based scorers and LLM judges, tracing, and an experimental <code>quality_criteria</code> gate.</li>
-                        <li>Start with deterministic scorers, as in <a href="/blog/llm-extraction-validation">Trustworthy LLM Extraction: Layered Validation</a>. Use an LLM judge only where code cannot check, after measuring its agreement with human labels.</li>
+                        <li>Start with deterministic scorers, as in <a href="/blog/llm-extraction-validation">Trustworthy LLM Table Extraction: Layered Validation</a>. Use an LLM judge only where code cannot check, after measuring its agreement with human labels.</li>
                         <li>MLflow does not pin the provider's model for you, and evaluation datasets need a SQL backend, so the model identifier and the store are your responsibility.</li>
                     </ul>
                 </div>

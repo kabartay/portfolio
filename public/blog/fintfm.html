@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored, what failed, and the closed TabArena submission.">
+    <meta name="description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored against CatBoost, what failed, the six checks from the postmortem, and the closed TabArena submission.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/fintfm">
-    <meta property="og:title" content="FinTFM: A Foundation Model for Credit Risk · Mukharbek Organokov">
-    <meta property="og:description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored, what failed, and the closed TabArena submission.">
+    <meta property="og:title" content="FinTFM: A Tabular Foundation Model for Credit Risk Scoring · Mukharbek Organokov">
+    <meta property="og:description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored against CatBoost, what failed, the six checks from the postmortem, and the closed TabArena submission.">
     <meta property="og:image" content="https://www.organokov.com/assets/og/fintfm.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="FinTFM: A Foundation Model for Credit Risk · Mukharbek Organokov">
-    <meta name="twitter:description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored, what failed, and the closed TabArena submission.">
+    <meta name="twitter:title" content="FinTFM: A Tabular Foundation Model for Credit Risk Scoring · Mukharbek Organokov">
+    <meta name="twitter:description" content="A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored against CatBoost, what failed, the six checks from the postmortem, and the closed TabArena submission.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og/fintfm.png">
-    <title>FinTFM: A Foundation Model for Credit Risk · Mukharbek Organokov</title>
+    <title>FinTFM: A Tabular Foundation Model for Credit Risk Scoring · Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/fintfm" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" href="/assets/favicon.svg">
@@ -42,8 +42,8 @@
         {
           "@type": "BlogPosting",
           "@id": "https://www.organokov.com/blog/fintfm#article",
-          "headline": "FinTFM: A Foundation Model for Credit Risk",
-          "description": "A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored, what failed, and the closed TabArena submission.",
+          "headline": "FinTFM: A Tabular Foundation Model for Credit Risk Scoring",
+          "description": "A finished project: a credit-risk tabular foundation model pretrained only on synthetic data, what it scored against CatBoost, what failed, the six checks from the postmortem, and the closed TabArena submission.",
           "url": "https://www.organokov.com/blog/fintfm",
           "mainEntityOfPage": "https://www.organokov.com/blog/fintfm",
           "image": "https://www.organokov.com/assets/og/fintfm.png",
@@ -75,7 +75,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "FinTFM: A Foundation Model for Credit Risk",
+              "name": "FinTFM: A Tabular Foundation Model for Credit Risk Scoring",
               "item": "https://www.organokov.com/blog/fintfm"
             }
           ]
@@ -121,7 +121,7 @@
                         <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-solid" x="58" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="88" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="118" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="148" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="178" y="34" width="24" height="14" rx="3"/><rect class="a-solid" x="208" y="34" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="54" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="54" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="74" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="74" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="94" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="94" width="24" height="14" rx="3"/><rect class="a-cell" x="58" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="88" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="118" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="148" y="114" width="24" height="14" rx="3"/><rect class="a-cell" x="178" y="114" width="24" height="14" rx="3"/><rect class="a-hl" x="208" y="114" width="24" height="14" rx="3"/><path class="a-dash" d="M244 81 L 270 81"/><circle class="a-node" cx="292" cy="81" r="20"/><circle class="a-hl" cx="292" cy="81" r="7"/><text class="a-tx a-tx--muted" x="292" y="122" text-anchor="middle">P(default)</text></svg>
                         <span class="blog-kicker">Foundation models</span>
                     </div>
-            <h1 class="post-title">FinTFM: A Foundation Model for Credit Risk</h1>
+            <h1 class="post-title">FinTFM: A Tabular Foundation Model for Credit Risk Scoring</h1>
             <div class="post-meta"><span>Nov 28, 2026</span><span>Updated Dec 1, 2026</span><span>12 min read</span></div>
             <!-- POST-TAGS: generated by scripts/build_post_extras.py -->
             <ul class="tag-list post-tags" aria-label="Tags"><li>ML</li><li>Projects</li><li>Evaluation</li><li>Finance</li></ul>
@@ -353,7 +353,7 @@ pd_estimates = clf.predict_proba(X_test)[:, 1]</code></pre>
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/cloud-native-threat-detection-graphs"><span>Previous</span>Catching Cloud-Native Attacks with Graphs in Real Time</a><a class="post-pager-link post-pager-link--older" href="/blog/llm-extraction-validation"><span>Next</span>Trustworthy LLM Extraction: Layered Validation</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/cloud-native-threat-detection-graphs"><span>Previous</span>Catching Cloud-Native Cyber Attacks with Graphs in Real Time</a><a class="post-pager-link post-pager-link--older" href="/blog/llm-extraction-validation"><span>Next</span>Trustworthy LLM Table Extraction: Layered Validation</a></nav>
         </article>
     </section>
     </main>

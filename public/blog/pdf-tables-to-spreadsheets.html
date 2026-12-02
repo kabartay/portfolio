@@ -242,7 +242,7 @@
                 <h2 id="tableformer-docling-and-vision-language-models">TableFormer, Docling and vision-language models</h2>
                 <p><strong>TableFormer</strong> is a transformer model that predicts table structure from an image. Its paper reports TEDS (tree-edit-distance-based similarity, a score for table structure) gains over the earlier PubTabNet model from 91 to 98.5 per cent on simple tables and from 88.7 to 95 per cent on complex ones. Those are the authors' figures on their benchmark, not a promise for your documents. The paper also says the model has a cell-detection decoder so that, for programmatic PDFs, cell content can be taken from the PDF directly rather than through OCR.</p>
                 <p><strong>Docling</strong> packages this. Its technical report describes an MIT-licensed converter that uses a layout model trained on DocLayNet and TableFormer for table structure, and its documentation lists OCR for scans, several export formats, and support for vision-language models such as GraniteDocling. It pulls a deep-learning framework, a reason to prefer a geometry library for clean digital PDFs.</p>
-                <p>A <strong>vision-language model</strong> (VLM) reads the page image and writes the table directly. It handles messy layouts without per-layout tuning. The cost is that it can produce a plausible value that is not on the page. That is a reason for the checks in the next sections, not a reason to avoid VLMs; <a href="/blog/llm-extraction-validation">Trustworthy LLM Extraction: Layered Validation</a> covers the wider validation stack.</p>
+                <p>A <strong>vision-language model</strong> (VLM) reads the page image and writes the table directly. It handles messy layouts without per-layout tuning. The cost is that it can produce a plausible value that is not on the page. That is a reason for the checks in the next sections, not a reason to avoid VLMs; <a href="/blog/llm-extraction-validation">Trustworthy LLM Table Extraction: Layered Validation</a> covers the wider validation stack.</p>
 
                 <h2 id="a-synthetic-bill-of-quantities">A synthetic bill of quantities</h2>
                 <p>The test document is a small, synthetic bill of quantities generated with reportlab: three sections, twelve items, a header that repeats across two pages, section headings spanning all columns, wrapped descriptions, a subtotal per section and a grand total. The core of the generator is below.</p>
@@ -658,7 +658,7 @@ for label, data in (("without merge_wrapped", raw), ("with merge_wrapped", merge
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
                     <li><a href="/blog/memory-guards-python-workers">Memory Guards in Python Workers: Fix or Smell?</a><ul class="tag-list" aria-label="Tags"><li>MLOps</li><li>Document AI</li></ul></li>
-                    <li><a href="/blog/llm-extraction-validation">Trustworthy LLM Extraction: Layered Validation</a><ul class="tag-list" aria-label="Tags"><li>Document AI</li><li>LLM</li><li>Evaluation</li></ul></li>
+                    <li><a href="/blog/llm-extraction-validation">Trustworthy LLM Table Extraction: Layered Validation</a><ul class="tag-list" aria-label="Tags"><li>Document AI</li><li>LLM</li><li>Evaluation</li></ul></li>
                     <li><a href="/blog/temporal-llm-pipelines">Temporal for Durable LLM and Document Pipelines</a><ul class="tag-list" aria-label="Tags"><li>Document AI</li><li>MLOps</li></ul></li>
                 </ul>
             </section>
