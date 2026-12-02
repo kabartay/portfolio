@@ -1,10 +1,10 @@
 {
     "name": "portfolio",
     "version": "1.0.0",
+    "private": true,
     "description": "Mukharbek Organokov's professional portfolio",
     "scripts": {
-        "start": "npx serve public",
-        "dev": "npx serve public -l 3000",
+        "dev": "npx --yes serve@14 public -l 3000",
         "build": "echo 'No build needed for static site'"
     },
     "keywords": [
@@ -16,9 +16,6 @@
     ],
     "author": "Mukharbek Organokov <mukharbek.organokov@gmail.com>",
     "license": "GPL-3.0-or-later",
-    "dependencies": {
-        "serve": "^14.0.0"
-    },
     "engines": {
         "node": ">=18.0.0"
     }
