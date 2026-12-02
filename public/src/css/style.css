@@ -2546,6 +2546,19 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .post-summary { background: rgba(255,255,255,0.04); border-left-color: var(--accent-text); }
 [data-theme="dark"] .post-summary > p:first-child { color: var(--accent-text); }
 
+/* Posts: a short design note inside the body, styled like the summary box */
+.post-note {
+    margin: 1.5rem 0;
+    padding: 1rem 1.3rem;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--primary-color);
+    background: rgba(var(--primary-rgb), 0.06);
+}
+.post-note > p:first-child { margin-bottom: 0.4rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary-color); }
+.post-note > p:last-child { margin-bottom: 0; }
+[data-theme="dark"] .post-note { background: rgba(255,255,255,0.04); border-left-color: var(--accent-text); }
+[data-theme="dark"] .post-note > p:first-child { color: var(--accent-text); }
+
 /* Spoken languages under the About text */
 .about-text .about-languages { font-size: 0.9rem; color: var(--text-secondary); }
 
