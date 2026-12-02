@@ -1,181 +1,175 @@
-# Mukharbek Organokov - Portfolio
+# Mukharbek Organokov · Portfolio
 
-[![Release](https://github.com/kabartay/portfolio/actions/workflows/release.yml/badge.svg?event=push)](https://github.com/kabartay/portfolio/actions/workflows/release.yml)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/kabartay/portfolio?label=Release)](https://github.com/kabartay/portfolio/releases)
+[![Website](https://img.shields.io/badge/website-organokov.com-1e3a8a)](https://www.organokov.com)
+[![Release](https://img.shields.io/github/v/release/kabartay/portfolio?label=release)](https://github.com/kabartay/portfolio/releases)
+[![Release workflow](https://github.com/kabartay/portfolio/actions/workflows/release.yml/badge.svg?event=push)](https://github.com/kabartay/portfolio/actions/workflows/release.yml)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
-A fast, static portfolio site for AI/ML & MLOps work. Built with plain **HTML/CSS/JS**, deployed as a **Static Site** on Render with pretty URLs, SEO basics, and a no-backend contact form via **Formspree**. Helped to setup your own website? You can buy me a coffee to support my work ☕️.
+The source of [www.organokov.com](https://www.organokov.com): a static portfolio and blog on AI, ML and MLOps work. Plain HTML, CSS and JavaScript, served by Render as a static site, with clean URLs, light and dark themes, a blog with generated share images and structured data, and a contact form handled by Formspree. There is no build step and no server code.
 
-- © 2025-2026 Mukharbek Organokov  
-- 🌐 Website: [www.organokov.com](https://www.organokov.com)  
-- 📜 License: GNU General Public License v3.0  
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp">
+  <img alt="The home page: portrait, name, role, two buttons and social links on a blue gradient" src="docs/images/home-light.webp">
+</picture>
 
-## Documentation
+## Contents
 
-Deeper developer docs live in [`docs/`](docs/README.md):
+- [At a glance](#at-a-glance)
+- [How the site works](#how-the-site-works)
+- [Repository layout](#repository-layout)
+- [Run it locally](#run-it-locally)
+- [The blog](#the-blog)
+- [Checks before every push](#checks-before-every-push)
+- [Routing and clean URLs](#routing-and-clean-urls)
+- [Theming](#theming)
+- [Share images and icons](#share-images-and-icons)
+- [Contact form](#contact-form)
+- [Deployment](#deployment)
+- [Documentation](#documentation)
+- [Licence](#licence)
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the site works, covering the dual-page model, the homepage aggregate loader, and the two-axis theming system.
-- [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md): local dev, the branch/PR workflow, and step-by-step guides (add a page, blog post, or palette).
+## At a glance
 
-## Content
+| | |
+| --- | --- |
+| Stack | HTML, CSS, vanilla JavaScript; Python 3 scripts for generated content and checks |
+| Hosting | Render Static Site, deployed from `main` |
+| Pages | Home, About, Experience, Education, Projects, Achievements, Blog, Contact, Privacy, 404 |
+| Blog | One page per post at `/blog/<slug>`, an RSS feed, JSON-LD, a share image per post |
+| Themes | Light and dark (follows the OS, with a toggle); two colour palettes, Cobalt by default |
+| Contact | Formspree; no backend |
+| Checks | `scripts/check_site.py`, run by a pre-push hook |
 
-    ├── README.md                      # Project overview, setup, deploy, and domain setup
-    ├── .github/workflows/             # GitHub Actions CI
-    │  └── release.yml                 # Creates a GitHub Release + zip on every v*.*.* tag
-    ├── docs/                          # Developer documentation
-    │  ├── README.md                   # Docs index
-    │  ├── ARCHITECTURE.md             # How the site works (dual-page model, loader, theming)
-    │  └── CONTRIBUTING.md             # Local dev, PR workflow, how-to guides, checklist
-    ├── package-lock.json              # Exact, locked dependency versions for reproducible installs
-    ├── package.json                   # Project metadata + dev scripts (e.g., "dev" with `serve`)
-    ├── public/                        # All files served to the browser (site root)
-    │  ├── assets/                     # Images, icons, downloadable files
-    │  │  ├── cv.pdf                   # Downloadable CV
-    │  │  ├── favicon.svg              # Site favicon
-    │  │  ├── og-card.png              # Open Graph / social share card (1200×630; referenced by every page)
-    │  │  ├── og-card.svg              # Older vector version of the share card (not referenced)
-    │  │  ├── logos/                   # Company and university logos, 192px copies used on Experience/Education
-    │  │  └── projects/                # Project logos used on the Projects page
-    │  ├── about.html                  # About page (also reachable at /about via Render rewrites)
-    │  ├── experience.html             # Experience/Resume page
-    │  ├── education.html              # Education page
-    │  ├── projects.html               # Projects page: logo, summary, links (and DOI where one exists)
-    │  ├── achievements.html           # Achievements: headline figures, patents, publications, Kaggle results
-    │  ├── blog.html                   # Blog landing page: cards that link to the post pages
-    │  ├── blog/                       # One page per post (/blog/<slug>), with newer/older links
-    │  ├── contact.html                # Contact page (Formspree form lives here)
-    │  ├── privacy.html                # Privacy notice (linked from the contact form)
-    │  ├── index.html                  # Current homepage (also used as “shell” for aggregate loader)
-    │  ├── 404.html                    # Custom not-found page (shown on broken routes)
-    │  ├── robots.txt                  # Crawler rules; points to sitemap.xml
-    │  ├── sitemap.xml                 # SEO sitemap of canonical “pretty” URLs
-    │  ├── feed.xml                    # RSS feed of blog posts (scripts/build_feed.py)
-    │  └── src/                        # Versioned static assets (cache-busted by path)
-    │     ├── css/                     # Stylesheets
-    │     │  ├── style.css             # Site-wide layout + component styles (pages link theme.css first)
-    │     │  └── theme.css             # Colour palettes (single source of truth for colours)
-    │     └── js/                      # JavaScript for UX and dynamic assembly
-    │        ├── aggregate.js          # Fetches each page, extracts main sections, and mounts them
-    │        ├── contact-form.js       # Formspree submit handler (loaded by contact.html and the homepage)
-    │        ├── main.js               # Global UI on standalone pages (nav, theme, animations)
-    │        ├── menu.js               # Mobile menu on every page (bound before the home sections load)
-    │        └── theme-config.js       # Theme behaviour: default palette, toggle on/off, palette list
-    ├── assets-src/logos/              # Full-size logo originals (not deployed; make 192px copies for public/)
-    ├── scripts/                       # Generators and checks
-    │  ├── build_feed.py               # Writes public/feed.xml from the blog cards
-    │  ├── build_post_schema.py        # Writes the JSON-LD block into each blog post
-    │  ├── check_site.py               # Local pre-merge checks (see docs/CONTRIBUTING.md)
-    │  └── pre-push                    # Runs check_site.py before every push
-    ├── render.yml                     # Render Static Site blueprint (routes/rewrites + headers/caching)
-    └── serve.json                     # Local dev config for `npx serve` (headers/spa/caching; optional)
+## How the site works
 
-## Features
+Every page is a standalone HTML file in `public/`. The home page is also a shell: `aggregate.js` fetches the other pages and mounts their main sections into one long page, so each section exists once and appears in two places.
 
-- **Static, zero-backend** (served from `/public`)
-- **Pretty URLs** (`/about`, `/experience`, `/blog` etc.) via Render rewrites
-- **Dynamic “aggregate” loader** that assembles sections into a single page
-- **Dark mode** with system-preference detection and a navbar toggle (persisted to `localStorage`, applied before first paint to avoid a flash)
-- **Config-driven colour palettes**: switch between Castleton Green and Indigo from the navbar; palettes and behaviour are defined in `theme.css` + `theme-config.js`
-- **Contact form** wired to **Formspree** (no server code by decision)
-- **Resilient UX:** custom `404.html`, smooth scrolling, mobile nav
-- **Accessibility:** semantic landmarks, `aria-label`s on controls, keyboard-friendly nav
-- **SEO essentials:** `sitemap.xml`, `robots.txt`, canonical tags, Open Graph/Twitter cards
-- **Security & perf headers** via `render.yml` (HSTS, caching)
+```mermaid
+flowchart LR
+    V[Visitor] --> R[Render static site]
+    R -->|"/about, /blog/slug<br/>(rewrites)"| P["public/*.html<br/>public/blog/*.html"]
+    R -->|"/openunivcourses/*<br/>(dashboard rewrite)"| G[GitHub Pages:<br/>openunivcourses]
+    P --> A["src/css: theme.css, style.css<br/>src/js: main.js, menu.js, ..."]
+    H["index.html<br/>(home shell)"] -->|"aggregate.js fetches<br/>each page's sections"| P
+```
 
-## Quick Start (Local)
+## Repository layout
 
-Requirements: **Node 18+** (any static server works)
+```text
+├── README.md                     Project overview (this file)
+├── LICENSE                       GNU GPL v3
+├── docs/                         Developer documentation
+│   ├── ARCHITECTURE.md           Dual-page model, home loader, theming, known quirks
+│   ├── CONTRIBUTING.md           Local work, PR flow, how to add a page, post or palette
+│   └── images/                   Screenshots used in this README
+├── public/                       Everything served to the browser (the site root)
+│   ├── index.html                Home page, also the shell for the section loader
+│   ├── about.html, experience.html, education.html, projects.html, achievements.html
+│   ├── blog.html                 Blog index: start-here posts, grid, "More posts", tag filter
+│   ├── blog/                     One page per post, served at /blog/<slug>
+│   ├── contact.html, privacy.html, 404.html
+│   ├── robots.txt, sitemap.xml, feed.xml
+│   ├── assets/
+│   │   ├── favicon.svg           Favicon; PNG copies: favicon-48.png, apple-touch-icon.png
+│   │   ├── og-site.jpg           Share card for the non-post pages (1200x630)
+│   │   ├── og/                   One share card per post, plus manifest.json
+│   │   ├── blog/<post>/          Downloads that belong to a post (labs, data)
+│   │   ├── photo-*.webp/.jpg     Portrait
+│   │   ├── cv.pdf
+│   │   ├── logos/, projects/     Logos for Experience, Education and Projects
+│   └── src/
+│       ├── css/theme.css         Colour palettes, the single source of colour values
+│       ├── css/style.css         Layout and components
+│       └── js/                   aggregate.js, main.js, menu.js, contact-form.js,
+│                                 blog-filter.js, theme-config.js
+├── scripts/                      Generators and checks (Python 3)
+│   ├── build_blog_grid.py        Newest posts in the grid, the rest behind "More posts"
+│   ├── build_post_extras.py      Tags, table of contents, related posts, pager
+│   ├── build_post_schema.py      BlogPosting and breadcrumb JSON-LD in each post
+│   ├── build_feed.py             public/feed.xml
+│   ├── build_og_images.py        Share card per post, from og_template.html
+│   ├── build_brand_images.py     og-site.jpg and the PNG icons, from og_site.html
+│   ├── posts.json                Tags per post and the three start-here posts
+│   ├── check_site.py             Pre-merge checks
+│   └── pre-push                  Runs check_site.py before every push
+├── assets-src/logos/             Full-size logo originals (not deployed)
+├── .github/workflows/release.yml Release with a zip of public/ on every v*.*.* tag
+├── render.yml                    Render blueprint: rewrites and headers
+├── serve.json                    Local config for `serve`
+└── package.json                  `npm run dev` and the `serve` dependency
+```
+
+## Run it locally
+
+Requires Node 18 or later.
 
 ```bash
-# install deps (if needed)
 npm ci
-
-# serve /public locally at http://localhost:3000
-npx serve public -l 3000
+npm run dev        # serves public/ at http://localhost:3000
 ```
 
-Any static server is fine (`python -m http.server`, VS Code Live Server, etc.).
-The site is entirely static: no build step is required.
+Any static server works, for example `python3 -m http.server -d public`, but `serve` also maps clean URLs such as `/about` to `about.html`, as Render's rewrites do. The Python scripts need Python 3 (tested on 3.11 and 3.13) and no packages for the checks; rendering share images also needs Google Chrome and Pillow.
 
-## Contact Form
+## The blog
 
-Used **Formspree** for simplicity - no server code.  
+A post is a hand-written HTML page in `public/blog/`. Everything around it is generated, so titles, dates and tags are written once.
 
-- Obtain your own `https://formspree.io/f/YOUR-KEY` from Formspree;
-- Target Email: set in the form’s Settings → Email Notifications;
-- (Optional) Project → Settings → Restrict to Domain: `organokov.com` (set your domain);
-- DevTools → Network to verify: `POST https://formspree.io/f/YOUR-KEY` returns `200 {"ok":true}`;
-- Check Submissions if emails don’t arrive; also inspect spam/junk.
-
-Form action in public/contact.html:
-
-```html
-    <form id="contactForm" action="https://formspree.io/f/YOUR-KEY" method="POST">
-    <!-- name / email / message fields ... -->
-    </form>
-    <p id="formStatus" aria-live="polite"></p>
+```mermaid
+flowchart TD
+    W["Write public/blog/slug.html<br/>add its card to blog.html<br/>tags to scripts/posts.json"] --> GEN
+    subgraph GEN [Generators]
+        direction LR
+        g1[build_blog_grid.py] --> g2[build_post_extras.py] --> g3[build_og_images.py] --> g4[build_post_schema.py] --> g5[build_feed.py]
+    end
+    GEN --> C[check_site.py]
+    C -->|pass| PR[Pull request, squash merge]
+    PR --> D[Render deploys main]
 ```
 
-Delegated JS handler is bound globally in `public/src/js/main.js`, so it works even when the form is injected by the section loader:
+| Script | Writes |
+| --- | --- |
+| `build_blog_grid.py` | The visible grid in `blog.html`; older cards move behind "More posts (N)" |
+| `build_post_extras.py` | Tag chips, a contents list, three related posts and the previous/next pager in each post; the start-here block and card tags in `blog.html` |
+| `build_og_images.py` | `assets/og/<slug>.png` and each post's `og:image` and `twitter:image`; unchanged cards are skipped |
+| `build_post_schema.py` | BlogPosting and BreadcrumbList JSON-LD and article date tags in each post |
+| `build_feed.py` | `feed.xml`, RSS 2.0, from the cards in `blog.html` |
 
-```js
-    if (!window.__contactDelegatedBound) {
-    window.__contactDelegatedBound = true;
-    document.addEventListener('submit', async (e) => {
-        const form = e.target;
-        if (!form.matches('#contactForm')) return;
-        e.preventDefault();
+Run them from the repo root in the order above after adding or retitling a post. [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) has the full steps.
 
-        const statusEl = document.getElementById('formStatus');
-        if (statusEl) statusEl.textContent = 'Sending...';
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/blog-dark.webp">
+  <img alt="The blog page: three start-here posts above a grid of post cards" src="docs/images/blog-light.webp">
+</picture>
 
-        try {
-        const res = await fetch(form.action, {
-            method: form.method || 'POST',
-            body: new FormData(form),
-            headers: { Accept: 'application/json' }
-        });
-        const txt = await res.text();
-        console.log('Formspree status:', res.status, txt);
+## Checks before every push
 
-        if (res.ok) {
-            form.reset();
-            statusEl && (statusEl.textContent = 'Thanks! I’ll get back to you shortly.');
-        } else {
-            let msg = txt; try { msg = JSON.parse(txt)?.errors?.[0]?.message || txt; } catch {}
-            statusEl && (statusEl.textContent = 'Error: ' + msg);
-        }
-        } catch (err) {
-        console.error(err);
-        statusEl && (statusEl.textContent = 'Network error. Please try again.');
-        }
-    });
-    }
+`scripts/pre-push` runs `scripts/check_site.py`, which prints one line per check and blocks the push if any fails:
+
+| Check | What it catches |
+| --- | --- |
+| `html-balance` | Unclosed or mismatched tags |
+| `internal-links` | Site links, files and `#fragments` that do not resolve, including clean URLs without a rewrite |
+| `no-dashes` | Em and en dashes in page text (house style) |
+| `json-ld` | Structured data that is not valid JSON |
+| `generated-files` | Generated content that is out of date: every `build_*.py` must leave `public/` unchanged |
+| `sitemap` | Indexable pages missing from `sitemap.xml`, or sitemap URLs that do not resolve |
+| `meta` | Indexable pages without a title, description, canonical link or an existing `og:image` |
+| `browser` | With `--browser URL`: console errors or failed same-origin requests on any page (needs Playwright) |
+
+```bash
+python3 scripts/check_site.py                                # static checks
+python3 scripts/check_site.py --browser http://localhost:3000  # plus a browser pass
 ```
 
-## Pretty URLs & Routing
+## Routing and clean URLs
 
-Pages live as separate HTML files:
+Pages are separate files (`about.html`, `blog/<slug>.html`) served at clean paths (`/about`, `/blog/<slug>`) by rewrites in `render.yml`. A new page needs its own rewrite and, if public, a `sitemap.xml` entry. Use root-relative links such as `<a href="/about">`.
 
-- `about.html`, `experience.html`, `education.html`, `projects.html`, `achievements.html`
-- `blog.html` and one page per post in `blog/` (served at `/blog/<slug>`)
-- `contact.html`, `privacy.html`
-
-but are served at clean paths (`/about`, `/blog/<slug>`, etc.) using Render rewrites (see `render.yml`).
-Every new page needs its own rewrite and, if public, a `sitemap.xml` entry.
-
-The home page (`index.html`) loads every section into one long page. Its menu links point at the
-same clean paths (`/projects`, not `#projects`): a click scrolls to the section and the address
-bar shows `/projects`, the address of the standalone page, so a reload or a shared link opens
-that page. The address follows the scroll, and old `/#projects` links still scroll to the
-section and switch to the clean path (`public/src/js/aggregate.js`).
+The home page's menu links point at the same clean paths (`/projects`, not `#projects`): a click scrolls to the section and the address bar shows `/projects`, the address of the standalone page, so a reload or a shared link opens that page. The address follows the scroll, and old `/#projects` links still scroll to the section and switch to the clean path (`aggregate.js`).
 
 ### Free ML Courses at `/openunivcourses`
 
-[openunivcourses](https://github.com/kabartay/openunivcourses) is a separate site, published by
-GitHub Pages at `https://kabartay.github.io/openunivcourses/`. Render serves it under this domain
-with three rules set in the **Render dashboard** (portfolio service → Redirects/Rewrites), not in
-`render.yml`:
+[openunivcourses](https://github.com/kabartay/openunivcourses) is a separate site on GitHub Pages at `https://kabartay.github.io/openunivcourses/`. Render serves it under this domain with three rules set in the **Render dashboard** (portfolio service → Redirects/Rewrites), not in `render.yml`:
 
 | Source | Destination | Action |
 | --- | --- | --- |
@@ -183,102 +177,69 @@ with three rules set in the **Render dashboard** (portfolio service → Redirect
 | `/courses` | `/openunivcourses/` | Redirect (301) |
 | `/openunivcourses` | `/openunivcourses/` | Redirect (301) |
 
-The rewrite fetches each page from GitHub Pages while the address bar stays on organokov.com;
-updates to the courses site appear here without touching this repo. The paths match because the
-courses site is built for `/openunivcourses`. Its canonical URL is set to the organokov.com
-address. The Projects card and the footer of every page link to `/openunivcourses/`.
+The rewrite fetches each page from GitHub Pages while the address bar stays on organokov.com, so updates to the courses site appear here without touching this repo. The paths match because the courses site is built for `/openunivcourses`, and its canonical URL is the organokov.com address.
 
-Use root-relative links in HTML:
+## Theming
 
-```html
-<a href="/about">About</a>
-<a href="/experience">Experience</a>
-<a href="/blog">Blog</a>
-<a href="/contact">Contact</a>
-```
+Two independent settings on the root `<html>` element, both applied before first paint by an inline script and `theme-config.js` in every `<head>`, so there is no colour flash:
 
-## Theming (Dark Mode & Colour Palettes)
+- **Light or dark**: `data-theme="dark"`, from the OS preference until the visitor uses the toggle; the choice is kept in `localStorage`.
+- **Palette**: `data-palette="…"`, switched by the navbar swatch.
 
-Two independent axes control appearance, both set on the root `<html>` element **before first paint** (an inline IIFE + `theme-config.js` in every `<head>`), so there's no colour flash on load:
-
-- **Light / dark** → `data-theme="dark"` (toggled by the 🌙 button; defaults to the OS preference)
-- **Colour palette** → `data-palette="…"` (toggled by the navbar colour swatch)
-
-Colours and behaviour live in two files:
-
-| File | Responsibility |
+| File | Holds |
 | --- | --- |
-| `public/src/css/theme.css` | All colour **values**: one CSS block per palette (`:root` = Indigo, `[data-palette="cobalt"]` = Cobalt, `[data-palette="alt"]` = Castleton Green, plus a few experimental greens), each with a dark-mode block. Every page links it before `style.css`. |
-| `public/src/js/theme-config.js` | All colour **behaviour**: which palettes exist, the default, and whether the switch is shown. |
-
-Edit the `window.SITE_THEME` object in `theme-config.js`:
+| `public/src/css/theme.css` | Colour values: one block per palette (`:root` is Indigo, `[data-palette="cobalt"]` is Cobalt, plus experimental greens the swatch does not offer), each with a dark-mode block. Every page links it before `style.css`. |
+| `public/src/js/theme-config.js` | Behaviour: which palettes the swatch offers, the default, and whether the swatch is shown. |
 
 ```js
 window.SITE_THEME = {
   palettes: [
     { key: 'cobalt', label: 'Cobalt', attr: 'cobalt' },
-    { key: 'indigo', label: 'Indigo', attr: null     }, // null = :root default
+    { key: 'indigo', label: 'Indigo', attr: null },   // null = the :root palette
   ],
-  defaultPalette: 'cobalt',    // shown to first-time visitors
-  enablePaletteToggle: true,   // false hides the navbar swatch entirely
+  defaultPalette: 'cobalt',     // shown to first-time visitors
+  enablePaletteToggle: true,    // false hides the swatch
 };
 ```
 
-To **add a palette**: copy a block in `theme.css` (e.g. `[data-palette="cobalt"]`), rename the selector, tweak the tokens, then add a matching `{ key, label, attr }` entry to the list above. To **lock the site to one colour**, set `enablePaletteToggle: false`.
+To add a palette, copy a block in `theme.css`, rename its selector, change the tokens and add a `{ key, label, attr }` entry above. Cobalt runs from `#1e3a8a` to `#0e7490`, Indigo from `#3730a3` to `#5b21b6`. Both are too dark for text on the dark background, so their dark-mode blocks switch text accents to a light tint. Every text colour passes WCAG AA (4.5:1) in both modes; check a new palette the same way.
 
-Cobalt (deep cobalt `#1e3a8a` to cyan `#0e7490`) and Indigo (deep indigo `#3730a3` to violet `#5b21b6`) are deep enough that their brand colour cannot be used as text on the dark background. Their dark-mode blocks therefore switch text accents to a light tint and write out the gradients behind white text. Tag pills take their text colour from `--tag-text`, set per palette. Every text colour passes WCAG AA (4.5:1) in both modes; check any new palette the same way.
+## Share images and icons
+
+| File | Used for | Made by |
+| --- | --- | --- |
+| `assets/og-site.jpg` | Link previews of the non-post pages | `build_brand_images.py` from `scripts/og_site.html` and the portrait |
+| `assets/og/<slug>.png` | Link previews of each post | `build_og_images.py` from `scripts/og_template.html` |
+| `assets/favicon.svg` | Browser tab icon | Hand-written, Cobalt gradient |
+| `assets/favicon-48.png`, `assets/apple-touch-icon.png` | Browsers and search engines that need a PNG; iOS home screen | `build_brand_images.py` from `favicon.svg` |
+
+Both scripts render with headless Chrome and skip images whose inputs have not changed. Search engines and social sites cache share images, sometimes for weeks; a new file name makes them fetch it again.
+
+## Contact form
+
+The form on `contact.html` posts to Formspree; there is no server code.
+
+1. Create a form at Formspree and put its endpoint in the form's `action`: `<form id="contactForm" action="https://formspree.io/f/YOUR-KEY" method="POST">`.
+2. Set the notification address in the form's settings, and optionally restrict submissions to your domain.
+3. Check in DevTools → Network that the POST returns `200 {"ok":true}`; if no email arrives, check Formspree's submissions list and your spam folder.
+
+The submit handler is in `public/src/js/contact-form.js`. It is bound once to `document` (guarded by `window.__contactDelegatedBound`) rather than to the form, because on the home page the form is injected after load. Do not rebind it to the element.
 
 ## Deployment
 
-Deployed on **Render** (Static Site) using `render.yml`. Render is configured
-to watch the `main` branch: every merge to `main` triggers an automatic deploy
-with no manual steps needed.
+Render deploys `main` automatically after every merge; there is no build command. Releases are tags (`v*.*.*`): the release workflow attaches a zip of `public/` to a GitHub release.
 
-### Local
+**Headers.** `render.yml` declares security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, HSTS) and long caching for `/src/**` and `/assets/**`. On 2 December 2026 the live site sent `X-Content-Type-Options` but not the other security headers, and `cache-control: public, max-age=0, s-maxage=300` for CSS. The settings in the Render dashboard appear to take precedence; check them before relying on `render.yml`.
 
-Use `npm run dev` for local development. Be aware that `start` is only used if you run a Node server; Render static sites don't need it but it’s handy for testing.
+**Domain.** `www.organokov.com` is a CNAME to the Render subdomain; the apex `organokov.com` points to Render with an A record (or ALIAS/ANAME). Render issues the TLS certificates.
 
-```json
-{
-  "scripts": {
-    "dev": "npx serve public -l 3000",
-    "start": "npx serve -s public -l $PORT"
-  }
-}
-```
+**SEO.** Every page has a canonical link and share tags; `sitemap.xml` lists the canonical clean URLs; `robots.txt` points to the sitemap; `404.html` is marked `noindex`.
 
-### Headers & Caching
+## Documentation
 
-Deployment file `render.yml` lists security + caching headers. Note: on 2026-11-28 the live site
-answered with `cache-control: public, max-age=0, s-maxage=300` for CSS and JS, not the long cache
-below, and the dashboard showed only the two `/openunivcourses` rules. So the dashboard settings,
-not `render.yml`, appear to be what Render applies. Check the dashboard before relying on this file.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the site works, from the dual-page model and the home loader to theming and known quirks.
+- [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md): local work, the branch and PR flow, and step-by-step guides for adding a page, a post or a palette.
 
-Security:
+## Licence
 
-- `X-Frame-Options: DENY`
-- `X-Content-Type-Options: nosniff`
-- `Referrer-Policy: strict-origin-when-cross-origin`
-- `Strict-Transport-Security: max-age=31536000; includeSubDomains`
-
-Caching:
-
-- Short cache for `*.html`
-- Long cache for `/src/**` and `/assets/**`
-
-### Domains
-
-Custom Domain:
-
-- For example, `www.organokov.com`→ CNAME to your Render subdomain
-- `organokov.com` → A → `YOUR_IP` (or ALIAS/ANAME to the Render subdomain)
-- TLS certificates are issued automatically by Render.
-
-### SEO
-
-Basic SEO setup, please extend by your wish.
-
-- Each page includes a `<link rel="canonical" …>` tag (e.g., `/about`).
-- `public/sitemap.xml` lists canonical, pretty URLs.
-- `robots.txt` points to the sitemap.
-- `404.html` should include `<meta name="robots" content="noindex">`.
+© 2025-2026 Mukharbek Organokov. Released under the [GNU General Public License v3.0](LICENSE).

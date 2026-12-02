@@ -126,7 +126,8 @@ Each post is a card in [blog.html](../public/blog.html) plus its own page in
 2. Copy a `.blog-card` in `blog.html`: point its `.blog-card-link` title and the
    `Read post →` link at `/blog/<slug>`. The title link covers the whole card, so a
    click anywhere opens the post; links inside the excerpt stay clickable.
-3. Update the Newer/Older links (`.post-pager`) on the neighbouring posts.
+3. The Newer/Older links (`.post-pager`) are generated from the card order by
+   `scripts/build_post_extras.py` (step 8); do not edit them by hand.
 4. Add a rewrite to `render.yml` (`/blog/<slug>` → `/blog/<slug>.html`) and an entry
    to `sitemap.xml`.
 5. Give every `target="_blank"` link `rel="noopener noreferrer"`.
