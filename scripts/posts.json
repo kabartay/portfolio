@@ -1,6 +1,7 @@
 {
   "start_here": ["cloud-native-threat-detection-graphs", "fintfm", "llm-extraction-validation"],
   "posts": {
+    "llm-observability": {"tags": ["LLM", "MLOps"]},
     "resilient-llm-client": {"tags": ["LLM", "MLOps"]},
     "concurrency-limits-ai-workers": {"tags": ["MLOps", "LLM"]},
     "memory-guards-python-workers": {"tags": ["MLOps", "Document AI"]},
