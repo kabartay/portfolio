@@ -28,6 +28,15 @@
       <category>MLOps</category>
     </item>
     <item>
+      <title>Memory Guards in Python Workers: Fix or Smell?</title>
+      <link>https://www.organokov.com/blog/memory-guards-python-workers</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/memory-guards-python-workers</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A container that runs out of memory dies without a word. A lab with real OOM kills, memory.high throttling, fragmentation and process isolation, and an answer to whether a memory guard is good engineering or a smell.</description>
+      <category>MLOps</category>
+      <category>Document AI</category>
+    </item>
+    <item>
       <title>Catching Cloud-Native Attacks with Graphs in Real Time</title>
       <link>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/cloud-native-threat-detection-graphs</guid>
