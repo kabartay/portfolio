@@ -127,13 +127,13 @@
             <ul class="tag-list post-tags" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Evaluation</li></ul>
             <!-- /POST-TAGS -->
             <div class="post-body">
-                <p>In an LLM application, the prompt is the code that changes most often and gets the least engineering. It is edited by hand, pasted into string templates, tuned in a chat window and shipped without a test. Three separate concerns hide behind "prompt handling": which prompt text is live, what each call costs and how long it takes, and what the model actually saw when something went wrong. This post takes each in turn, with live measurements of prompt caching from 103 API calls on invented data, the patterns I use in my own projects, and where a prompt registry such as Langfuse fits.</p>
+                <p>In an LLM application, the prompt is code, but it is rarely treated like code. It is edited by hand, pasted into string templates, tuned in a chat window and shipped without a test. Three separate concerns hide behind "prompt handling": which prompt text is live, what each call costs and how long it takes, and what the model actually saw when something went wrong. This post takes each in turn, with live measurements of prompt caching from 103 API calls on invented data, the patterns I use in my own projects, and where a prompt registry such as Langfuse fits.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
                     <ul>
                         <li>Treat prompts as code: version them, keep the stable part frozen, put anything that varies at the end, and gate every change on an evaluation.</li>
-                        <li>Provider caching is an exact prefix match. Measured on Claude Sonnet 5.5, a cached call on a 7,800-token prompt cost about one tenth of an uncached one; a timestamp at the top of the system prompt silently turned every call back into a full-price write.</li>
+                        <li>Provider caching is an exact prefix match. Measured on Claude Sonnet 5.5, a cached call on a 7,800-token prompt cost about one tenth of an uncached one; a timestamp at the top of the system prompt silently turned every call into a fresh cache write, at 1.25 times the normal input price.</li>
                         <li>Caching cut cost by 20 to 24 times on long prompts but barely moved the median time to first token; its latency gain showed in the slow tail, not the typical call.</li>
                         <li>A prompt registry such as Langfuse gives versions, labels and traces linked to prompt versions. It also makes it easy to change production text without review, so the evaluation gate has to be yours.</li>
                     </ul>
@@ -174,9 +174,9 @@
                     <li><strong>One source of truth.</strong> Prompts live in the repository next to the code that calls them, or in a registry that the code fetches from. Not both: two copies drift, and nobody knows which one production read.</li>
                     <li><strong>A frozen stable part.</strong> Instructions, reference material and examples stay byte-identical across calls. Dates, user names, request IDs and the question go at the end. This is also the single most important rule for caching, below.</li>
                     <li><strong>Deterministic assembly.</strong> Tools in a fixed order, JSON with stable key order, no conditional sections that create one variant per feature flag.</li>
-                    <li><strong>Structure through the API, not through pleading.</strong> Structured outputs and tool schemas guarantee a format; "reply in valid JSON, please" does not.</li>
-                    <li><strong>A change is a deploy.</strong> A one-word edit can move accuracy as much as a model upgrade. Run it against a fixed evaluation set before it reaches users, and record which version served which traffic.</li>
-                    <li><strong>Prune.</strong> Long prompts collect instructions written for older models: shouting in capitals, repeated warnings, workarounds for bugs fixed long ago. Newer models often follow them too literally. Review a prompt as you would review dead code.</li>
+                    <li><strong>Structure through the API, not through pleading.</strong> Structured outputs, and tool schemas in strict mode, guarantee the format; "reply in valid JSON, please" does not.</li>
+                    <li><strong>A change is a deploy.</strong> Small wording edits change behaviour in ways nobody predicts from reading the diff. Run each change against a fixed evaluation set before it reaches users, and record which version served which traffic.</li>
+                    <li><strong>Prune.</strong> Long prompts collect instructions written for older models: shouting in capitals, repeated warnings, workarounds for bugs fixed long ago. Newer models can follow them too literally. Review a prompt as you would review dead code: delete what no longer earns its place.</li>
                 </ul>
 
                 <h2 id="how-provider-caching-works">How provider caching works</h2>
@@ -280,7 +280,7 @@
                 <p>Five findings follow directly:</p>
                 <ol>
                     <li><strong>A stable prefix pays immediately.</strong> The first call wrote 7,841 tokens for USD 0.0204; the next two read them for USD 0.0019 and 0.0015.</li>
-                    <li><strong>One timestamp undoes it.</strong> "Current time" at the top of the system prompt made every call a fresh full-price write. Moving the same timestamp into the user message restored the reads, with the model still seeing the time.</li>
+                    <li><strong>One timestamp undoes it.</strong> "Current time" at the top of the system prompt made every call a fresh cache write, at USD 0.0204 each. Moving the same timestamp into the user message restored the reads, with the model still seeing the time.</li>
                     <li><strong>Tools are part of the key.</strong> The same two tools in reverse order rewrote all 8,207 tokens. Sort tool lists, and never build them per user.</li>
                     <li><strong>Pinned settings matter.</strong> On Sonnet 5.5, changing effort from low to medium kept the system-prompt cache, but the documentation warns that thinking and effort changes invalidate the message cache and, on some models, more. Pin them per route.</li>
                     <li><strong>Short prompts fail silently.</strong> A 50-token system prompt with a cache marker wrote nothing and read nothing, with no warning.</li>
@@ -288,7 +288,7 @@
                 <p>Automatic caching handles conversations well. In a four-turn chat with one top-level <code>cache_control</code>, each turn read everything before it: 7,841, then 7,860, 7,945 and 8,052 tokens, writing only the newest exchange.</p>
 
                 <h2 id="caching-and-latency-less-than-you-might-expect">Caching and latency: less than you might expect</h2>
-                <p>Caching is often sold on speed as well as cost. I measured time to first token with thinking off for the answer, 10 interleaved calls per group, on prompts of about 31,000 and 152,000 tokens. Cold calls got a unique first line so they could not hit any cache.</p>
+                <p>Caching is often sold on speed as well as cost, so I measured that too. Time to first token was taken with thinking off for the answer, 10 interleaved calls per group, on prompts of about 31,000 and 152,000 tokens. Cold calls got a unique first line so they could not hit any cache.</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 318" role="img" aria-labelledby="fig-pc-latency">
                         <title id="fig-pc-latency">Four groups of ten calls. At 31,000 tokens, cold and cached medians are both about 0.81 seconds. At 152,000 tokens, the cold median is 0.97 seconds with a worst case of 2.88; the cached median is 0.91 with a worst case of 1.42</title>
@@ -332,7 +332,7 @@
                         <tr><td data-label="Prompt">About 152,000 tokens</td><td data-label="Median, cold">0.97 s</td><td data-label="Median, cached">0.91 s</td><td data-label="Slowest quarter starts at, cold / cached">1.72 s / 0.99 s</td><td data-label="Cost per call, cold / cached (USD)">0.380 / 0.0162</td></tr>
                     </tbody>
                 </table></div>
-                <p>On this API, at these sizes, caching did not change the typical wait: the medians differ by hundredths of a second. It did narrow the tail on the large prompt, where the slowest cold call took 2.9 seconds against 1.4 for the slowest cached one. Network, queueing and generation dominate a first token, and they are the same either way. Ten calls per group is a small sample, so I would not claim more than this: the reliable gain is cost, and any latency gain should be measured on your own traffic rather than assumed. An earlier run with adaptive thinking left on was noisier still, because the time the model spends thinking varies from call to call and swamps everything else.</p>
+                <p>On this API, at these sizes, caching did not change the typical wait: the medians differ by hundredths of a second. It did narrow the tail on the large prompt, where the slowest cold call took 2.9 seconds against 1.4 for the slowest cached one. At these sizes, processing the prompt was evidently not what kept the first token waiting. Ten calls per group is a small sample, so I would not claim more than this: the reliable gain is cost, and any latency gain should be measured on your own traffic rather than assumed. An earlier run with adaptive thinking left on was noisier still, because the time the model spends thinking varies from call to call and swamps everything else.</p>
 
                 <h2 id="patterns-that-keep-the-cache-warm">Patterns that keep the cache warm</h2>
                 <p>Two of my own projects show what this looks like in code. The CircassianDNA site's assistant builds every request the same way: tools and system prompt constant, reference documents next in a fixed order with one breakpoint on the last of them, and everything volatile (a mode line, the history, the question) after it. A test asserts that the cached prefix is identical across modes and questions, and that the system prompt contains no date. An agent harness I built for a Kaggle hackathon talks to several model families; it adds cache markers only for Claude, which needs explicit marks, on the system prompt and the newest message, and reads cached-token counts from the usage fields of the other providers' APIs.</p>
@@ -348,7 +348,7 @@ def ask(question: str, now: str) -&gt; anthropic.types.Message:
     return client.messages.create(
         model=&quot;claude-sonnet-5-5&quot;,
         max_tokens=300,
-        output_config={&quot;effort&quot;: &quot;low&quot;},  # pinned: thinking and effort settings belong to the cached prompt
+        output_config={&quot;effort&quot;: &quot;low&quot;},  # pinned per route: changing it invalidates cached messages
         system=[{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: HANDBOOK, &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;}}],
         messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;(Current time: {now}.) {question}&quot;}],
     )
@@ -357,8 +357,11 @@ def ask(question: str, now: str) -&gt; anthropic.types.Message:
 def usage_row(message: anthropic.types.Message) -&gt; dict:
     &quot;&quot;&quot;Log these four numbers on every call; the cache hit rate falls out of them.&quot;&quot;&quot;
     u = message.usage
+    prompt = u.input_tokens + u.cache_creation_input_tokens + u.cache_read_input_tokens
     return {&quot;uncached&quot;: u.input_tokens, &quot;written&quot;: u.cache_creation_input_tokens,
-            &quot;read&quot;: u.cache_read_input_tokens, &quot;output&quot;: u.output_tokens}</code></pre>
+            &quot;read&quot;: u.cache_read_input_tokens, &quot;output&quot;: u.output_tokens,
+            &quot;hit_rate&quot;: round(u.cache_read_input_tokens / prompt, 3) if prompt else 0.0}</code></pre>
+                <p>On the stable-prefix calls above, that hit rate was 0.997: 7,841 of 7,862 prompt tokens came from the cache. Chart it per route, and a silent invalidator shows up as a cliff the day it ships.</p>
                 <p>And the test that keeps it honest. It needs no API key and runs in milliseconds:</p>
                 <pre><code class="language-python">import json
 import re
@@ -451,7 +454,7 @@ def test_nothing_volatile_in_the_stable_text():
                 <p>Only the last is exact by construction: it can never return a wrong answer, only a slower or dearer one. A semantic response cache is the opposite: it trades correctness for cost, and it needs its own evaluation and its own privacy review before it goes anywhere near user data.</p>
 
                 <h2 id="where-langfuse-fits">Where Langfuse fits</h2>
-                <p>Langfuse is an open-source LLM engineering platform: tracing built on OpenTelemetry, evaluations (LLM judges, code checks, user feedback), datasets and experiments, and prompt management with versions, labels and a playground. It is MIT licensed except for its enterprise folders, can be self-hosted with Docker or Kubernetes, and has been part of ClickHouse since January 2026. Self-hosted instances send basic usage statistics unless <code>TELEMETRY_ENABLED=false</code> is set.</p>
+                <p>Langfuse is an open-source platform for LLM engineering: tracing built on OpenTelemetry, evaluations (LLM judges, code checks, user feedback), datasets and experiments, and prompt management with versions, labels and a playground. It is MIT licensed except for its enterprise folders, can be self-hosted with Docker or Kubernetes, and has been part of ClickHouse since January 2026. Self-hosted instances send basic usage statistics unless <code>TELEMETRY_ENABLED=false</code> is set.</p>
                 <p>Prompt management works like this. Every saved prompt gets a version number. Labels point at versions: <code>latest</code> follows the newest automatically, and fetching without a label serves the version labelled <code>production</code>. If no version carries the requested label, the request fails rather than falling back. In Python:</p>
                 <pre><code class="language-python">from langfuse import get_client
 
@@ -472,7 +475,7 @@ with langfuse.start_as_current_observation(
     as_type=&quot;generation&quot;, name=&quot;support-answer&quot;, model=&quot;claude-sonnet-5-5&quot;, prompt=prompt
 ):
     ...  # the model call goes here; the trace now records which prompt version produced it</code></pre>
-                <p>The SDK caches each prompt for 60 seconds by default and serves the stale copy while it refreshes in the background, so a fetch does not block a request. If the cache is empty and Langfuse is unreachable, <code>get_prompt</code> raises, unless a fallback prompt is given, and <code>prompt.is_fallback</code> tells you when one was used. Passing the prompt object to a generation links each trace to the prompt version that produced it, which is the feature that makes the rest worth having: cost, latency and evaluation scores can then be compared version by version.</p>
+                <p>After the first fetch, the SDK caches each prompt for 60 seconds by default and serves the stale copy while it refreshes in the background, so later fetches do not block a request. If the cache is empty and Langfuse is unreachable, <code>get_prompt</code> raises, unless a fallback prompt is given, and <code>prompt.is_fallback</code> tells you when one was used. Passing the prompt object to a generation links each trace to the prompt version that produced it, which is the feature that makes the rest worth having: cost, latency and evaluation scores can then be compared version by version.</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 176" role="img" aria-labelledby="fig-pc-lifecycle">
                         <title id="fig-pc-lifecycle">Six steps in a loop: edit in the UI or by git sync, a new version is created, an evaluation gate runs on a dataset, the production label moves, the SDK serves it with a cache and fallback, and traces link to the version</title>
@@ -532,7 +535,7 @@ with langfuse.start_as_current_observation(
                 </ul>
 
                 <h2 id="why-this-is-worth-the-effort">Why this is worth the effort</h2>
-                <p>Prompt engineering is usually described as the craft of wording. In production, most of the value is elsewhere: in prompts that are assembled the same way every time, tested like code, versioned in one place and traced to their effect. The measurements here make the economics concrete. On a long prompt, the difference between a careless and a careful request builder was more than twenty times the cost per call, decided by where a timestamp sits. That is a cheap fix to make once, and an expensive one to discover on an invoice.</p>
+                <p>Prompt engineering is usually described as the craft of wording. In production, most of the value is elsewhere: in prompts that are assembled the same way every time, tested like code, versioned in one place and traced to their effect. The measurements make the economics concrete. On the 7,800-token prompt, where one timestamp sat decided an elevenfold difference in cost per call; on the 152,000-token prompt, a cold call cost 24 times a cached one. That is a cheap fix to make once, and an expensive one to discover on an invoice.</p>
 
                 <h2 id="sources">Sources</h2>
                 <ul class="post-sources">
