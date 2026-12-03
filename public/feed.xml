@@ -14,7 +14,7 @@
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <description>Four years looking for neutrinos from two flaring blazars with a telescope at the bottom of the Mediterranean: how the search worked, why it found nothing, and the remarkable years around it.</description>
       <category>Astrophysics</category>
-      <category>ML</category>
+      <category>Machine Learning</category>
     </item>
     <item>
       <title>Agent Harnesses: The Model Decides, the Code Enforces</title>
@@ -24,6 +24,7 @@
       <description>The model decides; the harness enforces. A tested minimal harness measures context policies, tool output and permission checks, alongside the published evidence on harnesses.</description>
       <category>Tools</category>
       <category>LLM</category>
+      <category>Agents</category>
     </item>
     <item>
       <title>CLAUDE.md in Practice: What It Controls and What It Costs</title>
@@ -33,6 +34,7 @@
       <description>What CLAUDE.md is, how Claude Code loads it, what studies and eleven of my own files show, and recipes for a small root file backed by rules, skills and hooks.</description>
       <category>Tools</category>
       <category>LLM</category>
+      <category>Agents</category>
     </item>
     <item>
       <title>SKILL.md in Practice: Reusable Workflows for Coding Agents</title>
@@ -42,6 +44,7 @@
       <description>What a skill is, what each level costs in context, what 106 published skills show, why the description decides everything, and a validated release-notes skill with a tested script.</description>
       <category>Tools</category>
       <category>LLM</category>
+      <category>Agents</category>
     </item>
     <item>
       <title>Clean Architecture Tested in Python, Rust and TypeScript</title>
@@ -107,6 +110,7 @@
       <category>LLM</category>
       <category>Tools</category>
       <category>MLOps</category>
+      <category>Agents</category>
     </item>
     <item>
       <title>Catching Cloud-Native Cyber Attacks with Graphs in Real Time</title>
@@ -114,7 +118,7 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/cloud-native-threat-detection-graphs</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>How we turned container system activity into graphs, built features at five levels, and matched eight deep models with XGBoost. Plus unseen attacks, graph embeddings and the real-time loop.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>Security</category>
       <category>Evaluation</category>
       <category>MLOps</category>
@@ -135,7 +139,7 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/turing-data-study-groups</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>Four week-long challenges at the Alan Turing Institute: network reliability, 3D point clouds, machining signals and seabed seismic images. What each team found, and what the published reports have in common.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>AI research</category>
     </item>
     <item>
@@ -175,6 +179,7 @@
       <description>One service between features and models on Google's platform: three layers of failure, retries that do not multiply, generation settings, open models, capacity choices and cost per feature with Langfuse.</description>
       <category>LLM</category>
       <category>MLOps</category>
+      <category>Inference</category>
     </item>
     <item>
       <title>Temporal for Durable LLM and Document Pipelines</title>
@@ -192,7 +197,7 @@
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>How to sort documents with no labelled data: label design, embedding similarity, abstention and evaluation. Runnable code on synthetic snippets.</description>
       <category>Document AI</category>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>Evaluation</category>
     </item>
     <item>
@@ -209,9 +214,11 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/solar-filament-segmentation</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>My entry to the 2026 Solar Filament Segmentation Challenge on Kaggle: a U-Net, a tree of candidates and crop refiners, 297th on the private board. Why the annotators set the ceiling, and the lessons I would keep.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>Projects</category>
       <category>Evaluation</category>
+      <category>Kaggle</category>
+      <category>Computer Vision</category>
     </item>
     <item>
       <title>Card Fraud on Kaggle: Picking Models by Honest CV</title>
@@ -219,10 +226,12 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/credit-card-fraud-honest-cv</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>My Playground S6E11 credit-card fraud entry: reused-value signal, shallow trees started from a regression, nested stacks and a simulation of the public board. 358th of 3,769, with a look back at a Home Credit bronze.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>Projects</category>
       <category>Evaluation</category>
       <category>Finance</category>
+      <category>Kaggle</category>
+      <category>Tabular</category>
     </item>
     <item>
       <title>Segmenting Cloud Patterns from Satellite Images</title>
@@ -230,8 +239,12 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/understanding-clouds-segmentation</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>A retrospective on our entry to the Understanding Clouds Kaggle competition: a two-stage U-Net with pseudo-labels, finishing 95th of 1,538. It records where our poster, slides and README disagree.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>Projects</category>
+      <category>Kaggle</category>
+      <category>Computer Vision</category>
+      <category>Climate</category>
+      <category>Geo</category>
     </item>
     <item>
       <title>Mentoring at KaggleX: From Melanoma to a PhD</title>
@@ -239,8 +252,10 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/kagglex-mentorship-melanoma</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>Advising in Kaggle's 2021 BIPOC Grant Program with material from our SIIM-ISIC melanoma silver medal, a mentee's path to a PhD and to mentoring others, and what melanoma detection says about health AI.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>Projects</category>
+      <category>Kaggle</category>
+      <category>Computer Vision</category>
     </item>
     <item>
       <title>FinTFM: A Tabular Foundation Model for Credit Risk Scoring</title>
@@ -248,10 +263,11 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/fintfm</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>I built a tabular foundation model for corporate credit risk and pretrained it on synthetic data alone. It loses to gradient boosting on real credit panels, the TabArena submission was closed, and 1.0.0 is the final release.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>Projects</category>
       <category>Evaluation</category>
       <category>Finance</category>
+      <category>Tabular</category>
     </item>
     <item>
       <title>Jile: A Y-Chromosome Tree Dated with Ancient DNA</title>
@@ -268,7 +284,7 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/kestrel</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>A private stock-ranking system in paper trading, and the research tooling built to test whether the ranking carries any information. So far there is no evidence that it does, and nothing here is investment advice.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>Projects</category>
       <category>Evaluation</category>
       <category>Finance</category>
@@ -306,7 +322,7 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/free-ml-courses</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <description>A searchable list of 58 free university machine-learning courses, with every yearly edition linked and lecture recordings marked. It is built from YAML files, validated on every build, and a weekly job checks every link.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>Projects</category>
       <category>Tools</category>
     </item>
@@ -324,7 +340,7 @@
       <guid isPermaLink="true">https://www.organokov.com/blog/ethical-ai-bias-detection</guid>
       <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
       <description>Where algorithmic bias comes from, how the fairness metrics conflict, and what three mitigation methods did on the Adult dataset across five splits. Includes an audit checklist.</description>
-      <category>ML</category>
+      <category>Machine Learning</category>
       <category>AI research</category>
       <category>Evaluation</category>
     </item>
@@ -337,6 +353,7 @@
       <category>LLM</category>
       <category>MLOps</category>
       <category>Evaluation</category>
+      <category>Inference</category>
     </item>
     <item>
       <title>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</title>
@@ -346,6 +363,7 @@
       <description>What KServe adds on top of vLLM on Kubernetes: manifests, autoscaling, cold starts and the limits of each deployment mode. Checked against the KServe 0.21 docs, not run on a cluster.</description>
       <category>LLM</category>
       <category>MLOps</category>
+      <category>Inference</category>
     </item>
     <item>
       <title>Kubeflow: Production-Grade ML on Kubernetes</title>
