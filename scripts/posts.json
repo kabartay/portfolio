@@ -1,6 +1,7 @@
 {
   "start_here": ["cloud-native-threat-detection-graphs", "fintfm", "llm-extraction-validation"],
   "posts": {
+    "ancestry-kinship-ancient-genomes": {"tags": ["Genomics", "Projects"]},
     "placing-and-dating-y-tree": {"tags": ["Genomics", "Projects"]},
     "neutrinos-from-flaring-blazars": {"tags": ["Astrophysics", "Machine Learning"]},
     "agent-harness-engineering": {"tags": ["Tools", "LLM", "Agents"]},
