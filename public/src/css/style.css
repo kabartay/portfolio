@@ -2582,6 +2582,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 }
 .post-note > p:first-child { margin-bottom: 0.4rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary-color); }
 .post-note > p:last-child { margin-bottom: 0; }
+.post-equation { margin: 1.25rem 0; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-size: 1.2rem; color: var(--text-primary); }
 [data-theme="dark"] .post-note { background: rgba(255,255,255,0.04); border-left-color: var(--accent-text); }
 [data-theme="dark"] .post-note > p:first-child { color: var(--accent-text); }
 
