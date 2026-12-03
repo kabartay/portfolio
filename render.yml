@@ -99,6 +99,9 @@ services:
         source: /blog/neutrinos-from-flaring-blazars
         destination: /blog/neutrinos-from-flaring-blazars.html
       - type: rewrite
+        source: /blog/placing-and-dating-y-tree
+        destination: /blog/placing-and-dating-y-tree.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
