@@ -13,7 +13,7 @@
     "memory-guards-python-workers": {"tags": ["MLOps", "Document AI"]},
     "prompts-caching-tracing": {"tags": ["LLM", "MLOps", "Evaluation"]},
     "openspec-coding-agents": {"tags": ["LLM", "Tools", "MLOps", "Agents"]},
-    "cloud-native-threat-detection-graphs": {"tags": ["Machine Learning", "Security", "Evaluation", "MLOps"]},
+    "cloud-native-threat-detection-graphs": {"tags": ["Machine Learning", "AI research", "Security", "Evaluation", "MLOps"]},
     "pseudonymising-personal-data-llm": {"tags": ["LLM", "Security", "Evaluation"]},
     "decision-models-jev": {"tags": ["LLM", "Evaluation"]},
     "fintfm": {"tags": ["Machine Learning", "Projects", "Evaluation", "Finance", "Tabular"]},
