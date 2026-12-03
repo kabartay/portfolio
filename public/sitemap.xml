@@ -74,19 +74,19 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog/clean-architecture-python-rust-typescript</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.organokov.com/blog/llm-observability</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-11-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.organokov.com/blog/resilient-llm-client</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-09-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -98,31 +98,31 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog/memory-guards-python-workers</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-08-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.organokov.com/blog/prompts-caching-tracing</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.organokov.com/blog/openspec-coding-agents</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-03-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.organokov.com/blog/pseudonymising-personal-data-llm</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog/turing-data-study-groups</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-09-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog/kagglex-mentorship-melanoma</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-01-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -182,7 +182,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog/zero-label-document-classification</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-03-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

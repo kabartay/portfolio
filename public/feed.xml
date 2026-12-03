@@ -27,188 +27,6 @@
       <category>Agents</category>
     </item>
     <item>
-      <title>CLAUDE.md in Practice: What It Controls and What It Costs</title>
-      <link>https://www.organokov.com/blog/claude-md-in-practice</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/claude-md-in-practice</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>What CLAUDE.md is, how Claude Code loads it, what studies and eleven of my own files show, and recipes for a small root file backed by rules, skills and hooks.</description>
-      <category>Tools</category>
-      <category>LLM</category>
-      <category>Agents</category>
-    </item>
-    <item>
-      <title>SKILL.md in Practice: Reusable Workflows for Coding Agents</title>
-      <link>https://www.organokov.com/blog/agent-skills-in-practice</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/agent-skills-in-practice</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>What a skill is, what each level costs in context, what 106 published skills show, why the description decides everything, and a validated release-notes skill with a tested script.</description>
-      <category>Tools</category>
-      <category>LLM</category>
-      <category>Agents</category>
-    </item>
-    <item>
-      <title>Clean Architecture Tested in Python, Rust and TypeScript</title>
-      <link>https://www.organokov.com/blog/clean-architecture-python-rust-typescript</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/clean-architecture-python-rust-typescript</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>The same model registry built flat and layered, then measured: test speed, imports, the cost of two changes, and how Python, Rust and TypeScript each enforce the Dependency Rule.</description>
-      <category>Tools</category>
-      <category>MLOps</category>
-    </item>
-    <item>
-      <title>Prompts Are Code: Versioning, Caching and Tracing LLM Calls</title>
-      <link>https://www.organokov.com/blog/prompts-caching-tracing</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/prompts-caching-tracing</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Treat prompts as code. Live measurements from 103 Claude calls show where caching saves 20 times the cost, what silently breaks it, why latency barely moved, and how a registry like Langfuse fits.</description>
-      <category>LLM</category>
-      <category>MLOps</category>
-      <category>Evaluation</category>
-    </item>
-    <item>
-      <title>Memory Guards in Python Workers: Fix or Smell?</title>
-      <link>https://www.organokov.com/blog/memory-guards-python-workers</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/memory-guards-python-workers</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A container that runs out of memory dies without a word. A lab with real OOM kills, memory.high throttling, fragmentation and process isolation, and an answer to whether a memory guard is good engineering or a smell.</description>
-      <category>MLOps</category>
-      <category>Document AI</category>
-    </item>
-    <item>
-      <title>How Many at Once? Concurrency for AI Workers</title>
-      <link>https://www.organokov.com/blog/concurrency-limits-ai-workers</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/concurrency-limits-ai-workers</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Concurrency is a budget, not a speed knob. Measured: memory peaks per task, threads against processes, bulkheads, bounded fan-out, and an adaptive limit that tracks a provider's capacity.</description>
-      <category>MLOps</category>
-      <category>LLM</category>
-    </item>
-    <item>
-      <title>Retries That Don't Make It Worse: LLM Clients</title>
-      <link>https://www.organokov.com/blog/resilient-llm-client</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/resilient-llm-client</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Simulated retry storms and a fake Messages API: why jitter matters, where the cap trades load for tail, how deadlines stop orphaned calls, and the truncated stream that raises no error.</description>
-      <category>LLM</category>
-      <category>MLOps</category>
-    </item>
-    <item>
-      <title>LLM Observability with OpenTelemetry</title>
-      <link>https://www.organokov.com/blog/llm-observability</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/llm-observability</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Traces, metrics and quality scores for LLM calls, checked against a running OpenTelemetry SDK: double-counted spans, cache-aware token accounting, what sampling does to cost, and what each call should say.</description>
-      <category>LLM</category>
-      <category>MLOps</category>
-    </item>
-    <item>
-      <title>How I Use OpenSpec with Coding Agents</title>
-      <link>https://www.organokov.com/blog/openspec-coding-agents</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/openspec-coding-agents</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>OpenSpec keeps intent and truth apart for coding agents. The conventions I add on top, the validator that enforces them, and what eight repositories show about where discipline slips.</description>
-      <category>LLM</category>
-      <category>Tools</category>
-      <category>MLOps</category>
-      <category>Agents</category>
-    </item>
-    <item>
-      <title>Catching Cloud-Native Cyber Attacks with Graphs in Real Time</title>
-      <link>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/cloud-native-threat-detection-graphs</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>How we turned container system activity into graphs, built features at five levels, and matched eight deep models with XGBoost. Plus unseen attacks, graph embeddings and the real-time loop.</description>
-      <category>Machine Learning</category>
-      <category>Security</category>
-      <category>Evaluation</category>
-      <category>MLOps</category>
-    </item>
-    <item>
-      <title>Trustworthy LLM Table Extraction: Layered Validation</title>
-      <link>https://www.organokov.com/blog/llm-extraction-validation</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/llm-extraction-validation</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Five cheap checks, run in order, each catch a different kind of error when an LLM extracts a table. Runnable code and a 450-record synthetic test show which layer catches which error.</description>
-      <category>Document AI</category>
-      <category>LLM</category>
-      <category>Evaluation</category>
-    </item>
-    <item>
-      <title>Turing Data Study Groups: Four Challenges in Six Years</title>
-      <link>https://www.organokov.com/blog/turing-data-study-groups</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/turing-data-study-groups</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Four week-long challenges at the Alan Turing Institute: network reliability, 3D point clouds, machining signals and seabed seismic images. What each team found, and what the published reports have in common.</description>
-      <category>Machine Learning</category>
-      <category>AI research</category>
-    </item>
-    <item>
-      <title>Pseudonymising Personal Data Before It Reaches an LLM</title>
-      <link>https://www.organokov.com/blog/pseudonymising-personal-data-llm</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/pseudonymising-personal-data-llm</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Swap names, emails, card numbers and IBANs for tokens before a prompt leaves, and restore them in the answer. Patterns with checksums, a zero-shot NER model, sealed token tables, and what text masking cannot cover.</description>
-      <category>LLM</category>
-      <category>Security</category>
-      <category>Evaluation</category>
-    </item>
-    <item>
-      <title>Decision Models vs LLMs: Lessons from Testing Jev</title>
-      <link>https://www.organokov.com/blog/decision-models-jev</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/decision-models-jev</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Jev and the new decision models return a probability per answer instead of text. How they work, what the first studies found, the open alternatives, and what a decision-model-first, LLM-fallback test taught me.</description>
-      <category>LLM</category>
-      <category>Evaluation</category>
-    </item>
-    <item>
-      <title>Making LLM Evaluation Reproducible with MLflow</title>
-      <link>https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Six inputs make an LLM evaluation score irreproducible, and how to pin each with MLflow 3.x. Simulations show how many rows it takes to tell a real change from noise.</description>
-      <category>LLM</category>
-      <category>MLOps</category>
-      <category>Evaluation</category>
-    </item>
-    <item>
-      <title>An LLM Service on Vertex AI, Now Agent Platform</title>
-      <link>https://www.organokov.com/blog/llm-service-vertex-ai</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/llm-service-vertex-ai</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>One service between features and models on Google's platform: three layers of failure, retries that do not multiply, generation settings, open models, capacity choices and cost per feature with Langfuse.</description>
-      <category>LLM</category>
-      <category>MLOps</category>
-      <category>Inference</category>
-    </item>
-    <item>
-      <title>Temporal for Durable LLM and Document Pipelines</title>
-      <link>https://www.organokov.com/blog/temporal-llm-pipelines</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/temporal-llm-pipelines</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>How durable execution handles long LLM and document jobs: retries, heartbeats, idempotent writes and history limits. Includes a toy pipeline that runs with no Docker and no API key.</description>
-      <category>Document AI</category>
-      <category>MLOps</category>
-    </item>
-    <item>
-      <title>Classifying Documents Without Labelled Training Data</title>
-      <link>https://www.organokov.com/blog/zero-label-document-classification</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/zero-label-document-classification</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>How to sort documents with no labelled data: label design, embedding similarity, abstention and evaluation. Runnable code on synthetic snippets.</description>
-      <category>Document AI</category>
-      <category>Machine Learning</category>
-      <category>Evaluation</category>
-    </item>
-    <item>
-      <title>Getting PDF Tables into Clean Spreadsheets: The Hard Parts</title>
-      <link>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/pdf-tables-to-spreadsheets</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Why PDF tables are hard to extract, what the main tools do, and how arithmetic checks catch silent errors. Tested on synthetic bills of quantities.</description>
-      <category>Document AI</category>
-    </item>
-    <item>
       <title>Segmenting Solar Filaments in H-alpha Images</title>
       <link>https://www.organokov.com/blog/solar-filament-segmentation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/solar-filament-segmentation</guid>
@@ -219,6 +37,15 @@
       <category>Evaluation</category>
       <category>Kaggle</category>
       <category>Computer Vision</category>
+    </item>
+    <item>
+      <title>Decision Models vs LLMs: Lessons from Testing Jev</title>
+      <link>https://www.organokov.com/blog/decision-models-jev</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/decision-models-jev</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Jev and the new decision models return a probability per answer instead of text. How they work, what the first studies found, the open alternatives, and what a decision-model-first, LLM-fallback test taught me.</description>
+      <category>LLM</category>
+      <category>Evaluation</category>
     </item>
     <item>
       <title>Card Fraud on Kaggle: Picking Models by Honest CV</title>
@@ -247,15 +74,44 @@
       <category>Geo</category>
     </item>
     <item>
-      <title>Mentoring at KaggleX: From Melanoma to a PhD</title>
-      <link>https://www.organokov.com/blog/kagglex-mentorship-melanoma</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/kagglex-mentorship-melanoma</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Advising in Kaggle's 2021 BIPOC Grant Program with material from our SIIM-ISIC melanoma silver medal, a mentee's path to a PhD and to mentoring others, and what melanoma detection says about health AI.</description>
+      <title>SKILL.md in Practice: Reusable Workflows for Coding Agents</title>
+      <link>https://www.organokov.com/blog/agent-skills-in-practice</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/agent-skills-in-practice</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>What a skill is, what each level costs in context, what 106 published skills show, why the description decides everything, and a validated release-notes skill with a tested script.</description>
+      <category>Tools</category>
+      <category>LLM</category>
+      <category>Agents</category>
+    </item>
+    <item>
+      <title>How I Use OpenSpec with Coding Agents</title>
+      <link>https://www.organokov.com/blog/openspec-coding-agents</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/openspec-coding-agents</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>OpenSpec keeps intent and truth apart for coding agents. The conventions I add on top, the validator that enforces them, and what eight repositories show about where discipline slips.</description>
+      <category>LLM</category>
+      <category>Tools</category>
+      <category>MLOps</category>
+      <category>Agents</category>
+    </item>
+    <item>
+      <title>Kestrel: Quantitative Research for Daily Stock Selection</title>
+      <link>https://www.organokov.com/blog/kestrel</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/kestrel</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>A private stock-ranking system in paper trading, and the research tooling built to test whether the ranking carries any information. So far there is no evidence that it does, and nothing here is investment advice.</description>
       <category>Machine Learning</category>
       <category>Projects</category>
-      <category>Kaggle</category>
-      <category>Computer Vision</category>
+      <category>Evaluation</category>
+      <category>Finance</category>
+    </item>
+    <item>
+      <title>Aava: A Godot 4 Game for My Children, Made with Claude</title>
+      <link>https://www.organokov.com/blog/aava-game</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/aava-game</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Notes on Aava, a 3D exploration-and-building game I am writing for my children in Godot 4.7, with an Android build as the first target. It covers the design, the seeded world, the Android build and the workflow of writing it with Claude Code.</description>
+      <category>Projects</category>
     </item>
     <item>
       <title>FinTFM: A Tabular Foundation Model for Credit Risk Scoring</title>
@@ -279,58 +135,220 @@
       <category>Projects</category>
     </item>
     <item>
-      <title>Kestrel: Quantitative Research for Daily Stock Selection</title>
-      <link>https://www.organokov.com/blog/kestrel</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/kestrel</guid>
+      <title>CLAUDE.md in Practice: What It Controls and What It Costs</title>
+      <link>https://www.organokov.com/blog/claude-md-in-practice</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/claude-md-in-practice</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A private stock-ranking system in paper trading, and the research tooling built to test whether the ranking carries any information. So far there is no evidence that it does, and nothing here is investment advice.</description>
-      <category>Machine Learning</category>
-      <category>Projects</category>
-      <category>Evaluation</category>
-      <category>Finance</category>
-    </item>
-    <item>
-      <title>A Retrieval Chatbot for the Circassian DNA Project</title>
-      <link>https://www.organokov.com/blog/circassian-dna-chatbot</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/circassian-dna-chatbot</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A Flask, Pinecone and OpenAI chatbot for the Circassian DNA Project: its knowledge base, serving and CI, and the limits of its grounding.</description>
+      <description>What CLAUDE.md is, how Claude Code loads it, what studies and eleven of my own files show, and recipes for a small root file backed by rules, skills and hooks.</description>
+      <category>Tools</category>
       <category>LLM</category>
-      <category>Genomics</category>
-      <category>Projects</category>
+      <category>Agents</category>
     </item>
     <item>
-      <title>Aava: A Godot 4 Game for My Children, Made with Claude</title>
-      <link>https://www.organokov.com/blog/aava-game</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/aava-game</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Notes on Aava, a 3D exploration-and-building game I am writing for my children in Godot 4.7, with an Android build as the first target. It covers the design, the seeded world, the Android build and the workflow of writing it with Claude Code.</description>
-      <category>Projects</category>
+      <title>Clean Architecture Tested in Python, Rust and TypeScript</title>
+      <link>https://www.organokov.com/blog/clean-architecture-python-rust-typescript</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/clean-architecture-python-rust-typescript</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
+      <description>The same model registry built flat and layered, then measured: test speed, imports, the cost of two changes, and how Python, Rust and TypeScript each enforce the Dependency Rule.</description>
+      <category>Tools</category>
+      <category>MLOps</category>
     </item>
     <item>
       <title>VS Code Extensions for My Own Workflows</title>
       <link>https://www.organokov.com/blog/vscode-extensions</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vscode-extensions</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
       <description>Three small VS Code status-bar extensions: Tokenwatch for Claude Code quota, Jobwatch for Hugging Face Jobs spend and Citewatch for Zenodo citation files. The post covers how each gets its data, what they share and where they can break.</description>
       <category>Tools</category>
       <category>Projects</category>
     </item>
     <item>
+      <title>Prompts Are Code: Versioning, Caching and Tracing LLM Calls</title>
+      <link>https://www.organokov.com/blog/prompts-caching-tracing</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/prompts-caching-tracing</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Treat prompts as code. Live measurements from 103 Claude calls show where caching saves 20 times the cost, what silently breaks it, why latency barely moved, and how a registry like Langfuse fits.</description>
+      <category>LLM</category>
+      <category>MLOps</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
+      <title>Pseudonymising Personal Data Before It Reaches an LLM</title>
+      <link>https://www.organokov.com/blog/pseudonymising-personal-data-llm</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/pseudonymising-personal-data-llm</guid>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Swap names, emails, card numbers and IBANs for tokens before a prompt leaves, and restore them in the answer. Patterns with checksums, a zero-shot NER model, sealed token tables, and what text masking cannot cover.</description>
+      <category>LLM</category>
+      <category>Security</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
       <title>Free University ML Courses on One Page</title>
       <link>https://www.organokov.com/blog/free-ml-courses</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/free-ml-courses</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
       <description>A searchable list of 58 free university machine-learning courses, with every yearly edition linked and lecture recordings marked. It is built from YAML files, validated on every build, and a weekly job checks every link.</description>
       <category>Machine Learning</category>
       <category>Projects</category>
       <category>Tools</category>
     </item>
     <item>
+      <title>LLM Observability with OpenTelemetry</title>
+      <link>https://www.organokov.com/blog/llm-observability</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/llm-observability</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Traces, metrics and quality scores for LLM calls, checked against a running OpenTelemetry SDK: double-counted spans, cache-aware token accounting, what sampling does to cost, and what each call should say.</description>
+      <category>LLM</category>
+      <category>MLOps</category>
+    </item>
+    <item>
+      <title>An LLM Service on Vertex AI, Now Agent Platform</title>
+      <link>https://www.organokov.com/blog/llm-service-vertex-ai</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/llm-service-vertex-ai</guid>
+      <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
+      <description>One service between features and models on Google's platform: three layers of failure, retries that do not multiply, generation settings, open models, capacity choices and cost per feature with Langfuse.</description>
+      <category>LLM</category>
+      <category>MLOps</category>
+      <category>Inference</category>
+    </item>
+    <item>
+      <title>Trustworthy LLM Table Extraction: Layered Validation</title>
+      <link>https://www.organokov.com/blog/llm-extraction-validation</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/llm-extraction-validation</guid>
+      <pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Five cheap checks, run in order, each catch a different kind of error when an LLM extracts a table. Runnable code and a 450-record synthetic test show which layer catches which error.</description>
+      <category>Document AI</category>
+      <category>LLM</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
+      <title>Turing Data Study Groups: Four Challenges in Six Years</title>
+      <link>https://www.organokov.com/blog/turing-data-study-groups</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/turing-data-study-groups</guid>
+      <pubDate>Sun, 20 Sep 2026 00:00:00 +0000</pubDate>
+      <description>Four week-long challenges at the Alan Turing Institute: network reliability, 3D point clouds, machining signals and seabed seismic images. What each team found, and what the published reports have in common.</description>
+      <category>Machine Learning</category>
+      <category>AI research</category>
+    </item>
+    <item>
+      <title>Retries That Don't Make It Worse: LLM Clients</title>
+      <link>https://www.organokov.com/blog/resilient-llm-client</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/resilient-llm-client</guid>
+      <pubDate>Sun, 13 Sep 2026 00:00:00 +0000</pubDate>
+      <description>Simulated retry storms and a fake Messages API: why jitter matters, where the cap trades load for tail, how deadlines stop orphaned calls, and the truncated stream that raises no error.</description>
+      <category>LLM</category>
+      <category>MLOps</category>
+    </item>
+    <item>
+      <title>Memory Guards in Python Workers: Fix or Smell?</title>
+      <link>https://www.organokov.com/blog/memory-guards-python-workers</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/memory-guards-python-workers</guid>
+      <pubDate>Sun, 16 Aug 2026 00:00:00 +0000</pubDate>
+      <description>A container that runs out of memory dies without a word. A lab with real OOM kills, memory.high throttling, fragmentation and process isolation, and an answer to whether a memory guard is good engineering or a smell.</description>
+      <category>MLOps</category>
+      <category>Document AI</category>
+    </item>
+    <item>
+      <title>How Many at Once? Concurrency for AI Workers</title>
+      <link>https://www.organokov.com/blog/concurrency-limits-ai-workers</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/concurrency-limits-ai-workers</guid>
+      <pubDate>Sun, 12 Jul 2026 00:00:00 +0000</pubDate>
+      <description>Concurrency is a budget, not a speed knob. Measured: memory peaks per task, threads against processes, bulkheads, bounded fan-out, and an adaptive limit that tracks a provider's capacity.</description>
+      <category>MLOps</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>Temporal for Durable LLM and Document Pipelines</title>
+      <link>https://www.organokov.com/blog/temporal-llm-pipelines</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/temporal-llm-pipelines</guid>
+      <pubDate>Sun, 31 May 2026 00:00:00 +0000</pubDate>
+      <description>How durable execution handles long LLM and document jobs: retries, heartbeats, idempotent writes and history limits. Includes a toy pipeline that runs with no Docker and no API key.</description>
+      <category>Document AI</category>
+      <category>MLOps</category>
+    </item>
+    <item>
+      <title>Getting PDF Tables into Clean Spreadsheets: The Hard Parts</title>
+      <link>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/pdf-tables-to-spreadsheets</guid>
+      <pubDate>Sun, 10 May 2026 00:00:00 +0000</pubDate>
+      <description>Why PDF tables are hard to extract, what the main tools do, and how arithmetic checks catch silent errors. Tested on synthetic bills of quantities.</description>
+      <category>Document AI</category>
+    </item>
+    <item>
+      <title>Making LLM Evaluation Reproducible with MLflow</title>
+      <link>https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/reproducible-llm-evaluation-mlflow</guid>
+      <pubDate>Sun, 19 Apr 2026 00:00:00 +0000</pubDate>
+      <description>Six inputs make an LLM evaluation score irreproducible, and how to pin each with MLflow 3.x. Simulations show how many rows it takes to tell a real change from noise.</description>
+      <category>LLM</category>
+      <category>MLOps</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
+      <title>Catching Cloud-Native Cyber Attacks with Graphs in Real Time</title>
+      <link>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/cloud-native-threat-detection-graphs</guid>
+      <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
+      <description>How we turned container system activity into graphs, built features at five levels, and matched eight deep models with XGBoost. Plus unseen attacks, graph embeddings and the real-time loop.</description>
+      <category>Machine Learning</category>
+      <category>Security</category>
+      <category>Evaluation</category>
+      <category>MLOps</category>
+    </item>
+    <item>
+      <title>Classifying Documents Without Labelled Training Data</title>
+      <link>https://www.organokov.com/blog/zero-label-document-classification</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/zero-label-document-classification</guid>
+      <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
+      <description>How to sort documents with no labelled data: label design, embedding similarity, abstention and evaluation. Runnable code on synthetic snippets.</description>
+      <category>Document AI</category>
+      <category>Machine Learning</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
+      <title>Mentoring at KaggleX: From Melanoma to a PhD</title>
+      <link>https://www.organokov.com/blog/kagglex-mentorship-melanoma</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/kagglex-mentorship-melanoma</guid>
+      <pubDate>Sun, 11 Jan 2026 00:00:00 +0000</pubDate>
+      <description>Advising in Kaggle's 2021 BIPOC Grant Program with material from our SIIM-ISIC melanoma silver medal, a mentee's path to a PhD and to mentoring others, and what melanoma detection says about health AI.</description>
+      <category>Machine Learning</category>
+      <category>Projects</category>
+      <category>Kaggle</category>
+      <category>Computer Vision</category>
+    </item>
+    <item>
+      <title>Kubeflow: Production-Grade ML on Kubernetes</title>
+      <link>https://www.organokov.com/blog/kubeflow-mlops</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/kubeflow-mlops</guid>
+      <pubDate>Sun, 23 Nov 2025 00:00:00 +0000</pubDate>
+      <description>Which Kubeflow components are current, what Katib’s deprecation changes, and when MLflow is the smaller choice. Includes a KFP pipeline compiled locally.</description>
+      <category>MLOps</category>
+    </item>
+    <item>
+      <title>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</title>
+      <link>https://www.organokov.com/blog/kserve-meets-vllm</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/kserve-meets-vllm</guid>
+      <pubDate>Sun, 26 Oct 2025 00:00:00 +0000</pubDate>
+      <description>What KServe adds on top of vLLM on Kubernetes: manifests, autoscaling, cold starts and the limits of each deployment mode. Checked against the KServe 0.21 docs, not run on a cluster.</description>
+      <category>LLM</category>
+      <category>MLOps</category>
+      <category>Inference</category>
+    </item>
+    <item>
+      <title>A Retrieval Chatbot for the Circassian DNA Project</title>
+      <link>https://www.organokov.com/blog/circassian-dna-chatbot</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/circassian-dna-chatbot</guid>
+      <pubDate>Sun, 21 Sep 2025 00:00:00 +0000</pubDate>
+      <description>A Flask, Pinecone and OpenAI chatbot for the Circassian DNA Project: its knowledge base, serving and CI, and the limits of its grounding.</description>
+      <category>LLM</category>
+      <category>Genomics</category>
+      <category>Projects</category>
+    </item>
+    <item>
       <title>The Future of AGI: Definitions, Evidence and Open Problems</title>
       <link>https://www.organokov.com/blog/future-of-agi</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/future-of-agi</guid>
-      <pubDate>Mon, 15 Sep 2025 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 14 Sep 2025 00:00:00 +0000</pubDate>
       <description>A survey of the competing definitions of AGI, what scaling and benchmarks do and do not show, and what researchers forecast. It makes no prediction of its own and ends with questions for reading AGI claims.</description>
       <category>AI research</category>
     </item>
@@ -348,30 +366,12 @@
       <title>Maximising LLM Inference Throughput with vLLM</title>
       <link>https://www.organokov.com/blog/vllm-throughput</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vllm-throughput</guid>
-      <pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 20 Jul 2025 00:00:00 +0000</pubDate>
       <description>How PagedAttention and continuous batching raise LLM serving throughput, with a KV-cache sizing example, the key flags and how to benchmark fairly. Based on vLLM 0.34.0.</description>
       <category>LLM</category>
       <category>MLOps</category>
       <category>Evaluation</category>
       <category>Inference</category>
-    </item>
-    <item>
-      <title>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</title>
-      <link>https://www.organokov.com/blog/kserve-meets-vllm</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/kserve-meets-vllm</guid>
-      <pubDate>Fri, 22 Aug 2025 00:00:00 +0000</pubDate>
-      <description>What KServe adds on top of vLLM on Kubernetes: manifests, autoscaling, cold starts and the limits of each deployment mode. Checked against the KServe 0.21 docs, not run on a cluster.</description>
-      <category>LLM</category>
-      <category>MLOps</category>
-      <category>Inference</category>
-    </item>
-    <item>
-      <title>Kubeflow: Production-Grade ML on Kubernetes</title>
-      <link>https://www.organokov.com/blog/kubeflow-mlops</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/kubeflow-mlops</guid>
-      <pubDate>Wed, 20 Aug 2025 00:00:00 +0000</pubDate>
-      <description>Which Kubeflow components are current, what Katib’s deprecation changes, and when MLflow is the smaller choice. Includes a KFP pipeline compiled locally.</description>
-      <category>MLOps</category>
     </item>
   </channel>
 </rss>
