@@ -179,6 +179,7 @@
       <description>One service between features and models on Google's platform: three layers of failure, retries that do not multiply, generation settings, open models, capacity choices and cost per feature with Langfuse.</description>
       <category>LLM</category>
       <category>MLOps</category>
+      <category>Inference</category>
     </item>
     <item>
       <title>Temporal for Durable LLM and Document Pipelines</title>
@@ -230,6 +231,7 @@
       <category>Evaluation</category>
       <category>Finance</category>
       <category>Kaggle</category>
+      <category>Tabular</category>
     </item>
     <item>
       <title>Segmenting Cloud Patterns from Satellite Images</title>
@@ -242,6 +244,7 @@
       <category>Kaggle</category>
       <category>Computer Vision</category>
       <category>Climate</category>
+      <category>Geo</category>
     </item>
     <item>
       <title>Mentoring at KaggleX: From Melanoma to a PhD</title>
@@ -264,6 +267,7 @@
       <category>Projects</category>
       <category>Evaluation</category>
       <category>Finance</category>
+      <category>Tabular</category>
     </item>
     <item>
       <title>Jile: A Y-Chromosome Tree Dated with Ancient DNA</title>
@@ -349,6 +353,7 @@
       <category>LLM</category>
       <category>MLOps</category>
       <category>Evaluation</category>
+      <category>Inference</category>
     </item>
     <item>
       <title>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</title>
@@ -358,6 +363,7 @@
       <description>What KServe adds on top of vLLM on Kubernetes: manifests, autoscaling, cold starts and the limits of each deployment mode. Checked against the KServe 0.21 docs, not run on a cluster.</description>
       <category>LLM</category>
       <category>MLOps</category>
+      <category>Inference</category>
     </item>
     <item>
       <title>Kubeflow: Production-Grade ML on Kubernetes</title>
