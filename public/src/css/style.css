@@ -2585,6 +2585,15 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .post-equation { margin: 1.25rem 0; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-size: 1.2rem; color: var(--text-primary); }
 [data-theme="dark"] .post-note { background: rgba(255,255,255,0.04); border-left-color: var(--accent-text); }
 [data-theme="dark"] .post-note > p:first-child { color: var(--accent-text); }
+/* Posts: a one-line control statement at the head of a section, and an optional details block */
+.post-control { margin: 0.4rem 0 1.1rem; padding: 0.35rem 0 0.35rem 0.9rem; border-left: 3px solid rgba(var(--fact-rgb), 0.7); font-size: 0.95rem; color: var(--text-secondary); }
+.post-control strong { color: var(--fact-text); }
+.post-details { margin: 1.25rem 0; padding: 0 1.1rem; border: 1px solid rgba(var(--primary-rgb), 0.18); border-radius: var(--radius); }
+.post-details > summary { cursor: pointer; padding: 0.7rem 0; font-weight: 600; color: var(--primary-color); }
+.post-details[open] > summary { margin-bottom: 0.8rem; border-bottom: 1px solid rgba(var(--primary-rgb), 0.12); }
+.post-details > summary:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+[data-theme="dark"] .post-details { border-color: rgba(255,255,255,0.12); }
+[data-theme="dark"] .post-details > summary { color: var(--accent-text); }
 
 /* Fun-fact callout: drawn in the OTHER palette's accent, so it stands apart from notes
    (Cobalt pages get Indigo's violet, Indigo pages get Cobalt's sea blue) */
