@@ -9,6 +9,8 @@ Each generated block sits between marker comments and is replaced on every run:
                            Every h2 in .post-body also gets an id (slug of its text) if it
                            has none; existing ids are kept. The Previous/Next pager at
                            the end of the article follows the card order in blog.html.
+                           POST-SERIES (for a post listed in "series" in posts.json, a box
+                           after the tags naming its part and linking every part in order).
   public/blog.html         BLOG-START-HERE (three posts from "start_here" with their meta
                            descriptions) and one BLOG-CARD-TAGS chip list per card.
 
@@ -137,6 +139,25 @@ def related_block(post: Post, posts: dict[str, Post], indent: str) -> str:
     return wrap("POST-RELATED", indent, "".join(lines))
 
 
+def series_block(post: Post, posts: dict[str, Post], series: dict[str, list[str]], indent: str) -> str:
+    """Build the "<name> series, part N of M" box for `post`, or "" if it is in no series."""
+    for name, slugs in series.items():
+        if post.slug not in slugs:
+            continue
+        inner = indent + "    "
+        n = slugs.index(post.slug) + 1
+        lines = [f'{indent}<nav class="post-series" aria-label="{escape(name)} series">\n',
+                 f'{inner}<p class="post-series-title">{escape(name, quote=False)} series, part {n} of {len(slugs)}</p>\n',
+                 f"{inner}<ol>\n"]
+        for s in slugs:
+            t = escape(posts[s].title, quote=False)
+            lines.append(f'{inner}    <li aria-current="page">{t}</li>\n' if s == post.slug
+                         else f'{inner}    <li><a href="{posts[s].href}">{t}</a></li>\n')
+        lines += [f"{inner}</ol>\n", f"{indent}</nav>\n"]
+        return wrap("POST-SERIES", indent, "".join(lines))
+    return ""
+
+
 def article_end(html: str, start: int) -> int:
     """Return the offset where post-level extras end: the pager if present, else </article>."""
     ends = [i for i in (html.find(PAGER, start), html.find("</article>", start)) if i != -1]
@@ -170,10 +191,10 @@ def pager_line(post: Post, posts: dict[str, Post], order: list[str], indent: str
     return f'{indent}{PAGER} aria-label="More posts">{"".join(links)}</nav>\n'
 
 
-def build_post(post: Post, posts: dict[str, Post], order: list[str]) -> str:
+def build_post(post: Post, posts: dict[str, Post], order: list[str], series: dict[str, list[str]]) -> str:
     """Return the page HTML for `post` with all generated blocks refreshed."""
     html = post.path.read_text()
-    for name in ("POST-TAGS", "POST-TOC", "POST-RELATED"):
+    for name in ("POST-TAGS", "POST-SERIES", "POST-TOC", "POST-RELATED"):
         html = strip_block(name, html)
     html = re.sub(r"^[ \t]*" + re.escape(PAGER) + r".*?</nav>\n", "", html, flags=re.M | re.S)
 
@@ -204,7 +225,7 @@ def build_post(post: Post, posts: dict[str, Post], order: list[str]) -> str:
     if not m:
         raise SystemExit(f"{post.path.name}: no post-meta found")
     block = wrap("POST-TAGS", m.group(1), chips(post.tags, m.group(1), "tag-list post-tags"))
-    return html[:m.end()] + block + html[m.end():]
+    return html[:m.end()] + block + series_block(post, posts, series, m.group(1)) + html[m.end():]
 
 
 def build_blog(posts: dict[str, Post], start_here: list[str]) -> str:
@@ -257,8 +278,13 @@ def main() -> None:
     unlisted = [s for s in posts if s not in order]
     if unlisted:
         raise SystemExit(f"blog.html has no card for: {', '.join(unlisted)}")
+    series = data.get("series", {})
+    for name, slugs in series.items():
+        unknown = [s for s in slugs if s not in posts]
+        if unknown:
+            raise SystemExit(f"series {name} names unknown posts: {', '.join(unknown)}")
     for post in posts.values():
-        post.path.write_text(build_post(post, posts, order))
+        post.path.write_text(build_post(post, posts, order, series))
     (ROOT / "blog.html").write_text(build_blog(posts, data["start_here"]))
     print(f"post extras: {len(posts)} posts and blog.html")
 

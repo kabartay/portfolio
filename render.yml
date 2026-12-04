@@ -111,6 +111,21 @@ services:
         source: /blog/building-y-branches-ancient-dna
         destination: /blog/building-y-branches-ancient-dna.html
       - type: rewrite
+        source: /blog/flood-model-verification-validation
+        destination: /blog/flood-model-verification-validation.html
+      - type: rewrite
+        source: /blog/flood-model-held-out-terrain
+        destination: /blog/flood-model-held-out-terrain.html
+      - type: rewrite
+        source: /blog/climate-allowances-flood-scenarios
+        destination: /blog/climate-allowances-flood-scenarios.html
+      - type: rewrite
+        source: /blog/sentinel-1-flood-check
+        destination: /blog/sentinel-1-flood-check.html
+      - type: rewrite
+        source: /blog/flood-pipeline-lessons
+        destination: /blog/flood-pipeline-lessons.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
