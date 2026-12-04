@@ -2727,6 +2727,19 @@ main[tabindex="-1"]:focus { outline: none; }
 .post-toc ol { margin: 0; padding-left: 1.4rem; }
 .post-toc li { margin: 0.25rem 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-secondary); }
 .post-toc a { color: var(--primary-color); text-underline-offset: 2px; }
+.post-series {
+    margin: 1rem 0 1.5rem;
+    padding: 0.9rem 1.25rem;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(var(--primary-rgb), 0.14);
+    border-left: 3px solid var(--primary-color);
+    border-radius: var(--radius);
+}
+.post-series-title { margin: 0 0 0.4rem; font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
+.post-series ol { margin: 0; padding-left: 1.4rem; }
+.post-series li { margin: 0.2rem 0; font-size: 0.93rem; line-height: 1.5; color: var(--text-secondary); }
+.post-series li[aria-current="page"] { color: var(--text-primary); font-weight: 600; }
+.post-series a { color: var(--primary-color); text-underline-offset: 2px; }
 
 .post-related {
     margin: 3rem 0 2rem;

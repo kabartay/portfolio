@@ -6,7 +6,25 @@
     <atom:link href="https://www.organokov.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Posts on production ML, MLOps, LLM serving, and my own projects.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>What Broke While Building a Flood-Risk Pipeline</title>
+      <link>https://www.organokov.com/blog/flood-pipeline-lessons</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/flood-pipeline-lessons</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Eight bugs that produced plausible output in a flood-risk pipeline, from int() at a grid edge to a NaN that passed a gate, and the checks that catch them.</description>
+      <category>Climate</category>
+      <category>MLOps</category>
+    </item>
+    <item>
+      <title>Did a Satellite See the Flood? Finding Sentinel-1 Radar Images</title>
+      <link>https://www.organokov.com/blog/sentinel-1-flood-check</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/sentinel-1-flood-check</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>One web request shows whether a radar satellite saw your flood. Storm Bert and Valencia, revisit gaps, products, and where radar misleads.</description>
+      <category>Climate</category>
+      <category>Geo</category>
+    </item>
     <item>
       <title>Neutrinos from Flaring Blazars: A PhD in the Multimessenger Era</title>
       <link>https://www.organokov.com/blog/neutrinos-from-flaring-blazars</link>
@@ -14,6 +32,15 @@
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <description>Four years looking for neutrinos from two flaring blazars with a telescope at the bottom of the Mediterranean: how the search worked, why it found nothing, and the remarkable years around it.</description>
       <category>Astrophysics</category>
+      <category>Machine Learning</category>
+    </item>
+    <item>
+      <title>From "+50% Rainfall by the 2070s" to a Flood Scenario</title>
+      <link>https://www.organokov.com/blog/climate-allowances-flood-scenarios</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/climate-allowances-flood-scenarios</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>What England's rainfall allowances mean, which one applies, and why multiplying a whole storm by 1.4 adds water the allowance never described.</description>
+      <category>Climate</category>
       <category>Machine Learning</category>
     </item>
     <item>
@@ -25,6 +52,26 @@
       <category>Tools</category>
       <category>LLM</category>
       <category>Agents</category>
+    </item>
+    <item>
+      <title>Why Random Train-Test Splits Flatter Flood Models</title>
+      <link>https://www.organokov.com/blog/flood-model-held-out-terrain</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/flood-model-held-out-terrain</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>One flood model scores 0.784, 0.677 or 0.625 depending on what was held out. Why neighbouring cells leak, and how to split honestly.</description>
+      <category>Machine Learning</category>
+      <category>Climate</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
+      <title>Verification Is Not Validation: Checking Flood Models</title>
+      <link>https://www.organokov.com/blog/flood-model-verification-validation</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/flood-model-verification-validation</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A fast flood model can score 0.988 against its simulator and much less against reality. Verification, validation, baselines and honest wording.</description>
+      <category>Machine Learning</category>
+      <category>Climate</category>
+      <category>Evaluation</category>
     </item>
     <item>
       <title>Segmenting Solar Filaments in H-alpha Images</title>
