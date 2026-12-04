@@ -108,6 +108,9 @@ services:
         source: /blog/ancient-y-dna-data-quality
         destination: /blog/ancient-y-dna-data-quality.html
       - type: rewrite
+        source: /blog/building-y-branches-ancient-dna
+        destination: /blog/building-y-branches-ancient-dna.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
