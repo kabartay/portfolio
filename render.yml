@@ -105,6 +105,9 @@ services:
         source: /blog/ancestry-kinship-ancient-genomes
         destination: /blog/ancestry-kinship-ancient-genomes.html
       - type: rewrite
+        source: /blog/ancient-y-dna-data-quality
+        destination: /blog/ancient-y-dna-data-quality.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
