@@ -1394,6 +1394,12 @@ section {
     }
 }
 
+/* Narrow phones: a little more line width keeps every card title to two lines. */
+@media (max-width: 400px) {
+    .blog-content { padding: 1.5rem 1.1rem; }
+    .blog-title { font-size: 1rem; }
+}
+
 @media (min-width: 769px) and (max-width: 992px) {
     .blog-grid {
         grid-template-columns: repeat(2, 1fr);
