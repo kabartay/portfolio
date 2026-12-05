@@ -387,6 +387,79 @@ section {
     line-height: 1.5;
 }
 
+/* Skill levels: three chips above the grid (Core, Proficient, Familiar). At most one is on; main.js
+   sets data-show on .skills, and the tags of that level take the OTHER palette's accent (the
+   fun-fact colour below: violet on Cobalt pages, sea blue on Indigo pages) while the rest fade.
+   Hidden without JavaScript, since it does nothing then. Tag order never changes. */
+.skill-levels {   /* the first, full-width row of the skills grid */
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;   /* the chips sit centred over the grid */
+    gap: 0.5rem;
+    margin-bottom: -0.5rem;   /* 1rem to the cards: the grid's 1.5rem gap minus 0.5rem */
+}
+.skills:has(> .skill-levels:not([hidden])) { margin-top: -1.75rem; }   /* chips sit 1.25rem under the text */
+@media (max-width: 480px) {   /* keep the three chips on one line on a phone */
+    .skill-levels { gap: 0.3rem; }
+    .skill-levels .skill-level { gap: 0.35rem; padding: 0.3rem 0.55rem 0.3rem 0.45rem; font-size: 0.8rem; }
+    .skill-levels .skill-level-n { font-size: 0.7rem; }
+}
+.skill-levels[hidden] { display: none; }
+.skill-level {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+    border: 1px solid rgba(var(--fact-rgb), 0.35);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+.skill-level::before {   /* the box: outlined when off, filled with a tick when on */
+    content: "";
+    flex: none;
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 2px solid var(--fact-text);
+    border-radius: 3px;
+    box-sizing: border-box;
+    background: transparent no-repeat center / 80% auto;
+    transition: background-color var(--transition);
+}
+.skill-level:hover { border-color: rgba(var(--fact-rgb), 0.7); color: var(--text-primary); }
+.skill-level:focus-visible { outline: 3px solid var(--fact-text); outline-offset: 2px; }
+.skill-level[aria-pressed="true"] {
+    border-color: var(--fact-text);
+    background: rgba(var(--fact-rgb), 0.10);
+    color: var(--fact-text);
+}
+.skill-level[aria-pressed="true"]::before {
+    background-color: var(--fact-text);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6 9.6 3.6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.skill-level-n {
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.7;
+}
+.skill-tags li { transition: background var(--transition), color var(--transition), opacity var(--transition); }
+.skills[data-show] .skill-tags li { opacity: 0.45; }
+.skills[data-show="core"] .skill-tags li[data-level="core"],
+.skills[data-show="proficient"] .skill-tags li[data-level="proficient"],
+.skills[data-show="familiar"] .skill-tags li[data-level="familiar"] {
+    opacity: 1;
+    background: rgba(var(--fact-rgb), 0.10);
+    color: var(--fact-text);
+}
+
 /* How I work: four numbered steps under the About text */
 .approach {
     margin-top: 3.5rem;
@@ -1728,6 +1801,10 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .about { background: var(--bg-secondary); }
 [data-theme="dark"] .skill-card { background: var(--surface); border-color: rgba(var(--primary-rgb),0.14); border-top-color: rgba(var(--primary-rgb),0.6); }
 [data-theme="dark"] .skill-tags li { background: rgba(var(--primary-rgb),0.14); color: var(--tag-text); }
+[data-theme="dark"] .skills[data-show="core"] .skill-tags li[data-level="core"],
+[data-theme="dark"] .skills[data-show="proficient"] .skill-tags li[data-level="proficient"],
+[data-theme="dark"] .skills[data-show="familiar"] .skill-tags li[data-level="familiar"] { background: rgba(var(--fact-rgb),0.16); color: var(--fact-text); }
+[data-theme="dark"] .skill-level[aria-pressed="true"] { background: rgba(var(--fact-rgb),0.16); }
 [data-theme="dark"] .skill-icon { background: rgba(var(--primary-rgb),0.2); color: var(--text-primary); }
 [data-theme="dark"] .approach-step { border-top-color: rgba(255,255,255,0.1); }
 [data-theme="dark"] .approach-num { color: var(--accent-text); }
@@ -2620,7 +2697,6 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 [data-theme="dark"] .post-fact { background: rgba(var(--fact-rgb), 0.08); }
 
 /* Spoken languages under the About text */
-.about-text .about-languages { font-size: 0.9rem; color: var(--text-secondary); }
 
 /* Hero photo, above the name */
 .hero-photo {

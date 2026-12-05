@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.css?v=3480d4fde2">
-    <link rel="stylesheet" href="/src/css/style.css?v=fcbad39ac6">
+    <link rel="stylesheet" href="/src/css/style.css?v=bb4f6df162">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.js?v=8e1e8d8dcb"></script>
     <script src="/src/js/menu.js?v=7e2c21e2be" defer></script>
@@ -68,72 +68,76 @@
                 <div class="about-text fade-in">
                     <p>I build ML systems that run in production, and the platforms that keep them running. A physicist by training (<strong>PhD in astrophysics</strong>), I have spent <strong>seven years</strong> shipping ML across the whole stack: models, MLOps platforms and inference runtimes. I built fraud detection for Deutsche Bank and OneSpan at sense4data, and helped scale real-time inference over millions of videos and posts at Integral Ad Science. At <strong>Cisco</strong> I set up and led the <strong>MLOps practice on Kubeflow</strong> and worked on threat detection for cloud-native applications. There I co-invented a <strong>published US patent application</strong> in cybersecurity and co-wrote a <strong>peer-reviewed paper</strong> with a PhD intern I supervised. At FlexAI I moved down to the AI runtime, building a Go integration with KServe and prototyping observability in Rust. At Temelion I owned a <strong>Document AI</strong> platform and took <strong>LLM</strong> features from research to production: RAG, AI agents and structured extraction.</p>
                     <p>Outside work, I compete on <strong>Kaggle</strong>, with silver and bronze medals. I build my own tools and games too: FinTFM, an open-source tabular foundation model for credit risk, plus VS Code extensions and 3D games in Godot. I also lead <strong>Circassian DNA</strong>, a non-profit helping the Circassian diaspora trace shared ancestry through genetic genealogy. Alongside it, I am building my own dated Y-chromosome tree from over 20,000 ancient and modern genomes. Across all of it, my aim is the same: ML that holds up outside the notebook.</p>
-                    <p class="about-languages"><strong>Core stack</strong>: Python, PyTorch, Rust, Kubernetes, Kubeflow, MLflow, KServe, vLLM, RAG, Temporal, Vertex AI.&nbsp; <strong>Languages</strong>: English, Russian.</p>
                 </div>
                 <h2 class="visually-hidden">Skills</h2>
                 <div class="skills fade-in">
+                    <div class="skill-levels" role="group" aria-label="Highlight skills by level" hidden>
+                        <button type="button" class="skill-level" data-level="core" aria-pressed="false">Core <span class="skill-level-n">55</span></button>
+                        <button type="button" class="skill-level" data-level="proficient" aria-pressed="false">Proficient <span class="skill-level-n">44</span></button>
+                        <button type="button" class="skill-level" data-level="familiar" aria-pressed="false">Familiar <span class="skill-level-n">37</span></button>
+                    </div>
                     <div class="skill-card">
                         <div class="skill-head">
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
                             <h3>Programming</h3>
                         </div>
-                        <ul class="skill-tags"><li>Python</li><li>Rust</li><li>TypeScript</li><li>JavaScript</li><li>Svelte</li><li>React</li><li>Go</li><li>C++</li><li>Julia</li><li>SQL</li><li>Bash</li><li>GDScript</li><li>Asyncio</li><li>MATLAB</li><li>ROOT</li><li>Wolfram</li></ul>
+                        <ul class="skill-tags"><li data-level="core">Python</li><li data-level="core">Rust</li><li data-level="core">TypeScript</li><li data-level="proficient">JavaScript</li><li data-level="core">Svelte</li><li data-level="familiar">React</li><li data-level="familiar">Go</li><li data-level="familiar">C++</li><li data-level="familiar">Julia</li><li data-level="core">SQL</li><li data-level="proficient">Bash</li><li data-level="familiar">GDScript</li><li data-level="proficient">Asyncio</li><li data-level="familiar">MATLAB</li><li data-level="familiar">ROOT</li><li data-level="familiar">Wolfram</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg></span>
                             <h3>MLOps & Infra</h3>
                         </div>
-                        <ul class="skill-tags skill-tags--snug"><li>Docker</li><li>GitOps</li><li>Kubernetes</li><li>Temporal</li><li>Kubeflow</li><li>MLflow</li><li>Vertex AI</li><li>GCP</li><li>AWS</li><li>gRPC</li><li>Kafka</li><li>KServe</li><li>Helm</li><li>ArgoCD</li><li>Terraform</li><li>Prefect</li><li>FastAPI</li></ul>
+                        <ul class="skill-tags skill-tags--snug"><li data-level="core">Docker</li><li data-level="core">GitOps</li><li data-level="core">Kubernetes</li><li data-level="core">Temporal</li><li data-level="core">Kubeflow</li><li data-level="core">MLflow</li><li data-level="core">Vertex AI</li><li data-level="core">GCP</li><li data-level="proficient">AWS</li><li data-level="familiar">gRPC</li><li data-level="familiar">Kafka</li><li data-level="core">KServe</li><li data-level="proficient">Helm</li><li data-level="proficient">ArgoCD</li><li data-level="proficient">Terraform</li><li data-level="familiar">Prefect</li><li data-level="core">FastAPI</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
                             <h3>Data Engineering</h3>
                         </div>
-                        <ul class="skill-tags"><li>NumPy</li><li>SciPy</li><li>Pandas</li><li>Dask</li><li>PyArrow</li><li>Parquet</li><li>PostgreSQL</li><li>SQLite</li><li>Polars</li><li>JupyterLab</li><li>NetworkX</li><li>DVC</li><li>Pydantic</li><li>DuckDB</li><li>ArangoDB</li></ul>
+                        <ul class="skill-tags"><li data-level="core">NumPy</li><li data-level="proficient">SciPy</li><li data-level="core">Pandas</li><li data-level="familiar">Dask</li><li data-level="proficient">PyArrow</li><li data-level="proficient">Parquet</li><li data-level="core">PostgreSQL</li><li data-level="proficient">SQLite</li><li data-level="familiar">Polars</li><li data-level="proficient">JupyterLab</li><li data-level="proficient">NetworkX</li><li data-level="familiar">DVC</li><li data-level="core">Pydantic</li><li data-level="familiar">DuckDB</li><li data-level="core">ArangoDB</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span>
                             <h3>Machine Learning</h3>
                         </div>
-                        <ul class="skill-tags skill-tags--snug"><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li><li>Scikit-learn</li><li>FinTFM</li><li>TimeGPT</li><li>Ray</li><li>Optuna</li><li>ONNX</li><li>SHAP</li><li>Feature engineering</li><li>AutoGluon</li><li>Scikit-optimize</li><li>Conformal prediction</li></ul>
+                        <ul class="skill-tags skill-tags--snug"><li data-level="core">XGBoost</li><li data-level="core">LightGBM</li><li data-level="proficient">CatBoost</li><li data-level="core">Scikit-learn</li><li data-level="proficient">FinTFM</li><li data-level="familiar">TimeGPT</li><li data-level="core">Ray</li><li data-level="core">Optuna</li><li data-level="core">ONNX</li><li data-level="proficient">SHAP</li><li data-level="proficient">Feature engineering</li><li data-level="familiar">AutoGluon</li><li data-level="familiar">Scikit-optimize</li><li data-level="proficient">Conformal prediction</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg></span>
                             <h3>Deep Learning</h3>
                         </div>
-                        <ul class="skill-tags"><li>PyTorch</li><li>JAX</li><li>TensorFlow</li><li>Keras</li><li>Transformers</li><li>BERT</li><li>NLP</li><li>PyG</li><li>GNN</li><li>LSTM</li><li>GRU</li><li>UNet</li><li>RL</li><li>TensorRT</li><li>CUDA</li><li>DDP</li><li>Foundation model</li></ul>
+                        <ul class="skill-tags"><li data-level="core">PyTorch</li><li data-level="familiar">JAX</li><li data-level="proficient">TensorFlow</li><li data-level="core">Keras</li><li data-level="core">Transformers</li><li data-level="proficient">BERT</li><li data-level="proficient">NLP</li><li data-level="familiar">PyG</li><li data-level="core">GNN</li><li data-level="proficient">LSTM</li><li data-level="core">GRU</li><li data-level="core">UNet</li><li data-level="familiar">RL</li><li data-level="familiar">TensorRT</li><li data-level="proficient">CUDA</li><li data-level="familiar">DDP</li><li data-level="core">Foundation model</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="M5 12s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5"/></svg></span>
                             <h3>Computer Vision</h3>
                         </div>
-                        <ul class="skill-tags"><li>TorchVision</li><li>OpenCV</li><li>YOLO</li><li>OCR</li><li>EasyOCR</li><li>PaddleOCR</li><li>Tesseract</li><li>Docling</li><li>PyMuPDF</li><li>Segmentation</li><li>Albumentations</li><li>Object detection</li><li>Point clouds</li></ul>
+                        <ul class="skill-tags"><li data-level="proficient">TorchVision</li><li data-level="core">OpenCV</li><li data-level="core">YOLO</li><li data-level="core">OCR</li><li data-level="proficient">EasyOCR</li><li data-level="proficient">PaddleOCR</li><li data-level="proficient">Tesseract</li><li data-level="core">Docling</li><li data-level="proficient">PyMuPDF</li><li data-level="core">Segmentation</li><li data-level="familiar">Albumentations</li><li data-level="familiar">Object detection</li><li data-level="familiar">Point clouds</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg></span>
                             <h3>Gen AI</h3>
                         </div>
-                        <ul class="skill-tags"><li>LLM</li><li>vLLM</li><li>AI Agents</li><li>MCP</li><li>RAG</li><li>LangChain</li><li>Langfuse</li><li>LangGraph</li><li>LlamaIndex</li><li>Pinecone</li><li>LoRA</li><li>Ollama</li><li>Fine-tuning</li><li>Hugging Face</li></ul>
+                        <ul class="skill-tags"><li data-level="core">LLM</li><li data-level="core">vLLM</li><li data-level="core">AI Agents</li><li data-level="core">MCP</li><li data-level="core">RAG</li><li data-level="proficient">LangChain</li><li data-level="proficient">Langfuse</li><li data-level="familiar">LangGraph</li><li data-level="familiar">LlamaIndex</li><li data-level="proficient">Pinecone</li><li data-level="proficient">LoRA</li><li data-level="familiar">Ollama</li><li data-level="core">Fine-tuning</li><li data-level="core">Hugging Face</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>
                             <h3>Geospatial AI</h3>
                         </div>
-                        <ul class="skill-tags skill-tags--snug"><li>TorchGeo</li><li>Satellite imagery</li><li>Sentinel-1</li><li>SAR</li><li>LiDAR</li><li>DEM</li><li>GDAL</li><li>Rasterio</li><li>pyproj</li><li>Zarr</li><li>GeoPandas</li><li>Shapely</li><li>Xarray</li><li>NetCDF</li><li>MapLibre</li><li>Folium</li></ul>
+                        <ul class="skill-tags skill-tags--snug"><li data-level="familiar">TorchGeo</li><li data-level="proficient">Satellite imagery</li><li data-level="core">Sentinel-1</li><li data-level="core">SAR</li><li data-level="core">LiDAR</li><li data-level="proficient">DEM</li><li data-level="core">GDAL</li><li data-level="core">Rasterio</li><li data-level="proficient">pyproj</li><li data-level="familiar">Zarr</li><li data-level="proficient">GeoPandas</li><li data-level="proficient">Shapely</li><li data-level="proficient">Xarray</li><li data-level="proficient">NetCDF</li><li data-level="familiar">MapLibre</li><li data-level="familiar">Folium</li></ul>
                     </div>
                     <div class="skill-card">
                         <div class="skill-head">
                             <span class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
                             <h3>Analytics</h3>
                         </div>
-                        <ul class="skill-tags"><li>Plotly</li><li>Seaborn</li><li>Matplotlib</li><li>Bokeh</li><li>Streamlit</li><li>Gradio</li><li>TensorBoard</li><li>W&amp;B</li><li>Dash</li><li>Elasticsearch</li><li>Kibana</li><li>Grafana</li><li>Prometheus</li><li>OpenTelemetry</li></ul>
+                        <ul class="skill-tags"><li data-level="core">Plotly</li><li data-level="proficient">Seaborn</li><li data-level="core">Matplotlib</li><li data-level="familiar">Bokeh</li><li data-level="core">Streamlit</li><li data-level="proficient">Gradio</li><li data-level="proficient">TensorBoard</li><li data-level="proficient">W&amp;B</li><li data-level="familiar">Dash</li><li data-level="proficient">Elasticsearch</li><li data-level="familiar">Kibana</li><li data-level="core">Grafana</li><li data-level="familiar">Prometheus</li><li data-level="core">OpenTelemetry</li></ul>
                     </div>
                 </div>
             </div>
@@ -186,7 +190,7 @@
     <!-- Back to top button -->
     <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
-    <script src="/src/js/main.js?v=d37714980a"></script>
+    <script src="/src/js/main.js?v=0a3ba0e583"></script>
 </body>
 
 </html>
