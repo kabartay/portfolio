@@ -175,3 +175,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
+
+// Skill levels on the About page: at most one of Core, Proficient, Familiar is on. Clicking the
+// active chip clears it. The chosen level is written to .skills as data-show; CSS does the rest.
+(function () {
+    const group = document.querySelector('.skill-levels');
+    const grid = document.querySelector('.skills');
+    if (!group || !grid) return;
+    const chips = group.querySelectorAll('.skill-level');
+    group.hidden = false;
+    chips.forEach(chip => chip.addEventListener('click', () => {
+        const on = chip.getAttribute('aria-pressed') !== 'true';
+        chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip && on)));
+        if (on) grid.dataset.show = chip.dataset.level;
+        else delete grid.dataset.show;
+    }));
+})();
