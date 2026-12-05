@@ -2,6 +2,10 @@
   "start_here": ["cloud-native-threat-detection-graphs", "fintfm", "llm-extraction-validation"],
   "series": {"Jile": ["jile-tree", "placing-and-dating-y-tree", "ancestry-kinship-ancient-genomes", "ancient-y-dna-data-quality", "building-y-branches-ancient-dna"], "Flood models": ["flood-model-verification-validation", "flood-model-held-out-terrain", "climate-allowances-flood-scenarios", "sentinel-1-flood-check", "flood-pipeline-lessons"]},
   "posts": {
+    "why-svelte": {"tags": ["Projects", "Tools"]},
+    "probabilistic-forecasting-quantiles": {"tags": ["Machine Learning", "Kaggle", "Evaluation"]},
+    "parallel-coding-agents-lessons": {"tags": ["Agents", "Tools", "LLM"]},
+    "rust-inside-python-pipeline": {"tags": ["Tools", "MLOps"]},
     "flood-pipeline-lessons": {"tags": ["Climate", "MLOps"]},
     "sentinel-1-flood-check": {"tags": ["Climate", "Geo"]},
     "climate-allowances-flood-scenarios": {"tags": ["Climate", "Machine Learning"]},
