@@ -1,6 +1,7 @@
 /* ── Theme init: runs before first paint to prevent flash ── */
 (function () {
-    var t = localStorage.getItem('theme');
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) { /* storage blocked: follow the system */ }
     if (t) document.documentElement.setAttribute('data-theme', t);
     else if (window.matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.setAttribute('data-theme', 'dark');
@@ -102,7 +103,7 @@ themeToggle?.addEventListener('click', () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const next = isDark ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: this visit only */ }
     setThemeIcon(next === 'dark');
 });
 
@@ -178,16 +179,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Skill levels on the About page: at most one of Core, Proficient, Familiar is on. Clicking the
 // active chip clears it. The chosen level is written to .skills as data-show; CSS does the rest.
+// The choice is remembered in this browser only (localStorage), and the page works without it.
 (function () {
     const group = document.querySelector('.skill-levels');
     const grid = document.querySelector('.skills');
     if (!group || !grid) return;
-    const chips = group.querySelectorAll('.skill-level');
+    const KEY = 'skillLevel';
+    const chips = [...group.querySelectorAll('.skill-level')];
+    const show = level => {
+        chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.level === level)));
+        if (level) grid.dataset.show = level;
+        else delete grid.dataset.show;
+    };
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) { /* storage blocked: start with none */ }
+    if (chips.some(c => c.dataset.level === saved)) show(saved);
     group.hidden = false;
     chips.forEach(chip => chip.addEventListener('click', () => {
-        const on = chip.getAttribute('aria-pressed') !== 'true';
-        chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip && on)));
-        if (on) grid.dataset.show = chip.dataset.level;
-        else delete grid.dataset.show;
+        const level = chip.getAttribute('aria-pressed') === 'true' ? null : chip.dataset.level;
+        show(level);
+        try {
+            if (level) localStorage.setItem(KEY, level);
+            else localStorage.removeItem(KEY);
+        } catch (e) { /* storage blocked: the choice lasts for this visit only */ }
     }));
 })();
