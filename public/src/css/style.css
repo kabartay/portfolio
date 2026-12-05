@@ -2142,6 +2142,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .post-table th, .post-table td { padding: 0.65rem 0.85rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(var(--primary-rgb), 0.1); color: var(--text-secondary); }
 .post-table th { color: var(--text-primary); font-weight: 600; background: rgba(var(--primary-rgb), 0.06); }
 .post-table code { white-space: normal; overflow-wrap: anywhere; }
+.post-table-note { margin: -1rem 0 1.6rem; font-size: 0.85rem; color: var(--text-secondary); }   /* a footnote under a table, marked * in a cell */
 /* Wider screens: headers balance and cells avoid one-word last lines */
 @media (min-width: 601px) {
     .post-table code { white-space: nowrap; overflow-wrap: normal; }   /* an identifier stays whole */

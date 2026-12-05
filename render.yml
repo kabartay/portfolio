@@ -138,6 +138,15 @@ services:
         source: /blog/why-svelte
         destination: /blog/why-svelte.html
       - type: rewrite
+        source: /blog/cheap-gpu-runs-side-projects
+        destination: /blog/cheap-gpu-runs-side-projects.html
+      - type: rewrite
+        source: /blog/eu-ai-act-for-ml-engineers
+        destination: /blog/eu-ai-act-for-ml-engineers.html
+      - type: rewrite
+        source: /blog/backtesting-forecasts-without-leakage
+        destination: /blog/backtesting-forecasts-without-leakage.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite

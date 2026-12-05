@@ -8,15 +8,15 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/flood-pipeline-lessons">
-    <meta property="og:title" content="What Broke While Building a Flood-Risk Pipeline · Mukharbek Organokov">
+    <meta property="og:title" content="Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline · Mukharbek Organokov">
     <meta property="og:description" content="Eight engineering lessons from building a flood-risk pipeline: a grid edge let in by int(), a NaN that passed a gate, a river level and threshold on different datums, a grid placed from the wrong corner, tests that could not fail, a full disk and a missing input in paid cloud runs, and a budget over the wrong clock, each with a runnable fix.">
     <meta property="og:image" content="https://www.organokov.com/assets/og/flood-pipeline-lessons.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="What Broke While Building a Flood-Risk Pipeline · Mukharbek Organokov">
+    <meta name="twitter:title" content="Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline · Mukharbek Organokov">
     <meta name="twitter:description" content="Eight engineering lessons from building a flood-risk pipeline: a grid edge let in by int(), a NaN that passed a gate, a river level and threshold on different datums, a grid placed from the wrong corner, tests that could not fail, a full disk and a missing input in paid cloud runs, and a budget over the wrong clock, each with a runnable fix.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og/flood-pipeline-lessons.png">
-    <title>What Broke While Building a Flood-Risk Pipeline · Mukharbek Organokov</title>
+    <title>Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline · Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/flood-pipeline-lessons" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.css?v=3480d4fde2">
-    <link rel="stylesheet" href="/src/css/style.css?v=bb4f6df162">
+    <link rel="stylesheet" href="/src/css/style.css?v=abe935472f">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.js?v=b125626d92"></script>
     <script src="/src/js/menu.js?v=7e2c21e2be" defer></script>
@@ -43,7 +43,7 @@
         {
           "@type": "BlogPosting",
           "@id": "https://www.organokov.com/blog/flood-pipeline-lessons#article",
-          "headline": "What Broke While Building a Flood-Risk Pipeline",
+          "headline": "Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline",
           "description": "Eight engineering lessons from building a flood-risk pipeline: a grid edge let in by int(), a NaN that passed a gate, a river level and threshold on different datums, a grid placed from the wrong corner, tests that could not fail, a full disk and a missing input in paid cloud runs, and a budget over the wrong clock, each with a runnable fix.",
           "url": "https://www.organokov.com/blog/flood-pipeline-lessons",
           "mainEntityOfPage": "https://www.organokov.com/blog/flood-pipeline-lessons",
@@ -76,7 +76,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "What Broke While Building a Flood-Risk Pipeline",
+              "name": "Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline",
               "item": "https://www.organokov.com/blog/flood-pipeline-lessons"
             }
           ]
@@ -122,7 +122,7 @@
                         <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-solid" x="70" y="14" width="28" height="28" rx="3"/><rect class="a-solid" x="102" y="14" width="28" height="28" rx="3"/><rect class="a-solid" x="134" y="14" width="28" height="28" rx="3"/><rect class="a-solid" x="166" y="14" width="28" height="28" rx="3"/><rect class="a-solid" x="198" y="14" width="28" height="28" rx="3"/><rect class="a-solid" x="70" y="46" width="28" height="28" rx="3"/><rect class="a-solid" x="102" y="46" width="28" height="28" rx="3"/><rect class="a-solid" x="134" y="46" width="28" height="28" rx="3"/><rect class="a-solid" x="166" y="46" width="28" height="28" rx="3"/><rect class="a-solid" x="198" y="46" width="28" height="28" rx="3"/><rect class="a-solid" x="70" y="78" width="28" height="28" rx="3"/><rect class="a-solid" x="102" y="78" width="28" height="28" rx="3"/><rect class="a-solid" x="134" y="78" width="28" height="28" rx="3"/><rect class="a-solid" x="166" y="78" width="28" height="28" rx="3"/><rect class="a-solid" x="198" y="78" width="28" height="28" rx="3"/><rect class="a-solid" x="70" y="110" width="28" height="28" rx="3"/><rect class="a-solid" x="102" y="110" width="28" height="28" rx="3"/><rect class="a-solid" x="134" y="110" width="28" height="28" rx="3"/><rect class="a-solid" x="166" y="110" width="28" height="28" rx="3"/><rect class="a-solid" x="198" y="110" width="28" height="28" rx="3"/><rect class="a-hl" x="70" y="14" width="28" height="28" rx="3"/><circle class="a-hl" cx="36" cy="28" r="10"/><path class="a-hl-line" d="M48 28 H66"/><path class="a-line a-line--strong" d="M250 20 V146 M244 146 H330"/><path class="a-line" d="M246 80 H300" style="stroke-dasharray:5 4"/><path class="a-line" d="M246 108 H300" style="stroke-dasharray:5 4"/><rect class="a-hl" x="256" y="62" width="34" height="84" rx="2"/><path class="a-hl-line" d="M300 40 L340 76 M340 40 L300 76"/></svg>
                         <span class="blog-kicker">Climate</span>
                     </div>
-            <h1 class="post-title">What Broke While Building a Flood-Risk Pipeline</h1>
+            <h1 class="post-title">Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline</h1>
             <div class="post-meta"><span>Dec 5, 2026</span><span>10 min read</span></div>
             <!-- POST-TAGS: generated by scripts/build_post_extras.py -->
             <ul class="tag-list post-tags" aria-label="Tags"><li>Climate</li><li>MLOps</li><li>Geo</li></ul>
@@ -135,7 +135,7 @@
                     <li><a href="/blog/flood-model-held-out-terrain">Why Random Train-Test Splits Flatter Flood Models</a></li>
                     <li><a href="/blog/climate-allowances-flood-scenarios">From "+50% Rainfall by the 2070s" to a Flood Scenario</a></li>
                     <li><a href="/blog/sentinel-1-flood-check">Did a Satellite See the Flood? Finding Sentinel-1 Radar Images</a></li>
-                    <li aria-current="page">What Broke While Building a Flood-Risk Pipeline</li>
+                    <li aria-current="page">Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline</li>
                 </ol>
             </nav>
             <!-- /POST-SERIES -->
@@ -422,6 +422,47 @@ assert abs(coarse[-1][0] - centre) &lt; 1e-9</code></pre>
 
                 <h2 id="6-a-full-disk-during-paid-cloud-runs">6. A full disk during paid cloud runs</h2>
                 <p>A batch of simulations ran on rented cloud machines, one per run, each uploading its results to cloud storage, from which they were downloaded to a laptop. The laptop's disk filled. The machines kept solving and uploading, and the downloads failed. The runner treated a failed download as a failed run, so several runs were paid for twice. One was also misjudged: a check that read the run's log to confirm how it had run found no log, because the log never arrived, and reported a run that had worked as one that had not.</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 286" role="img" aria-labelledby="fig-pl-disk">
+                        <title id="fig-pl-disk">A chain: cloud machine solves and uploads, cloud storage receives, the download to the laptop fails on a full disk, the runner marks the run failed and launches it again, so a finished run is paid twice; a log check that found no log called a working run broken. Below, three checks: free space before launch and download, resume from storage, and no verdict on missing evidence</title>
+                        <defs><marker id="v5-arrow6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+                        <text class="d-head" x="10.0" y="22.0">A full laptop disk turned finished cloud runs into failed ones, and they were paid for again</text>
+                        <rect class="d-box" x="14" y="46" width="150" height="50" rx="8"/>
+                        <text class="d-text" x="89.0" y="67.0" text-anchor="middle">Cloud machine</text>
+                        <text class="d-small" x="89.0" y="83.0" text-anchor="middle">solves, then uploads</text>
+                        <rect class="d-box" x="200" y="46" width="150" height="50" rx="8"/>
+                        <text class="d-text" x="275.0" y="67.0" text-anchor="middle">Cloud storage</text>
+                        <text class="d-small" x="275.0" y="83.0" text-anchor="middle">results arrive</text>
+                        <rect class="d-accent" x="386" y="46" width="150" height="50" rx="8"/>
+                        <text class="d-text" x="461.0" y="67.0" text-anchor="middle">Download to laptop</text>
+                        <text class="d-small" x="461.0" y="83.0" text-anchor="middle">fails: disk full</text>
+                        <rect class="d-accent" x="572" y="46" width="134" height="50" rx="8"/>
+                        <text class="d-text" x="639.0" y="67.0" text-anchor="middle">Runner</text>
+                        <text class="d-small" x="639.0" y="83.0" text-anchor="middle">marks the run failed</text>
+                        <line class="d-line" x1="164" y1="71" x2="198" y2="71" marker-end="url(#v5-arrow6)"/>
+                        <line class="d-line" x1="350" y1="71" x2="384" y2="71" marker-end="url(#v5-arrow6)"/>
+                        <line class="d-line" x1="536" y1="71" x2="570" y2="71" marker-end="url(#v5-arrow6)"/>
+                        <line class="d-line" x1="639" y1="96" x2="639" y2="126" marker-end="url(#v5-arrow6)"/>
+                        <rect class="d-accent" x="470" y="128" width="236" height="46" rx="8"/>
+                        <text class="d-text" x="588.0" y="147.0" text-anchor="middle">Run launched again</text>
+                        <text class="d-small" x="588.0" y="163.0" text-anchor="middle">a finished run, paid twice</text>
+                        <rect class="d-box" x="14" y="128" width="420" height="46" rx="8"/>
+                        <text class="d-text" x="224.0" y="147.0" text-anchor="middle">Log check: no log arrived</text>
+                        <text class="d-small" x="224.0" y="163.0" text-anchor="middle">reported a run that worked as one that had not</text>
+                        <line class="d-dash" x1="461" y1="96" x2="300" y2="126" marker-end="url(#v5-arrow6)"/>
+                        <text class="d-text" x="14.0" y="210.0">The checks</text>
+                        <rect class="d-box" x="14" y="222" width="220" height="50" rx="8"/>
+                        <text class="d-text" x="124.0" y="243.0" text-anchor="middle">Free space before launch</text>
+                        <text class="d-small" x="124.0" y="259.0" text-anchor="middle">and before each download</text>
+                        <rect class="d-box" x="250" y="222" width="220" height="50" rx="8"/>
+                        <text class="d-text" x="360.0" y="243.0" text-anchor="middle">Resume from storage</text>
+                        <text class="d-small" x="360.0" y="259.0" text-anchor="middle">an uploaded run is done</text>
+                        <rect class="d-box" x="486" y="222" width="220" height="50" rx="8"/>
+                        <text class="d-text" x="596.0" y="243.0" text-anchor="middle">Missing evidence</text>
+                        <text class="d-small" x="596.0" y="259.0" text-anchor="middle">means no verdict, not failure</text>
+                    </svg>
+                    <figcaption>Figure 5. How a full disk on the laptop turned finished runs into repeated, paid ones.</figcaption>
+                </figure>
                 <p><strong>What catches it:</strong> a free-space check before each launch and each download, which pauses the queue instead of starting machines whose results cannot land:</p>
                 <pre><code>free = shutil.disk_usage(download_dir).free
 if free &lt; expected_bytes * 1.5:
@@ -430,6 +471,47 @@ if free &lt; expected_bytes * 1.5:
 
                 <h2 id="7-a-paid-launch-whose-input-was-not-there">7. A paid launch whose input was not there</h2>
                 <p>A change to a batch of runs swapped one area for another. The new cases were uploaded; the area they read was not. The machines started, looked for their input, and stopped within minutes. Nothing was solved, and the check that would have found it beforehand did not exist: uploading verified each case's own files, and the launch trusted the upload. The one new thing in the run list was the one thing nothing listed.</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 290" role="img" aria-labelledby="fig-pl-inputs">
+                        <title id="fig-pl-inputs">A flow: run list, each case&#x27;s inputs, a check that every object is in storage; yes leads to launch, no to a refusal naming the case and object. Below, what happened: new cases uploaded with their own files checked, the area they read never uploaded, machines booted and stopped</title>
+                        <defs><marker id="v5-arrow7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+                        <text class="d-head" x="10.0" y="22.0">Before a paid launch: list every object each case reads, and refuse if one is missing</text>
+                        <rect class="d-box" x="14" y="50" width="160" height="50" rx="8"/>
+                        <text class="d-text" x="94.0" y="71.0" text-anchor="middle">Run list</text>
+                        <text class="d-small" x="94.0" y="87.0" text-anchor="middle">cases to launch</text>
+                        <rect class="d-box" x="206" y="50" width="190" height="50" rx="8"/>
+                        <text class="d-text" x="301.0" y="71.0" text-anchor="middle">Each case's inputs</text>
+                        <text class="d-small" x="301.0" y="87.0" text-anchor="middle">its files and the area it reads</text>
+                        <rect class="d-accent" x="428" y="50" width="130" height="50" rx="8"/>
+                        <text class="d-text" x="493.0" y="71.0" text-anchor="middle">All in storage?</text>
+                        <text class="d-small" x="493.0" y="87.0" text-anchor="middle">one listing per case</text>
+                        <line class="d-line" x1="174" y1="75" x2="204" y2="75" marker-end="url(#v5-arrow7)"/>
+                        <line class="d-line" x1="396" y1="75" x2="426" y2="75" marker-end="url(#v5-arrow7)"/>
+                        <line class="d-line" x1="558" y1="75" x2="588" y2="75" marker-end="url(#v5-arrow7)"/>
+                        <text class="d-small" x="562.0" y="68.0">yes</text>
+                        <rect class="d-box" x="590" y="50" width="116" height="50" rx="8"/>
+                        <text class="d-text" x="648.0" y="71.0" text-anchor="middle">Launch</text>
+                        <text class="d-small" x="648.0" y="87.0" text-anchor="middle">machines start</text>
+                        <line class="d-line" x1="493" y1="100" x2="493" y2="130" marker-end="url(#v5-arrow7)"/>
+                        <text class="d-small" x="501.0" y="120.0">no</text>
+                        <rect class="d-accent" x="330" y="132" width="376" height="50" rx="8"/>
+                        <text class="d-text" x="518.0" y="153.0" text-anchor="middle">Refuse, naming the case and the object</text>
+                        <text class="d-small" x="518.0" y="169.0" text-anchor="middle">no machine boots, nothing is paid</text>
+                        <text class="d-text" x="14.0" y="214.0">What happened instead</text>
+                        <rect class="d-box" x="14" y="226" width="220" height="50" rx="8"/>
+                        <text class="d-text" x="124.0" y="247.0" text-anchor="middle">New cases uploaded</text>
+                        <text class="d-small" x="124.0" y="263.0" text-anchor="middle">their own files checked</text>
+                        <rect class="d-accent" x="250" y="226" width="220" height="50" rx="8"/>
+                        <text class="d-text" x="360.0" y="247.0" text-anchor="middle">The area they read</text>
+                        <text class="d-small" x="360.0" y="263.0" text-anchor="middle">never uploaded, never checked</text>
+                        <rect class="d-box" x="486" y="226" width="220" height="50" rx="8"/>
+                        <text class="d-text" x="596.0" y="247.0" text-anchor="middle">Machines booted</text>
+                        <text class="d-small" x="596.0" y="263.0" text-anchor="middle">and stopped within minutes</text>
+                        <line class="d-line" x1="234" y1="251" x2="248" y2="251" marker-end="url(#v5-arrow7)"/>
+                        <line class="d-line" x1="470" y1="251" x2="484" y2="251" marker-end="url(#v5-arrow7)"/>
+                    </svg>
+                    <figcaption>Figure 6. The input check that was missing, and the run it would have stopped.</figcaption>
+                </figure>
                 <p><strong>What catches it:</strong> before any machine starts, list every object each case reads and confirm it exists, refusing the launch by naming the case and the missing object:</p>
                 <pre><code>missing = {case: [p for p in paths if p not in stored]
            for case, paths in inputs.items()}
@@ -455,7 +537,7 @@ if missing:
                         <text class="d-small" x="10.0" y="172.0">Rain 10 mm/h, outflow 4 mm/h, 60 mm stored after 10 stepped hours: the balance closes exactly.</text>
                         <text class="d-small" x="10.0" y="190.0">Over the clock's 9.90 h: rain 99.0 mm, outflow 39.6 mm, stored 60 mm. That is 0.6 mm more than fell.</text>
                     </svg>
-                    <figcaption>Figure 5. The water balance was right on stepped time and wrong on the clock.</figcaption>
+                    <figcaption>Figure 7. The water balance was right on stepped time and wrong on the clock.</figcaption>
                 </figure>
                 <p><strong>What catches it:</strong> a check that also compares its time base with the simulator's own count of steps, and refuses to judge when they diverge by more than its limit:</p>
                 <pre><code>stepped = n_steps * dt
@@ -464,6 +546,38 @@ if abs(clock - stepped) / stepped &gt; limit:
                 <p>A check that cannot tell "water lost" from "the instrument's time base drifted" should not be allowed to say "water not conserved".</p>
 
                 <h2 id="what-the-eight-have-in-common">What the eight have in common</h2>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 198" role="img" aria-labelledby="fig-pl-stages">
+                        <title id="fig-pl-stages">Four columns for pipeline stages, grid, units and datums, gates and tests, and paid runs, each holding two of the eight numbered mistakes</title>
+                        <text class="d-head" x="10.0" y="22.0">The eight, by where they sit in the pipeline</text>
+                        <rect class="d-accent" x="14.0" y="40.0" width="164.0" height="30.0" rx="3"/>
+                        <text class="d-text" x="96.0" y="60.0" text-anchor="middle">Grid</text>
+                        <rect class="d-box" x="14.0" y="80.0" width="164.0" height="32.0" rx="3"/>
+                        <text class="d-small" x="96.0" y="100.0" text-anchor="middle">1. int() at the edge</text>
+                        <rect class="d-box" x="14.0" y="120.0" width="164.0" height="32.0" rx="3"/>
+                        <text class="d-small" x="96.0" y="140.0" text-anchor="middle">4. coarsened grid shifted</text>
+                        <rect class="d-accent" x="190.0" y="40.0" width="164.0" height="30.0" rx="3"/>
+                        <text class="d-text" x="272.0" y="60.0" text-anchor="middle">Units and datums</text>
+                        <rect class="d-box" x="190.0" y="80.0" width="164.0" height="32.0" rx="3"/>
+                        <text class="d-small" x="272.0" y="100.0" text-anchor="middle">3. level vs threshold</text>
+                        <rect class="d-box" x="190.0" y="120.0" width="164.0" height="32.0" rx="3"/>
+                        <text class="d-small" x="272.0" y="140.0" text-anchor="middle">8. budget on the clock</text>
+                        <rect class="d-accent" x="366.0" y="40.0" width="164.0" height="30.0" rx="3"/>
+                        <text class="d-text" x="448.0" y="60.0" text-anchor="middle">Gates and tests</text>
+                        <rect class="d-box" x="366.0" y="80.0" width="164.0" height="32.0" rx="3"/>
+                        <text class="d-small" x="448.0" y="100.0" text-anchor="middle">2. NaN passed a gate</text>
+                        <rect class="d-box" x="366.0" y="120.0" width="164.0" height="32.0" rx="3"/>
+                        <text class="d-small" x="448.0" y="140.0" text-anchor="middle">5. tests that could not fail</text>
+                        <rect class="d-accent" x="542.0" y="40.0" width="164.0" height="30.0" rx="3"/>
+                        <text class="d-text" x="624.0" y="60.0" text-anchor="middle">Paid runs</text>
+                        <rect class="d-box" x="542.0" y="80.0" width="164.0" height="32.0" rx="3"/>
+                        <text class="d-small" x="624.0" y="100.0" text-anchor="middle">6. disk full, paid twice</text>
+                        <rect class="d-box" x="542.0" y="120.0" width="164.0" height="32.0" rx="3"/>
+                        <text class="d-small" x="624.0" y="140.0" text-anchor="middle">7. launch without input</text>
+                        <text class="d-small" x="14.0" y="186.0">Every one produced a plausible result. Every fix is a check that can fail on the case that matters.</text>
+                    </svg>
+                    <figcaption>Figure 8. The eight mistakes grouped by the stage of the pipeline they sit in.</figcaption>
+                </figure>
                 <div class="post-table"><table>
                     <colgroup><col style="width:22%"><col style="width:36%"><col style="width:42%"></colgroup>
                     <thead><tr><th class="nw">Mistake</th><th class="nw">Why it survived</th><th class="nw">The check that catches it</th></tr></thead>
