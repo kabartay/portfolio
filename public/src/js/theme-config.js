@@ -53,7 +53,8 @@ window.SITE_THEME = {
     }
 
     // Resolve starting palette: saved choice wins, else config default.
-    var saved = localStorage.getItem('palette');
+    var saved = null;
+    try { saved = localStorage.getItem('palette'); } catch (e) { /* storage blocked: use the default */ }
     if (saved === 'alt')     saved = 'green';    // legacy value support
     if (saved === 'default') saved = 'indigo';   // legacy value support
     var startKey = (entry(saved) ? saved : cfg.defaultPalette) || (list[0] && list[0].key);
@@ -64,7 +65,7 @@ window.SITE_THEME = {
     // Set a palette by key (used internally + by future controls)
     window.__applyPalette = function (key) {
         apply(key);
-        localStorage.setItem('palette', key);
+        try { localStorage.setItem('palette', key); } catch (e) { /* storage blocked: this visit only */ }
         window.__themeState.current = key;
     };
 

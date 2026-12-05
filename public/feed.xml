@@ -44,6 +44,7 @@
       <category>Machine Learning</category>
       <category>Kaggle</category>
       <category>Evaluation</category>
+      <category>Forecasting</category>
     </item>
     <item>
       <title>What Broke While Building a Flood-Risk Pipeline</title>
@@ -53,6 +54,7 @@
       <description>Eight bugs that gave plausible output in a flood-risk pipeline, from int() at a grid edge to a NaN that passed a gate, with their fixes.</description>
       <category>Climate</category>
       <category>MLOps</category>
+      <category>Geo</category>
     </item>
     <item>
       <title>Did a Satellite See the Flood? Finding Sentinel-1 Radar Images</title>
@@ -100,6 +102,7 @@
       <category>Machine Learning</category>
       <category>Climate</category>
       <category>Evaluation</category>
+      <category>Geo</category>
     </item>
     <item>
       <title>Verification Is Not Validation: Checking Flood Models</title>
@@ -110,6 +113,7 @@
       <category>Machine Learning</category>
       <category>Climate</category>
       <category>Evaluation</category>
+      <category>Geo</category>
     </item>
     <item>
       <title>Segmenting Solar Filaments in H-alpha Images</title>
@@ -143,7 +147,6 @@
       <category>Evaluation</category>
       <category>Finance</category>
       <category>Kaggle</category>
-      <category>Tabular</category>
     </item>
     <item>
       <title>Segmenting Cloud Patterns from Satellite Images</title>
@@ -226,7 +229,6 @@
       <category>Projects</category>
       <category>Evaluation</category>
       <category>Finance</category>
-      <category>Tabular</category>
     </item>
     <item>
       <title>Beyond the Y: Ancestry, Kinship and Inbreeding in Ancient DNA</title>
@@ -302,6 +304,7 @@
       <category>LLM</category>
       <category>Security</category>
       <category>Evaluation</category>
+      <category>Responsible AI</category>
     </item>
     <item>
       <title>Free University ML Courses on One Page</title>
@@ -483,6 +486,7 @@
       <category>Machine Learning</category>
       <category>AI research</category>
       <category>Evaluation</category>
+      <category>Responsible AI</category>
     </item>
     <item>
       <title>Maximising LLM Inference Throughput with vLLM</title>
