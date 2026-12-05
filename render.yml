@@ -126,6 +126,18 @@ services:
         source: /blog/flood-pipeline-lessons
         destination: /blog/flood-pipeline-lessons.html
       - type: rewrite
+        source: /blog/rust-inside-python-pipeline
+        destination: /blog/rust-inside-python-pipeline.html
+      - type: rewrite
+        source: /blog/parallel-coding-agents-lessons
+        destination: /blog/parallel-coding-agents-lessons.html
+      - type: rewrite
+        source: /blog/probabilistic-forecasting-quantiles
+        destination: /blog/probabilistic-forecasting-quantiles.html
+      - type: rewrite
+        source: /blog/why-svelte
+        destination: /blog/why-svelte.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite

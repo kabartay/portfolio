@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -46,6 +46,30 @@
     <loc>https://www.organokov.com/contact</loc>
     <lastmod>2026-10-17</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/why-svelte</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/probabilistic-forecasting-quantiles</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/parallel-coding-agents-lessons</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/rust-inside-python-pipeline</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
