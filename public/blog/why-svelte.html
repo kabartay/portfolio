@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.css?v=3480d4fde2">
-    <link rel="stylesheet" href="/src/css/style.css?v=bb4f6df162">
+    <link rel="stylesheet" href="/src/css/style.css?v=abe935472f">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.js?v=b125626d92"></script>
     <script src="/src/js/menu.js?v=7e2c21e2be" defer></script>
@@ -289,6 +289,44 @@ export default function Counter() {
   );
 }</code></pre>
                 <p>The difference is mostly in the list and the derived value. Svelte mutates the array and tracks the change. React needs a new array and a dependency list for <code>useMemo</code> and <code>useEffect</code>.</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 268" role="img" aria-labelledby="fig-sv-click">
+                        <title id="fig-sv-click">Two lanes. Svelte: items.push, then the $state proxy marks the each block dirty, then one li is appended. React: setItems with a new array, then Counter runs and builds the whole JSX, then a comparison by key with the last render, then a commit inserts one li</title>
+                        <defs><marker id="v5-arrow10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+                        <text class="d-head" x="10.0" y="22.0">One click on "add": what runs in each framework</text>
+                        <text class="d-small" x="20.0" y="50.0">Svelte 5: the write itself is tracked</text>
+                        <rect class="d-box" x="20" y="60" width="160" height="48" rx="8"/>
+                        <text class="d-text" x="100.0" y="80.0" text-anchor="middle">items.push('x2')</text>
+                        <text class="d-small" x="100.0" y="96.0" text-anchor="middle">mutate the $state array</text>
+                        <rect class="d-accent" x="220" y="60" width="200" height="48" rx="8"/>
+                        <text class="d-text" x="320.0" y="80.0" text-anchor="middle">$state proxy</text>
+                        <text class="d-small" x="320.0" y="96.0" text-anchor="middle">marks the {#each} block dirty</text>
+                        <rect class="d-box" x="460" y="60" width="240" height="48" rx="8"/>
+                        <text class="d-text" x="580.0" y="80.0" text-anchor="middle">DOM</text>
+                        <text class="d-small" x="580.0" y="96.0" text-anchor="middle">one &lt;li&gt; appended</text>
+                        <line class="d-line" x1="180" y1="84" x2="218" y2="84" marker-end="url(#v5-arrow10)"/>
+                        <line class="d-line" x1="420" y1="84" x2="458" y2="84" marker-end="url(#v5-arrow10)"/>
+                        <text class="d-small" x="20.0" y="146.0">React: the component runs again, then the result is compared</text>
+                        <rect class="d-box" x="20" y="156" width="196" height="48" rx="8"/>
+                        <text class="d-text" x="118.0" y="176.0" text-anchor="middle">setItems([...items, 'x2'])</text>
+                        <text class="d-small" x="118.0" y="192.0" text-anchor="middle">a new array</text>
+                        <rect class="d-box" x="232" y="156" width="140" height="48" rx="8"/>
+                        <text class="d-text" x="302.0" y="176.0" text-anchor="middle">Counter() runs</text>
+                        <text class="d-small" x="302.0" y="192.0" text-anchor="middle">builds the whole JSX</text>
+                        <rect class="d-accent" x="388" y="156" width="150" height="48" rx="8"/>
+                        <text class="d-text" x="463.0" y="176.0" text-anchor="middle">Compare by key</text>
+                        <text class="d-small" x="463.0" y="192.0" text-anchor="middle">with the last render</text>
+                        <rect class="d-box" x="554" y="156" width="146" height="48" rx="8"/>
+                        <text class="d-text" x="627.0" y="176.0" text-anchor="middle">Commit</text>
+                        <text class="d-small" x="627.0" y="192.0" text-anchor="middle">one &lt;li&gt; inserted</text>
+                        <line class="d-line" x1="216" y1="180" x2="230" y2="180" marker-end="url(#v5-arrow10)"/>
+                        <line class="d-line" x1="372" y1="180" x2="386" y2="180" marker-end="url(#v5-arrow10)"/>
+                        <line class="d-line" x1="538" y1="180" x2="552" y2="180" marker-end="url(#v5-arrow10)"/>
+                        <text class="d-small" x="20.0" y="236.0">Both end with one new &lt;li&gt;. They differ in the work before it: Svelte knows the target when it compiles,</text>
+                        <text class="d-small" x="20.0" y="254.0">React re-runs the component and its children unless they are memoised (React docs, 'Render and commit').</text>
+                    </svg>
+                    <figcaption>Figure 3. What one click on add runs in each framework.</figcaption>
+                </figure>
 
                 <p>I also built both with the same bundler and settings: esbuild, minified, production mode, ES module output. The table gives the result.</p>
                 <div class="post-table"><table>
@@ -314,6 +352,30 @@ export default function Counter() {
                     </tbody>
                 </table></div>
                 <p>Both pages score 100, and neither blocks the main thread. The Svelte page shows its content 0.15 s sooner at first paint and 0.30 s sooner at largest paint, which follows the extra 50 kB the React page sends over the simulated network. These are simulated timings for a counter, not a measure of either framework in a real app.</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 320" role="img" aria-labelledby="fig-sv-lighthouse">
+                        <title id="fig-sv-lighthouse">Three pairs of horizontal bars, Svelte above React: raw bundle 51.7 against 223.9 kB, gzip sent 20.0 against 70.2 kB, largest contentful paint 0.90 against 1.20 s</title>
+                        <text class="d-head" x="10.0" y="22.0">The same counter in Svelte 5 and React 19: size and Lighthouse (mobile, median of 5)</text>
+                        <text class="d-text" x="10.0" y="74.0">Bundle, raw (kB)</text>
+                        <rect class="d-accent" x="190.0" y="56.0" width="99.3" height="22.0" rx="3"/>
+                        <text class="d-small" x="297.3" y="72.0">Svelte 51.7</text>
+                        <rect class="d-box" x="190.0" y="84.0" width="430.0" height="22.0" rx="3"/>
+                        <text class="d-small" x="628.0" y="100.0">React 223.9</text>
+                        <text class="d-text" x="10.0" y="148.0">Sent, gzip (kB)</text>
+                        <rect class="d-accent" x="190.0" y="130.0" width="122.7" height="22.0" rx="3"/>
+                        <text class="d-small" x="320.7" y="146.0">Svelte 20.0</text>
+                        <rect class="d-box" x="190.0" y="158.0" width="430.0" height="22.0" rx="3"/>
+                        <text class="d-small" x="628.0" y="174.0">React 70.2</text>
+                        <text class="d-text" x="10.0" y="222.0">Largest paint (s)</text>
+                        <rect class="d-accent" x="190.0" y="204.0" width="322.6" height="22.0" rx="3"/>
+                        <text class="d-small" x="520.6" y="220.0">Svelte 0.90</text>
+                        <rect class="d-box" x="190.0" y="232.0" width="430.0" height="22.0" rx="3"/>
+                        <text class="d-small" x="628.0" y="248.0">React 1.20</text>
+                        <text class="d-small" x="10.0" y="290.0">Each pair is scaled to its larger value. Both pages scored 100 and blocked the main thread for 0 ms.</text>
+                        <text class="d-small" x="10.0" y="308.0">A counter is a tiny app: these are mostly fixed costs of each framework, not of an application.</text>
+                    </svg>
+                    <figcaption>Figure 4. The same counter in both frameworks: size and Lighthouse timings from the lab.</figcaption>
+                </figure>
 
                 <h3>A worked trace</h3>
                 <p>The lab's <code>Series</code> class has three <code>$state</code> fields and three <code>$derived</code> values. Each derived value counts how often it runs. After one write to <code>title</code>, one derived value runs again. A model that re-runs everything would run three.</p>
@@ -367,7 +429,7 @@ s.title = &#x27;level&#x27;;        // 1 write
                         <text class="d-small" x="20.0" y="236.0">Lab result: after one write to title, label ran again; total and mean did not</text>
                         <text class="d-small" x="20.0" y="254.0">(1 of 3 recomputed, against 3 of 3 in a re-run-everything model).</text>
                     </svg>
-                    <figcaption>Figure 3. The runes graph in the lab's <code>Series</code> class. Only the boxes downstream of the written node run again.</figcaption>
+                    <figcaption>Figure 5. The runes graph in the lab's <code>Series</code> class. Only the boxes downstream of the written node run again.</figcaption>
                 </figure>
                 <p>Two more lab results. A value read twice is computed once. An effect that reads two fields runs once after two writes.</p>
 
@@ -401,7 +463,7 @@ s.title = &#x27;level&#x27;;        // 1 write
                         <text class="d-small" x="20.0" y="252.0">Tree viewer</text>
                         <text class="d-small" x="160.0" y="252.0">not SvelteKit: Vite and the Svelte plugin, a single-page app</text>
                     </svg>
-                    <figcaption>Figure 4. SvelteKit page options, from the docs, and the settings each surveyed project uses.</figcaption>
+                    <figcaption>Figure 6. SvelteKit page options, from the docs, and the settings each surveyed project uses.</figcaption>
                 </figure>
                 <pre><code class="language-javascript">import adapter from &#x27;@sveltejs/adapter-static&#x27;;
 
@@ -446,7 +508,7 @@ export default {
                         <text class="d-small" x="20.0" y="220.0">One surveyed site is SvelteKit with adapter-static, one is Vite with the Svelte plugin only,</text>
                         <text class="d-small" x="20.0" y="238.0">one is SvelteKit rendered in the browser.</text>
                     </svg>
-                    <figcaption>Figure 5. A generic shape for the three frontends. The data layer is either static JSON read at build time or a typed client calling an API.</figcaption>
+                    <figcaption>Figure 7. A generic shape for the three frontends. The data layer is either static JSON read at build time or a typed client calling an API.</figcaption>
                 </figure>
 
                 <h2 id="three-frontends-measured">Three frontends, measured</h2>
@@ -500,7 +562,7 @@ export default {
                         <text class="d-small" x="205.0" y="220.0">92.6 gzip</text>
                         <text class="d-small" x="10.0" y="258.0">kB here means 1,000 bytes. The tree viewer is the largest application and loads its views on demand.</text>
                     </svg>
-                    <figcaption>Figure 6. Production JavaScript per project. Approximate.</figcaption>
+                    <figcaption>Figure 8. Production JavaScript per project. Approximate.</figcaption>
                 </figure>
                 <p>The tree viewer is the largest application, and its views load on demand. The table gives its total over 36 chunks, not what one page loads. The genealogy site's 39 HTML files share its 55 script files. The cockpit's client is 12 script files. I did not build React versions of these projects, so none of this compares the two.</p>
                 <figure class="post-figure">
@@ -557,7 +619,7 @@ export default {
                         <text class="d-small" x="164.0" y="377.0">0</text>
                         <text class="d-small" x="10.0" y="399.0">Files include their script, markup and style. Largest file: 956, 1,665 and 312 lines in that order.</text>
                     </svg>
-                    <figcaption>Figure 7. Component sizes. The genealogy site has many small files, the tree viewer many large ones.</figcaption>
+                    <figcaption>Figure 9. Component sizes. The genealogy site has many small files, the tree viewer many large ones.</figcaption>
                 </figure>
 
                 <h2 id="patterns-from-the-code">Patterns from the code</h2>
@@ -651,7 +713,7 @@ export function getCockpit(): Cockpit {
                         <text class="d-small" x="20.0" y="224.0">Zero is the bottom edge (y = 136 in the chart's own 360 by 160 box)</text>
                         <text class="d-small" x="20.0" y="242.0">and the maximum the top edge (y = 24); the lab tests both.</text>
                     </svg>
-                    <figcaption>Figure 8. The lab's Chart.svelte after server rendering. The test checks these points.</figcaption>
+                    <figcaption>Figure 10. The lab's Chart.svelte after server rendering. The test checks these points.</figcaption>
                 </figure>
                 <p><strong>5. A browser-rendered shell.</strong> For a dashboard whose data exists only at run time, two lines in the layout give a static shell: prerender the page, and do not render it on the server.</p>
                 <pre><code class="language-typescript">// +layout.ts of a browser-rendered dashboard: one prerendered shell, data fetched at run time.
@@ -678,7 +740,7 @@ export const ssr = false;</code></pre>
                         <text class="d-small" x="172.2" y="214.0">5 $effect</text>
                         <text class="d-small" x="10.0" y="252.0">Counted with grep over src. The ratio runs from about 4.6 to 1 to about 30 to 1.</text>
                     </svg>
-                    <figcaption>Figure 9. Text counts over each frontend's source, comments included. They show a habit, not quality.</figcaption>
+                    <figcaption>Figure 11. Text counts over each frontend's source, comments included. They show a habit, not quality.</figcaption>
                 </figure>
                 <p>None of the three uses the Svelte 4 store API. The genealogy site keeps runes in components plus two module objects. The tree viewer uses component runes and rune modules. The cockpit passes a class-based store by context.</p>
                 <p>For backends, the genealogy site reads static JSON at build time and fetches only a search index at run time. The tree viewer calls its API with <code>fetch</code> from the same origin. The cockpit uses a typed <code>fetch</code> client generated from the API's schema, a server-sent event stream and periodic refreshes. All three test with Vitest. The genealogy site adds build-level checks. The tree viewer uses happy-dom. The cockpit uses jsdom and Testing Library, with tests beside the components.</p>
@@ -713,6 +775,58 @@ export const ssr = false;</code></pre>
                     <li>When I have a large Svelte 4 codebase built on slots and event dispatchers and no time to port it. The migration script does not do all of it.</li>
                     <li>When I cannot prerender the pages. adapter-static needs prerendered pages or a fallback, and the fallback has large negative performance and SEO impacts.</li>
                 </ul>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 472" role="img" aria-labelledby="fig-sv-decide">
+                        <title id="fig-sv-decide">A flow of three questions. Will people who know React maintain it? If yes, React. Does it need many ready-made components? If yes, React or check Svelte libraries first. Can every page be prerendered? If yes, SvelteKit with adapter-static. If not, is the data known only at run time? If yes, a prerendered shell with ssr off; if not, SvelteKit with a server adapter</title>
+                        <defs><marker id="v5-arrow12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+                        <text class="d-head" x="10.0" y="22.0">A new frontend: when I reach for Svelte, and when I do not</text>
+                        <rect class="d-box" x="20" y="44" width="330" height="50" rx="8"/>
+                        <text class="d-text" x="185.0" y="65.0" text-anchor="middle">1. Will people who know React maintain it?</text>
+                        <text class="d-small" x="185.0" y="81.0" text-anchor="middle">a team, or whoever I hand it to</text>
+                        <rect class="d-box" x="20" y="130" width="330" height="50" rx="8"/>
+                        <text class="d-text" x="185.0" y="151.0" text-anchor="middle">2. Does it need many ready-made components?</text>
+                        <text class="d-small" x="185.0" y="167.0" text-anchor="middle">date pickers, data grids, design systems</text>
+                        <rect class="d-box" x="20" y="216" width="330" height="50" rx="8"/>
+                        <text class="d-text" x="185.0" y="237.0" text-anchor="middle">3. Can every page be prerendered?</text>
+                        <text class="d-small" x="185.0" y="253.0" text-anchor="middle">content known at build time</text>
+                        <line class="d-line" x1="185" y1="94" x2="185" y2="128" marker-end="url(#v5-arrow12)"/>
+                        <text class="d-small" x="195.0" y="116.0">no</text>
+                        <line class="d-line" x1="185" y1="180" x2="185" y2="214" marker-end="url(#v5-arrow12)"/>
+                        <text class="d-small" x="195.0" y="202.0">no</text>
+                        <line class="d-dash" x1="350" y1="69" x2="400" y2="69" marker-end="url(#v5-arrow12)"/>
+                        <text class="d-small" x="356.0" y="62.0">yes</text>
+                        <rect class="d-box" x="404" y="46" width="296" height="46" rx="8"/>
+                        <text class="d-text" x="552.0" y="65.0" text-anchor="middle">React</text>
+                        <text class="d-small" x="552.0" y="81.0" text-anchor="middle">the larger pool and library choice</text>
+                        <line class="d-dash" x1="350" y1="155" x2="400" y2="155" marker-end="url(#v5-arrow12)"/>
+                        <text class="d-small" x="356.0" y="148.0">yes</text>
+                        <rect class="d-box" x="404" y="132" width="296" height="46" rx="8"/>
+                        <text class="d-text" x="552.0" y="151.0" text-anchor="middle">React, or check Svelte's libraries first</text>
+                        <text class="d-small" x="552.0" y="167.0" text-anchor="middle">fewer users point to fewer of them</text>
+                        <line class="d-line" x1="350" y1="230" x2="400" y2="230" marker-end="url(#v5-arrow12)"/>
+                        <text class="d-small" x="356.0" y="223.0">yes</text>
+                        <rect class="d-accent" x="404" y="208" width="296" height="44" rx="8"/>
+                        <text class="d-text" x="552.0" y="226.0" text-anchor="middle">SvelteKit + adapter-static</text>
+                        <text class="d-small" x="552.0" y="242.0" text-anchor="middle">the genealogy site</text>
+                        <line class="d-line" x1="185" y1="266" x2="185" y2="296" marker-end="url(#v5-arrow12)"/>
+                        <text class="d-small" x="195.0" y="286.0">no</text>
+                        <rect class="d-box" x="20" y="300" width="330" height="50" rx="8"/>
+                        <text class="d-text" x="185.0" y="321.0" text-anchor="middle">4. Is the data known only at run time?</text>
+                        <text class="d-small" x="185.0" y="337.0" text-anchor="middle">a dashboard fed by an API</text>
+                        <line class="d-line" x1="350" y1="325" x2="400" y2="325" marker-end="url(#v5-arrow12)"/>
+                        <text class="d-small" x="356.0" y="318.0">yes</text>
+                        <rect class="d-accent" x="404" y="302" width="296" height="46" rx="8"/>
+                        <text class="d-text" x="552.0" y="321.0" text-anchor="middle">Prerendered shell, ssr off</text>
+                        <text class="d-small" x="552.0" y="337.0" text-anchor="middle">the research cockpit</text>
+                        <line class="d-line" x1="185" y1="350" x2="185" y2="380" marker-end="url(#v5-arrow12)"/>
+                        <text class="d-small" x="195.0" y="370.0">no</text>
+                        <rect class="d-box" x="20" y="384" width="330" height="46" rx="8"/>
+                        <text class="d-text" x="185.0" y="403.0" text-anchor="middle">SvelteKit with a server adapter</text>
+                        <text class="d-small" x="185.0" y="419.0" text-anchor="middle">pages rendered on request</text>
+                        <text class="d-small" x="20.0" y="460.0">A large Svelte 4 codebase can stay as it is: Svelte 5 still compiles the old syntax by default.</text>
+                    </svg>
+                    <figcaption>Figure 12. The list above as a decision flow, with the project that uses each Svelte route.</figcaption>
+                </figure>
 
                 <h2 id="a-small-lab-you-can-run">A small lab you can run</h2>
                 <p>The lab is a folder with Svelte 5 and a few files, and no bundler. A script compiles the sources with Svelte's own compiler, and the tests check each claim above against the alternative it rejects.</p>
@@ -762,7 +876,7 @@ export const ssr = false;</code></pre>
                 <ul>
                     <li><a href="/blog/vscode-extensions">VS Code Extensions for My Own Workflows</a><ul class="tag-list" aria-label="Tags"><li>Tools</li><li>Projects</li></ul></li>
                     <li><a href="/blog/free-ml-courses">Free University ML Courses on One Page</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Tools</li></ul></li>
-                    <li><a href="/blog/rust-inside-python-pipeline">Moving a Python Pipeline's Hot Loop into Rust with PyO3</a><ul class="tag-list" aria-label="Tags"><li>Tools</li><li>MLOps</li></ul></li>
+                    <li><a href="/blog/cheap-gpu-runs-side-projects">Cheap GPU Runs for Side Projects: What They Cost</a><ul class="tag-list" aria-label="Tags"><li>Tools</li><li> MLOps</li></ul></li>
                 </ul>
             </section>
             <!-- /POST-RELATED -->

@@ -253,7 +253,7 @@ def build_blog(posts: dict[str, Post], start_here: list[str]) -> str:
     i = h1.group(1)
     lines = [f'{i}<section class="start-here" aria-labelledby="start-here-heading">\n',
              f'{i}    <h2 id="start-here-heading">Start here</h2>\n',
-             f'{i}    <p class="start-here-intro">New here? Start with these three: published security research, a research project, and applied LLM work.</p>\n',
+             f'{i}    <p class="start-here-intro">New here? Start with these three: published security research, a research project, and genomics with ancient DNA.</p>\n',
              f"{i}    <ul>\n"]
     for slug in start_here:
         p = posts[slug]

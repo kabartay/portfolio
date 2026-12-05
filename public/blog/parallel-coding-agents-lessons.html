@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.css?v=3480d4fde2">
-    <link rel="stylesheet" href="/src/css/style.css?v=bb4f6df162">
+    <link rel="stylesheet" href="/src/css/style.css?v=abe935472f">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.js?v=b125626d92"></script>
     <script src="/src/js/menu.js?v=7e2c21e2be" defer></script>
@@ -531,6 +531,35 @@ def premerge_problems(repo, sha, branch, allowed=(&quot;src/&quot;, &quot;tests/
                 <p><strong>The check.</strong> Before each wave, free disk must cover every agent's temp space and worktree, plus the other job's floor:</p>
                 <p class="post-equation">free &ge; n &times; (t + w) + f</p>
                 <p>Here n is the number of agents, t the temp space of a full test run (about 5 GB), w the worktree (about 1.3 GB) and f the floor of the other job (20 GB at its launch). For five agents that is 5 &times; (5 + 1.3) + 20 = 51.5 GB. For ten it is 83 GB, and for fifteen 114.5 GB. Targeted tests shrink t. Removing each worktree right after its merge gives w back. The lab's <code>preflight.sh</code> runs the formula against the free space of the current filesystem:</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 264" role="img" aria-labelledby="fig-pa-disk">
+                        <title id="fig-pa-disk">Three stacked bars for 5, 10 and 15 agents. Each bar adds temp space n times 5 GB, worktrees n times 1.3 GB and the other job&#x27;s 20 GB floor, giving 51.5, 83 and 114.5 GB</title>
+                        <text class="d-head" x="10.0" y="22.0">Disk a wave needs: n x (t + w) + f, with t = 5 GB, w = 1.3 GB, f = 20 GB</text>
+                        <text class="d-text" x="14.0" y="69.0">5 agents</text>
+                        <rect class="d-accent" x="110.0" y="50.0" width="115.0" height="28.0" rx="3"/>
+                        <rect class="d-box" x="225.0" y="50.0" width="29.9" height="28.0" rx="3"/>
+                        <rect class="d-dash" x="254.9" y="50.0" width="92.0" height="28.0" rx="3"/>
+                        <text class="d-small" x="354.9" y="69.0">51.5 GB</text>
+                        <text class="d-text" x="14.0" y="119.0">10 agents</text>
+                        <rect class="d-accent" x="110.0" y="100.0" width="230.0" height="28.0" rx="3"/>
+                        <rect class="d-box" x="340.0" y="100.0" width="59.8" height="28.0" rx="3"/>
+                        <rect class="d-dash" x="399.8" y="100.0" width="92.0" height="28.0" rx="3"/>
+                        <text class="d-small" x="499.8" y="119.0">83 GB</text>
+                        <text class="d-text" x="14.0" y="169.0">15 agents</text>
+                        <rect class="d-accent" x="110.0" y="150.0" width="345.0" height="28.0" rx="3"/>
+                        <rect class="d-box" x="455.0" y="150.0" width="89.7" height="28.0" rx="3"/>
+                        <rect class="d-dash" x="544.7" y="150.0" width="92.0" height="28.0" rx="3"/>
+                        <text class="d-small" x="644.7" y="169.0">114.5 GB</text>
+                        <rect class="d-accent" x="14.0" y="214.0" width="14.0" height="12.0" rx="3"/>
+                        <text class="d-small" x="34.0" y="224.0">temp space of full test runs, n x 5 GB</text>
+                        <rect class="d-box" x="300.0" y="214.0" width="14.0" height="12.0" rx="3"/>
+                        <text class="d-small" x="320.0" y="224.0">worktrees, n x 1.3 GB</text>
+                        <rect class="d-dash" x="480.0" y="214.0" width="14.0" height="12.0" rx="3"/>
+                        <text class="d-small" x="500.0" y="224.0">the other job's floor, 20 GB</text>
+                        <text class="d-small" x="14.0" y="252.0">Targeted tests shrink the first part; removing each worktree after its merge gives the second back.</text>
+                    </svg>
+                    <figcaption>Figure 8. The disk a wave needs, from the formula above.</figcaption>
+                </figure>
                 <pre><code>sh preflight.sh 5 20     # need 51.5 GB, free ... GB; exits 1 if free is smaller</code></pre>
 
                 <h3>An editor that could not keep up</h3>
@@ -571,7 +600,7 @@ def premerge_problems(repo, sha, branch, allowed=(&quot;src/&quot;, &quot;tests/
                         <line class="d-dash" x1="344" y1="159" x2="428" y2="159" marker-end="url(#v5-arrow4)"/>
                         <text class="d-small" x="10.0" y="214.0">With GIT_DIR set, git init targets that directory, not the current one (git-init documentation).</text>
                     </svg>
-                    <figcaption>Figure 8. How a variable meant for the push reached a test.</figcaption>
+                    <figcaption>Figure 9. How a variable meant for the push reached a test.</figcaption>
                 </figure>
                 <p>The lab uses the form of the real tests: a plain <code>git init -q</code> with a temporary directory as the current directory. The push exported the worktree's own git directory, <code>.git/worktrees/&lt;name&gt;</code>. In the lab, with <code>GIT_DIR</code> set to that directory, the scratch directory gets nothing and the real repository's <code>core.bare</code> becomes true. <code>git status</code> there then fails with "this operation must be run in a work tree". With <code>GIT_DIR</code> set to the main repository's <code>.git</code>, git 2.39.5 also redirects the init, but <code>core.bare</code> stays false. So the lab shows the flip only for the worktree form. With the variables removed, the scratch directory gets its own repository.</p>
                 <p><strong>The check.</strong> The root test configuration drops <code>GIT_DIR</code> and the other locating variables before any test. Tests should not depend on the caller's environment. In pytest, that is a <code>conftest.py</code> at the project root:</p>
@@ -596,6 +625,38 @@ for name in (&quot;GIT_DIR&quot;, &quot;GIT_WORK_TREE&quot;, &quot;GIT_INDEX_FIL
                 <p><strong>The check.</strong> Never amend a shared main. If you must, check the tip first:</p>
                 <pre><code>test "$(git log -1 --format=%s)" = "my subject" || echo "tip is not mine"</code></pre>
                 <p>Two commits can share a subject, so comparing the commit hash you recorded is stricter. In the lab, two sessions commit in turn on one branch. The guard reports that the tip is not the commit expected. The unguarded amend rewrites the other session's.</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 232" role="img" aria-labelledby="fig-pa-amend">
+                        <title id="fig-pa-amend">Two session lanes over time on one branch. Session A commits A1, session B commits B1 on top an hour later, then A runs git commit --amend meaning to fix A1, which rewrites B1 instead; the guard compares the tip with A1 first</title>
+                        <defs><marker id="v5-arrow11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+                        <text class="d-head" x="10.0" y="22.0">An amend rewrites whatever is at the tip, and another session moved it</text>
+                        <text class="d-text" x="14.0" y="66.0">Session A</text>
+                        <text class="d-text" x="14.0" y="126.0">Session B</text>
+                        <line class="d-line" x1="110.0" y1="92.0" x2="174.0" y2="92.0"/>
+                        <line class="d-line" x1="226.0" y1="92.0" x2="314.0" y2="92.0"/>
+                        <line class="d-line" x1="366.0" y1="92.0" x2="494.0" y2="92.0"/>
+                        <line class="d-line" x1="546.0" y1="92.0" x2="700.0" y2="92.0"/>
+                        <text class="d-small" x="110.0" y="84.0">main</text>
+                        <rect class="d-box" x="174.0" y="80.0" width="52.0" height="24.0" rx="3"/>
+                        <text class="d-small" x="200.0" y="96.0" text-anchor="middle">A1</text>
+                        <line class="d-line" x1="200" y1="70" x2="200" y2="78" marker-end="url(#v5-arrow11)"/>
+                        <text class="d-small" x="200.0" y="62.0" text-anchor="middle">A commits</text>
+                        <rect class="d-box" x="314.0" y="80.0" width="52.0" height="24.0" rx="3"/>
+                        <text class="d-small" x="340.0" y="96.0" text-anchor="middle">B1</text>
+                        <line class="d-line" x1="340" y1="114" x2="340" y2="106" marker-end="url(#v5-arrow11)"/>
+                        <text class="d-small" x="340.0" y="126.0" text-anchor="middle">B commits, an hour later</text>
+                        <rect class="d-accent" x="494.0" y="80.0" width="52.0" height="24.0" rx="3"/>
+                        <text class="d-small" x="520.0" y="96.0" text-anchor="middle">B1'</text>
+                        <line class="d-line" x1="520" y1="70" x2="520" y2="78" marker-end="url(#v5-arrow11)"/>
+                        <text class="d-small" x="520.0" y="62.0" text-anchor="middle">A amends, meaning to fix A1</text>
+                        <text class="d-small" x="520.0" y="126.0" text-anchor="middle">B's commit rewritten, then pushed</text>
+                        <rect class="d-box" x="110" y="150" width="590" height="44" rx="8"/>
+                        <text class="d-text" x="405.0" y="168.0" text-anchor="middle">The guard: compare the tip with the commit you recorded before amending</text>
+                        <text class="d-small" x="405.0" y="184.0" text-anchor="middle">test "$(git rev-parse HEAD)" = "$A1" || echo "tip is not mine"</text>
+                        <text class="d-small" x="14.0" y="220.0">In the lab the guard catches the moved tip; the unguarded amend rewrites the other session's commit.</text>
+                    </svg>
+                    <figcaption>Figure 10. Why an amend hit the other session's commit.</figcaption>
+                </figure>
 
                 <h2 id="what-i-would-set-up-first">What I would set up first</h2>
                 <p>Start with the checks that cost the most when they fail:</p>
@@ -638,23 +699,52 @@ for name in (&quot;GIT_DIR&quot;, &quot;GIT_WORK_TREE&quot;, &quot;GIT_INDEX_FIL
 
                 <h2 id="all-thirteen-in-one-table">All thirteen in one table</h2>
                 <p>Most rows have the same shape. Something was assumed, such as a base commit, an ignore rule, an exit status or a free-space figure, and nothing read it back. Each check reads the thing and fails when the assumption is false.</p>
+<p>The table follows the layers of the post, and each row names its layer and date. Nine of the thirteen run in the lab; the other four depend on the agent tool or the editor, which a test repository cannot reproduce.</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 262" role="img" aria-labelledby="fig-pa-layers">
+                        <title id="fig-pa-layers">Horizontal bars, one per layer, splitting its incidents into those reproduced in the lab and those not: start 3 and 0, touch 1 and 3, verify 2 and 0, machine 2 and 1, human 1 and 0</title>
+                        <text class="d-head" x="10.0" y="22.0">The thirteen incidents by layer: reproduced in the lab, or not</text>
+                        <text class="d-text" x="14.0" y="61.0">Start</text>
+                        <rect class="d-accent" x="120.0" y="46.0" width="270.0" height="22.0" rx="3"/>
+                        <text class="d-small" x="400.0" y="62.0">3 in the lab</text>
+                        <text class="d-text" x="14.0" y="97.0">Touch</text>
+                        <rect class="d-accent" x="120.0" y="82.0" width="90.0" height="22.0" rx="3"/>
+                        <rect class="d-box" x="210.0" y="82.0" width="270.0" height="22.0" rx="3"/>
+                        <text class="d-small" x="490.0" y="98.0">1 in the lab, 3 not</text>
+                        <text class="d-text" x="14.0" y="133.0">Verify</text>
+                        <rect class="d-accent" x="120.0" y="118.0" width="180.0" height="22.0" rx="3"/>
+                        <text class="d-small" x="310.0" y="134.0">2 in the lab</text>
+                        <text class="d-text" x="14.0" y="169.0">Machine</text>
+                        <rect class="d-accent" x="120.0" y="154.0" width="180.0" height="22.0" rx="3"/>
+                        <rect class="d-box" x="300.0" y="154.0" width="90.0" height="22.0" rx="3"/>
+                        <text class="d-small" x="400.0" y="170.0">2 in the lab, 1 not</text>
+                        <text class="d-text" x="14.0" y="205.0">Human</text>
+                        <rect class="d-accent" x="120.0" y="190.0" width="90.0" height="22.0" rx="3"/>
+                        <text class="d-small" x="220.0" y="206.0">1 in the lab</text>
+                        <rect class="d-accent" x="14.0" y="238.0" width="14.0" height="12.0" rx="3"/>
+                        <text class="d-small" x="34.0" y="248.0">reproduced in the lab: 9</text>
+                        <rect class="d-box" x="214.0" y="238.0" width="14.0" height="12.0" rx="3"/>
+                        <text class="d-small" x="234.0" y="248.0">not reproducible there (agent tool, editor): 4</text>
+                    </svg>
+                    <figcaption>Figure 11. The thirteen incidents by layer, and how many the lab reproduces.</figcaption>
+                </figure>
                 <div class="post-table"><table>
-                    <colgroup><col style="width:10%"><col style="width:9%"><col style="width:24%"><col style="width:27%"><col style="width:30%"></colgroup>
-                    <thead><tr><th class="nw">Date</th><th class="nw">Layer</th><th class="nw">Symptom</th><th class="nw">Cost as recorded</th><th class="nw">The check</th></tr></thead>
+                    <colgroup><col style="width:36%"><col style="width:26%"><col style="width:29%"><col style="width:9%"></colgroup>
+                    <thead><tr><th class="nw">What broke</th><th class="nw">Cost</th><th class="nw">The check</th><th class="nw">Lab</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Date">23 Oct</td><td data-label="Layer">Start</td><td data-label="Symptom">Agents on a stale base</td><td data-label="Cost as recorded">290 commits behind; 3 of 10 agents; one rebased</td><td data-label="The check">Pin the sha; merge-base before merging</td></tr>
-                        <tr><td data-label="Date">28 Oct</td><td data-label="Layer">Start</td><td data-label="Symptom">Agents in the wrong repository</td><td data-label="Cost as recorded">3 agents in wrong worktrees; 1 failed</td><td data-label="The check">pwd before spawning; first step proves the repository</td></tr>
-                        <tr><td data-label="Date">28 Oct</td><td data-label="Layer">Touch</td><td data-label="Symptom">Message resumed a second copy</td><td data-label="Cost as recorded">Two writers overwrote each other's edits</td><td data-label="The check">Stop the workflow first, or wait</td></tr>
-                        <tr><td data-label="Date">28 Oct</td><td data-label="Layer">Machine</td><td data-label="Symptom">Long session, many worktrees</td><td data-label="Cost as recorded">2 GB transcript; 167 worktrees, 212 GB; about 60 agents</td><td data-label="The check">Exclude worktrees from watching; handoff notes; fresh session</td></tr>
-                        <tr><td data-label="Date">2 Nov</td><td data-label="Layer">Machine</td><td data-label="Symptom">Disk filled by test temp files</td><td data-label="Cost as recorded">Another job paused for about 14 hours</td><td data-label="The check">Disk formula before each wave; targeted tests</td></tr>
-                        <tr><td data-label="Date">7 Nov</td><td data-label="Layer">Verify</td><td data-label="Symptom">Importers broke after a merge</td><td data-label="Cost as recorded">Found at pre-push</td><td data-label="The check">Run importing packages' suites before merging</td></tr>
-                        <tr><td data-label="Date">8 Nov</td><td data-label="Layer">Start</td><td data-label="Symptom">Wrong repository again</td><td data-label="Cost as recorded">5 agents; stopped by the first step</td><td data-label="The check">Same as 28 Oct</td></tr>
-                        <tr><td data-label="Date">9 Nov</td><td data-label="Layer">Touch</td><td data-label="Symptom">Other sessions' worktrees removed</td><td data-label="Cost as recorded">21 worktrees</td><td data-label="The check">Remove only your own agents' worktrees</td></tr>
-                        <tr><td data-label="Date">10 Nov</td><td data-label="Layer">Touch</td><td data-label="Symptom">Committed symlink replaced a directory</td><td data-label="Cost as recorded">About 40 GB of outputs, no backup</td><td data-label="The check">/data, not data/; list symlinks; back up</td></tr>
-                        <tr><td data-label="Date">11 Nov</td><td data-label="Layer">Human</td><td data-label="Symptom">Amend on another session's commit</td><td data-label="Cost as recorded">Pushed</td><td data-label="The check">Never amend a shared main; git log -1 first</td></tr>
-                        <tr><td data-label="Date">17 Nov</td><td data-label="Layer">Machine</td><td data-label="Symptom">GIT_DIR reached a test's git init</td><td data-label="Cost as recorded">Every checkout failed; 2 tests failed falsely</td><td data-label="The check">Drop locating variables in the root test config</td></tr>
-                        <tr><td data-label="Date">23 Nov</td><td data-label="Layer">Verify</td><td data-label="Symptom">Wrapper hid a failing run</td><td data-label="Cost as recorded">Records said the suites passed</td><td data-label="The check">Read the log, not the wrapper's status</td></tr>
-                        <tr><td data-label="Date">Undated</td><td data-label="Layer">Touch</td><td data-label="Symptom">Two agents on one task</td><td data-label="Cost as recorded">One task done twice</td><td data-label="The check">Keep task lists disjoint</td></tr>
+                        <tr><td data-label="What broke"><strong>Stale base</strong><br>Start, 23 Oct</td><td class="nw" data-label="Cost">290 commits behind</td><td class="nw" data-label="The check">Pin the sha in the brief</td><td class="nw" data-label="Lab">yes</td></tr>
+                        <tr><td data-label="What broke"><strong>Wrong repository</strong><br>Start, 28 Oct</td><td class="nw" data-label="Cost">3 agents misplaced</td><td class="nw" data-label="The check">Prove the repo first</td><td class="nw" data-label="Lab">yes</td></tr>
+                        <tr><td data-label="What broke"><strong>Wrong repository again</strong><br>Start, 8 Nov</td><td class="nw" data-label="Cost">5 agents, all stopped</td><td class="nw" data-label="The check">Same check</td><td class="nw" data-label="Lab">yes</td></tr>
+                        <tr><td data-label="What broke"><strong>Second copy from a message</strong><br>Touch, 28 Oct</td><td class="nw" data-label="Cost">Lost edits</td><td class="nw" data-label="The check">Stop the workflow first</td><td class="nw" data-label="Lab">no</td></tr>
+                        <tr><td data-label="What broke"><strong>Others' worktrees removed</strong><br>Touch, 9 Nov</td><td class="nw" data-label="Cost">21 worktrees</td><td class="nw" data-label="The check">Remove only your own</td><td class="nw" data-label="Lab">no</td></tr>
+                        <tr><td data-label="What broke"><strong>Link replaced a folder</strong><br>Touch, 10 Nov</td><td class="nw" data-label="Cost">40 GB, no backup</td><td class="nw" data-label="The check"><code>/data</code>, not <code>data/</code></td><td class="nw" data-label="Lab">yes</td></tr>
+                        <tr><td data-label="What broke"><strong>Two agents, one task</strong><br>Touch, undated</td><td class="nw" data-label="Cost">Work done twice</td><td class="nw" data-label="The check">Disjoint task lists</td><td class="nw" data-label="Lab">no</td></tr>
+                        <tr><td data-label="What broke"><strong>Importers broke</strong><br>Verify, 7 Nov</td><td class="nw" data-label="Cost">Found at pre-push</td><td class="nw" data-label="The check">Run importers' suites</td><td class="nw" data-label="Lab">yes</td></tr>
+                        <tr><td data-label="What broke"><strong>Wrapper hid a failure</strong><br>Verify, 23 Nov</td><td class="nw" data-label="Cost">Suites marked passed</td><td class="nw" data-label="The check">Read the log</td><td class="nw" data-label="Lab">yes</td></tr>
+                        <tr><td data-label="What broke"><strong>Editor overwhelmed</strong><br>Machine, 28 Oct</td><td class="nw" data-label="Cost">167 worktrees, 212 GB</td><td class="nw" data-label="The check">Exclude from watching</td><td class="nw" data-label="Lab">no</td></tr>
+                        <tr><td data-label="What broke"><strong>Disk filled</strong><br>Machine, 2 Nov</td><td class="nw" data-label="Cost">Job paused 14 h</td><td class="nw" data-label="The check">Disk preflight</td><td class="nw" data-label="Lab">yes</td></tr>
+                        <tr><td data-label="What broke"><strong><code>GIT_DIR</code> reached a test</strong><br>Machine, 17 Nov</td><td class="nw" data-label="Cost">Checkouts failed</td><td class="nw" data-label="The check">Scrub git variables</td><td class="nw" data-label="Lab">yes</td></tr>
+                        <tr><td data-label="What broke"><strong>Amend hit another commit</strong><br>Human, 11 Nov</td><td class="nw" data-label="Cost">Pushed</td><td class="nw" data-label="The check">Check the tip first</td><td class="nw" data-label="Lab">yes</td></tr>
                     </tbody>
                 </table></div>
 
