@@ -2142,6 +2142,9 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .post-table th, .post-table td { padding: 0.65rem 0.85rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(var(--primary-rgb), 0.1); color: var(--text-secondary); }
 .post-table th { color: var(--text-primary); font-weight: 600; background: rgba(var(--primary-rgb), 0.06); }
 .post-table code { white-space: normal; overflow-wrap: anywhere; }
+.post-table tr.group td { font-weight: 600; color: var(--text-primary); background: rgba(var(--primary-rgb), 0.05); }   /* a heading row inside a table */
+/* A dense table may extend past the text column on wide screens, centred on it */
+@media (min-width: 1000px) { .post-table.wide { width: min(900px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%); } }
 .post-table-note { margin: -1rem 0 1.6rem; font-size: 0.85rem; color: var(--text-secondary); }   /* a footnote under a table, marked * in a cell */
 /* Wider screens: headers balance and cells avoid one-word last lines */
 @media (min-width: 601px) {
@@ -2170,6 +2173,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
     }
     .post-table td:first-child { font-weight: 600; color: var(--text-primary); }
     .post-table td:first-child::before { margin-top: 0; }
+    .post-table tr.group td::before { display: none; }
 }
 .post-table tr:last-child td { border-bottom: 0; }
 
