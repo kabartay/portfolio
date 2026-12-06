@@ -256,7 +256,7 @@ def build_blog(posts: dict[str, Post], start_here: list[str]) -> str:
     total = f"{hours}h{mins}m" if hours else f"{mins}m"
     lines = [f'{i}<section class="start-here" aria-labelledby="start-here-heading">\n',
              f'{i}    <h2 id="start-here-heading">Start here</h2>\n',
-             f'{i}    <p class="start-here-intro">New here? Start with these three: published security research, a research project, and genomics with ancient DNA. Total time reading all posts: <strong>{total}</strong></p>\n',
+             f'{i}    <p class="start-here-intro">New here? Start with these three: published security research, a research project and genomics with ancient DNA. Reading all posts: <strong>{total}</strong></p>\n',
              f"{i}    <ul>\n"]
     for slug in start_here:
         p = posts[slug]
