@@ -1020,7 +1020,7 @@ for name, value in spectral_features(window_graph(window)).items():
                     </svg>
                     <figcaption>Figure 14. One pipeline trains, the other serves.</figcaption>
                 </figure>
-                <p>Keeping them apart pays off both ways (more on Kubeflow itself in <a href="/blog/kubeflow-mlops">Kubeflow: Production-Grade ML on Kubernetes</a>). Training can use more data, more hyperparameter trials and a GPU when needed, without touching the live path. The live path depends only on small, versioned model artefacts, so deploying a better model needs no code change. And because in real time the system sees only part of an attack, a few windows of it, the models are trained on windows rather than on whole attacks.</p>
+                <p>Keeping them apart pays off both ways (more on Kubeflow itself in <a href="/blog/kubeflow-mlops">Kubeflow in 2026: Components, a Pipeline and the Cost</a>). Training can use more data, more hyperparameter trials and a GPU when needed, without touching the live path. The live path depends only on small, versioned model artefacts, so deploying a better model needs no code change. And because in real time the system sees only part of an attack, a few windows of it, the models are trained on windows rather than on whole attacks.</p>
 
                 <h2 id="making-it-real-time">Making it real time</h2>
                 <p>A good classifier is one part of a real-time detector. The patent application covers the rest of the loop:</p>
