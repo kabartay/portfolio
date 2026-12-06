@@ -516,7 +516,7 @@
       <category>Responsible AI</category>
     </item>
     <item>
-      <title>Maximising LLM Inference Throughput with vLLM</title>
+      <title>Sizing LLM Serving on vLLM from First Principles</title>
       <link>https://www.organokov.com/blog/vllm-throughput</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vllm-throughput</guid>
       <pubDate>Sun, 20 Jul 2025 00:00:00 +0000</pubDate>
