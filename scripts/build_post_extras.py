@@ -81,6 +81,7 @@ class Post:
         self.description = unescape(find(r'<meta name="description" content="([^"]*)"', html, "description", path))
         meta = find(r'<div class="post-meta">(.*?)</div>', html, "post-meta", path)
         self.date = datetime.strptime(text(find(r"<span>(.*?)</span>", meta, "date", path)), "%b %d, %Y")
+        self.minutes = int(find(r"<span>(\d+) min read</span>", meta, "read time", path))
 
     @property
     def href(self) -> str:
@@ -251,9 +252,11 @@ def build_blog(posts: dict[str, Post], start_here: list[str]) -> str:
     if not h1:
         raise SystemExit("blog.html: no section title found")
     i = h1.group(1)
+    hours, mins = divmod(sum(posts[s].minutes for s in start_here), 60)
+    total = f"{hours}h{mins}m" if hours else f"{mins}m"
     lines = [f'{i}<section class="start-here" aria-labelledby="start-here-heading">\n',
              f'{i}    <h2 id="start-here-heading">Start here</h2>\n',
-             f'{i}    <p class="start-here-intro">New here? Start with these three: published security research, a research project, and genomics with ancient DNA.</p>\n',
+             f'{i}    <p class="start-here-intro">New here? Start with these three: published security research, a research project, and genomics with ancient DNA. Total time reading: <strong>{total}</strong></p>\n',
              f"{i}    <ul>\n"]
     for slug in start_here:
         p = posts[slug]
