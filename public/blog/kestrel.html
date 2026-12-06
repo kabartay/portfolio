@@ -295,7 +295,7 @@ DSR      = PSR(SR0)
 
                 <p>The lab also shows one control firing on a planted bug, the truncation test from step 1 of the checklist: remove the latest dates and check that no earlier feature value moves. A trailing five-day return passes. A centred window (the value at day t reads day t+2) fails as soon as the history is cut to 60 days. A feature normalised with the full-sample mean fails at its first defined value. Neither bug raises an error, and look-ahead normally flatters a backtest, which is why the check has to be a test.</p>
 
-                <p><a href="/assets/blog/kestrel/kestrel-lab.zip">Download the lab (zip)</a>. It uses only the Python standard library. Run <code>nice python3 run_lab.py</code> (about half a minute) and <code>python3 -m pytest -q</code> (13 tests). The lab also computes the holdout figures in the first table (standard error sqrt(52/155) = 0.58; 80 per cent power at two sides and 5 per cent needs 2.8 standard errors, 1.6). The tests check the formulas against hand values and each claim above against the alternative it rejects.</p>
+                <p><a href="/assets/blog/kestrel/kestrel-lab.zip">Download the lab (zip)</a>. It uses only the Python standard library. Run <code>nice python3 run_lab.py</code> (about half a minute) and <code>python3 -m pytest -q</code> (13 tests). The lab also computes the holdout figures in the first table (standard error sqrt(52/155) = 0.58, with n - 1 = 155 for 156 weeks; 80 per cent power at two sides and 5 per cent needs 2.8 standard errors, 1.6). The tests check the formulas against hand values and each claim above against the alternative it rejects.</p>
 
                 <h2 id="backtest-checklist">A checklist for any backtest</h2>
 
