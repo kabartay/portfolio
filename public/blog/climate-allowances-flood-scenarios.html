@@ -398,10 +398,10 @@
                 <p>This is where most scenario work goes wrong. The allowance changes peak rainfall intensity for a design event of a given annual chance. Written as a formula, for a design intensity i over a duration D:</p>
                 <p class="post-equation">i′(D, AEP) = i(D, AEP) × (1 + u)</p>
                 <p>where u is the allowance. Two things are fixed in that formula and easy to drop. The first is the duration. The published table does not state one, but the map service's field names carry <code>03hr</code>, which points to 3-hour rainfall. Applying a 3-hour intensity uplift to the total of a 24-hour or 48-hour storm stretches it well beyond what it describes. The second is the design event. The uplift is meant for a storm of known annual chance taken from a depth-duration-frequency curve for the site, not for any storm that happens to be at hand.</p>
-                <p>The difference is large enough to matter. Take a 60 mm, 24-hour storm whose heaviest three hours bring 24.6 mm, and a 45% allowance:</p>
+                <p>The difference is large enough to matter. Take a 60 mm, 24-hour storm whose heaviest three hours bring 24.57 mm, and a 45% allowance:</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 250" role="img" aria-labelledby="fig-ca-hyeto">
-                        <title id="fig-ca-hyeto">Three bar charts of hourly rain over 24 hours. Original: total 60 mm, heaviest 3 hours 24.6 mm. Every hour raised 45%: total 87 mm, peak 35.6 mm. Only the peak 3 hours raised 45%: total 71 mm, peak 35.6 mm</title>
+                        <title id="fig-ca-hyeto">Three bar charts of hourly rain over 24 hours. Original: total 60 mm, heaviest 3 hours 24.57 mm. Every hour raised 45%: total 87 mm, peak 35.63 mm. Only the peak 3 hours raised 45%: total 71 mm, peak 35.63 mm</title>
                         <text class="d-head" x="10.0" y="22.0">A 60 mm, 24-hour storm with a 45% uplift: scaled throughout, or at its 3-hour peak</text>
                         <text class="d-text" x="125.0" y="50.0" text-anchor="middle">Original</text>
                         <rect class="d-box" x="20.5" y="169.2" width="7.8" height="10.8" rx="3"/>
@@ -429,7 +429,7 @@
                         <rect class="d-box" x="213.0" y="169.2" width="7.8" height="10.8" rx="3"/>
                         <rect class="d-box" x="221.8" y="169.2" width="7.8" height="10.8" rx="3"/>
                         <text class="d-small" x="125.0" y="198.0" text-anchor="middle">total 60 mm</text>
-                        <text class="d-small" x="125.0" y="214.0" text-anchor="middle">heaviest 3 hours 24.6 mm</text>
+                        <text class="d-small" x="125.0" y="214.0" text-anchor="middle">heaviest 3 hours 24.57 mm</text>
                         <text class="d-text" x="360.0" y="50.0" text-anchor="middle">Every hour +45%</text>
                         <rect class="d-accent" x="255.5" y="164.3" width="7.8" height="15.7" rx="3"/>
                         <rect class="d-accent" x="264.2" y="164.3" width="7.8" height="15.7" rx="3"/>
@@ -456,7 +456,7 @@
                         <rect class="d-accent" x="448.0" y="164.3" width="7.8" height="15.7" rx="3"/>
                         <rect class="d-accent" x="456.8" y="164.3" width="7.8" height="15.7" rx="3"/>
                         <text class="d-small" x="360.0" y="198.0" text-anchor="middle">total 87 mm</text>
-                        <text class="d-small" x="360.0" y="214.0" text-anchor="middle">heaviest 3 hours 35.6 mm</text>
+                        <text class="d-small" x="360.0" y="214.0" text-anchor="middle">heaviest 3 hours 35.63 mm</text>
                         <text class="d-text" x="595.0" y="50.0" text-anchor="middle">Peak 3 hours +45%</text>
                         <rect class="d-box" x="490.5" y="169.2" width="7.8" height="10.8" rx="3"/>
                         <rect class="d-box" x="499.2" y="169.2" width="7.8" height="10.8" rx="3"/>
@@ -483,7 +483,7 @@
                         <rect class="d-box" x="683.0" y="169.2" width="7.8" height="10.8" rx="3"/>
                         <rect class="d-box" x="691.8" y="169.2" width="7.8" height="10.8" rx="3"/>
                         <text class="d-small" x="595.0" y="198.0" text-anchor="middle">total 71 mm</text>
-                        <text class="d-small" x="595.0" y="214.0" text-anchor="middle">heaviest 3 hours 35.6 mm</text>
+                        <text class="d-small" x="595.0" y="214.0" text-anchor="middle">heaviest 3 hours 35.63 mm</text>
                         <text class="d-small" x="20.0" y="238.0">Both uplifted storms have the same 3-hour peak; scaling every hour adds 16 mm more water in total.</text>
                     </svg>
                     <figcaption>Figure 5. The same peak, and 16 mm of difference in the water that has to go somewhere.</figcaption>
