@@ -1,11 +1,14 @@
 """Count how many HTTP requests google-genai sends when the server always answers 429.
 
-A local stub server stands in for the API; no real endpoint or key is used.
+A local stub server stands in for the API; no real endpoint, key or credential is used.
+Three client modes are tried: Gemini Developer API key, enterprise=True (the current flag
+for the platform formerly called Vertex AI) and vertexai=True (the older flag).
 """
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
+import google.auth.credentials as gac
 from google import genai
 from google.genai import errors, types
 
@@ -31,17 +34,57 @@ server = HTTPServer(("127.0.0.1", 0), Always429)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}"
 
-cases = {
-    "no retry_options": types.HttpOptions(base_url=base),
-    "HttpRetryOptions(attempts=3)": types.HttpOptions(
-        base_url=base,
-        retry_options=types.HttpRetryOptions(attempts=3, initial_delay=0.01, max_delay=0.05)),
+
+class FakeCredentials(gac.Credentials):
+    """Static credentials so that the platform modes need no Google account."""
+
+    def __init__(self):
+        super().__init__()
+        self.token = "fake"
+        self.expiry = None
+
+    def refresh(self, request):
+        pass
+
+    @property
+    def valid(self):
+        return True
+
+
+MODES = {
+    "api key": lambda o: genai.Client(api_key="local-test", http_options=o),
+    "enterprise=True": lambda o: genai.Client(enterprise=True, project="p", location="global",
+                                              credentials=FakeCredentials(), http_options=o),
+    "vertexai=True": lambda o: genai.Client(vertexai=True, project="p", location="global",
+                                            credentials=FakeCredentials(), http_options=o),
 }
-for label, http_options in cases.items():
-    HITS.clear()
-    client = genai.Client(api_key="local-test", http_options=http_options)
-    try:
-        client.models.generate_content(model="any-model", contents="hello")
-    except errors.ClientError as e:
-        print(f"{label:30s} requests sent: {len(HITS)}  raised ClientError code={e.code} status={e.status}")
-server.shutdown()
+
+
+def options(retry):
+    return types.HttpOptions(base_url=base, retry_options=retry)
+
+
+RETRY = {
+    "no retry_options": None,
+    "HttpRetryOptions(attempts=3)": types.HttpRetryOptions(attempts=3, initial_delay=0.01, max_delay=0.05),
+}
+
+
+def probe():
+    """Return [(mode, retry label, requests sent, error code, error status)]."""
+    rows = []
+    for mode, make in MODES.items():
+        for label, retry in RETRY.items():
+            HITS.clear()
+            client = make(options(retry))
+            try:
+                client.models.generate_content(model="any-model", contents="hello")
+            except errors.ClientError as e:
+                rows.append((mode, label, len(HITS), e.code, e.status))
+    return rows
+
+
+if __name__ == "__main__":
+    for mode, label, sent, code, status in probe():
+        print(f"{mode:16s} {label:30s} requests sent: {sent}  raised ClientError code={code} status={status}")
+    server.shutdown()
