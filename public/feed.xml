@@ -26,15 +26,6 @@
       <category> Evaluation</category>
     </item>
     <item>
-      <title>Cheap GPU Runs for Side Projects: What They Cost</title>
-      <link>https://www.organokov.com/blog/cheap-gpu-runs-side-projects</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/cheap-gpu-runs-side-projects</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Per-hour GPU prices from official pages, how rounding and Spot preemption change the bill, how each platform fails.</description>
-      <category>Tools</category>
-      <category> MLOps</category>
-    </item>
-    <item>
       <title>Why I Build My Frontends in Svelte</title>
       <link>https://www.organokov.com/blog/why-svelte</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/why-svelte</guid>
@@ -92,6 +83,15 @@
       <category>Climate</category>
       <category>MLOps</category>
       <category>Geo</category>
+    </item>
+    <item>
+      <title>Cheap GPU Runs for Side Projects: What They Cost</title>
+      <link>https://www.organokov.com/blog/cheap-gpu-runs-side-projects</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/cheap-gpu-runs-side-projects</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Per-hour GPU prices from official pages, how rounding and Spot preemption change the bill, how each platform fails.</description>
+      <category>Tools</category>
+      <category> MLOps</category>
     </item>
     <item>
       <title>Did a Satellite See the Flood? Finding Sentinel-1 Radar Images</title>
