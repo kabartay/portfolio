@@ -12,7 +12,7 @@
       <link>https://www.organokov.com/blog/neutrino-phd-road-field-people</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/neutrino-phd-road-field-people</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>From physics in Nalchik to a neutrino PhD in Strasbourg: the field, the people, the Nobel Prize and the move to machine learning.</description>
+      <description>From physics in Nalchik to a neutrino PhD in Strasbourg: the field, the people, the 2026 Nobel Prize, and what carried over to machine learning.</description>
       <category>Astrophysics</category>
       <category>Projects</category>
     </item>
@@ -60,7 +60,7 @@
       <link>https://www.organokov.com/blog/why-svelte</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/why-svelte</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Why I build my frontends in Svelte: three projects measured, the pros that mattered to me, and the trade-offs against React.</description>
+      <description>Why I build frontends in Svelte: runes, one page built in Svelte and React, bundle growth to 100 components, three frontends, costs.</description>
       <category>Projects</category>
       <category>Tools</category>
     </item>
@@ -98,7 +98,7 @@
       <link>https://www.organokov.com/blog/cheap-gpu-runs-side-projects</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/cheap-gpu-runs-side-projects</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Per-hour GPU prices from official pages, how rounding and Spot preemption change the bill, how each platform fails.</description>
+      <description>Spot break-even preemption rates for a GPU run on Compute Engine, RunPod, Hugging Face Jobs and Kaggle, with billing rounding, start-up and a runnable lab.</description>
       <category>Tools</category>
       <category> MLOps</category>
     </item>
@@ -240,7 +240,7 @@
       <link>https://www.organokov.com/blog/openspec-coding-agents</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/openspec-coding-agents</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <description>OpenSpec keeps intent and truth apart for coding agents: my conventions, the validator behind them, and where discipline slips.</description>
+      <description>Spec-driven development with OpenSpec in eight personal repositories: falsifiable proposals, tasks that record proof, guarantee specs, a validator in the tests.</description>
       <category>LLM</category>
       <category>Tools</category>
       <category>MLOps</category>
@@ -309,7 +309,7 @@
       <link>https://www.organokov.com/blog/jile-tree</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/jile-tree</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Jile, a Y-chromosome tree in development, built from public genomes: pipeline, data, validation and open gaps.</description>
+      <description>Jile, a Y-chromosome tree with its own clock: 19 root ages against YFull to recompute, a known-age simulation of why they read young, and what it cannot show.</description>
       <category>Genomics</category>
       <category>Projects</category>
     </item>
@@ -327,7 +327,7 @@
       <link>https://www.organokov.com/blog/vscode-extensions</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vscode-extensions</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Status-bar extensions for Claude Code quota, Hugging Face Jobs spend and Zenodo citations, and where each breaks.</description>
+      <description>Poll interval and backoff from a measured 429 log, a two-window rate-limit simulation and layering checks, from three small VS Code status-bar extensions.</description>
       <category>Tools</category>
       <category>Projects</category>
     </item>
@@ -336,7 +336,7 @@
       <link>https://www.organokov.com/blog/prompts-caching-tracing</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/prompts-caching-tracing</guid>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Prompts as code. 103 live Claude calls show where caching saves 20 times the cost, what silently breaks it, and where a registry fits.</description>
+      <description>Prompt caching on Claude measured: cost per call, the hit rate where caching pays, why ten latency calls settle nothing, and a lab to recompute it.</description>
       <category>LLM</category>
       <category>MLOps</category>
       <category>Evaluation</category>
@@ -414,7 +414,7 @@
       <link>https://www.organokov.com/blog/memory-guards-python-workers</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/memory-guards-python-workers</guid>
       <pubDate>Sun, 16 Aug 2026 00:00:00 +0000</pubDate>
-      <description>A container out of memory dies silently: OOM kills, memory.high throttling, fragmentation and process isolation.</description>
+      <description>A rerunnable 512 MiB Docker lab: why OOM kills hide their cause, how to read the real limit, a guard, memory.high stalls, and when a guard is a smell.</description>
       <category>MLOps</category>
       <category>Document AI</category>
     </item>
@@ -432,7 +432,7 @@
       <link>https://www.organokov.com/blog/temporal-llm-pipelines</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/temporal-llm-pipelines</guid>
       <pubDate>Sun, 31 May 2026 00:00:00 +0000</pubDate>
-      <description>Durable long LLM and document jobs with Temporal: retries, heartbeats, idempotent writes and history limits.</description>
+      <description>Why durable execution suits long LLM jobs, measured on a local Temporal dev server: retries, a killed worker, rate limits and history growth to the cap.</description>
       <category>Document AI</category>
       <category>MLOps</category>
     </item>
@@ -441,7 +441,7 @@
       <link>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/pdf-tables-to-spreadsheets</guid>
       <pubDate>Sun, 10 May 2026 00:00:00 +0000</pubDate>
-      <description>Why PDF tables are hard to extract, what the main tools do, and how arithmetic checks catch silent errors in bills of quantities.</description>
+      <description>Why PDF tables resist extraction, and what arithmetic checks caught on three real public PDFs: lost columns, lakh grouping, OCR digit errors. Lab included.</description>
       <category>Document AI</category>
     </item>
     <item>
