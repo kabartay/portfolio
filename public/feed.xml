@@ -44,6 +44,15 @@
       <category>MLOps</category>
     </item>
     <item>
+      <title>A Neutrino PhD: The Road, the Field and the People</title>
+      <link>https://www.organokov.com/blog/neutrino-phd-road-field-people</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/neutrino-phd-road-field-people</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>From physics in Nalchik to a neutrino PhD in Strasbourg: the field, the people, the Nobel Prize and the move to machine learning.</description>
+      <category>Astrophysics</category>
+      <category>Projects</category>
+    </item>
+    <item>
       <title>Running Many Coding Agents at Once: What Broke</title>
       <link>https://www.organokov.com/blog/parallel-coding-agents-lessons</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/parallel-coding-agents-lessons</guid>
@@ -296,7 +305,7 @@
       <category>Projects</category>
     </item>
     <item>
-      <title>Jile: A Y-Chromosome Tree Dated with Ancient DNA</title>
+      <title>Jile: A Y-Chromosome Tree with Its Own Clock</title>
       <link>https://www.organokov.com/blog/jile-tree</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/jile-tree</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
@@ -446,7 +455,7 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>Catching Cloud-Native Cyber Attacks with Graphs in Real Time</title>
+      <title>Graphs and Boosted Trees for Container Attack Detection</title>
       <link>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/cloud-native-threat-detection-graphs</guid>
       <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>

@@ -79,6 +79,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.organokov.com/blog/neutrino-phd-road-field-people</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.organokov.com/blog/probabilistic-forecasting-quantiles</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>yearly</changefreq>
@@ -152,7 +158,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog/neutrinos-from-flaring-blazars</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -218,7 +224,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</loc>
-    <lastmod>2026-03-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -302,7 +308,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog/free-ml-courses</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -344,7 +350,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog/jile-tree</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

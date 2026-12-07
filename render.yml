@@ -150,6 +150,9 @@ services:
         source: /blog/render-in-practice
         destination: /blog/render-in-practice.html
       - type: rewrite
+        source: /blog/neutrino-phd-road-field-people
+        destination: /blog/neutrino-phd-road-field-people.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
