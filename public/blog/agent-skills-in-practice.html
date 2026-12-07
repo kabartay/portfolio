@@ -132,7 +132,7 @@
                     <p><strong>In short</strong></p>
                     <ul>
                         <li>A skill is a folder with a <code>SKILL.md</code> file that teaches an agent a procedure: how to cut a release, review a migration, write a report. Agent Skills is the open standard for that folder, and Claude Code, Codex, GitHub Copilot, Gemini CLI and OpenCode all read it.</li>
-                        <li>Skills load in stages. Only the name and description sit in context every session, a median of about 505 characters across the 106 published skills I measured; the body, a median of about 12,400 characters, loads only when the skill is used.</li>
+                        <li>Skills load in stages. Only the name and description sit in context every session, a median of about 505 characters for the two together across the 106 published skills I measured (489 for the description alone, the figure in the table below); the body, a median of about 12,400 characters, loads only when the skill is used.</li>
                         <li>The description decides whether a skill is ever used, and it competes for a small budget: Claude Code keeps the whole listing within a budget that scales at 1 per cent of the context window and drops descriptions when it overflows.</li>
                         <li>Of the 106 published skills, 65 pass the official validator. Most failures are Claude Code fields the open standard does not define, so a skill can work in one agent and fail the portable format.</li>
                         <li>Early research points one way: focused, curated skills help, and the benefit shrinks when an agent must pick from many similar ones.</li>
