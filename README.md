@@ -53,6 +53,8 @@ flowchart LR
     H["index.html<br/>(home shell)"] -->|"aggregate.js fetches<br/>each page's sections"| P
 ```
 
+Pages do not link `style.css` or `main.js` directly. `scripts/build_asset_versions.py` writes a copy of each CSS and JS file named by its content hash, such as `src/css/style.29703f17f2.css`, and points every page at it. A changed file gets a new name, so the CDN cannot pair a new page with an old stylesheet. Edit only the plain files and run the script; it keeps the previous copy of each file for pages the CDN still holds and deletes older ones.
+
 ## Repository layout
 
 ```text
@@ -80,8 +82,9 @@ flowchart LR
 │   └── src/
 │       ├── css/theme.css         Colour palettes, the single source of colour values
 │       ├── css/style.css         Layout and components
-│       └── js/                   aggregate.js, main.js, menu.js, contact-form.js,
-│                                 blog-filter.js, theme-config.js
+│       ├── js/                   aggregate.js, main.js, menu.js, contact-form.js,
+│       │                         blog-filter.js, theme-config.js
+│       └── */<name>.<hash>.*     Generated copies that pages link; never edit them
 ├── scripts/                      Generators and checks (Python 3)
 │   ├── build_blog_grid.py        Newest posts in the grid, the rest behind "More posts"
 │   ├── build_post_extras.py      Tags, table of contents, related posts, pager
@@ -90,6 +93,7 @@ flowchart LR
 │   ├── build_sitemap.py          Post dates in sitemap.xml, from each post's JSON-LD
 │   ├── build_og_images.py        Share card per post, from og_template.html
 │   ├── build_brand_images.py     og-site.jpg and the PNG icons, from og_site.html
+│   ├── build_asset_versions.py   Hashed CSS and JS copies and the page links to them
 │   ├── posts.json                Tags per post and the three start-here posts
 │   ├── check_site.py             Pre-merge checks
 │   └── pre-push                  Runs check_site.py before every push
@@ -134,12 +138,13 @@ flowchart TD
 | `build_post_schema.py` | BlogPosting and BreadcrumbList JSON-LD and article date tags in each post |
 | `build_sitemap.py` | Each post's `<lastmod>` in `sitemap.xml`, from its JSON-LD dates; `/blog` gets the newest |
 | `build_feed.py` | `feed.xml`, RSS 2.0, from the cards in `blog.html` |
+| `build_asset_versions.py` | The hashed CSS and JS copies and every page's links to them; run it after any CSS or JS change too |
 
 Run them from the repo root in the order above after adding or retitling a post. [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) has the full steps.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/blog-dark.webp">
-  <img alt="The blog page: three start-here posts above a grid of post cards" src="docs/images/blog-light.webp">
+  <img alt="The blog page: three start-here posts, the tag filter and the first row of post cards" src="docs/images/blog-light.webp">
 </picture>
 
 ## Checks before every push
@@ -243,10 +248,10 @@ Render applies the settings in its dashboard; the deploy log shows the dashboard
 | `Referrer-Policy` | Dashboard → Headers, path `/*` | `strict-origin-when-cross-origin` |
 | `Strict-Transport-Security` | Dashboard → Headers, path `/*` | `max-age=31536000; includeSubDomains` |
 | `X-Content-Type-Options` | Already sent before the dashboard headers were added | `nosniff` |
-| Cache | Live value, not set in this repo or the dashboard headers | `public, max-age=0, s-maxage=300`: browsers revalidate, the CDN keeps a copy for five minutes |
+| Cache | Live value, not set in this repo or the dashboard headers | `public, max-age=0, s-maxage=300`: browsers revalidate, the CDN keeps a copy of each URL for five minutes and ignores the query string |
 | `/openunivcourses` rules | Dashboard → Redirects/Rewrites | See [Free ML Courses](#free-ml-courses-at-openunivcourses) |
 
-`render.yml` also lists a `Permissions-Policy` header and one-hour and one-day cache lifetimes; none of them are live. The live default is safe for files without a content hash, so a deploy reaches visitors within minutes. HSTS tells browsers to use HTTPS for organokov.com and every subdomain for a year; keep every subdomain on HTTPS.
+`render.yml` also lists a `Permissions-Policy` header and one-hour and one-day cache lifetimes; none of them are live. Because the CDN ignores the query string, a `?v=` stamp does not refresh a file; the hashed file names do (see [How the site works](#how-the-site-works)). A deploy reaches visitors within five minutes, and until then a visitor may see the previous version of a page, with the styles it was built for. HSTS tells browsers to use HTTPS for organokov.com and every subdomain for a year; keep every subdomain on HTTPS.
 
 Check the live headers with:
 
