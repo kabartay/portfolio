@@ -74,6 +74,16 @@
       <category>Forecasting</category>
     </item>
     <item>
+      <title>Render in Practice: Five Projects, Deploys and Free Tier Limits</title>
+      <link>https://www.organokov.com/blog/render-in-practice</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/render-in-practice</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Five projects on Render: how fast it deploys, and what the free tier costs in cold starts, expiring databases and one host pitfall.</description>
+      <category>Tools</category>
+      <category>MLOps</category>
+      <category>Projects</category>
+    </item>
+    <item>
       <title>Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline</title>
       <link>https://www.organokov.com/blog/flood-pipeline-lessons</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/flood-pipeline-lessons</guid>

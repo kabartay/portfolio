@@ -147,6 +147,9 @@ services:
         source: /blog/backtesting-forecasts-without-leakage
         destination: /blog/backtesting-forecasts-without-leakage.html
       - type: rewrite
+        source: /blog/render-in-practice
+        destination: /blog/render-in-practice.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite

@@ -6,6 +6,7 @@
     "eu-ai-act-for-ml-engineers": {"tags": ["Responsible AI", " MLOps"]},
     "cheap-gpu-runs-side-projects": {"tags": ["Tools", " MLOps"]},
     "why-svelte": {"tags": ["Projects", "Tools"]},
+    "render-in-practice": {"tags": ["Tools", "MLOps", "Projects"]},
     "probabilistic-forecasting-quantiles": {"tags": ["Machine Learning", "Kaggle", "Evaluation", "Forecasting"]},
     "parallel-coding-agents-lessons": {"tags": ["Agents", "Tools", "LLM"]},
     "rust-inside-python-pipeline": {"tags": ["Tools", "MLOps"]},
