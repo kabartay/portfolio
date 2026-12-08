@@ -98,7 +98,7 @@
       <link>https://www.organokov.com/blog/cheap-gpu-runs-side-projects</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/cheap-gpu-runs-side-projects</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Spot break-even preemption rates for a GPU run on Compute Engine, RunPod, Hugging Face Jobs and Kaggle, with billing rounding, start-up and a runnable lab.</description>
+      <description>Spot break-even preemption rates for a GPU run, set against preemptions measured on my own Spot VMs, with billing rounding and a runnable lab.</description>
       <category>Tools</category>
       <category> MLOps</category>
     </item>
