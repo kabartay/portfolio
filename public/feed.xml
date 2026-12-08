@@ -31,7 +31,7 @@
       <link>https://www.organokov.com/blog/eu-ai-act-for-ml-engineers</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/eu-ai-act-for-ml-engineers</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Four triage questions, the dates after the 2026 omnibus and Articles 9 to 15 as artefacts, with a small lab. Not legal advice.</description>
+      <description>The EU AI Act as engineering work: triage, Articles 9 to 15 as artefacts, one worked credit-scoring example with its gaps, the 2026 omnibus dates and a lab.</description>
       <category>Responsible AI</category>
       <category> MLOps</category>
     </item>
@@ -69,7 +69,7 @@
       <link>https://www.organokov.com/blog/render-in-practice</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/render-in-practice</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Five projects on Render: how fast it deploys, and what the free tier costs in cold starts, expiring databases and one host pitfall.</description>
+      <description>Measured Render free-tier cold starts (12 to 22 s), deploy times, and a simulated model of the 750 free hours, with a downloadable lab.</description>
       <category>Tools</category>
       <category>MLOps</category>
       <category>Projects</category>
@@ -199,7 +199,7 @@
       <link>https://www.organokov.com/blog/understanding-clouds-segmentation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/understanding-clouds-segmentation</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Our Understanding Clouds Kaggle entry: a two-stage U-Net with pseudo-labels, 95th of 1,538, and where our own records disagree.</description>
+      <description>A synthetic Dice lab on empty masks and minimum mask area, plus what our 95th-of-1,538 Understanding Clouds entry did.</description>
       <category>Machine Learning</category>
       <category>Projects</category>
       <category>Kaggle</category>
@@ -262,7 +262,7 @@
       <link>https://www.organokov.com/blog/aava-game</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/aava-game</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Aava, a 3D exploring and building game I am writing for my children in Godot 4.7: design, seeded world, Android build.</description>
+      <description>Laptop timings, checks that share the bug, and a generated world: what building a children's Godot game showed.</description>
       <category>Projects</category>
     </item>
     <item>
@@ -357,7 +357,7 @@
       <link>https://www.organokov.com/blog/free-ml-courses</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/free-ml-courses</guid>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A searchable list of 58 free university ML courses, every edition linked, built from validated YAML with a weekly link check.</description>
+      <description>Which of 58 free university ML courses have a lecture recording from 2025 or 2026 (12), and how far recordings lag course pages.</description>
       <category>Machine Learning</category>
       <category>Projects</category>
       <category>Tools</category>
@@ -396,7 +396,7 @@
       <link>https://www.organokov.com/blog/turing-data-study-groups</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/turing-data-study-groups</guid>
       <pubDate>Sun, 20 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Four week-long Alan Turing Institute challenges: network reliability, point clouds, machining signals, seabed images.</description>
+      <description>I recomputed the metric tables in three Turing Data Study Group reports: one Dice and IoU pair cannot be right, and tile rates imply tiny test sets.</description>
       <category>Machine Learning</category>
       <category>AI research</category>
     </item>
@@ -423,7 +423,7 @@
       <link>https://www.organokov.com/blog/concurrency-limits-ai-workers</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/concurrency-limits-ai-workers</guid>
       <pubDate>Sun, 12 Jul 2026 00:00:00 +0000</pubDate>
-      <description>Concurrency is a budget, not a speed knob: memory peaks per task, threads against processes, bulkheads and an adaptive limit.</description>
+      <description>Measured memory and CPU limits, plus a seeded lab of bulkheads, fan-out and an adaptive limit against a rate-limited provider.</description>
       <category>MLOps</category>
       <category>LLM</category>
     </item>
@@ -520,7 +520,7 @@
       <link>https://www.organokov.com/blog/future-of-agi</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/future-of-agi</guid>
       <pubDate>Sun, 14 Sep 2025 00:00:00 +0000</pubDate>
-      <description>Four definitions of AGI, what scaling, benchmarks and long tasks show, what researchers forecast, how to read claims.</description>
+      <description>Seven benchmarks timed from release to a human-level score, METR time horizons refitted with intervals and backtests, and five AGI definitions compared.</description>
       <category>AI research</category>
     </item>
     <item>
@@ -528,7 +528,7 @@
       <link>https://www.organokov.com/blog/ethical-ai-bias-detection</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/ethical-ai-bias-detection</guid>
       <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
-      <description>Where bias comes from, why fairness metrics conflict, three mitigations tested on Adult, and auditing intersections.</description>
+      <description>Five mitigation arms on the Adult dataset with bootstrap intervals, sex and race as groups, a downloadable lab, and why fairness criteria conflict.</description>
       <category>Machine Learning</category>
       <category>AI research</category>
       <category>Evaluation</category>
