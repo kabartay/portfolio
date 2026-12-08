@@ -26,7 +26,7 @@
   "jile-tree": "fb15386e88747af23683568cd49cd0dac572b1e8c1bdfa8112386a96d161e4c7",
   "kagglex-mentorship-melanoma": "fe0fe0d307cf33e6f0bf985addd1eeee76462a25e01c3f69b80763b517424d0b",
   "kestrel": "061d3f7d9ae27c354c1ac50ccd4215d9cdd085b7b5b150bebcff53268076a9f8",
-  "kserve-meets-vllm": "d3155b8393471c2d08a541e65f8efb81d88e7ac213b4475d4cacda896a664c37",
+  "kserve-meets-vllm": "5490db45fed3fc6579cc8978407cfc3b0f44b0e3482ff9c540302980f0a1a37b",
   "kubeflow-mlops": "baa52892330538585153620b22ca12939b38119851d099811bcc7a42760b2f2a",
   "llm-extraction-validation": "e89e982d3a60b9b12f49a479b5ab9d2e6ff7c74be5d63be7f123a4085cf54f43",
   "llm-observability": "952a88abac21e708c6daafbbfbb522b643ed71ffbadb228179e238908376e4b5",
@@ -50,7 +50,7 @@
   "temporal-llm-pipelines": "9a8ba55495501541eb016fcb2b10ecc6d2d9df9606ba25b341d75bffc0a98a3e",
   "turing-data-study-groups": "407d9fd3451285c5aa5c7d1430fa4561d7af5d2402fb49f1b40564dfd7b0ccc9",
   "understanding-clouds-segmentation": "2b508f540cf24417b1557049b33d89709bfcbf7f1c10222e126abd514e7a93ed",
-  "vllm-throughput": "16016e2c262ed073889dd0d1255195be73b4cb3558767aeb1f294f0029262c8b",
+  "vllm-throughput": "8b7db25cc16f502b133a9e178bafd18caf8e0724fc393c1add9132e2f7d64044",
   "vscode-extensions": "0353de2230b17b08032aea52c1d22f82b0761ad7a136fd28145161c1231cdea3",
   "why-svelte": "3f43d8e42dd0b21eb562b90eac1ed800270d1c1faaa8ffa49bc5261fea77b346",
   "zero-label-document-classification": "1ec16e8b57953846e600cc7feabfdd41dce9a4952477a64b57d16a29d86d5f6b"
