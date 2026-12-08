@@ -153,6 +153,7 @@
                         <li><a href="#the-hugging-face-runtime-and-vllm">The Hugging Face runtime and vLLM</a></li>
                         <li><a href="#what-the-later-releases-added">What the later releases added</a></li>
                         <li><a href="#a-manifest-and-a-client-call">A manifest and a client call</a></li>
+                        <li><a href="#what-i-have-run-on-kserve">What I have run on KServe</a></li>
                         <li><a href="#what-i-checked-without-a-cluster">What I checked without a cluster</a></li>
                         <li><a href="#vllm-alone-and-under-kserve">vLLM alone and under KServe</a></li>
                         <li><a href="#how-many-replicas">How many replicas</a></li>
@@ -282,6 +283,22 @@ reply = client.chat.completions.create(
     messages=[{"role": "user", "content": "Hello"}],
 )
 print(reply.choices[0].message.content)</code></pre>
+
+                <h2 id="what-i-have-run-on-kserve">What I have run on KServe</h2>
+                <p>In 2024, for the <a href="/blog/cloud-native-threat-detection-graphs">threat-detection project</a>, I served a classical model on KServe: an XGBoost classifier on a small test cluster, loaded from a PersistentVolumeClaim and called with sample requests in KServe's V2 inference protocol. The whole InferenceService was this:</p>
+<pre><code>apiVersion: "serving.kserve.io/v1beta1"
+kind: "InferenceService"
+metadata:
+  name: "xgboost-pvc"
+spec:
+  predictor:
+    model:
+      modelFormat:
+        name: xgboost
+      protocolVersion: v2
+      runtime: kserve-xgbserver
+      storageUri: "pvc://task-pv-claim/model.bst"</code></pre>
+                <p>A PyTorch embedding model for the same project was packaged as a TorchServe model archive with its configuration, the layout KServe's PyTorch runtime reads; I have no record that it was served. Neither was a language model and no latency was recorded, so nothing in the sizing below is measured. That experience covers the resource, the runtimes and the storage path, not vLLM under load.</p>
 
                 <h2 id="what-i-checked-without-a-cluster">What I checked without a cluster</h2>
                 <p>The KServe release assets include <code>kserve-crds.yaml</code>, which carries the OpenAPI schema of every resource. I downloaded it for v0.21.0 and v0.22.0-rc0, took the <code>InferenceService</code> v1beta1 schema, made unknown fields an error (as <code>kubectl apply --validate=strict</code> does) and ran the manifests through Python's <code>jsonschema</code>. Each check also runs six copies of the KEDA manifest with one plausible mistake each.</p>
