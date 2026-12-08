@@ -323,7 +323,7 @@
       <category>MLOps</category>
     </item>
     <item>
-      <title>VS Code Extensions for My Own Workflows</title>
+      <title>Polling a Rate-Limited API from VS Code</title>
       <link>https://www.organokov.com/blog/vscode-extensions</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vscode-extensions</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
@@ -372,7 +372,7 @@
       <category>MLOps</category>
     </item>
     <item>
-      <title>An LLM Service on Vertex AI, Now Agent Platform</title>
+      <title>Designing an LLM Service on Vertex AI</title>
       <link>https://www.organokov.com/blog/llm-service-vertex-ai</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/llm-service-vertex-ai</guid>
       <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>

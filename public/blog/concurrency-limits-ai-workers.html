@@ -532,7 +532,7 @@ class AIMDLimit:
                     <tbody>
                         <tr><td data-label="Client, capacity halved at 6 s">Fixed limit of 8</td><td data-label="Successes in 12 s">366 (363 to 367)</td><td data-label="Rejections in 12 s">6,233 (5,997 to 7,227)</td></tr>
                         <tr><td data-label="Client, capacity halved at 6 s">Fixed limit of 32</td><td data-label="Successes in 12 s">366 (363 to 368)</td><td data-label="Rejections in 12 s">63,816 (63,586 to 64,812)</td></tr>
-                        <tr><td data-label="Client, capacity halved at 6 s">Adaptive (AIMD)</td><td data-label="Successes in 12 s">352 (345 to 364)</td><td data-label="Rejections in 12 s">22 (20 to 26)</td></tr>
+                        <tr><td data-label="Client, capacity halved at 6 s">Adaptive (AIMD)</td><td data-label="Successes in 12 s">352.5 (345 to 364)</td><td data-label="Rejections in 12 s">22 (20 to 26)</td></tr>
                     </tbody>
                 </table></div>
                 <p>The table shows medians, with the range over 20 seeds in brackets. Against the fixed limit of 8, the adaptive limit gave up 3.7 per cent of the median throughput and avoided 99.6 per cent of the rejections. The limit saw-toothed around a time-weighted average of 7.0 slots (6.4 to 7.5 across seeds) while the provider allowed 40 requests per second, and 3.9 (3.7 to 4.2) after the halving. Rate times mean latency was 6.9 and 3.5 in the two phases. This minimal version halves on every rejection. Production versions decrease at most once per round trip, so one burst of rejections does not collapse the limit, and they treat timeouts and 529 overload errors like 429s.</p>
