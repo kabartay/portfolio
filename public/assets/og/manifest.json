@@ -30,7 +30,7 @@
   "kubeflow-mlops": "baa52892330538585153620b22ca12939b38119851d099811bcc7a42760b2f2a",
   "llm-extraction-validation": "e89e982d3a60b9b12f49a479b5ab9d2e6ff7c74be5d63be7f123a4085cf54f43",
   "llm-observability": "952a88abac21e708c6daafbbfbb522b643ed71ffbadb228179e238908376e4b5",
-  "llm-service-vertex-ai": "257a48f6e3c78c9aa94d561bd7d383df23bbee4c0e85dc8d46fefa934ddf132e",
+  "llm-service-vertex-ai": "47c4909720aba6130cc108210ff298824f52188d070e3255d6f6d5123d930ed6",
   "memory-guards-python-workers": "ae813924597a6779b62c885152d2c835590c4e00a3542a688949a2d46b57e66b",
   "neutrino-phd-road-field-people": "d0bf061022dffa1670771af4501bcfed7ecdea94c2cdd2a3691c6044218298b9",
   "neutrinos-from-flaring-blazars": "9a4f05b7100a06468bd38b15968413501d9a2dead44b9993162844ee6010e809",
