@@ -140,9 +140,19 @@
             </nav>
             <!-- /POST-SERIES -->
             <div class="post-body">
-                <p>Jile is a Y-chromosome tree I am building, and it dates every branch with its own clock. Its oldest branches (clade roots) come out younger than YFull's for 18 of 19 clades, and the branches below them come out older. I have not found the cause. Jile is in development and its code is closed, so its ages cannot be rerun; the arithmetic and the simulation can.</p>
+                <p>Jile is a Y-chromosome tree I am building, with its own clock for dating every branch. The Y chromosome passes from father to son, so men form a tree of male lines. A clade is one branch of that tree: all the men descended from one ancestor, whose node is the clade root. Jile's clade roots come out younger than the same roots in YFull, a commercial service that publishes a Y tree with ages, for 18 of 19 clades, and the smaller branches (subclades) below them come out older. I have not found the cause. Jile is in development and its code is closed, so its ages cannot be rerun; the arithmetic and the simulation can.</p>
 
-                <p>Jile reads archived genomes, places each man on a branch, and dates the branch by counting the mutations that separate its present-day descendants and dividing by a mutation rate. Radiocarbon-dated ancient men set age floors and checks, not the estimate. That is a count age. A floor age is a lower bound, used where a branch has too few modern descendants to count; Jile shows it as &quot;at least&quot;. A release is a numbered version of the whole tree, rebuilt from scratch; every Jile figure here is from release 0.319.0 (built 3 December 2026) unless a row names an earlier one. YFull and FTDNA are two commercial services that publish Y trees with ages. Figure 1 sets the roots beside YFull's ages for the 19 clade roots that both trees date.</p>
+                <p>Jile dates a branch by counting the mutations that separate its present-day descendants and dividing by a mutation rate. The result is the node's TMRCA (time to most recent common ancestor, the age of the point where its men join) and is called a count age. Where a branch has too few present-day descendants to count, Jile reports a floor age, a lower bound shown as &quot;at least&quot;. Radiocarbon-dated ancient men set floors and checks, not the estimate. A release is a numbered version of the whole tree, rebuilt from scratch; every Jile figure here is from release 0.319.0 (built 3 December 2026) unless a row names an earlier one. FTDNA Discover, a second commercial service with a Y tree and ages, is the other comparison.</p>
+
+                <div class="post-summary">
+                    <p>In short</p>
+                    <ul>
+                        <li><strong>The root gap.</strong> Jile's root ages are younger than YFull's for 18 of the 19 clade roots both trees date, with a signed median of -30.5 per cent. Below the roots the sign flips: 486 count-dated subclade nodes read older, median +39.0 per cent.</li>
+                        <li><strong>The known-age simulation.</strong> Only a mixture of partial coverage and calls from different pipelines reproduces the real shape: old below about 30,000 years, young above. A wrong rate alone, coverage alone, or noise in YFull alone does not. It is a simulation with round parameters, not evidence of the real cause.</li>
+                        <li><strong>What was ruled out.</strong> Twenty candidate explanations have been tested in my notes; one, over-masking, has measured support for a third to a half of the root gap. The bias remains unattributed, and no check shows that the ages are right at the level of single branches.</li>
+                        <li><strong>What you can rerun.</strong> A zip of the arithmetic, the rules, the 19-root table and the simulation. It does not rerun Jile's ages, which need its closed callsets.</li>
+                    </ul>
+                </div>
 
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 495" role="img" aria-labelledby="fig-roots-title fig-roots-desc">
@@ -289,70 +299,30 @@
                     <rect x="344" y="472" width="10" height="10" fill="currentColor"/><text class="d-small" x="360" y="481">YFull</text>
                     <line class="d-line" x1="418" y1="477" x2="448" y2="477" style="stroke-width:3;opacity:.45"/><text class="d-small" x="454" y="481">Jile nominal 95% interval</text>
                     </svg>
-                    <figcaption>Figure 1. Clade root age in Jile against YFull 14.04.0, sorted by YFull age; the percentage is (Jile minus YFull) over YFull. Hollow circles are floor ages, which are lower bounds (F, K, M, P, R, S). The intervals are nominal. Table 1 gives the numbers and the notes for D, P and S.</figcaption>
+                    <figcaption>Figure 1. Clade root age in Jile against YFull 14.04.0, sorted by YFull age; the percentage is (Jile minus YFull) over YFull. Hollow circles are floor ages, which are lower bounds (F, K, M, P, R, S). The intervals are nominal. <a href="#table-roots">Table A1</a> in the appendix gives the numbers and the notes for D, P and S.</figcaption>
                 </figure>
 
-                <p>Jile's root ages are younger than YFull's for 18 of 19 clades, with a signed median of -30.5 per cent (median absolute gap 33.9 per cent). Only 13 of the 19 are count-dated, and a floor is a lower bound, so the count-dated roots are the fair test: 12 of 13 are younger, also with a signed median of -30.5 per cent. Against FTDNA Discover, which dates nine of the roots, eight are younger, including all seven count-dated ones. Below the roots the sign flips: the 486 count-dated subclade nodes read older than YFull's, median +39.0 per cent, and only 17 per cent agree within 20 per cent.</p>
-
-                <p>Table 1. The 19 clade roots in Figure 1: age in years before present, and the gap as (Jile minus YFull) over YFull.</p>
-
-                <pre><code>   basis    Jile  YFull   gap %
-B  count  16,773 84,800   -80.2
-C  count  39,110 48,800   -19.9
-D  count  35,803 56,500   -36.6
-E  count  32,277 52,300   -38.3
-F  floor   8,735 48,800   -82.1
-G  count  22,115 25,200   -12.2
-H  count  22,731 45,600   -50.2
-I  count  26,569 27,500    -3.4
-J  count  26,107 31,600   -17.4
-K  floor  44,366 45,400    -2.3
-L  count  32,554 23,100   +40.9
-M  floor   2,567 10,800   -76.2
-N  count  14,339 22,000   -34.8
-O  count  20,149 30,500   -33.9
-P  floor  31,850 41,500   -23.3
-Q  count  28,010 28,700    -2.4
-R  floor  27,442 28,200    -2.7
-S  floor   2,150 44,300   -95.1
-T  count  18,694 26,900   -30.5</code></pre>
-
-                <div class="post-note">
-                    <p>Clades D, P and S</p>
-                    <p>For these three the two trees do not name the same node. The YFull age is YFull's own clade root, above the node Jile built. Against the matching node (YFull D-M174, 46,200 years; YFull S-M230, 13,700 years) the gaps are &minus;22.5 and &minus;84.3 per cent. For P the matching node is FTDNA's P-P295 (44,950 years), a gap of &minus;29.1 per cent; YFull's P root is the 41,500 years shown.</p>
-                </div>
-
-                <p><strong>Recompute it.</strong> <a href="/assets/blog/jile/root-age-lab.zip">The lab (zip)</a> holds Table 1, the 1,939-node table behind the node figures, a standard-library script that prints every comparison here (<code>python3 run_all.py</code>), the known-age simulation (<code>python3 simulate.py</code>, about a minute) and 14 tests (<code>python3 -m pytest -q</code>). Its README is a one-page method sheet: rate 8.2 &times; 10<sup>-10</sup> per base per year, callable length 8.47 Mb (144.0 years per SNP on one branch), the age formula and the scoring rules. It checks arithmetic, rules and simulation, not the ages, which need Jile's callsets and stay closed.</p>
-
-                <div class="post-summary">
-                    <p>In short</p>
-                    <ul>
-                        <li>Jile dates each branch of a Y-chromosome tree by counting mutations. Its ages for the oldest branches (clade roots) are younger than YFull's for 12 of the 13 roots it can count, by a median of 30.5 per cent.</li>
-                        <li>Further down the tree the sign flips: Jile's counted ages for 486 smaller branches are older than YFull's, median +39.0 per cent, and only 17 per cent agree within 20 per cent.</li>
-                        <li>The test: simulated nodes of known age. A wrong rate or partial coverage gives a constant ratio, non-growing differences between calling pipelines give an excess at every age, and only a mixture of the two reads old below about 30,000 years and young above, as the real table does. Noise in YFull alone gives the direction but a smaller shallow excess. This is a simulation with round parameters, not evidence of the real cause.</li>
-                        <li>I have not found the cause, and no check shows that the ages are right at the level of single branches. These are comparisons with another service's estimates, not with a known truth.</li>
-                        <li>The tree holds 20,445 men; 90.5 per cent (18,499) are placed from Y-chromosome reads I processed myself, the rest on weaker evidence and are never dated.</li>
-                    </ul>
-                </div>
 
                 <!-- POST-TOC: generated by scripts/build_post_extras.py -->
                 <nav class="post-toc" aria-label="Contents">
                     <p class="post-toc-title">Contents</p>
                     <ol>
-                        <li><a href="#young-root-test">The test: nodes of known age</a></li>
-                        <li><a href="#what-the-project-is">What the project is</a></li>
-                        <li><a href="#the-pipeline">The pipeline</a></li>
-                        <li><a href="#data-and-tools">Data and tools</a></li>
-                        <li><a href="#resources">Resources</a></li>
-                        <li><a href="#validation">Validation</a></li>
-                        <li><a href="#open-problems">Open problems</a></li>
+                        <li><a href="#root-gap">The root gap</a></li>
+                        <li><a href="#young-root-test">The known-age test</a></li>
+                        <li><a href="#attributions-tested">The attributions tested, and why each fails</a></li>
+                        <li><a href="#open-problems">What is still unresolved</a></li>
+                        <li><a href="#appendix">Appendix: how Jile works, data, tools and earlier checks</a></li>
                         <li><a href="#sources">Sources</a></li>
                     </ol>
                 </nav>
                 <!-- /POST-TOC -->
-                <h2 id="young-root-test">The test: nodes of known age</h2>
+                <h2 id="root-gap">The root gap</h2>
 
-                <p>Against YFull I see a gap, not a bias, because YFull has errors of its own. Binning by YFull age also builds in regression to the mean: nodes that YFull happens to date old will look young in Jile even if both are unbiased. The question is which kind of error gives the shape in Table 2, where Jile reads old at the young end of YFull's range and young at the old end. A simulated control with noise but no bias is in the last column.</p>
+                <p>Jile's root ages are younger than YFull's for 18 of 19 clades, with a signed median of -30.5 per cent (median absolute gap 33.9 per cent). The signed median keeps the sign of each gap, so older and younger roots offset each other; only L is older. Five roots are within 15 per cent (G, I, K, Q, R). Only 13 of the 19 are count-dated, and a floor is a lower bound, so the count-dated roots are the fair test: 12 of 13 are younger, also with a signed median of -30.5 per cent. Against FTDNA Discover, which dates nine of the roots, eight are younger, including all seven count-dated ones.</p>
+
+                <p>The gap is not stable in size. The median root gap moved from -23.3 per cent (0.317.0) to -30.0 per cent (0.318.0) because one root, M, crossed the median after it lost tips and fell to a floor.</p>
+
+                <p>Below the roots the sign flips. Of the 486 count-dated subclade nodes, 301 read older than YFull's, median +39.0 per cent, and 84 (17.3 per cent) agree within 20 per cent. The other 1,453 nodes carry a bound rather than a count age (floor, inherited or capped), and 1,286 of them (88.5 per cent) are consistent as bounds. The release summary's 329 of 1,939 within 20 per cent scores those bounds as estimates, which a bound is not. Table 1 splits the 486 by YFull age: Jile reads three times YFull's age for the youngest nodes and half of it for the oldest, beside a simulated control that has noise and no bias.</p>
 
                 <div class="post-table">
                     <table>
@@ -368,13 +338,19 @@ T  count  18,694 26,900   -30.5</code></pre>
                         </tbody>
                     </table>
                 </div>
-                <p>Table 2. Median Jile over YFull age for the 486 count-dated nodes, by YFull age (real, recomputed in the lab), beside a simulated control: an unbiased estimator with log-normal noise of 0.5 on both Jile and YFull, the 486 YFull ages used as true ages, range over 20 seeds. The noise level is my choice; I have no measure of YFull's own error.</p>
+                <p>Table 1. Median Jile over YFull age for the 486 count-dated nodes, by YFull age (real, recomputed in the lab), beside a simulated control: an unbiased estimator with log-normal noise of 0.5 on both Jile and YFull, the 486 YFull ages used as true ages, range over 20 seeds. The noise level is my choice; I have no measure of YFull's own error.</p>
 
-                <p>The simulation gives every node a known age T and draws D for each pair from the mutations on its two lineages, then breaks the observation one way at a time and then together:</p>
+                <p>All of this compares Jile with another service's estimates, not with a measured truth, so agreement shows consistency, not accuracy.</p>
+
+                <h2 id="young-root-test">The known-age test</h2>
+
+                <p>Against YFull I see a gap, not a bias, because YFull has errors of its own. Binning by YFull age also builds in regression to the mean: nodes that YFull happens to date old will look young in Jile even if both are unbiased. The question is which kind of error gives the shape in Table 1, where Jile reads old at the young end of YFull's range and young at the old end. A simulation can show which errors give that shape, because there the true age is known.</p>
+
+                <p>Jile's count age is D / (2 &middot; rate &middot; L), where D is the mean number of SNP differences between pairs of a node's present-day descendants (an SNP is a single-base DNA difference), the rate is 8.2 &times; 10<sup>-10</sup> per base per year, and L = 8.47 Mb is the callable length, the part of the Y chromosome where calls are reliable. The simulation gives every node a known age T, draws D for each pair from the mutations on its two lineages, then breaks the observation one way at a time and then together:</p>
                 <ul>
                     <li><strong>Rate.</strong> The clock is wrong by a constant factor: estimate = k &times; T.</li>
-                    <li><strong>Coverage.</strong> A &quot;wide&quot; man (whole-genome calls) is observed over the full callable length; a &quot;panel&quot; man, from a genotyping panel, over about 1 Mb of the 8.47 Mb, so his branch contributes a fraction of its mutations while L stays at 8.47 Mb: estimate = b &times; T, b below 1.</li>
-                    <li><strong>Lane calls.</strong> A pair called by different pipelines carries 400 extra differences that do not grow with age: estimate = T + a.</li>
+                    <li><strong>Coverage.</strong> A &quot;wide&quot; man (whole-genome calls) is observed over the full callable length; a &quot;panel&quot; man, from a genotyping panel (a fixed list of positions), over about 1 Mb of the 8.47 Mb, so his branch contributes a fraction of its mutations while L stays at 8.47 Mb: estimate = b &times; T, b below 1.</li>
+                    <li><strong>Pipeline mixing.</strong> A pair called by different pipelines (the software chains that turn raw reads into calls) carries 400 extra differences that do not grow with age: estimate = T + a. I call these lane calls.</li>
                 </ul>
                 <p>The mixture (5 per cent wide-wide pairs, 60 per cent wide-panel with the lane calls, 35 per cent panel-panel) fits estimate = a + b &times; T with a = 17.0 thousand years and b = 0.43, so it crosses the truth at T* = a / (1 &minus; b), about 30 thousand years. The 1 Mb, the 400 calls and the 92 to 99 per cent of pairs that involve a panel man come from my closed audit notes (a simulated harness, release 0.315.0); the pair shares are round numbers I chose. Nothing is fitted to Jile's ages. The shape survives changing them but its location does not: with 100, 200 and 800 lane calls the crossover moves to 7.4, 15.8 and 61.0 thousand years, and with 30, 50 and 20 per cent shares and 400 calls it is 36.3 thousand.</p>
 
@@ -391,12 +367,12 @@ T  count  18,694 26,900   -30.5</code></pre>
                         </tbody>
                     </table>
                 </div>
-                <p>Table 3. Estimated over true age at five known ages (years). Each cell is the range of the median ratio over 10 seeds of 60 nodes, 10 pairs per node. The ideal case (every man fully observed, one pipeline) reads 0.97 to 1.01 at 2,000 years and 0.99 to 1.01 above.</p>
+                <p>Table 2. Estimated over true age at five known ages (years). Each cell is the range of the median ratio over 10 seeds of 60 nodes, 10 pairs per node. The ideal case (every man fully observed, one pipeline) reads 0.97 to 1.01 at 2,000 years and 0.99 to 1.01 above.</p>
 
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 360" role="img" aria-labelledby="fig-ladder-title fig-ladder-desc">
 <title id="fig-ladder-title">Estimated over reference age against age</title>
-<desc id="fig-ladder-desc">On log scales: the real table falls from 3.0 below 3,000 years to 0.52 above 25,000 years; a simulated mixture of partial observation and non-growing calls follows the same shape from 9 to 0.65 against the true age; an unbiased estimator scored against a noisy reference stays between about 0.84 and 1.3.</desc>
+<desc id="fig-ladder-desc">On log scales: the real table falls from 3.0 below 3,000 years to 0.52 above 25,000 years; a simulated mixture of partial observation and non-growing calls follows the same shape from 9 to 0.65 against the true age; an unbiased estimator scored against a noisy reference stays between about 0.84 and 1.3 for one seed.</desc>
 <text class="d-head" x="60" y="18">Estimated age / reference age (log scale)</text>
 <line class="d-dash" x1="60" y1="282.3" x2="700" y2="282.3" style="opacity:0.18"/>
 <text class="d-small" x="52" y="286.3" text-anchor="end">0.5</text>
@@ -437,97 +413,121 @@ T  count  18,694 26,900   -30.5</code></pre>
 <line class="d-line" x1="410" y1="104" x2="450" y2="104" style="stroke-width:2;stroke-dasharray:2 4;opacity:.8"/>
 <text class="d-text" x="460" y="109">Unbiased estimator, noisy YFull</text>
 </svg>
-                    <figcaption>Figure 2. Estimated over reference age, both axes logarithmic. The real table (solid, with circles) falls from 3.0 to 0.52. The simulated mixture (dashed, plotted against true age) falls from 9 to 0.65. An unbiased estimator scored against a noisy reference (dotted) stays between 0.84 and 1.3.</figcaption>
+                    <figcaption>Figure 2. Estimated over reference age, both axes logarithmic. The real table (solid, with circles) falls from 3.0 to 0.52. The simulated mixture (dashed, plotted against true age) falls from 9 to 0.65. An unbiased estimator scored against a noisy reference (dotted, one seed) stays between 0.84 and 1.3; Table 1 gives its range over 20 seeds, 0.48 to 1.60.</figcaption>
                 </figure>
 
-                <p>A rate error cannot flip the sign, because it gives the same ratio at every age; neither can coverage alone, and lane calls alone push every age up. Only the combination reads old below the crossover and young above it, as the real table does. Noise in YFull gives the direction at both ends: at the deep end its range (0.48 to 0.88) contains the real 0.52, but at the shallow end it reaches 1.22 to 1.60 against the real 2.34 to 3.00. I cannot exclude noise, because I do not know YFull's error. Nor does the test show that lane mixing is the cause in Jile: it is the shape that fits, in a toy with my parameters.</p>
+                <p>A rate error cannot flip the sign, because it gives the same ratio at every age; neither can coverage alone, and lane calls alone push every age up. Only the combination reads old below the crossover and young above it, as the real table does. Nor does the test show that pipeline mixing is the cause in Jile: it is the shape that fits, in a toy with my parameters.</p>
 
-                <p><strong>A prediction that could fail.</strong> If pairs from different pipelines are the cause, nodes dated only from pairs called by one pipeline should read near YFull with the shallow excess gone. My audit notes record that same-source pairs reach 1.5 times YFull at 3,000 to 6,000 years but break a radiocarbon node, so this is partly tested and not clean. A consistent re-call of the panels on one pipeline is the clean test; I have not run it. Over-masking by a recurrence mask accounts for about a third to a half of the root gap in an earlier test, so the causes need not be one.</p>
+                <p><strong>A prediction that could fail.</strong> If pairs from different pipelines are the cause, nodes dated only from pairs called by one pipeline should read near YFull with the shallow excess gone. My audit notes record that same-source pairs reach 1.5 times YFull at 3,000 to 6,000 years but break a radiocarbon node, so this is partly tested and not clean. A consistent re-call of the panels on one pipeline is the clean test; I have not run it.</p>
 
-                <h2 id="what-the-project-is">What the project is</h2>
+                <h2 id="attributions-tested">The attributions tested, and why each fails</h2>
 
-                <p>Jile is an independent Y-chromosome tree and TMRCA platform. It began with the Caucasus, but the method and calibration are global.</p>
-                <p>Genotypes are called from archived ancient and modern genomes. A branch is identified by a position and a mutation, so the tree is keyed to genome coordinates, with ISOGG, YFull and FTDNA names mapped on top. Each node is dated with a molecular clock I run myself. FTDNA Discover and YFull are read-only cross-checks: I never take topology or ages from them; where my ages diverge, I inspect my own data and estimator rather than adjust my numbers.</p>
+                <p>Each candidate below is a way the young roots could arise. None is shown to be the cause, and none removes the gap alone.</p>
 
-                <h2 id="the-pipeline">The pipeline</h2>
+                <ul>
+                    <li><strong>A wrong rate, partial coverage or pipeline mixing alone.</strong> A rate 30 per cent too fast gives a constant ratio (0.68 to 0.71) and coverage alone one of 0.54 to 0.57, so neither can turn old at the young end into young at the old end; pipeline mixing alone pushes every age up (15.4 to 15.5 at 2,000 years, 1.35 to 1.36 at 80,000). The rate is the one Adamov et al. (2015) calibrated, not fitted to my own radiocarbon-dated tips.</li>
+                    <li><strong>The mixture of coverage and pipeline mixing.</strong> It is the only simulated error with the real shape, a toy with my parameters; its prediction is only partly tested (above).</li>
+                    <li><strong>Noise in YFull.</strong> It gives the direction at both ends. At the deep end its range (0.48 to 0.88) contains the real 0.52, but at the shallow end it reaches 1.22 to 1.60 against the real 2.34 to 3.00. I cannot exclude it, because I do not know YFull's error.</li>
+                    <li><strong>Over-masking by a recurrence mask.</strong> An earlier test measured support for a third to a half of the root gap, so the causes need not be one.</li>
+                    <li><strong>The estimator.</strong> Jile has a second, Bayesian dating tier (appendix, <a href="#bayesian-tier">The Bayesian tier</a>). On clade G it gave 32.6 thousand years, 29 per cent above YFull's age: it overshoots where the count tier undershoots. In an earlier check (an earlier rate setting, so only ratios count, and only internal consistency), count and BEAST2 ages agree within 1 to 8 per cent for G, R, I, J, Q, H, O and D, differ by 14 to 19 per cent for N, E, C and L, and by 47 per cent for A, the whole-tree root (70 against 103 thousand years).</li>
+                    <li><strong>The modern panel.</strong> In an earlier check of two panels (1000 Genomes against SGDP), the result was confirmed for E, N, I and Q. R is 24,670 against 31,440 years (count) and 24,539 against 31,519 (BEAST2), a bracket because the panels reach different named nodes.</li>
+                    <li><strong>Radiocarbon order.</strong> The test holds out each ancient man's date and counts nodes, re-dated from everyone else, that are younger than a man descending from them, which is impossible. In build 0.308.0, of 8,979 men, 562 (6.3 per cent) are younger than a man who descends from the node, median gap 7,349 years. It has little power against nodes that are too old, and it is held-out, not validation.</li>
+                </ul>
 
-                <p>Four stages run in sequence: call genotypes, place each sample, date the nodes, validate the ages. A tier here is a method of dating: the count clock is the reported one, and a Bayesian tier runs per clade on demand as a cross-check.</p>
+                <p>In all, twenty candidate explanations for the young bias have been tested in my notes. The bias remains unattributed.</p>
 
-                                <h3>Genotype calling</h3>
+                <h2 id="open-problems">What is still unresolved</h2>
 
-                <p>Calling turns archived sequence data into one list of derived positions per sample (its callset) on the T2T-CHM13v2 coordinate frame (chrY is 62,460,029 bp). The fast route reads chrY genotypes from the AADR (Allen Ancient DNA Resource) 1240K file, about 1.2 million chosen positions, by HTTP range request: seconds per sample, about 400 times faster than alignment (the project README's figure; the release notes record no benchmark). The read route streams chrY from an indexed remote BAM file, about 1 minute per anchor (an ancient sample with a radiocarbon date, used as a dated reference point); for unaligned data it runs <code>bwa aln</code> with seeding disabled and edit tolerance raised, about 1 hour per anchor, because deamination (chemical damage typical of ancient DNA) creates apparent mutations that break exact seeds. Alleles are polarised with the Ensembl EPO ancestral sequence, and hg19 or hg38 calls are lifted over to T2T.</p>
+                <ul>
+                    <li>The young roots against both references are unexplained; the clean test is a consistent re-call of the panels.</li>
+                    <li>The nominal 95 per cent interval (as the formula states it) contains the true age only 0.35 to 0.80 of the time in simulation, for nodes older than 5,000 years before present (0.98 below), so I show those intervals with a caveat.</li>
+                    <li>Release 0.320.0 is built but held back because its checks found a regression. The figures here are from 0.319.0 and can move at the next release.</li>
+                    <li>The Bayesian method waits for higher-coverage ancient samples; tuning the MCMC (the sampling method it uses) did not help. Separating the soft clades needs one joint-called cohort with a common site list, and the joint chrY run is stopped.</li>
+                </ul>
 
-                <h3>Placement</h3>
+                <p><strong>Recompute it.</strong> <a href="/assets/blog/jile/root-age-lab.zip">The lab (zip)</a> holds the 19-root table (Table A1), the 1,939-node table behind the node figures, a standard-library script that prints every comparison here (<code>python3 run_all.py</code>), the known-age simulation (<code>python3 simulate.py</code>, about a minute) and 14 tests (<code>python3 -m pytest -q</code>). Its README is a one-page method sheet with the rate, the callable length, the age formula and the scoring rules. It checks arithmetic, rules and simulation, not the ages, which need Jile's callsets (each man's list of called mutations) and stay closed.</p>
 
-                <p>Placement assigns each sample to a branch using a catalogue of SNPs known to define named ISOGG subclades, after a polarisation blocklist removes artefact positions. Every placement carries an evidence tier. T1 means at least two defining SNPs were found in the man's own reads, which I processed myself, and T2 one clean defining SNP. T3 to T5 rest on weaker evidence (an external label, or the deepest branch the reads reach); they are shown on the tree for shape only and never dated.</p>
-                <p>The counts are T1 17,199, T2 1,300, T3 495, T4 1,370 and T5 81: 20,445 men, of whom 90.5 per cent (T1 and T2, 18,499 men) are placed from reads I processed myself. At 0.300.0 it was 77.4 per cent on 24,349 men, with 18,849 men placed from my own reads, so the rise is all denominator: the sparsest men were withheld, and no more were placed. A further 7,199 men are in the corpus but withheld, each with a recorded reason (1,496 have single clean markers pointing at different clades), and 5,854 are listed from published labels only, never dated.</p>
+                <h2 id="appendix">Appendix: how Jile works, data, tools and earlier checks</h2>
 
-                <h3>The count clock</h3>
+                                <h3 id="what-the-project-is">What Jile is</h3>
 
-                <p>The reported tier is a count estimator: TMRCA (time to most recent common ancestor, the age of the node where a group of men joins) = D / (2 &middot; &micro; &middot; L), where D is the mean pairwise SNP difference among a node's modern descendants (from a panel of present-day genomes), &micro; = 8.2 &times; 10<sup>-10</sup> per base pair per year and L = 8.47 Mb of callable Y, the part of chrY where calls are reliable. The 2 is there because differences accumulate along two branches. &micro; is the rate Adamov et al. (2015) calibrated on full Y sequences and three ancient genomes (Anzick-1, Ust'-Ishim and Kostenki 14); it is not fitted to my own radiocarbon-dated tips, and both tiers use it. One SNP on one branch is 1 / (&micro; &middot; L) = 144.0 years (YFull uses 144.41), so each unit of D adds 72.0 years. The rate is per year, so no generation length enters; Jile's 30-year paternal generation is used only in a separate Y-STR dating band, not described here.</p>
+                <p>Jile is an independent Y-chromosome tree and TMRCA platform. It began with the Caucasus, but the method and calibration are global. A branch is identified by a position and a mutation, so the tree is keyed to genome coordinates, with ISOGG (the standard naming scheme for Y branches), YFull and FTDNA names mapped on top. Each node is dated with a molecular clock I run myself. FTDNA Discover and YFull are read-only cross-checks: I never take topology or ages from them; where my ages diverge, I inspect my own data and estimator rather than adjust my numbers.</p>
 
-                <p>Ancient samples floor and test ages but do not set the estimate: a clade-consistent ancient forces its ancestors to be at least as old as its radiocarbon date, and ancient-only positions never move a point estimate. Intervals are an exact Poisson interval widened by a rate envelope of plus or minus 22 per cent. A dating blocklist drops positions derived in half or more of the modern panel.</p>
+                <h3 id="the-pipeline">The pipeline</h3>
 
-                <h3>The Bayesian tier</h3>
+                <p>Four stages run in sequence: call genotypes, place each sample, date the nodes, check the ages. A tier here is a method of dating: the count clock is the reported one, and a Bayesian tier runs per clade on demand as a cross-check.</p>
 
-                <p>This tier uses BEAST2 2.7.7 on Java 17 (MCMC, strict clock fixed at the published rate, radiocarbon-dated ancient tips, 95 per cent HPD intervals, per-clade runs). The alignment is a diversity-balanced subset restricted to sites derived in at least one modern sample, with invariant callable sites added back through constant-site weights so the denominator is the real 8.47 Mb. A relaxed-clock variant is built but trips a loader bug in 2.7.7.</p>
-                <p>A pilot on clade G led to that filter. The raw alignment had 33,212 variable sites and dated G near 195 thousand years; requiring a modern derived call left 1,285, so 96 per cent of variable columns were ancient-only damage or private error. Even then, across seven runs G's root ranged from 9.4 thousand to about 195 thousand years, against a count estimate near 23 thousand. The best configuration gave 32.6 thousand years (HPD 30.5 to 34.8), 29 per cent above YFull's age: this tier overshoots where the count tier undershoots. The pilot predates a later correction, so it shows sensitivity, not the final clock.</p>
+                <p><strong>Genotype calling.</strong> Calling turns archived sequence data into one list of derived positions per sample (its callset) on the T2T-CHM13v2 reference genome (chrY is 62,460,029 bp). The fast route reads chrY genotypes from the AADR (Allen Ancient DNA Resource) 1240K file, about 1.2 million chosen positions, by HTTP range request: seconds per sample, about 400 times faster than alignment (the project README's figure, not a recorded benchmark). The read route streams chrY from an indexed remote BAM file (aligned reads), about 1 minute per anchor (an ancient sample with a radiocarbon date, used as a dated reference point); for unaligned data it runs <code>bwa aln</code> tuned for damaged DNA, about 1 hour per anchor, because deamination (chemical damage typical of ancient DNA) creates apparent mutations. Alleles are labelled ancestral or derived (polarised) with the Ensembl EPO ancestral sequence, and hg19 or hg38 calls are lifted over to T2T.</p>
 
-                <details class="post-details">
-                    <summary>Corrections and earlier tests</summary>
-                    <p>A coordinate-frame bug, fixed on 20 August 2026, left 56 callsets written between 31 July and 11 August reading 42.5 to 52.8 per cent derived, where a provenance control read 3.8 to 12.2 per cent. That is the signature of calls shifted to a neighbouring base. No allele pair repairs them, so such files are to be quarantined.</p>
-                    <p>In an earlier test, re-fetching and re-genotyping 752 withheld men gave 460 empty callsets and only 9 (1.2 per cent) that would place; a previous 32.3 per cent was an extrapolation from the first 367 men.</p>
-                    <p>An early version of my project notes gave a fitted rate of 5.8 &times; 10<sup>-10</sup>, but no code used it.</p>
-                </details>
+                <p><strong>Placement.</strong> Placement assigns each sample to a branch using a catalogue of SNPs known to define named ISOGG subclades, after a polarisation blocklist removes artefact positions. Every placement carries an evidence tier. T1 means at least two defining SNPs were found in the man's own reads, which I processed myself, and T2 one clean defining SNP. T3 to T5 rest on weaker evidence (an external label, or the deepest branch the reads reach); they are shown on the tree for shape only and never dated. The counts are T1 17,199, T2 1,300, T3 495, T4 1,370 and T5 81: 20,445 men, of whom 90.5 per cent (T1 and T2, 18,499 men) are placed from reads I processed myself. At 0.300.0 it was 77.4 per cent on 24,349 men; the rise is all denominator, because the sparsest men were withheld. A further 7,199 men are withheld, each with a recorded reason, and 5,854 are listed from published labels only, never dated.</p>
 
-                <h2 id="data-and-tools">Data and tools</h2>
+                <p><strong>The count clock.</strong> The reported tier is a count estimator: TMRCA = D / (2 &middot; &micro; &middot; L), where D is the mean pairwise SNP difference among a node's modern descendants (from a panel of present-day genomes), &micro; = 8.2 &times; 10<sup>-10</sup> per base pair per year and L = 8.47 Mb of callable Y. &micro; is the rate Adamov et al. (2015) calibrated on full Y sequences and three ancient genomes (Anzick-1, Ust'-Ishim and Kostenki 14); it is not fitted to my own radiocarbon-dated tips, and both tiers use it. One SNP on one branch is 1 / (&micro; &middot; L) = 144.0 years (YFull uses 144.41), so each unit of D adds 72.0 years. The rate is per year, so no generation length enters. Ancient samples floor and test ages but do not set the estimate: a clade-consistent ancient forces its ancestors to be at least as old as its radiocarbon date, and ancient-only positions never move a point estimate. Intervals are an exact Poisson interval widened by a rate envelope of plus or minus 22 per cent. A dating blocklist drops positions derived in half or more of the modern panel.</p>
 
-                <p>Almost all inputs come from data archives and are provenance-tracked. The trees hold 20,445 placed samples (16,846 ancient, 3,598 present-day and one contributed kit) across all 20 major clades from 345 source papers, 3,904 fewer than the 24,349 at 0.300.0, mainly because the sparsest men are now withheld. R is the largest clade at 6,912 samples, then I at 2,948 and E at 1,611. The basal clades are thin (A 57, B 44, S 28, M 20, K 20).</p>
+                <p id="bayesian-tier"><strong>The Bayesian tier.</strong> This tier uses BEAST2 2.7.7 on Java 17 (MCMC, a sampling method; strict clock fixed at the published rate, radiocarbon-dated ancient tips, 95 per cent HPD intervals, the narrowest 95 per cent range of the posterior, per-clade runs). The alignment is restricted to sites derived in at least one modern sample, with invariant callable sites added back so the denominator is the real 8.47 Mb. A pilot on clade G led to that filter. The raw alignment had 33,212 variable sites and dated G near 195 thousand years; requiring a modern derived call left 1,285, so 96 per cent of variable columns were ancient-only damage or private error. Even then, across seven runs G's root ranged from 9.4 thousand to about 195 thousand years, against a count estimate near 23 thousand. The best configuration gave 32.6 thousand years (HPD 30.5 to 34.8), 29 per cent above YFull's age. The pilot predates a later correction, so it shows sensitivity, not the final clock.</p>
 
-                
+                <h3 id="data-and-tools">Data and tools</h3>
 
-                <p>Sources, by role: AADR v66 (about 13.7 thousand males, ancient breadth, fast route); Akbari 2026, ENA PRJEB106907 (10,016 newly sequenced West-Eurasian ancients, deeper chrY, rolling in); 1000 Genomes 30x (3,202 samples, the modern point-estimate panel); SGDP, ENA PRJEB9586 (second panel); HGDP high coverage (modern diversity); Wang 2019, ENA PRJEB29603 (Bronze Age Caucasus transect); Marchi et al. 2022, ENA PRJEB50857 (872 WGS runs, Anatolia and Southwest Asia). AADR 1240K positions were chosen because they were already known to vary, so the data is ascertained and cannot date nodes; it serves placement breadth only. The calibration set is 54 whole-genome ancient anchors, the deepest a Kostenki individual at 38,052 BP.</p>
-                <p>The core is Python 3.13 on native engines: samtools, bcftools and htslib 1.24, bwa, bedtools 2.31.1, BEAST2 2.7.7 on OpenJDK 17, IQ-TREE 3 and Yleaf 4.1.7, with yhaplo 2.1.19's marker table as a naming scaffold and DendroPy for trees. A quadratic loop in the placer was fixed in 12 lines of Python, making the full rebuild 3.3 times faster (283 s to 87 s; the tree has grown since). The one Rust kernel replaces the genotyper's pileup: 0.088 s against 0.941 s for Python with pysam, 10.7 times, on an 11 MB GRCh37 chrY slice at 20,345 panel sites.</p>
+                <p>The trees hold 20,445 placed samples (16,846 ancient, 3,598 present-day and one contributed kit) across all 20 major clades from 345 source papers. R is the largest clade at 6,912 samples; the basal clades are thin (A 57, B 44, S 28, M 20, K 20).</p>
 
-                <h2 id="resources">Resources</h2>
+                <p>Sources, by role: AADR v66 (about 13.7 thousand males, ancient breadth, fast route); Akbari 2026, ENA PRJEB106907 (10,016 newly sequenced West-Eurasian ancients, deeper chrY, rolling in); 1000 Genomes 30x (3,202 samples, the modern point-estimate panel); SGDP, ENA PRJEB9586 (second panel); HGDP high coverage (modern diversity); Wang 2019, ENA PRJEB29603 (Bronze Age Caucasus transect); Marchi et al. 2022, ENA PRJEB50857 (872 WGS runs, Anatolia and Southwest Asia). AADR 1240K positions were chosen because they were already known to vary, so the data is ascertained and cannot date nodes; it serves placement breadth only. The calibration set is 54 whole-genome ancient anchors, the deepest a Kostenki individual at 38,052 years before present.</p>
+                <p>The core is Python 3.13 on native engines (samtools, bcftools, htslib, bwa, bedtools, BEAST2, IQ-TREE 3 for maximum-likelihood trees, Yleaf, yhaplo, DendroPy). The one Rust kernel replaces the genotyper's pileup (reading the bases stacked at each position): 0.088 s against 0.941 s for Python with pysam, 10.7 times, on an 11 MB GRCh37 chrY slice at 20,345 panel sites.</p>
+
+                <h3 id="resources">Resources</h3>
 
                 <p>Jile runs on one local machine, and load is the limit.</p>
 
                 <ul>
-                    <li><strong>Rebuild:</strong> 3,477 s for the 0.318.0 rebuild (2 December 2026, about 69,700 callset files): placer 40 per cent, marker cache 39, dating 9, deep-subclade stage 8. Earlier: about 2,950 s in October 2026 and 19 min 17 s at 62,279 files in August.</li>
-                    <li><strong>Joint chrY calling:</strong> about 540 to 550 CPU-hours estimated for 1,927 men. It was stopped after 327 men and 85.12 CPU-hours (4.8 men per hour); the other 1,600 would take about 14 days (an estimate).</li>
-                    <li><strong>Data volume:</strong> about 140 TB if whole ancient genomes (1 to 30 GB each) were stored, so derived calls and chrY slices are kept and the rest re-streamed: 704 GB of ancient data on 2026-08-19; 147 GB of project data on a 1,906 GB volume on 2026-11-11 (a snapshot, not a trend).</li>
+                    <li><strong>Rebuild:</strong> 3,477 s for the 0.318.0 rebuild (2 December 2026, about 69,700 callset files): placer 40 per cent, marker cache 39, dating 9, deep-subclade stage 8.</li>
+                    <li><strong>Joint chrY calling:</strong> about 540 to 550 CPU-hours estimated for 1,927 men; stopped after 327 men and 85.12 CPU-hours (4.8 men per hour).</li>
+                    <li><strong>Data volume:</strong> about 140 TB if whole ancient genomes (1 to 30 GB each) were stored, so derived calls and chrY slices are kept and the rest re-streamed: 147 GB of project data on a 1,906 GB volume on 2026-11-11 (a snapshot, not a trend).</li>
                 </ul>
 
-                <h2 id="validation">Validation</h2>
-
-                <p>Validation here means comparison with other published estimates, not with a measured truth, so agreement shows consistency, not accuracy. A floor is a lower bound and a cap an upper bound, so they are scored as bounds, never as estimates. On release 0.319.0, and recomputed in the lab: the 19 roots are 18 younger than YFull 14.04.0 with 5 within 15 per cent (G, I, K, Q, R); of 486 count-dated subclade nodes, 84 (17.3 per cent) are within 20 per cent and 301 are older; of 1,453 floor, inherited and capped nodes, 1,286 (88.5 per cent) are consistent as bounds. The release summary's 329 of 1,939 within 20 per cent scores those bounds as estimates.</p>
-
-                <p>The median root gap moved from -23.3 per cent (0.317.0) to -30.0 per cent (0.318.0) because one root, M, crossed the median after it lost tips and fell to a floor. Twenty candidate explanations for the young bias have been tested in my notes. One, over-masking by a recurrence mask, has measured support for a third to a half of the root gap. The simulation above shows the shape that callsets from different pipelines pooled in one pair would produce. The bias remains unattributed.</p>
+                <h3 id="validation">Earlier checks and corrections</h3>
 
                 <details class="post-details">
                     <summary>Earlier checks, not re-run on 0.319.0</summary>
-                    <p>The build is named in each item. The radiocarbon test holds out each ancient man's date and counts nodes, re-dated from everyone else, that are younger than a man descending from them, which is impossible.</p>
+                    <p>The build is named in each item.</p>
                     <ul>
                         <li><strong>Against YFull (0.317.0).</strong> 37 of 347 point-estimate nodes inside a band of 10 or 15 per cent; 876 of 932 floor and capped nodes consistent as bounds. All-node score 111 of 1,279; a within-clade shuffle reaches 110 at most (median 85) and a nearest-age neighbour 109.</li>
-                        <li><strong>Count against BEAST2.</strong> G, R, I, J, Q, H, O and D within 1 to 8 per cent; N, E, C and L 14 to 19; A (the whole-tree root) 47 (70 against 103 thousand years). An earlier rate setting, so only ratios count: internal consistency only.</li>
-                        <li><strong>Two panels (1000 Genomes against SGDP).</strong> Confirmed for E, N, I and Q; R is 24,670 against 31,440 (count) and 24,539 against 31,519 (BEAST2), a bracket because the panels reach different named nodes.</li>
-                        <li><strong>Held-out radiocarbon (0.308.0).</strong> Of 8,979 men, 562 (6.3 per cent) are younger than a man who descends from the node, median gap 7,349 years. Little power against nodes that are too old; held-out, not validation.</li>
                         <li><strong>Topology and other tools.</strong> Against published labels (0.303.0 paths), 87 of 4,509 comparable men (1.9 per cent) do not nest. In a Yleaf benchmark (42 of 45 men in my trees) 10 matched, 8 were deeper, 20 shallower (17 from markers missing in my 2016 catalogue) and 4 mixed; the four were defects in my tree or catalogue. IQ-TREE maximum likelihood left 8 of 8 backbone groups non-monophyletic on my calls on 4 clades.</li>
                     </ul>
                 </details>
 
-                <h2 id="open-problems">Open problems</h2>
-
-                <ul>
-                    <li>The young roots against both references are unexplained; the clean test is a consistent re-call of the panels (see the test above). The nominal 95 per cent interval contains the true age only 0.35 to 0.80 of the time in simulation, for nodes older than 5,000 years before present (0.98 below), so I show those intervals with a caveat.</li>
-                    <li>Release 0.320.0 is built but held back because its checks found a regression. The figures here are from 0.319.0 and can move at the next release.</li>
-                </ul>
-
                 <details class="post-details">
-                    <summary>Other open items</summary>
-                    <p>The Bayesian method waits for higher-coverage ancient samples; tuning the MCMC did not help. Separating the soft clades needs one joint-called cohort with a common site list, and the joint chrY run is stopped.</p>
+                    <summary>Corrections</summary>
+                    <p>A coordinate-frame bug, fixed on 20 August 2026, left 56 callsets written between 31 July and 11 August reading 42.5 to 52.8 per cent derived, where a provenance control read 3.8 to 12.2 per cent. That is the signature of calls shifted to a neighbouring base. No allele pair repairs them, so such files are to be quarantined.</p>
+                    <p>In an earlier test, re-fetching and re-genotyping 752 withheld men gave 460 empty callsets and only 9 (1.2 per cent) that would place; a previous 32.3 per cent was an extrapolation from the first 367 men.</p>
                 </details>
+
+                <h3 id="table-roots">Table A1: the 19 clade roots</h3>
+
+                <p>Table A1. The 19 clade roots in Figure 1: age in years before present, and the gap as (Jile minus YFull) over YFull. Basis is count age or floor age.</p>
+
+                <pre><code>   basis    Jile  YFull   gap %
+B  count  16,773 84,800   -80.2
+C  count  39,110 48,800   -19.9
+D  count  35,803 56,500   -36.6
+E  count  32,277 52,300   -38.3
+F  floor   8,735 48,800   -82.1
+G  count  22,115 25,200   -12.2
+H  count  22,731 45,600   -50.2
+I  count  26,569 27,500    -3.4
+J  count  26,107 31,600   -17.4
+K  floor  44,366 45,400    -2.3
+L  count  32,554 23,100   +40.9
+M  floor   2,567 10,800   -76.2
+N  count  14,339 22,000   -34.8
+O  count  20,149 30,500   -33.9
+P  floor  31,850 41,500   -23.3
+Q  count  28,010 28,700    -2.4
+R  floor  27,442 28,200    -2.7
+S  floor   2,150 44,300   -95.1
+T  count  18,694 26,900   -30.5</code></pre>
+
+                <div class="post-note">
+                    <p>Clades D, P and S</p>
+                    <p>For these three the two trees do not name the same node. The YFull age is YFull's own clade root, above the node Jile built. Against the matching node (YFull D-M174, 46,200 years; YFull S-M230, 13,700 years) the gaps are &minus;22.5 and &minus;84.3 per cent. For P the matching node is FTDNA's P-P295 (44,950 years), a gap of &minus;29.1 per cent; YFull's P root is the 41,500 years shown.</p>
+                </div>
 
 
                 <h2 id="sources">Sources</h2>

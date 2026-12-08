@@ -136,7 +136,7 @@
                     <ul>
                         <li>The synthetic data reuses values from a 20,000-row original, so exact values, digits and value counts carry fraud signal. In-fold encodings, a logistic regression and shallow trees started from its logit gave the best single model, CV 0.95098.</li>
                         <li>Stacks of own and fold-checked public models reached CV 0.95273. Every file lost 0.0029 to 0.0045 from public to private, and the final pick scored 0.94927, rank 358 of 3,769.</li>
-                        <li>A simulation on labelled rows showed that blends fitted to a 60,000-row "public" sample lost on the remaining rows in all 20 splits and at every strength. That supports picking by CV.</li>
+                        <li>A simulation on labelled rows showed that blends fitted to a 60,000-row "public" sample lost on the remaining rows in all 20 splits and at every strength. So blend weights should be fitted on CV, not on the public board. Choosing among finished stacks was a tie: CV and the public board ranked the 16 stacks equally well (rank correlation 0.83 with private for each).</li>
                         <li>FinTFM, my credit-risk foundation model, was a reasonable single model but added nothing to the stack. Members that differ helped; more of the same did not.</li>
                     </ul>
                 </div>
