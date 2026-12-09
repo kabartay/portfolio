@@ -325,7 +325,7 @@ DSR      = PSR(SR0)
                   <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-kestrel-title">
                     <title id="fig-kestrel-title">Kestrel daily pipeline: bars, features and ranking, targets file, Rust order plan and risk rules, then Python execution, broker, reconcile and ledger</title>
                     <defs><marker id="arr-kestrel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-                    <text class="d-head" x="15" y="26">Evening, Python</text>
+                    <text class="d-head" x="15" y="26">Data jobs, Python</text>
                     <rect class="d-box" x="15" y="40" width="150" height="60" rx="8"/>
                     <text class="d-text" x="90" y="66" text-anchor="middle">Adjusted bars</text>
                     <text class="d-small" x="90" y="86" text-anchor="middle">daily, from Yahoo</text>
@@ -341,7 +341,7 @@ DSR      = PSR(SR0)
                     <line class="d-line" x1="165" y1="70" x2="193" y2="70" marker-end="url(#arr-kestrel)"/>
                     <line class="d-line" x1="345" y1="70" x2="373" y2="70" marker-end="url(#arr-kestrel)"/>
                     <line class="d-line" x1="525" y1="70" x2="553" y2="70" marker-end="url(#arr-kestrel)"/>
-                    <text class="d-head" x="15" y="166">Next day, before the open</text>
+                    <text class="d-head" x="15" y="166">Execute jobs</text>
                     <rect class="d-box" x="555" y="180" width="150" height="60" rx="8"/>
                     <text class="d-text" x="630" y="206" text-anchor="middle">Execute</text>
                     <text class="d-small" x="630" y="226" text-anchor="middle">ib_async, Python</text>
@@ -361,7 +361,7 @@ DSR      = PSR(SR0)
                     <line class="d-dash" x1="15" y1="268" x2="705" y2="268"/>
                     <text class="d-small" x="360" y="290" text-anchor="middle">Kill switch is read before every order; every run is journalled</text>
                   </svg>
-                  <figcaption>Figure 2. The daily loop. The evening jobs write a targets file; the next-day job turns it into an order plan, checks it against the risk rules, and sends market-on-open orders.</figcaption>
+                  <figcaption>Figure 2. The daily loop. The data jobs write a targets file; the execute job turns it into an order plan, checks it against the risk rules, and sends market-on-open orders.</figcaption>
                 </figure>
 
                 <h3>Data, features and ranking</h3>
@@ -372,33 +372,33 @@ DSR      = PSR(SR0)
 
                 <h3>Portfolio construction and rebalancing</h3>
 
-                <p>The portfolio is equal weight in the top k scores. The research default rebalances weekly. The paper-test setup is deliberately different: momentum only, a top few kept while they stay inside a slightly wider rank band, and a quarterly rebalance with catch-up for a missed one. Orders go out on rebalance days and, for two sessions after, buys of book names not yet held; on later days the system only sells names that left the book. The quarterly cadence follows from cost: the paper setup trades whole shares, and the broker's minimum commission makes a small order expensive relative to its value.</p>
+                <p>The portfolio is equal weight in the top k scores. The research default rebalances on a fixed cadence. The paper-test setup is deliberately different: momentum only, a top few kept while they stay inside a slightly wider rank band, and a slower rebalance cadence with catch-up for a missed one. Orders go out on rebalance days and, for a short window after, buys of book names not yet held; on later days the system only sells names that left the book. The slow cadence follows from cost: the paper setup trades whole shares, and the broker's minimum commission makes a small order expensive relative to its value.</p>
 
                 <h3>Risk checks and execution</h3>
 
                 <p>The Rust plan sizes target shares as the floor of weight times capital over the last close, sells before buys, and skips adjustments under a minimum order size. The risk rules either <em>clamp</em> aggressive inputs (a weight above the per-stock cap, gross exposure above one) or <em>abort</em> on suspicious ones: stale targets or prices, unknown symbols, negative weights, turnover above a cap, a single buy above an order cap, or targets that name too few stocks or weight too little. An aborted run sends nothing; keeping yesterday's portfolio is the safe default.</p>
 
 <pre><code>[risk]
-max_weight     = 0.15  # per stock
-max_gross      = 1.0   # no leverage
-max_turnover   = 1.2   # sum of |weight change| per rebalance
-max_targets_age_days = 4   # targets must be recent
-max_bar_age_days     = 5   # so must the prices used for sizing
-min_target_names     = 4   # an empty file must never sell the book
-max_price_gap  = 0.25  # drop a symbol on a possible split
+max_weight     = &lt;cap&gt;    # per stock
+max_gross      = &lt;cap&gt;    # no leverage
+max_turnover   = &lt;cap&gt;    # sum of |weight change| per rebalance
+max_targets_age_days = &lt;days&gt;  # targets must be recent
+max_bar_age_days     = &lt;days&gt;  # so must the prices used for sizing
+min_target_names     = &lt;n&gt;     # an empty file must never sell the book
+max_price_gap  = &lt;share&gt;  # drop a symbol on a possible split
 </code></pre>
 
-                <p>These are keys from the research-default config file, trimmed; the paper-test file sets its own values. Both languages read the same config files, so a limit cannot drift between research and execution.</p>
+                <p>These are keys from the research-default config file, trimmed and with the values left out; the paper-test file sets its own. Both languages read the same config files, so a limit cannot drift between research and execution.</p>
 
                 <h2 id="why-python-for-research-and-rust-for-risk">Why Python for research and Rust for risk</h2>
 
-                <p>Rust was not chosen for speed: my decision record says ingest is bound by the broker's request pacing, the daily engine handles about ten orders, and the research stack already runs on native code (polars, numpy, LightGBM). It gives strict types and exhaustive tests for the code that decides what may be sent, written as one pure function with no I/O.</p>
+                <p>Rust was not chosen for speed: my decision record says ingest is bound by the broker's request pacing, the daily engine handles a handful of orders, and the research stack already runs on native code (polars, numpy, LightGBM). It gives strict types and exhaustive tests for the code that decides what may be sent, written as one pure function with no I/O.</p>
 
                 <p>The costs are two languages joined by file contracts, and a build step that has to stay in sync: the execute command refuses to transmit when the compiled extension does not match the Rust sources. I rejected an all-Rust loop because it would have put the less-used broker client on the riskiest path. The Rust engine binary is a differential oracle: tests check that Python gets the same orders from the compiled core as the binary does on the same files. An intraday strategy would reverse the split.</p>
 
                 <h2 id="paper-trading-and-how-it-is-run">Paper trading, and how it is run</h2>
 
-                <p>A local scheduler runs the jobs. The evening job downloads bars and computes targets, retried next morning if none exist; before the open a read-only preflight and the execute step (two retries after a transient failure); after the open a reconcile job records fills and commissions and checks the drawdown breaker. Paper trading runs on the broker's paper account with the setup above. It is a plumbing test, not a performance test. The first transmitting runs exercised the pre-trade checks, including a cash check that defers orders the account cannot yet pay for.</p>
+                <p>A local scheduler runs the jobs in order. A data job downloads bars and computes targets, and is retried if none exist; then a read-only preflight and the execute step, which retries after a transient failure; then a reconcile job records fills and commissions and checks the drawdown breaker. Paper trading runs on the broker's paper account with the setup above. It is a plumbing test, not a performance test. The first transmitting runs exercised the pre-trade checks, including a cash check that defers orders the account cannot yet pay for.</p>
 
                 <p>Each run is a dry run by default. A dry run snapshots positions, open orders of every client, executions and account values, runs the guards, builds the plan, and records the intended orders in the ledger without sending anything. Only an explicit transmit flag or setting sends. Each order carries a reference built from strategy, as-of date and symbol, so a rerun cannot send the same order twice, and every non-zero exit runs an alert command.</p>
 

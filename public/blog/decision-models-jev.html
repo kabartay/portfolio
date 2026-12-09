@@ -321,7 +321,7 @@ def decide(text):
                 <p>32,000 tokens is the default limit for one question. A typical page of text is a few hundred to a thousand tokens.</p>
 
                 <h2 id="what-my-test-showed">What my test showed</h2>
-<p>The setup: 300 labelled business documents in about 20 categories, each with an "unknown" answer available. The existing classifier sent every document to Claude Sonnet 4.6 with a long instruction prompt that described each category. I put Jev 1.13 in front: one Choice question with the category names and descriptions, and the LLM as fallback. Both were scored against the same labels, and the LLM baseline saw the same text.</p>
+<p>The setup: 300 labelled documents, each with an "unknown" answer available. The existing classifier sent every document to Claude Sonnet 4.6 with a long instruction prompt that described each category. I put Jev 1.13 in front: one Choice question with the category names and descriptions, and the LLM as fallback. Both were scored against the same labels, and the LLM baseline saw the same text.</p>
 <p>The rule: keep Jev's answer when its top probability is 0.95 or more and the answer is not "unknown"; otherwise, or on any Jev error or timeout, ask the LLM.</p>
 <figure class="post-figure">
                     <svg viewBox="0 0 720 230" role="img" aria-labelledby="fig-jev-cascade-title">
