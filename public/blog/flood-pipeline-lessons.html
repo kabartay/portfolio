@@ -416,6 +416,10 @@ def exceeds(reading, threshold, offsets):
                 </figure>
                 <p>Code that copied the fine grid's south-west corner onto the coarse grid put it south of its terrain by that strip: about three metres in the real pipeline, a fraction of a coarse cell. Nothing failed. A shift smaller than a cell looks right on a map, and most boxes were a whole number of blocks, so the bug appeared only in the odd one. When it was found, the same shape turned up in other places.</p>
                 <p>In the lab, a synthetic basin whose floor rises 1% in every direction from its centre was flooded to 3&nbsp;m, with the grid placed 3&nbsp;m south of its terrain. Of 20,000 random points, 65 (0.33%) changed between wet and dry, all within 0.03&nbsp;m of the waterline, because the ground height at any point was off by at most slope × shift = 0.01 × 3&nbsp;m = 0.03&nbsp;m. On a gentle basin the effect is small over the map and flips the points at the flood edge; it grows with slope and with the strip dropped.</p>
+                <figure class="post-figure">
+                    <a href="/assets/blog/flood/grid-edge-map.webp" target="_blank" rel="noopener"><img src="/assets/blog/flood/grid-edge-map.webp" width="1600" height="735" loading="lazy" decoding="async" alt="Two maps of the same synthetic valley, a river running west to east with blue flood depth along it, from light blue at the edges to dark blue near the river. Left, the correct grid: six gauges, none on the flood edge. Right, the grid-edge bug: a hatched strip along the south edge is dropped, the whole flood sits slightly south of the river line, and two gauges on its south bank, marked with orange diamonds, read wet although they are dry on the left"></a>
+                    <figcaption>Figure 5. The same synthetic valley run twice, on the correct grid and on a grid that lost a strip at its south edge and kept its south-west corner. The flood edge moves south by one strip and two gauges show false hits. A synthetic illustration made by the lab script (<code>grid_edge_map.py</code>, seeded); the strip is exaggerated to be visible.</figcaption>
+                </figure>
                 <p><strong>What catches it:</strong> a round-trip test on synthetic ground whose every cell holds its own centre's coordinates, coarsened by the real code with a side that is not a whole number of blocks. Each coarse cell must then hold the centre its header says it has:</p>
                 <pre><code>rows, f, cell, north = 9, 2, 5.0, 1045.0       # 9 rows: not a whole number of 2-row blocks
 fine = [[north - (r + 0.5) * cell] * 4 for r in range(rows)]   # each cell holds its centre's northing
@@ -464,7 +468,7 @@ assert abs(coarse[-1][0] - centre) &lt; 1e-9</code></pre>
                         <line class="d-line" x1="532" y1="92" x2="578" y2="118" marker-end="url(#v5-arrow5)"/>
                         <text class="d-small" x="20.0" y="176.0">A survivor means a gap in the tests or code that can never run. The two need opposite responses: a new test, or deletion.</text>
                     </svg>
-                    <figcaption>Figure 5. A test suite is measured by the mutants it kills, not by its pass rate.</figcaption>
+                    <figcaption>Figure 6. A test suite is measured by the mutants it kills, not by its pass rate.</figcaption>
                 </figure>
                 <p>Applied by hand to the grid index from the first section, with seven mutants (one change each) and five boundary tests: a point 100 km west, a point 0.5 m west, a point 0.5 m east, the east edge itself, and a point inside the first cell. "Caught" means the test fails on that mutant. (Python's <code>round()</code> rounds halves to even, which is why the first-cell test misses "floor to round".)</p>
                 <div class="post-table"><table>
@@ -525,7 +529,7 @@ assert abs(coarse[-1][0] - centre) &lt; 1e-9</code></pre>
                         <text class="d-text" x="596.0" y="243.0" text-anchor="middle">Missing evidence</text>
                         <text class="d-small" x="596.0" y="259.0" text-anchor="middle">means no verdict, not failure</text>
                     </svg>
-                    <figcaption>Figure 6. How a full disk on the laptop turned finished runs into repeated, paid ones.</figcaption>
+                    <figcaption>Figure 7. How a full disk on the laptop turned finished runs into repeated, paid ones.</figcaption>
                 </figure>
                 <p><strong>What catches it:</strong> a free-space check before each launch and each download, which pauses the queue instead of starting machines whose results cannot land:</p>
                 <pre><code>free = shutil.disk_usage(download_dir).free
@@ -575,7 +579,7 @@ if free &lt; expected_bytes * 1.5:
                         <line class="d-line" x1="234" y1="251" x2="248" y2="251" marker-end="url(#v5-arrow7)"/>
                         <line class="d-line" x1="470" y1="251" x2="484" y2="251" marker-end="url(#v5-arrow7)"/>
                     </svg>
-                    <figcaption>Figure 7. The input check that was missing, and the run it would have stopped.</figcaption>
+                    <figcaption>Figure 8. The input check that was missing, and the run it would have stopped.</figcaption>
                 </figure>
                 <p><strong>What catches it:</strong> before any machine starts, list every object each case reads and confirm it exists, refusing the launch by naming the case and the missing object:</p>
                 <pre><code>missing = {case: [p for p in paths if p not in stored]
@@ -612,7 +616,7 @@ if missing:
                         <text class="d-small" x="10.0" y="172.0">Rain 10 mm/h, outflow 4 mm/h, 60 mm stored after 10 stepped hours: the balance closes exactly.</text>
                         <text class="d-small" x="10.0" y="190.0">Over the clock's 9.90 h: rain 99.0 mm, outflow 39.6 mm, stored 60 mm. That is 0.6 mm more than fell.</text>
                     </svg>
-                    <figcaption>Figure 8. The water balance was right on stepped time and wrong on the clock. (Illustrative values.)</figcaption>
+                    <figcaption>Figure 9. The water balance was right on stepped time and wrong on the clock. (Illustrative values.)</figcaption>
                 </figure>
                 <p><strong>What catches it:</strong> a check that also compares its time base with the simulator's own count of steps, and refuses to judge when they diverge by more than a tolerance:</p>
                 <pre><code>stepped = n_steps * dt
@@ -639,7 +643,7 @@ if abs(clock - stepped) / stepped &gt; clock_tol:
                 <p>Every one produced a plausible result, and every fix is a check that can fail on the case that mattered: the edge, the NaN, the second datum, the odd-sized box, the missing file. The habit that would have caught most of them early is to show a check failing on purpose before trusting it.</p>
 
                 <h2 id="a-small-lab-you-can-run">A small lab you can run</h2>
-                <p>Each of the eight mechanisms has a toy version beside its fix, and <code>effects.py</code> measures each bug on seeded, synthetic inputs. <a href="/assets/blog/flood/pipeline-pitfalls.zip">Download the lab (zip)</a>, then run <code>python -m pytest -q</code>: 19 tests, each showing the bug and then the fix, for example that <code>int(-0.5)</code> puts a point inside the grid and <code>math.floor(-0.5)</code> does not. <code>python effects.py</code> prints the numbers below.</p>
+                <p>Each of the eight mechanisms has a toy version beside its fix, and <code>effects.py</code> measures each bug on seeded, synthetic inputs. <a href="/assets/blog/flood/pipeline-pitfalls.zip">Download the lab (zip)</a>, then run <code>python -m pytest -q</code>: 24 tests, 19 of them each showing the bug and then the fix and five checking the figure script, for example that <code>int(-0.5)</code> puts a point inside the grid and <code>math.floor(-0.5)</code> does not. <code>python effects.py</code> prints the numbers below.</p>
                 <div class="post-table wide"><table>
                     <thead><tr><th class="nw">Bug</th><th>Synthetic input</th><th>Without the check</th><th>With the check</th></tr></thead>
                     <tbody>
