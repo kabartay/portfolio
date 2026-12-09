@@ -8,21 +8,21 @@
     <language>en</language>
     <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Eight Practices from a Neutrino PhD</title>
+      <title>Eight Statistical Habits from a Neutrino PhD for ML</title>
       <link>https://www.organokov.com/blog/eight-practices-neutrino-phd</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/eight-practices-neutrino-phd</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Eight statistical habits from a neutrino thesis, each set beside its ML counterpart with a seeded synthetic example and a rerunnable lab.</description>
+      <description>Eight statistical habits from a neutrino thesis, each set beside its ML counterpart, with a seeded synthetic example and a lab.</description>
       <category>Astrophysics</category>
       <category>Machine Learning</category>
       <category>Evaluation</category>
     </item>
     <item>
-      <title>My Neutrino PhD: The Road, the Field, the People</title>
+      <title>My Neutrino PhD Journey: The Road, the Field, the People</title>
       <link>https://www.organokov.com/blog/neutrino-phd-road-field-people</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/neutrino-phd-road-field-people</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>From Nalchik to a PhD in Strasbourg: the road, the neutrino field before and during the thesis, the HAWC agreement, the Nobel Prize and the people.</description>
+      <description>From Nalchik to a neutrino PhD in Strasbourg: the road, the field, the HAWC agreement, the Nobel Prize and who helped.</description>
       <category>Astrophysics</category>
       <category>Projects</category>
     </item>
@@ -50,7 +50,7 @@
       <link>https://www.organokov.com/blog/probabilistic-forecasting-quantiles</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/probabilistic-forecasting-quantiles</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Point forecasts hide risk: pinball loss, intermittent demand, quantiles that do not sum across a hierarchy, coverage.</description>
+      <description>Point forecasts hide risk: pinball loss, intermittent demand, quantiles that do not add across a hierarchy, and their coverage.</description>
       <category>Machine Learning</category>
       <category>Kaggle</category>
       <category>Evaluation</category>
@@ -70,7 +70,7 @@
       <link>https://www.organokov.com/blog/why-svelte</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/why-svelte</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Why I build frontends in Svelte: runes, one page built in Svelte and React, bundle growth to 100 components, three frontends, costs.</description>
+      <description>Why I build frontends in Svelte: runes, one page in Svelte and in React, bundle growth to 100 components, and what it costs.</description>
       <category>Projects</category>
       <category>Tools</category>
     </item>
@@ -79,7 +79,7 @@
       <link>https://www.organokov.com/blog/render-in-practice</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/render-in-practice</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Measured Render free-tier cold starts (12 to 22 s), deploy times, and a simulated model of the 750 free hours, with a downloadable lab.</description>
+      <description>Render free-tier cold starts measured at 12 to 22 s, deploy times, and a simulated model of the 750 free hours, with a small lab.</description>
       <category>Tools</category>
       <category>MLOps</category>
       <category>Projects</category>
@@ -108,7 +108,7 @@
       <link>https://www.organokov.com/blog/cheap-gpu-runs-side-projects</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/cheap-gpu-runs-side-projects</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Spot break-even preemption rates for a GPU run, set against preemptions measured on my own Spot VMs, with billing rounding and a runnable lab.</description>
+      <description>Spot break-even preemption rates for a GPU run against preemptions measured on my own Spot VMs, billing rounding and a lab.</description>
       <category>Tools</category>
       <category> MLOps</category>
     </item>
@@ -117,7 +117,7 @@
       <link>https://www.organokov.com/blog/sentinel-1-flood-check</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/sentinel-1-flood-check</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>One request shows if radar saw your flood: Storm Bert, Valencia, revisit gaps, products and where radar misleads.</description>
+      <description>One catalogue request shows whether radar saw your flood: Storm Bert, Valencia, revisit gaps, products and where radar misleads.</description>
       <category>Climate</category>
       <category>Geo</category>
     </item>
@@ -165,7 +165,7 @@
       <link>https://www.organokov.com/blog/flood-model-verification-validation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/flood-model-verification-validation</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A flood model scores 0.988 against its simulator and 0.932 against reality: verification is not validation, and why.</description>
+      <description>A flood model scores 0.988 against its own simulator and 0.932 against reality: why verification is not validation, and a lab.</description>
       <category>Machine Learning</category>
       <category>Climate</category>
       <category>Evaluation</category>
@@ -197,7 +197,7 @@
       <link>https://www.organokov.com/blog/credit-card-fraud-honest-cv</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/credit-card-fraud-honest-cv</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>My S6E11 fraud entry, 358th of 3,769: reused-value signal, shallow trees, nested stacks, a public-board simulation.</description>
+      <description>My S6E11 fraud entry, 358th of 3,769: a reused-value signal, shallow trees, nested stacks and a simulation of the public board.</description>
       <category>Machine Learning</category>
       <category>Projects</category>
       <category>Evaluation</category>
@@ -209,7 +209,7 @@
       <link>https://www.organokov.com/blog/understanding-clouds-segmentation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/understanding-clouds-segmentation</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A synthetic Dice lab on empty masks and minimum mask area, plus what our 95th-of-1,538 Understanding Clouds entry did.</description>
+      <description>Why a few stray pixels cost a full Dice point: a synthetic lab on empty masks, and our 95th of 1,538 in Understanding Clouds.</description>
       <category>Machine Learning</category>
       <category>Projects</category>
       <category>Kaggle</category>
@@ -231,7 +231,7 @@
       <link>https://www.organokov.com/blog/ancient-y-dna-data-quality</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/ancient-y-dna-data-quality</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <description>2,115 women in a Y tree, Mbuti men in clade R on one SNP under three names, and the checks that caught each error.</description>
+      <description>2,115 women in a Y tree, Mbuti men in clade R on one SNP under three names, and the checks that caught each of these errors.</description>
       <category>Genomics</category>
       <category>Projects</category>
     </item>
@@ -240,7 +240,7 @@
       <link>https://www.organokov.com/blog/agent-skills-in-practice</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/agent-skills-in-practice</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <description>What a skill costs in context, what 106 published skills show, why the description matters most, a release-notes skill.</description>
+      <description>What a skill costs in context, what 106 published skills show, why the description matters most, and a release-notes example.</description>
       <category>Tools</category>
       <category>LLM</category>
       <category>Agents</category>
@@ -250,7 +250,7 @@
       <link>https://www.organokov.com/blog/openspec-coding-agents</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/openspec-coding-agents</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Spec-driven development with OpenSpec in eight personal repositories: falsifiable proposals, tasks that record proof, guarantee specs, a validator in the tests.</description>
+      <description>OpenSpec in eight personal repositories: falsifiable proposals, tasks that record their own proof, and a validator in the tests.</description>
       <category>LLM</category>
       <category>Tools</category>
       <category>MLOps</category>
@@ -272,7 +272,7 @@
       <link>https://www.organokov.com/blog/aava-game</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/aava-game</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Laptop timings, checks that share the bug, and a generated world: what building a children's Godot game showed.</description>
+      <description>Laptop timings, checks that share the bug they test, and a generated world: what building a children's Godot game has shown.</description>
       <category>Projects</category>
     </item>
     <item>
@@ -280,7 +280,7 @@
       <link>https://www.organokov.com/blog/fintfm</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/fintfm</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A tabular foundation model for credit risk, pretrained on synthetic data alone. It loses to gradient boosting on real panels.</description>
+      <description>A tabular foundation model for credit risk, pretrained on synthetic data alone. It loses to gradient boosting on real loan panels.</description>
       <category>Machine Learning</category>
       <category>Projects</category>
       <category>Evaluation</category>
@@ -291,7 +291,7 @@
       <link>https://www.organokov.com/blog/ancestry-kinship-ancient-genomes</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/ancestry-kinship-ancient-genomes</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A frozen PCA, a famous result that failed a pre-registered test, relatives who were one person, and why traits stop at alleles.</description>
+      <description>A frozen PCA, a famous result that failed a pre-registered test, relatives who were one person, and why trait reports stop at alleles.</description>
       <category>Genomics</category>
       <category>Projects</category>
     </item>
@@ -300,7 +300,7 @@
       <link>https://www.organokov.com/blog/claude-md-in-practice</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/claude-md-in-practice</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>What CLAUDE.md is, how Claude Code loads it, what eleven of my files show, and a small root file with rules, skills, hooks.</description>
+      <description>What CLAUDE.md is, how Claude Code loads it, what eleven of my files show, and a small root file with rules, skills and hooks.</description>
       <category>Tools</category>
       <category>LLM</category>
       <category>Agents</category>
@@ -319,7 +319,7 @@
       <link>https://www.organokov.com/blog/jile-tree</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/jile-tree</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Jile, a Y-chromosome tree with its own clock: 19 root ages against YFull to recompute, a known-age simulation of why they read young, and its limits.</description>
+      <description>Jile's Y-tree clock: 19 root ages against YFull to recompute, a known-age simulation of why they read young, and its limits.</description>
       <category>Genomics</category>
       <category>Projects</category>
     </item>
@@ -328,7 +328,7 @@
       <link>https://www.organokov.com/blog/clean-architecture-python-rust-typescript</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/clean-architecture-python-rust-typescript</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
-      <description>One model registry built flat and layered, measured, and how Python, Rust and TypeScript enforce the Dependency Rule.</description>
+      <description>One model registry written flat and layered, then measured, and how Python, Rust and TypeScript enforce the Dependency Rule.</description>
       <category>Tools</category>
       <category>MLOps</category>
     </item>
@@ -337,7 +337,7 @@
       <link>https://www.organokov.com/blog/vscode-extensions</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vscode-extensions</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A measured 429 log from a VS Code extension: Retry-After breakdown, backoff floor and a two-window simulation of shared backoff.</description>
+      <description>A measured 429 log from a VS Code extension: the Retry-After breakdown, a backoff floor and a two-window simulation.</description>
       <category>Tools</category>
       <category>Projects</category>
     </item>
@@ -346,7 +346,7 @@
       <link>https://www.organokov.com/blog/prompts-caching-tracing</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/prompts-caching-tracing</guid>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Prompt caching on Claude measured: cost per call, the hit rate where caching pays, why ten latency calls settle nothing, and a lab to recompute it.</description>
+      <description>Prompt caching on Claude measured: cost per call, the hit rate where caching pays, and why ten latency calls settle nothing.</description>
       <category>LLM</category>
       <category>MLOps</category>
       <category>Evaluation</category>
@@ -356,7 +356,7 @@
       <link>https://www.organokov.com/blog/pseudonymising-personal-data-llm</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/pseudonymising-personal-data-llm</guid>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Swap names, emails, card numbers and IBANs for tokens before a prompt leaves, then restore them; what masking misses.</description>
+      <description>Swap names, emails, card numbers and IBANs for tokens before a prompt leaves, restore them, and see what masking misses.</description>
       <category>LLM</category>
       <category>Security</category>
       <category>Evaluation</category>
@@ -377,7 +377,7 @@
       <link>https://www.organokov.com/blog/llm-observability</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/llm-observability</guid>
       <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
-      <description>LLM traces, metrics and scores on a running OpenTelemetry SDK: double-counted spans, cached tokens, sampling cost.</description>
+      <description>LLM traces, metrics and scores on a running OpenTelemetry SDK: double-counted spans, cached tokens and the cost of sampling.</description>
       <category>LLM</category>
       <category>MLOps</category>
     </item>
@@ -386,7 +386,7 @@
       <link>https://www.organokov.com/blog/llm-service-vertex-ai</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/llm-service-vertex-ai</guid>
       <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
-      <description>One service between features and models on Google's platform: three failure layers, safe retries, capacity and cost per feature.</description>
+      <description>One service between product features and models on Google's platform: three failure layers, safe retries, capacity and cost.</description>
       <category>LLM</category>
       <category>MLOps</category>
       <category>Inference</category>
@@ -396,7 +396,7 @@
       <link>https://www.organokov.com/blog/llm-extraction-validation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/llm-extraction-validation</guid>
       <pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Five cheap checks, run in order, catch different errors when an LLM extracts a table, tested on 450 synthetic records.</description>
+      <description>Five cheap checks, run in order, catch different errors when an LLM extracts a table, tested on a 450-record synthetic suite.</description>
       <category>Document AI</category>
       <category>LLM</category>
       <category>Evaluation</category>
@@ -406,7 +406,7 @@
       <link>https://www.organokov.com/blog/turing-data-study-groups</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/turing-data-study-groups</guid>
       <pubDate>Sun, 20 Sep 2026 00:00:00 +0000</pubDate>
-      <description>I recomputed the metric tables in three Turing Data Study Group reports: one Dice and IoU pair cannot be right, and tile rates imply tiny test sets.</description>
+      <description>Recomputing three Turing Data Study Group reports: one Dice and IoU pair cannot be right, and tile rates imply tiny test sets.</description>
       <category>Machine Learning</category>
       <category>AI research</category>
     </item>
@@ -415,7 +415,7 @@
       <link>https://www.organokov.com/blog/resilient-llm-client</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/resilient-llm-client</guid>
       <pubDate>Sun, 13 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Simulated retry storms: why jitter matters, how deadlines stop orphaned calls, and a truncated stream that raises no error.</description>
+      <description>Simulated retry storms: why jitter matters, how deadlines stop orphaned calls, and a truncated stream that raises no error at all.</description>
       <category>LLM</category>
       <category>MLOps</category>
     </item>
@@ -433,7 +433,7 @@
       <link>https://www.organokov.com/blog/concurrency-limits-ai-workers</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/concurrency-limits-ai-workers</guid>
       <pubDate>Sun, 12 Jul 2026 00:00:00 +0000</pubDate>
-      <description>Memory and CPU limits, a seeded lab of bulkheads and adaptive limits, and a 4-slot load test where twice the files took 6 times as long.</description>
+      <description>Memory and CPU limits, a lab of bulkheads and adaptive limits, and a 4-slot load test where twice the files took 6 times as long.</description>
       <category>MLOps</category>
       <category>LLM</category>
     </item>
@@ -442,7 +442,7 @@
       <link>https://www.organokov.com/blog/temporal-llm-pipelines</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/temporal-llm-pipelines</guid>
       <pubDate>Sun, 31 May 2026 00:00:00 +0000</pubDate>
-      <description>Retries, a killed worker, rate limits and history caps on a local Temporal dev server, plus three readings from a real worker's failures.</description>
+      <description>Retries, a killed worker, rate limits and the history cap on a local Temporal dev server, plus three readings from a real worker.</description>
       <category>Document AI</category>
       <category>MLOps</category>
     </item>
@@ -451,7 +451,7 @@
       <link>https://www.organokov.com/blog/pdf-tables-to-spreadsheets</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/pdf-tables-to-spreadsheets</guid>
       <pubDate>Sun, 10 May 2026 00:00:00 +0000</pubDate>
-      <description>Why PDF tables resist extraction, and what arithmetic checks caught on three real public PDFs: lost columns, lakh grouping, OCR digit errors. Lab included.</description>
+      <description>What arithmetic checks caught on three real public PDF tables: lost columns, lakh digit grouping and OCR digit errors, with a lab.</description>
       <category>Document AI</category>
     </item>
     <item>
@@ -469,7 +469,7 @@
       <link>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/cloud-native-threat-detection-graphs</guid>
       <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
-      <description>XGBoost on hand-built graph features against eight deep models for container attacks, plus a synthetic lab on random-split bias.</description>
+      <description>XGBoost on hand-built graph features against eight deep models for container attacks, and a small lab on random-split bias.</description>
       <category>Machine Learning</category>
       <category>AI research</category>
       <category>Security</category>
@@ -481,7 +481,7 @@
       <link>https://www.organokov.com/blog/zero-label-document-classification</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/zero-label-document-classification</guid>
       <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
-      <description>Sorting documents with no labelled data: label design, embedding similarity, abstention and evaluation, with code.</description>
+      <description>Sorting documents with no labelled data: label design, embedding similarity, abstention and a dev/test split, with lab code.</description>
       <category>Document AI</category>
       <category>Machine Learning</category>
       <category>Evaluation</category>
@@ -502,7 +502,7 @@
       <link>https://www.organokov.com/blog/kubeflow-mlops</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kubeflow-mlops</guid>
       <pubDate>Sun, 23 Nov 2025 00:00:00 +0000</pubDate>
-      <description>Kubeflow's 2026 components, a KFP 2.18 pipeline run locally with measured step times, the Katib deprecation, and a cost model on assumed inputs.</description>
+      <description>Kubeflow's 2026 components, a KFP 2.18 pipeline run locally with measured step times, and a cost model on assumed inputs.</description>
       <category>MLOps</category>
     </item>
     <item>
@@ -510,7 +510,7 @@
       <link>https://www.organokov.com/blog/kserve-meets-vllm</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kserve-meets-vllm</guid>
       <pubDate>Sun, 26 Oct 2025 00:00:00 +0000</pubDate>
-      <description>vLLM's KV pool and start-up measured on one L4, replica sizing arithmetic, and a KServe 0.21 manifest checked against its schemas.</description>
+      <description>vLLM's KV pool and start-up measured on one L4, replica sizing, and a KServe 0.21 manifest checked against its own schemas.</description>
       <category>LLM</category>
       <category>MLOps</category>
       <category>Inference</category>
@@ -530,7 +530,7 @@
       <link>https://www.organokov.com/blog/future-of-agi</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/future-of-agi</guid>
       <pubDate>Sun, 14 Sep 2025 00:00:00 +0000</pubDate>
-      <description>Seven benchmarks timed from release to a human-level score, METR time horizons refitted with intervals and backtests, and five AGI definitions compared.</description>
+      <description>Seven benchmarks timed from release to a human-level score, and METR time horizons refitted with intervals and backtests.</description>
       <category>AI research</category>
     </item>
     <item>
@@ -538,7 +538,7 @@
       <link>https://www.organokov.com/blog/ethical-ai-bias-detection</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/ethical-ai-bias-detection</guid>
       <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
-      <description>Five mitigations on two public datasets with bootstrap intervals, eight race-by-sex groups, and a noise floor for reading group gaps.</description>
+      <description>Five mitigations on two public datasets with bootstrap intervals, eight race-by-sex groups, and a noise floor for group gaps.</description>
       <category>Machine Learning</category>
       <category>AI research</category>
       <category>Evaluation</category>
@@ -549,7 +549,7 @@
       <link>https://www.organokov.com/blog/vllm-throughput</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vllm-throughput</guid>
       <pubDate>Sun, 20 Jul 2025 00:00:00 +0000</pubDate>
-      <description>How PagedAttention and continuous batching raise vLLM throughput: KV-cache sizing, key flags and fair benchmarks.</description>
+      <description>How PagedAttention and continuous batching raise vLLM throughput: KV-cache sizing, flags, an L4 sweep, benchmarks.</description>
       <category>LLM</category>
       <category>MLOps</category>
       <category>Evaluation</category>
