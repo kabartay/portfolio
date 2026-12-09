@@ -6,12 +6,12 @@
     <atom:link href="https://www.organokov.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Posts on production ML, MLOps, LLM serving, and my own projects.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
       <title>Graph Neural Networks: What They Learn and When They Help</title>
       <link>https://www.organokov.com/blog/graph-neural-networks-in-practice</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/graph-neural-networks-in-practice</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>What graph neural networks compute, what they cannot tell apart, when graph edges help or hurt, and how agents use them.</description>
       <category>Machine Learning</category>
       <category>AI research</category>
@@ -21,7 +21,7 @@
       <title>Knowledge Graphs: Structure for Machine Learning and Agents</title>
       <link>https://www.organokov.com/blog/knowledge-graphs-for-ml-and-agents</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/knowledge-graphs-for-ml-and-agents</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>How knowledge graphs are modelled, built, embedded and queried by LLM agents, with sourced results and a numpy lab.</description>
       <category>Machine Learning</category>
       <category>LLM</category>
