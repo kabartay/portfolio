@@ -8,6 +8,16 @@
     <language>en</language>
     <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Network Data for AI Agents: Graphs, Snapshots, a GNN</title>
+      <link>https://www.organokov.com/blog/aether-network-digital-twin-gnn</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/aether-network-digital-twin-gnn</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The knowledge graph, snapshots and GNN under Aether's network-change agents, trained with Kubeflow, served with KServe.</description>
+      <category>Machine Learning</category>
+      <category>MLOps</category>
+      <category>Agents</category>
+    </item>
+    <item>
       <title>Eight Statistical Habits from a Neutrino PhD for ML</title>
       <link>https://www.organokov.com/blog/eight-practices-neutrino-phd</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/eight-practices-neutrino-phd</guid>
