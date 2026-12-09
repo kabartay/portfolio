@@ -156,6 +156,9 @@ services:
         source: /blog/eight-practices-neutrino-phd
         destination: /blog/eight-practices-neutrino-phd.html
       - type: rewrite
+        source: /blog/aether-network-digital-twin-gnn
+        destination: /blog/aether-network-digital-twin-gnn.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite

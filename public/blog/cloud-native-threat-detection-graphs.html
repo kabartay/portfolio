@@ -8,15 +8,15 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/cloud-native-threat-detection-graphs">
-    <meta property="og:title" content="Graphs and Boosted Trees for Container Attack Detection · Mukharbek Organokov">
+    <meta property="og:title" content="Cyberattack Detection in Two Stages: Graphs and Trees · Mukharbek Organokov">
     <meta property="og:description" content="Hand-built graph features with XGBoost against eight deep models for container attacks, and a synthetic lab on how random splits flatter the scores.">
     <meta property="og:image" content="https://www.organokov.com/assets/og/cloud-native-threat-detection-graphs.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Graphs and Boosted Trees for Container Attack Detection · Mukharbek Organokov">
+    <meta name="twitter:title" content="Cyberattack Detection in Two Stages: Graphs and Trees · Mukharbek Organokov">
     <meta name="twitter:description" content="Hand-built graph features with XGBoost against eight deep models for container attacks, and a synthetic lab on how random splits flatter the scores.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og/cloud-native-threat-detection-graphs.png">
-    <title>Graphs and Boosted Trees for Container Attack Detection · Mukharbek Organokov</title>
+    <title>Cyberattack Detection in Two Stages: Graphs and Trees · Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/cloud-native-threat-detection-graphs" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -43,7 +43,7 @@
         {
           "@type": "BlogPosting",
           "@id": "https://www.organokov.com/blog/cloud-native-threat-detection-graphs#article",
-          "headline": "Graphs and Boosted Trees for Container Attack Detection",
+          "headline": "Cyberattack Detection in Two Stages: Graphs and Trees",
           "description": "Hand-built graph features with XGBoost against eight deep models for container attacks, and a synthetic lab on how random splits flatter the scores.",
           "url": "https://www.organokov.com/blog/cloud-native-threat-detection-graphs",
           "mainEntityOfPage": "https://www.organokov.com/blog/cloud-native-threat-detection-graphs",
@@ -76,7 +76,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Graphs and Boosted Trees for Container Attack Detection",
+              "name": "Cyberattack Detection in Two Stages: Graphs and Trees",
               "item": "https://www.organokov.com/blog/cloud-native-threat-detection-graphs"
             }
           ]
@@ -122,14 +122,14 @@
                         <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><g transform="translate(-8 -11)"><path class="a-line a-dash-line" d="M128 30 L128 136 M228 30 L228 136"/><path class="a-line a-faint-line" d="M30 50 L70 40 L104 58 M70 40 L58 96 M150 44 L190 36 L206 70 M150 132 L190 120 M250 128 L290 118 L320 132 M258 40 L300 46"/><circle class="a-faint" cx="30" cy="50" r="5"/><circle class="a-faint" cx="70" cy="40" r="5"/><circle class="a-faint" cx="104" cy="58" r="5"/><circle class="a-faint" cx="150" cy="44" r="5"/><circle class="a-faint" cx="190" cy="36" r="5"/><circle class="a-faint" cx="206" cy="70" r="5"/><circle class="a-faint" cx="150" cy="132" r="5"/><circle class="a-faint" cx="190" cy="120" r="5"/><circle class="a-faint" cx="250" cy="128" r="5"/><circle class="a-faint" cx="290" cy="118" r="5"/><circle class="a-faint" cx="320" cy="132" r="5"/><circle class="a-faint" cx="258" cy="40" r="5"/><circle class="a-faint" cx="300" cy="46" r="5"/><path class="a-line" d="M40 112 L92 88 M58 96 L92 88"/><path class="a-hl-line" d="M92 88 L164 96 L196 78 M164 96 L212 108 L266 84 L300 82"/><circle class="a-node" cx="40" cy="112" r="7"/><circle class="a-node" cx="58" cy="96" r="5"/><circle class="a-hl" cx="92" cy="88" r="8"/><circle class="a-hl" cx="164" cy="96" r="8"/><circle class="a-hl" cx="196" cy="78" r="6"/><circle class="a-hl" cx="212" cy="108" r="6"/><circle class="a-hl" cx="266" cy="84" r="9"/><circle class="a-hl" cx="300" cy="82" r="6"/><rect class="a-pill" x="306" y="60" width="44" height="22" rx="11"/><text class="a-tx" x="328" y="75" text-anchor="middle">.91</text><text class="a-tx a-tx--muted" x="78" y="152" text-anchor="middle">access</text><text class="a-tx a-tx--muted" x="178" y="152" text-anchor="middle">discovery</text><text class="a-tx a-tx--muted" x="290" y="152" text-anchor="middle">impact</text></g></svg>
                         <span class="blog-kicker">Security</span>
                     </div>
-            <h1 class="post-title">Graphs and Boosted Trees for Container Attack Detection</h1>
-            <div class="post-meta"><span>Mar 1, 2026</span><span>Updated Dec 9, 2026</span><span>20 min read</span></div>
+            <h1 class="post-title">Cyberattack Detection in Two Stages: Graphs and Trees</h1>
+            <div class="post-meta"><span>Mar 1, 2026</span><span>Updated Dec 9, 2026</span><span>27 min read</span></div>
             <!-- POST-TAGS: generated by scripts/build_post_extras.py -->
             <ul class="tag-list post-tags" aria-label="Tags"><li>Machine Learning</li><li>AI research</li><li>Security</li><li>Evaluation</li><li>MLOps</li></ul>
             <!-- /POST-TAGS -->
             <div class="post-body">
-                <p>A container that starts mining cryptocurrency looks, from the outside, much like a container doing its job: it runs processes, opens files and talks to the network. What gives the attack away is the shape of that activity: which process started which, what it touched, and in what order. At Cisco I worked on detecting attacks in cloud-native applications by turning system activity into graphs and classifying the graphs. That code became the basis of an ICDE 2025 paper with <a href="https://stlssg.github.io/" target="_blank" rel="noopener noreferrer">Tailai Song</a>, whom I supervised during a PhD internship at Cisco, and colleagues from Cisco and Politecnico di Torino. A related patent application, with Lennart Gulikers and me as co-inventors, describes an embedding and serving design that this post covers only as a short note.</p>
-                <p>The result first. On 438 emulated 500 ms graphs, hand-built features with XGBoost tied the best of eight deep models on macro recall (0.57) and was the only model above 0.5 recall on ransomware (0.55 &plusmn; 0.24, from four test windows per trial); the two best graph neural networks had higher precision and F1. Those numbers come from the paper. The dataset and training code are not released, so they cannot be rerun, and I have not repeated the comparison on real data with a split by run. What can be rerun is a synthetic lab, linked below, that tests the weakness I would fix first: random splits over windows. It shows the mechanism, not the size of the effect on real recordings. The patent application's embedding and serving design was not evaluated and gets one short note near the end.</p>
+                <p>A container that starts mining cryptocurrency looks, from the outside, much like a container doing its job: it runs processes, opens files and talks to the network. What gives the attack away is the shape of that activity: which process started which, what it touched, and in what order. At Cisco I worked on detecting attacks in cloud-native applications by turning system activity into graphs and classifying the graphs. That code became the basis of an ICDE 2025 paper with <a href="https://stlssg.github.io/" target="_blank" rel="noopener noreferrer">Tailai Song</a>, whom I supervised during a PhD internship at Cisco, and colleagues from Cisco and Politecnico di Torino. A related patent application, with Lennart Gulikers and me as co-inventors, describes an embedding and serving design.</p>
+                <p>The result first. On 438 emulated 500 ms graphs, hand-built features with XGBoost tied the best of eight deep models on macro recall (0.57) and was the only model above 0.5 recall on ransomware (0.55 &plusmn; 0.24, from four test windows per trial); the two best graph neural networks had higher precision and F1. Those numbers come from the paper. The dataset and training code are not released, so they cannot be rerun, and I have not repeated the comparison on real data with a split by run. What can be rerun is a synthetic lab, linked below, that tests the weakness I would fix first: random splits over windows. It shows the mechanism, not the size of the effect on real recordings. The embedding and training pipeline I built beyond the paper is described near the end; no scores from it are published.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -138,7 +138,7 @@
                         <li>We turned each 500 ms graph into 2,895 hand-built features at five levels, kept 82, and trained XGBoost. Against eight deep models it tied for the best macro recall (0.57) and was the only one above 0.5 recall on ransomware; the best graph neural networks had higher precision and F1.</li>
                         <li>With one attack type withheld from training, at most 41 per cent of its graphs were called benign; the rest were still flagged as some attack.</li>
                         <li>The dataset is small and emulated, and the splits were random over windows. On synthetic graphs, holding out whole runs instead cut macro recall from 0.85 to 0.72 for boosted trees and from 0.86 to 0.59 for a small graph network; the drop shrinks to zero when runs are made alike. The lab is downloadable; the paper's numbers are not rerunnable.</li>
-                        <li>The patent's graph embeddings and real-time serving are a design with no results, in a short note near the end.</li>
+                        <li>Beyond the paper, I built a Kubeflow training pipeline (graph embedding plus XGBoost, calibrated, runs selected by PR-AUC, released through a model store to a gRPC model server and a Kafka stream service) after exploratory embedding tests on synthetic graphs. No scores from it are published; the patent application's design is in a short note.</li>
                     </ul>
                 </div>
 
@@ -157,7 +157,7 @@
                         <li><a href="#which-features-mattered">Which features mattered</a></li>
                         <li><a href="#what-the-evaluation-does-and-does-not-show">What the evaluation does and does not show</a></li>
                         <li><a href="#a-synthetic-rerun-of-the-split-effect">A synthetic rerun of the split effect</a></li>
-                        <li><a href="#design-note-embeddings-and-real-time-serving">Design note: embeddings and real-time serving</a></li>
+                        <li><a href="#embeddings-and-the-training-pipeline">Beyond the paper: embeddings and the training pipeline</a></li>
                         <li><a href="#where-deep-learning-and-llms-fit">Where deep learning and LLMs fit</a></li>
                         <li><a href="#what-i-would-keep-and-change">What I would keep, and change</a></li>
                         <li><a href="#sources">Sources</a></li>
@@ -432,16 +432,16 @@ for name, value in spectral_features(window_graph(window)).items():
                 <div class="post-table"><table>
                     <thead><tr><th>Model</th><th>Macro recall</th><th>Macro precision</th><th>Macro F1</th><th>Ransomware recall</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Model">XGBoost on features</td><td data-label="Macro recall">0.57</td><td data-label="Macro precision">0.54</td><td data-label="Macro F1">0.52</td><td data-label="Ransomware recall">0.55</td></tr>
-                        <tr><td data-label="Model">GEN</td><td data-label="Macro recall">0.57</td><td data-label="Macro precision">0.68</td><td data-label="Macro F1">0.57</td><td data-label="Ransomware recall">0.25</td></tr>
-                        <tr><td data-label="Model">UniMP</td><td data-label="Macro recall">0.55</td><td data-label="Macro precision">0.69</td><td data-label="Macro F1">0.56</td><td data-label="Ransomware recall">0.25</td></tr>
-                        <tr><td data-label="Model">FLASH</td><td data-label="Macro recall">0.52</td><td data-label="Macro precision">0.62</td><td data-label="Macro F1">0.52</td><td data-label="Ransomware recall">0.30</td></tr>
-                        <tr><td data-label="Model">ECAL</td><td data-label="Macro recall">0.48</td><td data-label="Macro precision">0.62</td><td data-label="Macro F1">0.49</td><td data-label="Ransomware recall">0.35</td></tr>
-                        <tr><td data-label="Model">Graphormer</td><td data-label="Macro recall">0.49</td><td data-label="Macro precision">0.58</td><td data-label="Macro F1">0.48</td><td data-label="Ransomware recall">0.15</td></tr>
-                        <tr><td data-label="Model">GAT</td><td data-label="Macro recall">0.47</td><td data-label="Macro precision">0.56</td><td data-label="Macro F1">0.47</td><td data-label="Ransomware recall">0.30</td></tr>
-                        <tr><td data-label="Model">GINE</td><td data-label="Macro recall">0.45</td><td data-label="Macro precision">0.48</td><td data-label="Macro F1">0.43</td><td data-label="Ransomware recall">0.00</td></tr>
-                        <tr><td data-label="Model">Graph matching network</td><td data-label="Macro recall">0.43</td><td data-label="Macro precision">0.47</td><td data-label="Macro F1">0.43</td><td data-label="Ransomware recall">0.05</td></tr>
-                        <tr><td data-label="Model">Spectral baseline</td><td data-label="Macro recall">0.35</td><td data-label="Macro precision">0.37</td><td data-label="Macro F1">0.35</td><td data-label="Ransomware recall">0.00</td></tr>
+                        <tr><td data-label="Model">XGBoost on features</td><td class="nw" data-label="Macro recall">0.57</td><td class="nw" data-label="Macro precision">0.54</td><td class="nw" data-label="Macro F1">0.52</td><td class="nw" data-label="Ransomware recall">0.55</td></tr>
+                        <tr><td data-label="Model">GEN</td><td class="nw" data-label="Macro recall">0.57</td><td class="nw" data-label="Macro precision">0.68</td><td class="nw" data-label="Macro F1">0.57</td><td class="nw" data-label="Ransomware recall">0.25</td></tr>
+                        <tr><td data-label="Model">UniMP</td><td class="nw" data-label="Macro recall">0.55</td><td class="nw" data-label="Macro precision">0.69</td><td class="nw" data-label="Macro F1">0.56</td><td class="nw" data-label="Ransomware recall">0.25</td></tr>
+                        <tr><td data-label="Model">FLASH</td><td class="nw" data-label="Macro recall">0.52</td><td class="nw" data-label="Macro precision">0.62</td><td class="nw" data-label="Macro F1">0.52</td><td class="nw" data-label="Ransomware recall">0.30</td></tr>
+                        <tr><td data-label="Model">ECAL</td><td class="nw" data-label="Macro recall">0.48</td><td class="nw" data-label="Macro precision">0.62</td><td class="nw" data-label="Macro F1">0.49</td><td class="nw" data-label="Ransomware recall">0.35</td></tr>
+                        <tr><td data-label="Model">Graphormer</td><td class="nw" data-label="Macro recall">0.49</td><td class="nw" data-label="Macro precision">0.58</td><td class="nw" data-label="Macro F1">0.48</td><td class="nw" data-label="Ransomware recall">0.15</td></tr>
+                        <tr><td data-label="Model">GAT</td><td class="nw" data-label="Macro recall">0.47</td><td class="nw" data-label="Macro precision">0.56</td><td class="nw" data-label="Macro F1">0.47</td><td class="nw" data-label="Ransomware recall">0.30</td></tr>
+                        <tr><td data-label="Model">GINE</td><td class="nw" data-label="Macro recall">0.45</td><td class="nw" data-label="Macro precision">0.48</td><td class="nw" data-label="Macro F1">0.43</td><td class="nw" data-label="Ransomware recall">0.00</td></tr>
+                        <tr><td data-label="Model">Graph matching network</td><td class="nw" data-label="Macro recall">0.43</td><td class="nw" data-label="Macro precision">0.47</td><td class="nw" data-label="Macro F1">0.43</td><td class="nw" data-label="Ransomware recall">0.05</td></tr>
+                        <tr><td data-label="Model">Spectral baseline</td><td class="nw" data-label="Macro recall">0.35</td><td class="nw" data-label="Macro precision">0.37</td><td class="nw" data-label="Macro F1">0.35</td><td class="nw" data-label="Ransomware recall">0.00</td></tr>
                     </tbody>
                 </table></div>
                 <p>Read the table as a trade, not a win. The two best GNNs reach a higher F1 and a much higher precision. XGBoost shares the best macro recall and is the only model above 0.5 recall on ransomware (table above); in the paper's per-class results, it is also the only one at 0.70 or higher on data destruction. In security, a missed attack usually costs more than a second look at a benign window, so recall on the rare, destructive classes matters most. The price, in the same per-class results, is benign recall of 0.61: more benign windows get a second look, which is cheaper than a missed attack but still costs analyst time.</p>
@@ -495,19 +495,19 @@ for name, value in spectral_features(window_graph(window)).items():
                     </svg>
                     <figcaption>Figure 6. Recall per class for XGBoost and the three strongest deep models.</figcaption>
                 </figure>
-<div class="post-table"><table>
-                    <thead><tr><th>Model</th><th>Benign</th><th>Crypto-jacking</th><th>Data destruction</th><th>Data exfiltration</th><th>Ransomware</th></tr></thead>
+<div class="post-table wide"><table>
+                    <thead><tr><th class="nw">Model</th><th class="nw">Benign</th><th class="nw">Crypto-jacking</th><th class="nw">Data destruction</th><th class="nw">Data exfiltration</th><th class="nw">Ransomware</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Model">Spectral baseline</td><td class="nw" data-label="Benign">0.75 &plusmn; 0.08</td><td class="nw" data-label="Crypto-jacking">0.37 &plusmn; 0.10</td><td class="nw" data-label="Data destruction">0.36 &plusmn; 0.06</td><td class="nw" data-label="Data exfiltration">0.29 &plusmn; 0.06</td><td class="nw" data-label="Ransomware">0.00 &plusmn; 0.00</td></tr>
-                        <tr><td data-label="Model">GAT</td><td class="nw" data-label="Benign">0.61 &plusmn; 0.04</td><td class="nw" data-label="Crypto-jacking">0.53 &plusmn; 0.12</td><td class="nw" data-label="Data destruction">0.62 &plusmn; 0.14</td><td class="nw" data-label="Data exfiltration">0.31 &plusmn; 0.17</td><td class="nw" data-label="Ransomware">0.30 &plusmn; 0.19</td></tr>
-                        <tr><td data-label="Model">GEN</td><td class="nw" data-label="Benign">0.69 &plusmn; 0.04</td><td class="nw" data-label="Crypto-jacking">0.81 &plusmn; 0.06</td><td class="nw" data-label="Data destruction">0.56 &plusmn; 0.10</td><td class="nw" data-label="Data exfiltration">0.53 &plusmn; 0.12</td><td class="nw" data-label="Ransomware">0.25 &plusmn; 0.16</td></tr>
-                        <tr><td data-label="Model">GINE</td><td class="nw" data-label="Benign">0.64 &plusmn; 0.06</td><td class="nw" data-label="Crypto-jacking">0.79 &plusmn; 0.05</td><td class="nw" data-label="Data destruction">0.54 &plusmn; 0.11</td><td class="nw" data-label="Data exfiltration">0.30 &plusmn; 0.05</td><td class="nw" data-label="Ransomware">0.00 &plusmn; 0.00</td></tr>
-                        <tr><td data-label="Model">UniMP</td><td class="nw" data-label="Benign">0.75 &plusmn; 0.03</td><td class="nw" data-label="Crypto-jacking">0.74 &plusmn; 0.11</td><td class="nw" data-label="Data destruction">0.57 &plusmn; 0.10</td><td class="nw" data-label="Data exfiltration">0.41 &plusmn; 0.08</td><td class="nw" data-label="Ransomware">0.25 &plusmn; 0.00</td></tr>
-                        <tr><td data-label="Model">Graphormer</td><td class="nw" data-label="Benign">0.61 &plusmn; 0.05</td><td class="nw" data-label="Crypto-jacking">0.81 &plusmn; 0.07</td><td class="nw" data-label="Data destruction">0.50 &plusmn; 0.10</td><td class="nw" data-label="Data exfiltration">0.36 &plusmn; 0.10</td><td class="nw" data-label="Ransomware">0.15 &plusmn; 0.12</td></tr>
-                        <tr><td data-label="Model">Graph matching network</td><td class="nw" data-label="Benign">0.70 &plusmn; 0.06</td><td class="nw" data-label="Crypto-jacking">0.53 &plusmn; 0.15</td><td class="nw" data-label="Data destruction">0.55 &plusmn; 0.13</td><td class="nw" data-label="Data exfiltration">0.31 &plusmn; 0.03</td><td class="nw" data-label="Ransomware">0.05 &plusmn; 0.10</td></tr>
-                        <tr><td data-label="Model">FLASH</td><td class="nw" data-label="Benign">0.61 &plusmn; 0.03</td><td class="nw" data-label="Crypto-jacking">0.77 &plusmn; 0.05</td><td class="nw" data-label="Data destruction">0.57 &plusmn; 0.09</td><td class="nw" data-label="Data exfiltration">0.33 &plusmn; 0.12</td><td class="nw" data-label="Ransomware">0.30 &plusmn; 0.10</td></tr>
-                        <tr><td data-label="Model">ECAL</td><td class="nw" data-label="Benign">0.58 &plusmn; 0.09</td><td class="nw" data-label="Crypto-jacking">0.64 &plusmn; 0.16</td><td class="nw" data-label="Data destruction">0.58 &plusmn; 0.10</td><td class="nw" data-label="Data exfiltration">0.36 &plusmn; 0.15</td><td class="nw" data-label="Ransomware">0.35 &plusmn; 0.00</td></tr>
-                        <tr><td data-label="Model">XGBoost on features</td><td class="nw" data-label="Benign"><strong>0.61 &plusmn; 0.06</strong></td><td class="nw" data-label="Crypto-jacking"><strong>0.57 &plusmn; 0.18</strong></td><td class="nw" data-label="Data destruction"><strong>0.70 &plusmn; 0.12</strong></td><td class="nw" data-label="Data exfiltration"><strong>0.41 &plusmn; 0.08</strong></td><td class="nw" data-label="Ransomware"><strong>0.55 &plusmn; 0.24</strong></td></tr>
+                        <tr><td class="nw" data-label="Model">Spectral baseline</td><td class="nw" data-label="Benign">0.75 &plusmn; 0.08</td><td class="nw" data-label="Crypto-jacking">0.37 &plusmn; 0.10</td><td class="nw" data-label="Data destruction">0.36 &plusmn; 0.06</td><td class="nw" data-label="Data exfiltration">0.29 &plusmn; 0.06</td><td class="nw" data-label="Ransomware">0.00 &plusmn; 0.00</td></tr>
+                        <tr><td class="nw" data-label="Model">GAT</td><td class="nw" data-label="Benign">0.61 &plusmn; 0.04</td><td class="nw" data-label="Crypto-jacking">0.53 &plusmn; 0.12</td><td class="nw" data-label="Data destruction">0.62 &plusmn; 0.14</td><td class="nw" data-label="Data exfiltration">0.31 &plusmn; 0.17</td><td class="nw" data-label="Ransomware">0.30 &plusmn; 0.19</td></tr>
+                        <tr><td class="nw" data-label="Model">GEN</td><td class="nw" data-label="Benign">0.69 &plusmn; 0.04</td><td class="nw" data-label="Crypto-jacking">0.81 &plusmn; 0.06</td><td class="nw" data-label="Data destruction">0.56 &plusmn; 0.10</td><td class="nw" data-label="Data exfiltration">0.53 &plusmn; 0.12</td><td class="nw" data-label="Ransomware">0.25 &plusmn; 0.16</td></tr>
+                        <tr><td class="nw" data-label="Model">GINE</td><td class="nw" data-label="Benign">0.64 &plusmn; 0.06</td><td class="nw" data-label="Crypto-jacking">0.79 &plusmn; 0.05</td><td class="nw" data-label="Data destruction">0.54 &plusmn; 0.11</td><td class="nw" data-label="Data exfiltration">0.30 &plusmn; 0.05</td><td class="nw" data-label="Ransomware">0.00 &plusmn; 0.00</td></tr>
+                        <tr><td class="nw" data-label="Model">UniMP</td><td class="nw" data-label="Benign">0.75 &plusmn; 0.03</td><td class="nw" data-label="Crypto-jacking">0.74 &plusmn; 0.11</td><td class="nw" data-label="Data destruction">0.57 &plusmn; 0.10</td><td class="nw" data-label="Data exfiltration">0.41 &plusmn; 0.08</td><td class="nw" data-label="Ransomware">0.25 &plusmn; 0.00</td></tr>
+                        <tr><td class="nw" data-label="Model">Graphormer</td><td class="nw" data-label="Benign">0.61 &plusmn; 0.05</td><td class="nw" data-label="Crypto-jacking">0.81 &plusmn; 0.07</td><td class="nw" data-label="Data destruction">0.50 &plusmn; 0.10</td><td class="nw" data-label="Data exfiltration">0.36 &plusmn; 0.10</td><td class="nw" data-label="Ransomware">0.15 &plusmn; 0.12</td></tr>
+                        <tr><td class="nw" data-label="Model">Graph matching network</td><td class="nw" data-label="Benign">0.70 &plusmn; 0.06</td><td class="nw" data-label="Crypto-jacking">0.53 &plusmn; 0.15</td><td class="nw" data-label="Data destruction">0.55 &plusmn; 0.13</td><td class="nw" data-label="Data exfiltration">0.31 &plusmn; 0.03</td><td class="nw" data-label="Ransomware">0.05 &plusmn; 0.10</td></tr>
+                        <tr><td class="nw" data-label="Model">FLASH</td><td class="nw" data-label="Benign">0.61 &plusmn; 0.03</td><td class="nw" data-label="Crypto-jacking">0.77 &plusmn; 0.05</td><td class="nw" data-label="Data destruction">0.57 &plusmn; 0.09</td><td class="nw" data-label="Data exfiltration">0.33 &plusmn; 0.12</td><td class="nw" data-label="Ransomware">0.30 &plusmn; 0.10</td></tr>
+                        <tr><td class="nw" data-label="Model">ECAL</td><td class="nw" data-label="Benign">0.58 &plusmn; 0.09</td><td class="nw" data-label="Crypto-jacking">0.64 &plusmn; 0.16</td><td class="nw" data-label="Data destruction">0.58 &plusmn; 0.10</td><td class="nw" data-label="Data exfiltration">0.36 &plusmn; 0.15</td><td class="nw" data-label="Ransomware">0.35 &plusmn; 0.00</td></tr>
+                        <tr><td class="nw" data-label="Model">XGBoost on features</td><td class="nw" data-label="Benign"><strong>0.61 &plusmn; 0.06</strong></td><td class="nw" data-label="Crypto-jacking"><strong>0.57 &plusmn; 0.18</strong></td><td class="nw" data-label="Data destruction"><strong>0.70 &plusmn; 0.12</strong></td><td class="nw" data-label="Data exfiltration"><strong>0.41 &plusmn; 0.08</strong></td><td class="nw" data-label="Ransomware"><strong>0.55 &plusmn; 0.24</strong></td></tr>
                     </tbody>
                 </table></div>
                 <p>Recall per class for all ten models, mean &plusmn; standard deviation over the five trials, from Table I of the paper; Figure 6 draws four of the rows. The spreads matter as much as the means. The paper's test split holds only four ransomware windows, so one window more or less moves a trial's ransomware recall by 0.25. XGBoost's 0.55 carries a standard deviation of 0.24, larger than its lead over the next model (ECAL, 0.35), and crypto-jacking recall varies almost as much (0.57 &plusmn; 0.18). The firmer reading is the one the means and spreads agree on: XGBoost is ahead on data destruction (0.70 against at most 0.62), the deep models are ahead on crypto-jacking (0.74 to 0.81 for GEN, GINE, UniMP, Graphormer and FLASH against 0.57), and no model reaches 0.55 on data exfiltration.</p>
@@ -669,24 +669,26 @@ for name, value in spectral_features(window_graph(window)).items():
                 <div class="post-table"><table>
                     <thead><tr><th>Model</th><th>Split</th><th>Macro recall</th><th>Macro precision</th><th>Macro F1</th><th>Ransomware recall</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Model">Boosted trees, 66 features</td><td data-label="Split">random windows</td><td data-label="Macro recall">0.85 &plusmn; 0.04</td><td data-label="Macro precision">0.92 &plusmn; 0.03</td><td data-label="Macro F1">0.88 &plusmn; 0.03</td><td data-label="Ransomware recall">0.90 &plusmn; 0.14</td></tr>
-                        <tr><td data-label="Model">Graph convolution network</td><td data-label="Split">random windows</td><td data-label="Macro recall">0.86 &plusmn; 0.03</td><td data-label="Macro precision">0.85 &plusmn; 0.06</td><td data-label="Macro F1">0.85 &plusmn; 0.05</td><td data-label="Ransomware recall">0.90 &plusmn; 0.14</td></tr>
-                        <tr><td data-label="Model">Trees, 10 spectral features</td><td data-label="Split">random windows</td><td data-label="Macro recall">0.49 &plusmn; 0.06</td><td data-label="Macro precision">0.49 &plusmn; 0.06</td><td data-label="Macro F1">0.48 &plusmn; 0.06</td><td data-label="Ransomware recall">0.30 &plusmn; 0.33</td></tr>
-                        <tr><td data-label="Model">Boosted trees, 66 features</td><td data-label="Split">whole runs</td><td data-label="Macro recall">0.72 &plusmn; 0.03</td><td data-label="Macro precision">0.71 &plusmn; 0.05</td><td data-label="Macro F1">0.70 &plusmn; 0.04</td><td data-label="Ransomware recall">0.77 &plusmn; 0.10</td></tr>
-                        <tr><td data-label="Model">Graph convolution network</td><td data-label="Split">whole runs</td><td data-label="Macro recall">0.59 &plusmn; 0.11</td><td data-label="Macro precision">0.59 &plusmn; 0.09</td><td data-label="Macro F1">0.56 &plusmn; 0.09</td><td data-label="Ransomware recall">0.41 &plusmn; 0.39</td></tr>
-                        <tr><td data-label="Model">Trees, 10 spectral features</td><td data-label="Split">whole runs</td><td data-label="Macro recall">0.33 &plusmn; 0.07</td><td data-label="Macro precision">0.33 &plusmn; 0.06</td><td data-label="Macro F1">0.32 &plusmn; 0.06</td><td data-label="Ransomware recall">0.15 &plusmn; 0.08</td></tr>
+                        <tr><td data-label="Model">Boosted trees, 66 features</td><td data-label="Split">random windows</td><td class="nw" data-label="Macro recall">0.85 &plusmn; 0.04</td><td class="nw" data-label="Macro precision">0.92 &plusmn; 0.03</td><td class="nw" data-label="Macro F1">0.88 &plusmn; 0.03</td><td class="nw" data-label="Ransomware recall">0.90 &plusmn; 0.14</td></tr>
+                        <tr><td data-label="Model">Graph convolution network</td><td data-label="Split">random windows</td><td class="nw" data-label="Macro recall">0.86 &plusmn; 0.03</td><td class="nw" data-label="Macro precision">0.85 &plusmn; 0.06</td><td class="nw" data-label="Macro F1">0.85 &plusmn; 0.05</td><td class="nw" data-label="Ransomware recall">0.90 &plusmn; 0.14</td></tr>
+                        <tr><td data-label="Model">Trees, 10 spectral features</td><td data-label="Split">random windows</td><td class="nw" data-label="Macro recall">0.49 &plusmn; 0.06</td><td class="nw" data-label="Macro precision">0.49 &plusmn; 0.06</td><td class="nw" data-label="Macro F1">0.48 &plusmn; 0.06</td><td class="nw" data-label="Ransomware recall">0.30 &plusmn; 0.33</td></tr>
+                        <tr><td data-label="Model">Boosted trees, 66 features</td><td data-label="Split">whole runs</td><td class="nw" data-label="Macro recall">0.72 &plusmn; 0.03</td><td class="nw" data-label="Macro precision">0.71 &plusmn; 0.05</td><td class="nw" data-label="Macro F1">0.70 &plusmn; 0.04</td><td class="nw" data-label="Ransomware recall">0.77 &plusmn; 0.10</td></tr>
+                        <tr><td data-label="Model">Graph convolution network</td><td data-label="Split">whole runs</td><td class="nw" data-label="Macro recall">0.59 &plusmn; 0.11</td><td class="nw" data-label="Macro precision">0.59 &plusmn; 0.09</td><td class="nw" data-label="Macro F1">0.56 &plusmn; 0.09</td><td class="nw" data-label="Ransomware recall">0.41 &plusmn; 0.39</td></tr>
+                        <tr><td data-label="Model">Trees, 10 spectral features</td><td data-label="Split">whole runs</td><td class="nw" data-label="Macro recall">0.33 &plusmn; 0.07</td><td class="nw" data-label="Macro precision">0.33 &plusmn; 0.06</td><td class="nw" data-label="Macro F1">0.32 &plusmn; 0.06</td><td class="nw" data-label="Ransomware recall">0.15 &plusmn; 0.08</td></tr>
                     </tbody>
                 </table></div>
                 <p>Synthetic data, mean &plusmn; standard deviation over five trials. A random test split holds 87 windows, 4 of them ransomware; a grouped one holds 110 to 112, 5 to 6 of them ransomware, so the last column is noisy.</p>
-<div class="post-table"><table>
-                    <thead><tr><th>Model</th><th>Split</th><th>Benign</th><th>Crypto-jacking</th><th>Data destruction</th><th>Data exfiltration</th><th>Ransomware</th></tr></thead>
+<div class="post-table wide"><table>
+                    <thead><tr><th class="nw">Model</th><th class="nw">Benign</th><th class="nw">Crypto-jacking</th><th class="nw">Data destruction</th><th class="nw">Data exfiltration</th><th class="nw">Ransomware</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Model">Boosted trees, 66 features</td><td data-label="Split">random windows</td><td data-label="Benign">0.96 &plusmn; 0.03</td><td data-label="Crypto-jacking">0.79 &plusmn; 0.07</td><td data-label="Data destruction">0.78 &plusmn; 0.13</td><td data-label="Data exfiltration">0.84 &plusmn; 0.09</td><td data-label="Ransomware">0.90 &plusmn; 0.14</td></tr>
-                        <tr><td data-label="Model">Graph convolution network</td><td data-label="Split">random windows</td><td data-label="Benign">0.88 &plusmn; 0.05</td><td data-label="Crypto-jacking">0.83 &plusmn; 0.04</td><td data-label="Data destruction">0.86 &plusmn; 0.10</td><td data-label="Data exfiltration">0.83 &plusmn; 0.10</td><td data-label="Ransomware">0.90 &plusmn; 0.14</td></tr>
-                        <tr><td data-label="Model">Trees, 10 spectral features</td><td data-label="Split">random windows</td><td data-label="Benign">0.69 &plusmn; 0.07</td><td data-label="Crypto-jacking">0.60 &plusmn; 0.13</td><td data-label="Data destruction">0.41 &plusmn; 0.12</td><td data-label="Data exfiltration">0.44 &plusmn; 0.09</td><td data-label="Ransomware">0.30 &plusmn; 0.33</td></tr>
-                        <tr><td data-label="Model">Boosted trees, 66 features</td><td data-label="Split">whole runs</td><td data-label="Benign">0.49 &plusmn; 0.12</td><td data-label="Crypto-jacking">0.76 &plusmn; 0.07</td><td data-label="Data destruction">0.86 &plusmn; 0.02</td><td data-label="Data exfiltration">0.74 &plusmn; 0.11</td><td data-label="Ransomware">0.77 &plusmn; 0.10</td></tr>
-                        <tr><td data-label="Model">Graph convolution network</td><td data-label="Split">whole runs</td><td data-label="Benign">0.36 &plusmn; 0.10</td><td data-label="Crypto-jacking">0.60 &plusmn; 0.13</td><td data-label="Data destruction">0.90 &plusmn; 0.04</td><td data-label="Data exfiltration">0.67 &plusmn; 0.14</td><td data-label="Ransomware">0.41 &plusmn; 0.39</td></tr>
-                        <tr><td data-label="Model">Trees, 10 spectral features</td><td data-label="Split">whole runs</td><td data-label="Benign">0.44 &plusmn; 0.16</td><td data-label="Crypto-jacking">0.36 &plusmn; 0.12</td><td data-label="Data destruction">0.30 &plusmn; 0.08</td><td data-label="Data exfiltration">0.40 &plusmn; 0.16</td><td data-label="Ransomware">0.15 &plusmn; 0.08</td></tr>
+                        <tr class="group"><td colspan="6">Random windows</td></tr>
+                        <tr><td class="nw" data-label="Model">Boosted trees, 66 features</td><td class="nw" data-label="Benign">0.96 &plusmn; 0.03</td><td class="nw" data-label="Crypto-jacking">0.79 &plusmn; 0.07</td><td class="nw" data-label="Data destruction">0.78 &plusmn; 0.13</td><td class="nw" data-label="Data exfiltration">0.84 &plusmn; 0.09</td><td class="nw" data-label="Ransomware">0.90 &plusmn; 0.14</td></tr>
+                        <tr><td class="nw" data-label="Model">Graph convolution network</td><td class="nw" data-label="Benign">0.88 &plusmn; 0.05</td><td class="nw" data-label="Crypto-jacking">0.83 &plusmn; 0.04</td><td class="nw" data-label="Data destruction">0.86 &plusmn; 0.10</td><td class="nw" data-label="Data exfiltration">0.83 &plusmn; 0.10</td><td class="nw" data-label="Ransomware">0.90 &plusmn; 0.14</td></tr>
+                        <tr><td class="nw" data-label="Model">Trees, 10 spectral features</td><td class="nw" data-label="Benign">0.69 &plusmn; 0.07</td><td class="nw" data-label="Crypto-jacking">0.60 &plusmn; 0.13</td><td class="nw" data-label="Data destruction">0.41 &plusmn; 0.12</td><td class="nw" data-label="Data exfiltration">0.44 &plusmn; 0.09</td><td class="nw" data-label="Ransomware">0.30 &plusmn; 0.33</td></tr>
+                        <tr class="group"><td colspan="6">Whole runs</td></tr>
+                        <tr><td class="nw" data-label="Model">Boosted trees, 66 features</td><td class="nw" data-label="Benign">0.49 &plusmn; 0.12</td><td class="nw" data-label="Crypto-jacking">0.76 &plusmn; 0.07</td><td class="nw" data-label="Data destruction">0.86 &plusmn; 0.02</td><td class="nw" data-label="Data exfiltration">0.74 &plusmn; 0.11</td><td class="nw" data-label="Ransomware">0.77 &plusmn; 0.10</td></tr>
+                        <tr><td class="nw" data-label="Model">Graph convolution network</td><td class="nw" data-label="Benign">0.36 &plusmn; 0.10</td><td class="nw" data-label="Crypto-jacking">0.60 &plusmn; 0.13</td><td class="nw" data-label="Data destruction">0.90 &plusmn; 0.04</td><td class="nw" data-label="Data exfiltration">0.67 &plusmn; 0.14</td><td class="nw" data-label="Ransomware">0.41 &plusmn; 0.39</td></tr>
+                        <tr><td class="nw" data-label="Model">Trees, 10 spectral features</td><td class="nw" data-label="Benign">0.44 &plusmn; 0.16</td><td class="nw" data-label="Crypto-jacking">0.36 &plusmn; 0.12</td><td class="nw" data-label="Data destruction">0.30 &plusmn; 0.08</td><td class="nw" data-label="Data exfiltration">0.40 &plusmn; 0.16</td><td class="nw" data-label="Ransomware">0.15 &plusmn; 0.08</td></tr>
                     </tbody>
                 </table></div>
                 <p>Synthetic data, recall per class, mean &plusmn; standard deviation over the same five trials. Benign recall is where the split matters most: 0.96 to 0.49 for the trees and 0.88 to 0.36 for the network. Benign windows come from 16 runs with different background mixes, so a random split lets a model recognise a run, and a whole-run split takes that away.</p>
@@ -735,80 +737,281 @@ for name, value in spectral_features(window_graph(window)).items():
                 </figure>
                 <p>Holding out whole runs cost the boosted trees 0.13 of macro recall and the network 0.27. Under random windows the two models tie, so a random split would have hidden both the size of the drop and the difference between them. In this generator, with this untuned network, the trees lose less; that supports the mechanism, not a ranking of model families. The ten spectral features alone score well below the full set under both splits. Is the drop an accident of one generator draw, or does it come from run-level structure? A sweep of the trees answers both:</p>
                 <div class="post-table"><table>
-                    <thead><tr><th>Generator setting</th><th>Random windows</th><th>Whole runs</th><th>Drop</th></tr></thead>
+                    <thead><tr><th>Generator setting</th><th class="nw">Random windows</th><th class="nw">Whole runs</th><th>Drop</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Generator setting">Generator seed 0 (the table above)</td><td data-label="Random windows">0.85 &plusmn; 0.04</td><td data-label="Whole runs">0.72 &plusmn; 0.03</td><td data-label="Drop">0.13</td></tr>
-                        <tr><td data-label="Generator setting">Generator seed 1</td><td data-label="Random windows">0.89 &plusmn; 0.04</td><td data-label="Whole runs">0.79 &plusmn; 0.03</td><td data-label="Drop">0.10</td></tr>
-                        <tr><td data-label="Generator setting">Generator seed 2</td><td data-label="Random windows">0.83 &plusmn; 0.05</td><td data-label="Whole runs">0.68 &plusmn; 0.06</td><td data-label="Drop">0.15</td></tr>
-                        <tr><td data-label="Generator setting">Generator seed 3</td><td data-label="Random windows">0.83 &plusmn; 0.05</td><td data-label="Whole runs">0.76 &plusmn; 0.06</td><td data-label="Drop">0.07</td></tr>
-                        <tr><td data-label="Generator setting">Background-mix concentration 0.5 (runs differ a lot)</td><td data-label="Random windows">0.89 &plusmn; 0.08</td><td data-label="Whole runs">0.77 &plusmn; 0.10</td><td data-label="Drop">0.12</td></tr>
-                        <tr><td data-label="Generator setting">Background-mix concentration 2 (the table above)</td><td data-label="Random windows">0.85 &plusmn; 0.04</td><td data-label="Whole runs">0.72 &plusmn; 0.03</td><td data-label="Drop">0.13</td></tr>
-                        <tr><td data-label="Generator setting">Background-mix concentration 20</td><td data-label="Random windows">0.81 &plusmn; 0.03</td><td data-label="Whole runs">0.78 &plusmn; 0.03</td><td data-label="Drop">0.03</td></tr>
-                        <tr><td data-label="Generator setting">Background-mix concentration 200 (runs nearly alike)</td><td data-label="Random windows">0.73 &plusmn; 0.05</td><td data-label="Whole runs">0.75 &plusmn; 0.04</td><td data-label="Drop">-0.02</td></tr>
+                        <tr><td data-label="Generator setting">Generator seed 0 (the table above)</td><td class="nw" data-label="Random windows">0.85 &plusmn; 0.04</td><td class="nw" data-label="Whole runs">0.72 &plusmn; 0.03</td><td class="nw" data-label="Drop">0.13</td></tr>
+                        <tr><td data-label="Generator setting">Generator seed 1</td><td class="nw" data-label="Random windows">0.89 &plusmn; 0.04</td><td class="nw" data-label="Whole runs">0.79 &plusmn; 0.03</td><td class="nw" data-label="Drop">0.10</td></tr>
+                        <tr><td data-label="Generator setting">Generator seed 2</td><td class="nw" data-label="Random windows">0.83 &plusmn; 0.05</td><td class="nw" data-label="Whole runs">0.68 &plusmn; 0.06</td><td class="nw" data-label="Drop">0.15</td></tr>
+                        <tr><td data-label="Generator setting">Generator seed 3</td><td class="nw" data-label="Random windows">0.83 &plusmn; 0.05</td><td class="nw" data-label="Whole runs">0.76 &plusmn; 0.06</td><td class="nw" data-label="Drop">0.07</td></tr>
+                        <tr><td data-label="Generator setting">Background-mix concentration 0.5 (runs differ a lot)</td><td class="nw" data-label="Random windows">0.89 &plusmn; 0.08</td><td class="nw" data-label="Whole runs">0.77 &plusmn; 0.10</td><td class="nw" data-label="Drop">0.12</td></tr>
+                        <tr><td data-label="Generator setting">Background-mix concentration 2 (the table above)</td><td class="nw" data-label="Random windows">0.85 &plusmn; 0.04</td><td class="nw" data-label="Whole runs">0.72 &plusmn; 0.03</td><td class="nw" data-label="Drop">0.13</td></tr>
+                        <tr><td data-label="Generator setting">Background-mix concentration 20</td><td class="nw" data-label="Random windows">0.81 &plusmn; 0.03</td><td class="nw" data-label="Whole runs">0.78 &plusmn; 0.03</td><td class="nw" data-label="Drop">0.03</td></tr>
+                        <tr><td data-label="Generator setting">Background-mix concentration 200 (runs nearly alike)</td><td class="nw" data-label="Random windows">0.73 &plusmn; 0.05</td><td class="nw" data-label="Whole runs">0.75 &plusmn; 0.04</td><td class="nw" data-label="Drop">-0.02</td></tr>
                     </tbody>
                 </table></div>
                 <p>Synthetic data, boosted trees only, macro recall, mean &plusmn; standard deviation over five trials each. The first four rows redraw the dataset with other generator seeds; the drop stays positive, between 0.07 and 0.15. The last four rows change how much the background mix differs between runs (the Dirichlet concentration of the activity mix; larger means more alike). The drop is 0.12 to 0.13 when runs differ and falls to 0.03 and then to &minus;0.02 (within noise) when they are nearly alike. So the penalty comes from run-level structure that a random split lets the model memorise, not from the class sizes or the model. Whether real recordings of one run share as much structure is untested here.</p>
                 <p><a href="/assets/blog/threatgraph/threatgraph-lab.zip">Download the lab (zip)</a>. It needs numpy. <code>python3 -m pytest -q</code> runs 11 tests in a few seconds, among them a finite-difference check of the network's gradients, a check that no run is shared across a grouped split and checks of the shipped results and sweep. <code>python3 run_lab.py</code> rewrites <code>results.json</code> in about two minutes on one core; <code>python3 sweep.py</code> rewrites <code>sweep.json</code> in several minutes.</p>
 
-                <h2 id="design-note-embeddings-and-real-time-serving">Design note: embeddings and real-time serving</h2>
-                <p>Nothing in this section was evaluated. The patent application adds a graph embedding network, trained on pairs of graphs, whose output vector would join the hand-built features as extra XGBoost columns, and a serving loop that accepts a prediction only if it agrees with its neighbouring windows. This post reports no latency, stability or embedding result for either. In a test, the XGBoost model alone was served as a KServe InferenceService and answered sample requests; no latency was recorded.</p>
-                <details class="post-details">
-                <summary>The design in more detail</summary>
-                <p>The embedding network would be trained in PyTorch on pairs of graphs (the Siamese set-up from Li et al., 2019) and map each window to one fixed-size vector. The serving loop would stream telemetry through Kafka and build a graph per 500 ms window. The claims assess &ldquo;a gradient between predictions for neighboring graph slices&rdquo;, so an isolated spike such as 0.15, 1.0, 0.0 is treated as noise.</p>
+                <h2 id="embeddings-and-the-training-pipeline">Beyond the paper: embeddings and the training pipeline</h2>
+                <p>The paper compares hand-built features and graph networks side by side. In the system I built around it, the knowledge graphs were stored in <a href="https://www.arangodb.com" target="_blank" rel="noopener noreferrer">ArangoDB</a>, a graph database (the same one later used for <a href="/blog/aether-network-digital-twin-gnn">Aether's network knowledge graph</a>), and fed a graph neural network whose outputs were used to re-engineer features and as extra inputs to the XGBoost model. The paper does not cover that combination, and this post publishes no score for it or for the pipeline below.</p>
+
+                <h3>Embedding research before the pipeline</h3>
+                <p>In June 2023, with Lennart Gulikers, I compared two ways of embedding a knowledge graph of system activity, a collection of (head, relation, tail) triples. The goals were to compare graphs, find anomalous graphs and find suspicious parts inside one. All tests below are exploratory, on synthetic graphs (and, for the first method, subgraphs of the public Freebase knowledge graph). They are not results on attack data.</p>
+                <ul>
+                    <li><strong>Entity level.</strong> Translational models such as TransE give every entity and relation its own point, so the total size grows with the graph. That suits clustering and anomaly detection of single entities such as processes and files. It does not suit comparing graphs: the embedding is not unique (it can be rotated) and its size depends on the graph. I tested TransE on 200 nodes in two cliques of 100, with 0%, 10% and 100% of edges running between the two, embedded in two dimensions and then clustered. The clusters were clear at 0% and still visible at 10%. At 100% there are no clusters left to find, by construction.</li>
+                    <li><strong>Graph level.</strong> The requirements are a fixed dimension whatever the graph size, similar graphs close together, permutation invariance and different graphs far apart. Learning can be relaxed to classifying pairs of graphs as similar (a few edges added or deleted, or the nodes permuted) or dissimilar (many edits). I compared three methods from the literature: Graph Embedding Networks, which learn network parameters on that pair formulation (the cost is quadratic in the number of graphs); Graph Random Neural Features, which use many random-weight networks and need no learning; and Wasserstein embedding, which approximates optimal transport between sets of node embeddings (linear cost).</li>
+                </ul>
+                <p>One check of a Graph Embedding Network, trained on random 50-node graphs with a two-dimensional embedding: after removing 1, 5, 10 and 20 edges from a graph, the distance between its embedding and the original's was 0.016, 0.026, 0.056 and 0.073. Similar graphs did get similar embeddings, and the distance rose with the number of edits (Figure 11). We judged Graph Embedding Networks and Graph Random Neural Features the most promising.</p>
+
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-cy-ged">
+                        <title id="fig-cy-ged">Synthetic random 50-node graphs. Distance between the embedding of a graph and the embedding of the same graph after removing edges: 0.016 for 1 edge, 0.026 for 5, 0.056 for 10 and 0.073 for 20.</title>
+                        <text class="d-head" x="10" y="22">Synthetic graphs: embedding distance after edge removal</text>
+                        <line class="d-line" x1="80" y1="240.0" x2="680" y2="240.0" style="opacity:0.25"/>
+                        <text class="d-small" x="72" y="244.0" text-anchor="end">0</text>
+                        <line class="d-line" x1="80" y1="190.0" x2="680" y2="190.0" style="opacity:0.25"/>
+                        <text class="d-small" x="72" y="194.0" text-anchor="end">0.02</text>
+                        <line class="d-line" x1="80" y1="140.0" x2="680" y2="140.0" style="opacity:0.25"/>
+                        <text class="d-small" x="72" y="144.0" text-anchor="end">0.04</text>
+                        <line class="d-line" x1="80" y1="90.0" x2="680" y2="90.0" style="opacity:0.25"/>
+                        <text class="d-small" x="72" y="94.0" text-anchor="end">0.06</text>
+                        <line class="d-line" x1="80" y1="40.0" x2="680" y2="40.0" style="opacity:0.25"/>
+                        <text class="d-small" x="72" y="44.0" text-anchor="end">0.08</text>
+                        <text class="d-small" x="80" y="262" text-anchor="middle">0</text>
+                        <text class="d-small" x="230" y="262" text-anchor="middle">5</text>
+                        <text class="d-small" x="380" y="262" text-anchor="middle">10</text>
+                        <text class="d-small" x="530" y="262" text-anchor="middle">15</text>
+                        <text class="d-small" x="680" y="262" text-anchor="middle">20</text>
+                        <polyline class="d-line" style="fill:none" points="110,200.0 230,175.0 380,100.0 680,57.5"/>
+                        <circle class="d-accent" cx="110" cy="200.0" r="5"/>
+                        <text class="d-small" x="110" y="188.0" text-anchor="middle">0.016</text>
+                        <circle class="d-accent" cx="230" cy="175.0" r="5"/>
+                        <text class="d-small" x="230" y="163.0" text-anchor="middle">0.026</text>
+                        <circle class="d-accent" cx="380" cy="100.0" r="5"/>
+                        <text class="d-small" x="380" y="88.0" text-anchor="middle">0.056</text>
+                        <circle class="d-accent" cx="680" cy="57.5" r="5"/>
+                        <text class="d-small" x="680" y="45.5" text-anchor="middle">0.073</text>
+                        <text class="d-text" x="380" y="286" text-anchor="middle">Edges removed from a 50-node graph</text>
+                        <text class="d-small" x="10" y="150" transform="rotate(-90 10 150)" text-anchor="middle">Embedding distance</text>
+                    </svg>
+                    <figcaption>Figure 11. A Graph Embedding Network on synthetic random graphs: the embedding moves further from the original as more edges are removed. One test, from the June 2023 deck.</figcaption>
+                </figure>
+
+                <h3>The design, November 2023</h3>
+                <p>The embedding research fed a design I drew in late October 2023 for the whole pipeline. The knowledge graph is pulled from ArangoDB, a splitter cuts it into subgraphs, and features are built at two levels: entity-level (for each node and edge type, is it present and how frequent is it) and graph-level (re-engineered from the entity-level ones). A PyTorch graph embedding model, graph neural networks arranged as a Siamese network after <a href="https://arxiv.org/abs/1904.12787" target="_blank" rel="noopener noreferrer">Li et al. (ICML 2019)</a>, maps each subgraph to a vector, and the vector's coordinates become extra features. An XGBoost classifier on the combined table outputs the probability that a subgraph is malicious, with a decision threshold tuned to limit false positives. A prediction could trigger an offline query search, support an investigation or flag an unseen attack that looks like a known one. The design named Katib for hyperparameter search, KServe for serving and MLflow for monitoring. The slide's example probabilities were illustrative, and no results are quoted from it.</p>
+
+                <h3>What the code does</h3>
+                <p>The release that followed (2.0.20) kept the shape of that design and settled the details. The data were runs of activity: attacks emulated in a Kubernetes test environment, and background activity from real workloads.</p>
+                <ul>
+                    <li><strong>Cleaning.</strong> Duplicate facts are removed, entities of the cluster's own infrastructure (storage, networking, DNS) are dropped as noise, and path entities are folded into the files they describe. An optional resampling of timestamps matches the event density of the emulated attacks to that of the background.</li>
+                    <li><strong>Cutting by time, splitting by run.</strong> A subgraph is a sliding window of five seconds of activity. Whole runs, not windows, go to training, validation or test, because neighbouring windows of one run are near-duplicates and would leak across the split (Figure 12). The live stream service builds its windows with the same code, and a unit test checks that live and offline windowing give the same subgraphs.</li>
+                    <li><strong>Features.</strong> Two numbers (presence and normalised frequency) for each of 21 node kinds and 26 edge kinds, plus 12 co-occurrence features that multiply two to four indicators on one node, for example a sensitive path that is also a known miner binary. They encode an analyst's rules as AND conditions. Constant columns go first, then columns with variance below 0.01: in one run of the April 2024 notebook, 121 columns became 58 and then 44.</li>
+                    <li><strong>The embedding as built.</strong> MLP encoders, five propagation layers with GRU updates on 32-number states, a gated sum over nodes, and a two-number output per subgraph. Two coordinates were a choice for inspection: they can be plotted and checked with k-nearest neighbours. The loss is a margin loss on Euclidean distance over pairs. A pair counts as similar when both subgraphs come from the same class, and each member gets one random leaf added and its nodes permuted, so the network learns the class and ignores node order. That differs from the June 2023 plan, where similar meant a few edits apart (Figure 13).</li>
+                    <li><strong>The classifier as built.</strong> XGBoost (LightGBM came first) behind median imputation, wrapped in isotonic calibration over five folds with class-balanced sample weights, so that a probability of 0.8 means roughly 80 per cent on imbalanced data. Hyperparameters are found by Bayesian search with scikit-optimize inside one pipeline step: an inner five-fold search within each of five outer folds, 20 iterations in the pipeline configuration. Katib was not needed for that. SHAP plots explain the features behind a flag.</li>
+                </ul>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 270" role="img" aria-labelledby="fig-cy-windows">
+                    <title id="fig-cy-windows">Three runs of activity, each cut into five-second windows; all windows of a run go to one split: run 1 to training, run 2 to validation, run 3 to test.</title>
+                    <defs><marker id="cy-arrow8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+                    <text class="d-head" x="10" y="22">Cut by time, split by run</text>
+<text class="d-text" x="20" y="62" style="font-weight:600">Run 1</text>
+<text class="d-small" x="20" y="78">attack emulation</text>
+<rect class="d-box" x="170" y="44" width="420" height="40" rx="6"/>
+<rect class="d-accent" x="178" y="52" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="219" y="52" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="260" y="52" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="301" y="52" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="342" y="52" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="383" y="52" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="424" y="52" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="465" y="52" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="506" y="52" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="547" y="52" width="36" height="24" rx="4"/>
+<line class="d-line" x1="590" y1="64" x2="622" y2="64" marker-end="url(#cy-arrow8)"/>
+<text class="d-text" x="630" y="69">train</text>
+<text class="d-text" x="20" y="122" style="font-weight:600">Run 2</text>
+<text class="d-small" x="20" y="138">background</text>
+<rect class="d-box" x="170" y="104" width="420" height="40" rx="6"/>
+<rect class="d-accent" x="178" y="112" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="219" y="112" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="260" y="112" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="301" y="112" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="342" y="112" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="383" y="112" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="424" y="112" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="465" y="112" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="506" y="112" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="547" y="112" width="36" height="24" rx="4"/>
+<line class="d-line" x1="590" y1="124" x2="622" y2="124" marker-end="url(#cy-arrow8)"/>
+<text class="d-text" x="630" y="129">validation</text>
+<text class="d-text" x="20" y="182" style="font-weight:600">Run 3</text>
+<text class="d-small" x="20" y="198">attack emulation</text>
+<rect class="d-box" x="170" y="164" width="420" height="40" rx="6"/>
+<rect class="d-accent" x="178" y="172" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="219" y="172" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="260" y="172" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="301" y="172" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="342" y="172" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="383" y="172" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="424" y="172" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="465" y="172" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="506" y="172" width="36" height="24" rx="4"/>
+<rect class="d-accent" x="547" y="172" width="36" height="24" rx="4"/>
+<line class="d-line" x1="590" y1="184" x2="622" y2="184" marker-end="url(#cy-arrow8)"/>
+<text class="d-text" x="630" y="189">test</text>
+                    <text class="d-small" x="360" y="238" text-anchor="middle">Each small box is one 5 s window (sliding in the pipeline). Every window of a run goes to the same split.</text>
+                    <text class="d-small" x="360" y="258" text-anchor="middle">Neighbouring windows of one run are near-duplicates; a random split would put them on both sides.</text>
+                    </svg>
+                    <figcaption>Figure 12. How the code cuts and splits the data: windows by time, splits by run. A schematic with three runs; the real data had many more.</figcaption>
+                </figure>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-cy-siamese">
+                    <title id="fig-cy-siamese">The embedding is trained on pairs: two subgraphs, each with a random leaf added and nodes permuted, pass through the same graph network and become two-number vectors; a margin loss pulls same-class pairs together and pushes different-class pairs apart.</title>
+                    <defs><marker id="cy-arrow9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+                    <text class="d-head" x="10" y="22">Training the embedding on pairs</text>
+                    <rect class="d-box" x="20" y="46" width="150" height="60" rx="8"/>
+                    <text class="d-text" x="95" y="70" text-anchor="middle" style="font-weight:600">Subgraph i</text>
+                    <text class="d-small" x="95" y="88" text-anchor="middle">+ random leaf, permuted</text>
+                    <rect class="d-box" x="20" y="186" width="150" height="60" rx="8"/>
+                    <text class="d-text" x="95" y="210" text-anchor="middle" style="font-weight:600">Subgraph j</text>
+                    <text class="d-small" x="95" y="228" text-anchor="middle">+ random leaf, permuted</text>
+                    <rect class="d-accent" x="210" y="40" width="210" height="72" rx="8"/>
+                    <text class="d-text" x="315" y="62" text-anchor="middle" style="font-weight:600">Graph network</text>
+                    <text class="d-small" x="315" y="80" text-anchor="middle">MLP encoders, 5 GRU layers,</text>
+                    <text class="d-small" x="315" y="96" text-anchor="middle">gated sum over nodes</text>
+                    <rect class="d-accent" x="210" y="180" width="210" height="72" rx="8"/>
+                    <text class="d-text" x="315" y="202" text-anchor="middle" style="font-weight:600">Graph network</text>
+                    <text class="d-small" x="315" y="220" text-anchor="middle">MLP encoders, 5 GRU layers,</text>
+                    <text class="d-small" x="315" y="236" text-anchor="middle">gated sum over nodes</text>
+                    <line class="d-dash" x1="315" y1="112" x2="315" y2="180"/>
+                    <text class="d-small" x="323" y="150">same weights</text>
+                    <rect class="d-box" x="460" y="56" width="110" height="40" rx="8"/>
+                    <text class="d-small" x="515" y="80" text-anchor="middle">2 numbers</text>
+                    <rect class="d-box" x="460" y="196" width="110" height="40" rx="8"/>
+                    <text class="d-small" x="515" y="220" text-anchor="middle">2 numbers</text>
+                    <rect class="d-accent" x="588" y="106" width="124" height="80" rx="8"/>
+                    <text class="d-text" x="650" y="128" text-anchor="middle" style="font-weight:600">Margin loss</text>
+                    <text class="d-small" x="650" y="146" text-anchor="middle">on distance</text>
+                    <text class="d-small" x="650" y="162" text-anchor="middle">same class: pull</text>
+                    <text class="d-small" x="650" y="178" text-anchor="middle">other class: push</text>
+                    <line class="d-line" x1="170" y1="76" x2="210" y2="76" marker-end="url(#cy-arrow9)"/>
+                    <line class="d-line" x1="170" y1="216" x2="210" y2="216" marker-end="url(#cy-arrow9)"/>
+                    <line class="d-line" x1="420" y1="76" x2="460" y2="76" marker-end="url(#cy-arrow9)"/>
+                    <line class="d-line" x1="420" y1="216" x2="460" y2="216" marker-end="url(#cy-arrow9)"/>
+                    <line class="d-line" x1="570" y1="76" x2="588" y2="126" marker-end="url(#cy-arrow9)"/>
+                    <line class="d-line" x1="570" y1="216" x2="588" y2="166" marker-end="url(#cy-arrow9)"/>
+                    <text class="d-small" x="360" y="282" text-anchor="middle">After training, each subgraph is embedded on its own; its two numbers join the feature table for XGBoost.</text>
+                    </svg>
+                    <figcaption>Figure 13. The embedding as built: a Siamese graph network trained so that subgraphs of the same class land close together and those of different classes far apart.</figcaption>
+                </figure>
+                <p>Two checks in the code say more about the embedding than a score would. A test that runs in CI embeds frozen data and requires a k-means overlap score of at least 0.9 when the classes are separable, and between 0.35 and 0.65, around chance, when both samples come from the same distribution. The notebooks run the same idea as experiments: attack against background, next to background against background as a negative control, first with a synthetic background generated by a Markov chain and later with real background activity. An ablation in an early notebook gave the most useful lesson: adding eight graph-level features to the two embedding coordinates without tuning made the classifier worse, and with a proper hyperparameter search every variant calibrated well. Tuning mattered as much as the features.</p>
+
+                <h3>The training pipeline</h3>
+                <p>By July 2024 the training side ran as a Kubeflow pipeline, as a deck written with Lennart shows (see <a href="/blog/kubeflow-mlops">Kubeflow in 2026: Components and a Local Pipeline Run</a> for the tool). Its steps, in order: load the parameters and data, preprocess and cut the windows, train the embedding on one GPU, embed every window, build the table, drop constant and low-variance columns, train the classifier, draw the SHAP plots, and store the results. Each run got one id, the concatenation of the pipeline name and version, the data version, the split version, the features version, the embedding version, the XGBoost version and a timestamp, so every result traced back to the exact version of each component, and the same string names the model's directory in the store. The deck describes the training data as split 50 per cent for the embedding, 40 per cent for XGBoost and 10 per cent held out.</p>
+
+                <h3>How runs were selected</h3>
+                <ul>
+                    <li><strong>Measures.</strong> Balanced accuracy, macro-F1 and PR-AUC, the last because the data is imbalanced. Early runs optimised balanced accuracy; the final pipeline configuration optimises PR-AUC. Log loss and the Brier score with its decomposition (reliability, resolution, uncertainty) were reported alongside.</li>
+                    <li><strong>Choice.</strong> The best run in a batch was the one with the highest PR-AUC. Post-checks then confirmed that it also had the best macro-F1 and the lowest log loss.</li>
+                    <li><strong>Release.</strong> The selected run's embedding model, classifier, feature list and parameters were committed to a model store in Git LFS, and a CI workflow on that store copied them to object storage for the development, staging and production environments in turn.</li>
+                </ul>
+
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 260" role="img" aria-labelledby="fig-cy-mlops">
-                        <title id="fig-cy-mlops">Offline lane: load data, preprocess, train GNN, train XGBoost, evaluate and select, all in Kubeflow. Online lane: Kafka stream, window graph, KServe embedding, KServe XGBoost, stability check and alert. The best models flow from offline to online</title>
+                        <title id="fig-cy-mlops">Training in Kubeflow: load versioned data, split 50, 40 and 10 per cent, train a PyTorch graph embedding, train a calibrated XGBoost classifier, select the best run by PR-AUC. Release: model store in Git LFS, object storage via GitOps, KServe fetches the selected model for real-time detection</title>
                         <defs><marker id="cy-arrow7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
-                        <text class="d-head" x="10.0" y="20.0">Offline: Kubeflow Pipelines</text>
+                        <text class="d-head" x="10" y="20">Training: Kubeflow Pipelines</text>
                         <rect class="d-box" x="10" y="32" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="72.0" y="60.0" text-anchor="middle">Load data</text>
-                        <text class="d-small" x="72.0" y="76.0" text-anchor="middle">versioned runs</text>
+                        <text class="d-text" x="72" y="60" text-anchor="middle">Load data</text>
+                        <text class="d-small" x="72" y="76" text-anchor="middle">versioned inputs</text>
                         <line class="d-line" x1="134" y1="64" x2="156" y2="64" marker-end="url(#cy-arrow7)"/>
                         <rect class="d-box" x="150" y="32" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="212.0" y="52.0" text-anchor="middle">Preprocess</text>
-                        <text class="d-small" x="212.0" y="68.0" text-anchor="middle">graphs per class,</text>
-                        <text class="d-small" x="212.0" y="84.0" text-anchor="middle">train/val/test</text>
+                        <text class="d-text" x="212" y="52" text-anchor="middle">Windows</text>
+                        <text class="d-small" x="212" y="68" text-anchor="middle">5 s, sliding,</text>
+                        <text class="d-small" x="212" y="84" text-anchor="middle">split by run</text>
                         <line class="d-line" x1="274" y1="64" x2="296" y2="64" marker-end="url(#cy-arrow7)"/>
-                        <rect class="d-box" x="290" y="32" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="352.0" y="60.0" text-anchor="middle">Train GNN</text>
-                        <text class="d-small" x="352.0" y="76.0" text-anchor="middle">embedding model</text>
+                        <rect class="d-accent" x="290" y="32" width="124" height="64" rx="8"/>
+                        <text class="d-text" x="352" y="52" text-anchor="middle">Embedding</text>
+                        <text class="d-small" x="352" y="68" text-anchor="middle">PyTorch graph</text>
+                        <text class="d-small" x="352" y="84" text-anchor="middle">embedding</text>
                         <line class="d-line" x1="414" y1="64" x2="436" y2="64" marker-end="url(#cy-arrow7)"/>
-                        <rect class="d-box" x="430" y="32" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="492.0" y="60.0" text-anchor="middle">Train XGBoost</text>
-                        <text class="d-small" x="492.0" y="76.0" text-anchor="middle">combined features</text>
+                        <rect class="d-accent" x="430" y="32" width="124" height="64" rx="8"/>
+                        <text class="d-text" x="492" y="52" text-anchor="middle">XGBoost</text>
+                        <text class="d-small" x="492" y="68" text-anchor="middle">classifier,</text>
+                        <text class="d-small" x="492" y="84" text-anchor="middle">calibrated</text>
                         <line class="d-line" x1="554" y1="64" x2="576" y2="64" marker-end="url(#cy-arrow7)"/>
                         <rect class="d-box" x="570" y="32" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="632.0" y="60.0" text-anchor="middle">Evaluate, select</text>
-                        <text class="d-small" x="632.0" y="76.0" text-anchor="middle">metrics, SHAP</text>
+                        <text class="d-text" x="632" y="60" text-anchor="middle">Select</text>
+                        <text class="d-small" x="632" y="76" text-anchor="middle">best run by PR-AUC</text>
                         <line class="d-dash" x1="10" y1="122" x2="710" y2="122"/>
-                        <text class="d-head" x="10.0" y="148.0">Online: per time window</text>
+                        <text class="d-head" x="90" y="148">Release and serving</text>
                         <rect class="d-box" x="10" y="160" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="72.0" y="188.0" text-anchor="middle">Kafka</text>
-                        <text class="d-small" x="72.0" y="204.0" text-anchor="middle">telemetry stream</text>
+                        <text class="d-text" x="72" y="180" text-anchor="middle">Model store</text>
+                        <text class="d-small" x="72" y="196" text-anchor="middle">Git LFS, with</text>
+                        <text class="d-small" x="72" y="212" text-anchor="middle">metrics</text>
                         <line class="d-line" x1="134" y1="192" x2="156" y2="192" marker-end="url(#cy-arrow7)"/>
                         <rect class="d-box" x="150" y="160" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="212.0" y="188.0" text-anchor="middle">Window graph</text>
-                        <text class="d-small" x="212.0" y="204.0" text-anchor="middle">triplets, 500 ms</text>
+                        <text class="d-text" x="212" y="188" text-anchor="middle">Object storage</text>
+                        <text class="d-small" x="212" y="204" text-anchor="middle">dev, staging, prod</text>
                         <line class="d-line" x1="274" y1="192" x2="296" y2="192" marker-end="url(#cy-arrow7)"/>
                         <rect class="d-accent" x="290" y="160" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="352.0" y="188.0" text-anchor="middle">KServe</text>
-                        <text class="d-small" x="352.0" y="204.0" text-anchor="middle">GNN embedding</text>
+                        <text class="d-text" x="352" y="180" text-anchor="middle">Model server</text>
+                        <text class="d-small" x="352" y="196" text-anchor="middle">gRPC server,</text>
+                        <text class="d-small" x="352" y="212" text-anchor="middle">both models</text>
                         <line class="d-line" x1="414" y1="192" x2="436" y2="192" marker-end="url(#cy-arrow7)"/>
-                        <rect class="d-accent" x="430" y="160" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="492.0" y="188.0" text-anchor="middle">KServe</text>
-                        <text class="d-small" x="492.0" y="204.0" text-anchor="middle">XGBoost</text>
-                        <line class="d-line" x1="554" y1="192" x2="576" y2="192" marker-end="url(#cy-arrow7)"/>
-                        <rect class="d-box" x="570" y="160" width="124" height="64" rx="8"/>
-                        <text class="d-text" x="632.0" y="188.0" text-anchor="middle">Stability check</text>
-                        <text class="d-small" x="632.0" y="204.0" text-anchor="middle">then alert</text>
-                        <path class="d-line" style="fill:none" d="M632 96 L632 112 L492 112 L492 156" marker-end="url(#cy-arrow7)"/>
-                        <path class="d-line" style="fill:none" d="M632 112 L352 112 L352 156" marker-end="url(#cy-arrow7)"/>
-                        <text class="d-small" x="500.0" y="108.0">best models deployed</text>
-                        <text class="d-small" x="360.0" y="250.0" text-anchor="middle">Training runs as pipeline steps on the cluster; inference serves the selected models behind KServe.</text>
+                        <rect class="d-box" x="430" y="160" width="124" height="64" rx="8"/>
+                        <text class="d-text" x="492" y="188" text-anchor="middle">Stream service</text>
+                        <text class="d-small" x="492" y="204" text-anchor="middle">Kafka, 5 s windows</text>
+                        <path class="d-line" style="fill:none" d="M632 96 L632 112 L72 112 L72 156" marker-end="url(#cy-arrow7)"/>
+                        <text class="d-small" x="360" y="250" text-anchor="middle">One run id covers the versions of the data, split, features, embedding and XGBoost step.</text>
                     </svg>
-                    <figcaption>Figure 11. The design: one pipeline trains, the other serves. Design only.</figcaption>
+                    <figcaption>Figure 14. The training pipeline and the path to serving, as built. No scores from it are published.</figcaption>
                 </figure>
-                <p>Training is the lane we ran, as a Kubeflow pipeline (see <a href="/blog/kubeflow-mlops">Kubeflow in 2026: Components and a Local Pipeline Run</a>). The serving lane is the design. A PyTorch embedding model was packaged as a TorchServe model archive for KServe's PyTorch runtime; I have no record that it was served, and no embedding result exists.</p>
+
+                <p>Serving had two parts. A model server, a custom gRPC server that speaks KServe's Open Inference Protocol (v2), hosts both models: a client sends a batch of subgraphs, gets their embeddings back, joins them with the graph-level features and sends the table to the classifier for probabilities. A stream service reads node and edge topics from Kafka, closes a five-second window as its timestamps pass, builds the subgraph with the training code, calls the model server and forwards a detection over mutually authenticated gRPC when the attack probability passes a threshold (Figure 15). The threshold is a setting of the service, not of the model, and was left to tune with the people who receive the alerts. Separately, in a test the XGBoost model alone, served as a KServe InferenceService, answered sample requests. I have no latency figures for any of it, and no scores from the pipeline are given here: the data were lab-scale, with test sets of a few hundred windows.</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 250" role="img" aria-labelledby="fig-cy-stream">
+                    <title id="fig-cy-stream">The stream service reads node and edge topics from Kafka, closes five-second windows, builds subgraphs with the training code, and calls the model server, which embeds them, joins the graph-level features and classifies; a detection is forwarded over gRPC with mutual TLS when the probability passes a threshold.</title>
+                    <defs><marker id="cy-arrow10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+                    <text class="d-head" x="10" y="22">Stream service and model server</text>
+                    <rect class="d-box" x="20" y="40" width="150" height="56" rx="8"/>
+                    <text class="d-text" x="95" y="63" text-anchor="middle" style="font-weight:600">Kafka</text>
+                    <text class="d-small" x="95" y="81" text-anchor="middle">node and edge topics</text>
+                    <rect class="d-accent" x="210" y="40" width="150" height="56" rx="8"/>
+                    <text class="d-text" x="285" y="63" text-anchor="middle" style="font-weight:600">Window buffer</text>
+                    <text class="d-small" x="285" y="81" text-anchor="middle">closes each 5 s window</text>
+                    <rect class="d-accent" x="400" y="40" width="160" height="56" rx="8"/>
+                    <text class="d-text" x="480" y="63" text-anchor="middle" style="font-weight:600">Subgraph builder</text>
+                    <text class="d-small" x="480" y="81" text-anchor="middle">same code as training</text>
+                    <line class="d-line" x1="170" y1="68" x2="210" y2="68" marker-end="url(#cy-arrow10)"/>
+                    <line class="d-line" x1="360" y1="68" x2="400" y2="68" marker-end="url(#cy-arrow10)"/>
+                    <rect class="d-box" x="330" y="130" width="370" height="90" rx="10"/>
+                    <text class="d-small" x="515" y="148" text-anchor="middle">Model server: gRPC, Open Inference Protocol</text>
+                    <rect class="d-accent" x="345" y="160" width="100" height="44" rx="6"/>
+                    <text class="d-small" x="395" y="186" text-anchor="middle">embedding</text>
+                    <rect class="d-accent" x="470" y="160" width="100" height="44" rx="6"/>
+                    <text class="d-small" x="520" y="179" text-anchor="middle">+ graph-level</text>
+                    <text class="d-small" x="520" y="195" text-anchor="middle">features</text>
+                    <rect class="d-accent" x="595" y="160" width="90" height="44" rx="6"/>
+                    <text class="d-small" x="640" y="186" text-anchor="middle">classifier</text>
+                    <line class="d-line" x1="445" y1="182" x2="470" y2="182" marker-end="url(#cy-arrow10)"/>
+                    <line class="d-line" x1="570" y1="182" x2="595" y2="182" marker-end="url(#cy-arrow10)"/>
+                    <line class="d-line" x1="480" y1="96" x2="480" y2="130" marker-end="url(#cy-arrow10)"/>
+                    <rect class="d-accent" x="180" y="150" width="110" height="56" rx="8"/>
+                    <text class="d-text" x="235" y="173" text-anchor="middle" style="font-weight:600">Threshold</text>
+                    <text class="d-small" x="235" y="191" text-anchor="middle">service setting</text>
+                    <rect class="d-box" x="20" y="150" width="120" height="56" rx="8"/>
+                    <text class="d-text" x="80" y="173" text-anchor="middle" style="font-weight:600">Detection</text>
+                    <text class="d-small" x="80" y="191" text-anchor="middle">gRPC, mutual TLS</text>
+                    <line class="d-line" x1="330" y1="178" x2="290" y2="178" marker-end="url(#cy-arrow10)"/>
+                    <line class="d-line" x1="180" y1="178" x2="140" y2="178" marker-end="url(#cy-arrow10)"/>
+                    <text class="d-small" x="360" y="240" text-anchor="middle">No latency was measured. Shaded parts are the pipeline's own code.</text>
+                    </svg>
+                    <figcaption>Figure 15. Serving: the stream service windows live activity with the training code and asks the model server for a probability; only probabilities above the threshold leave as detections.</figcaption>
+                </figure>
+                <details class="post-details">
+                <summary>The patent application's design</summary>
+                <p>The patent application adds a graph embedding network, trained in PyTorch on pairs of graphs (the Siamese set-up from Li et al., 2019), whose fixed-size output vector would join the hand-built features as extra XGBoost columns, and a serving loop that accepts a prediction only if it agrees with its neighbouring windows. The serving loop would stream telemetry through Kafka and build a graph per 500 ms window. The claims assess &ldquo;a gradient between predictions for neighboring graph slices&rdquo;, so an isolated spike such as 0.15, 1.0, 0.0 is treated as noise. The stream service that was built used five-second windows. This post reports no latency, stability or embedding result for either.</p>
                 </details>
 
                 <h2 id="where-deep-learning-and-llms-fit">Where deep learning and LLMs fit</h2>
@@ -847,8 +1050,8 @@ for name, value in spectral_features(window_graph(window)).items():
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
                     <li><a href="/blog/ethical-ai-bias-detection">Ethical AI: Identifying and Mitigating Algorithmic Bias</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>AI research</li><li>Evaluation</li><li>Responsible AI</li></ul></li>
+                    <li><a href="/blog/aether-network-digital-twin-gnn">Network Data for AI Agents: Graphs, Snapshots, a GNN</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>MLOps</li><li>Agents</li></ul></li>
                     <li><a href="/blog/eight-practices-neutrino-phd">Eight Statistical Habits from a Neutrino PhD for ML</a><ul class="tag-list" aria-label="Tags"><li>Astrophysics</li><li>Machine Learning</li><li>Evaluation</li></ul></li>
-                    <li><a href="/blog/probabilistic-forecasting-quantiles">Forecasting Many Related Time Series with Quantiles</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Kaggle</li><li>Evaluation</li><li>Forecasting</li></ul></li>
                 </ul>
             </section>
             <!-- /POST-RELATED -->
