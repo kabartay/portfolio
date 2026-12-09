@@ -400,7 +400,7 @@ if __name__ == &quot;__main__&quot;:
     found = check(Path(sys.argv[1] if len(sys.argv) &gt; 1 else &quot;openspec&quot;))
     print(&quot;\n&quot;.join(found) or &quot;openspec tree is sound&quot;)
     sys.exit(1 if found else 0)</code></pre>
-                <p>The result pattern is strict: a Verify line counts as recording one only if a parenthesis starting with a digit, "passed" or "failed" follows, so "Result: 0.4" fails. Loosen the patterns to match your own habit.</p>
+                <p>The result pattern is strict: a Verify line counts as recording one only if a parenthesis starting with a digit, "passed" or "failed" follows, so "Result: 0.4" fails. The fintfm entry quoted above would fail it too: its result is written as a Done note, not in a parenthesis. Loosen the patterns to match your own habit.</p>
                 <p>The <a href="/assets/blog/openspec/openspec-lab.zip">lab</a> holds this file, an invented tree that passes it and an invented tree that fails. Run on the failing one, it prints:</p>
                 <pre><code class="language-text">$ python check_openspec.py demo/openspec
 add-export: proposal lacks &#x27;## Non-goals&#x27;
