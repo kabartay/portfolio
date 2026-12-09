@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Five Render projects: deploy times, 12 to 22 s free-tier cold starts, and a free-hours model checked by simulation but not yet by Render's usage page.">
+    <meta name="description" content="Free Render web services woke in 12 to 22 s, not the documented minute. A free-hours model predicts 496 h a month, untested against Render's usage page.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/render-in-practice">
-    <meta property="og:title" content="Render in Practice: Five Projects, Deploys and Free Tier Limits · Mukharbek Organokov">
-    <meta property="og:description" content="Five Render projects: deploy times, 12 to 22 s free-tier cold starts, and a free-hours model checked by simulation but not yet by Render's usage page.">
+    <meta property="og:title" content="Render's Free Tier: Cold Starts, Hours and Deploys · Mukharbek Organokov">
+    <meta property="og:description" content="Free Render web services woke in 12 to 22 s, not the documented minute. A free-hours model predicts 496 h a month, untested against Render's usage page.">
     <meta property="og:image" content="https://www.organokov.com/assets/og/render-in-practice.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Render in Practice: Five Projects, Deploys and Free Tier Limits · Mukharbek Organokov">
-    <meta name="twitter:description" content="Five Render projects: deploy times, 12 to 22 s free-tier cold starts, and a free-hours model checked by simulation but not yet by Render's usage page.">
+    <meta name="twitter:title" content="Render's Free Tier: Cold Starts, Hours and Deploys · Mukharbek Organokov">
+    <meta name="twitter:description" content="Free Render web services woke in 12 to 22 s, not the documented minute. A free-hours model predicts 496 h a month, untested against Render's usage page.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og/render-in-practice.png">
-    <title>Render in Practice: Five Projects, Deploys and Free Tier Limits · Mukharbek Organokov</title>
+    <title>Render's Free Tier: Cold Starts, Hours and Deploys · Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/render-in-practice" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -43,8 +43,8 @@
         {
           "@type": "BlogPosting",
           "@id": "https://www.organokov.com/blog/render-in-practice#article",
-          "headline": "Render in Practice: Five Projects, Deploys and Free Tier Limits",
-          "description": "Five Render projects: deploy times, 12 to 22 s free-tier cold starts, and a free-hours model checked by simulation but not yet by Render's usage page.",
+          "headline": "Render's Free Tier: Cold Starts, Hours and Deploys",
+          "description": "Free Render web services woke in 12 to 22 s, not the documented minute. A free-hours model predicts 496 h a month, untested against Render's usage page.",
           "url": "https://www.organokov.com/blog/render-in-practice",
           "mainEntityOfPage": "https://www.organokov.com/blog/render-in-practice",
           "image": "https://www.organokov.com/assets/og/render-in-practice.png",
@@ -76,7 +76,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Render in Practice: Five Projects, Deploys and Free Tier Limits",
+              "name": "Render's Free Tier: Cold Starts, Hours and Deploys",
               "item": "https://www.organokov.com/blog/render-in-practice"
             }
           ]
@@ -122,33 +122,34 @@
                         <svg class="blog-art" viewBox="0 0 360 132" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-pill" x="104" y="4" width="84" height="32" rx="16"/><text class="a-tx" x="146" y="25" text-anchor="middle" style="font-size:15px">git push</text><path class="a-line a-line--strong" d="M190 20 H204 M198 14 L204 20 L198 26"/><rect class="a-pill" x="206" y="4" width="64" height="32" rx="16"/><text class="a-tx" x="238" y="25" text-anchor="middle" style="font-size:15px">build</text><path class="a-line a-line--strong" d="M272 20 H286 M280 14 L286 20 L280 26"/><rect class="a-hl" x="288" y="4" width="68" height="32" rx="16"/><text class="a-tx a-tx--dark" x="322" y="25" text-anchor="middle" style="font-size:15px">live</text><path class="a-line a-line--strong" d="M4 92 H98"/><path class="a-line" d="M98 92 H200" style="stroke-dasharray:5 5;stroke-width:2"/><path class="a-hl-line" d="M200 92 L210 54 L220 92" style="stroke-width:3"/><path class="a-line a-line--strong" d="M220 92 H356"/><circle class="a-hl" cx="210" cy="54" r="6"/><text class="a-tx a-tx--muted" x="51" y="82" text-anchor="middle" style="font-size:14px">awake</text><text class="a-tx a-tx--muted" x="149" y="82" text-anchor="middle" style="font-size:14px">asleep 15 min</text><text class="a-tx" x="221" y="58" style="font-size:14px">wake 12 to 22 s</text><text class="a-tx a-tx--muted" x="290" y="82" text-anchor="middle" style="font-size:14px">awake</text><rect class="a-faint" x="4" y="110" width="150" height="14" rx="7"/><rect class="a-solid--dim" x="4" y="110" width="149" height="14" rx="7"/><text class="a-tx" x="162" y="122" style="font-size:14px">750 h a month, shared</text></svg>
                         <span class="blog-kicker">Tools</span>
                     </div>
-            <h1 class="post-title">Render in Practice: Five Projects, Deploys and Free Tier Limits</h1>
-            <div class="post-meta"><span>Dec 6, 2026</span><span>Updated Dec 9, 2026</span><span>18 min read</span></div>
+            <h1 class="post-title">Render's Free Tier: Cold Starts, Hours and Deploys</h1>
+            <div class="post-meta"><span>Dec 6, 2026</span><span>Updated Dec 9, 2026</span><span>17 min read</span></div>
             <!-- POST-TAGS: generated by scripts/build_post_extras.py -->
             <ul class="tag-list post-tags" aria-label="Tags"><li>Tools</li><li>MLOps</li><li>Projects</li></ul>
             <!-- /POST-TAGS -->
             <div class="post-body">
-                <p>A sleeping free Render web service answered in 12 to 22 s in my probe, against the docs' "about one minute". My model of how traffic spends the 750 free hours is untested: it holds under simulation, and the probe predicts 496 h a month for my two web services (95% range ends summed: 162 to 1,024 h), but I have not read the usage page that would confirm or refute that. The other evidence is small too: one evening, two services and 44 deploys.</p>
-                <p>Render is my default host for small web projects, because a service is mostly one file in the repository and a push deploys it. Four of my services run there today, all free: two static sites, which never sleep, and two web services, which do. Prices and limits are from Render's pages, read on 6 December 2026; the projects behind the measurements are described at the end.</p>
+                <p>A free Render web service that has been idle for 15 minutes goes to sleep, and the next request woke it in 12 to 22 s in my probe; Render's docs say about one minute. That wake-up is a cold start. Sleeping also decides how fast a workspace uses its 750 free instance hours a month (the hours a free web service is awake): my model predicts 496 h for my two web services, in a wide range of 162 to 1,024 h, and I have not read Render's usage page to confirm it.</p>
+                <p>The evidence is small: one evening of probing, two services and 44 deploys. Render is my default host for small web projects because a service is mostly one file in the repository and a push deploys it. Prices and limits are from Render's pages, read on 6 December 2026. The projects behind the measurements are listed near the end.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
                     <ul>
-                        <li>Deploys, from small samples: two static deploys were live 13 s and 35 s after the commit, and one commit built as five Docker services took 85 to 331 s. A build error failed in 25 to 30 s; a service that never became ready failed after 16 minutes. The chatbot's 30 Docker deploys took a median of 68 s, from 17 s to 5 min 28 s.</li>
                         <li>Cold starts: over six rounds on one evening, a sleeping free web service took 12 to 22 s to answer. Render's docs say about one minute.</li>
-                        <li>Free hours: 750 a month for the whole workspace. Under steady traffic, two services that each get more than 2.8 requests an hour use them all. A seeded simulation matches the formula to within 2 h a month at six rates, which checks the algebra only. The test against Render, the usage page, is still to do.</li>
+                        <li>Free hours: 750 a month for the whole workspace. Under steady traffic, two services that each get more than 2.8 requests an hour use them all. A seeded simulation matches the formula to within 2 h a month at six rates, which checks the algebra only. The test against Render's usage page is still to do.</li>
+                        <li>Deploys, from small samples: static sites were live 13 s and 35 s after the commit; Docker services took 85 to 331 s for one commit. A build error failed in 25 to 30 s; a service that never became ready failed after 16 minutes. The chatbot's 30 Docker deploys had a median of 68 s.</li>
                         <li>Free Postgres expires 30 days after creation and is deleted 14 days later, so it only suits data you can recreate.</li>
                     </ul>
                 </div>
+
 
                 <!-- POST-TOC: generated by scripts/build_post_extras.py -->
                 <nav class="post-toc" aria-label="Contents">
                     <p class="post-toc-title">Contents</p>
                     <ol>
-                        <li><a href="#why-render-is-my-default">Why Render is my default</a></li>
-                        <li><a href="#how-long-deploys-take">How long deploys take</a></li>
+                        <li><a href="#how-the-free-tier-behaves">How the free tier behaves</a></li>
                         <li><a href="#cold-starts-on-the-free-tier">Cold starts on the free tier</a></li>
                         <li><a href="#traffic-cold-starts-and-free-hours">Traffic, cold starts and free hours</a></li>
+                        <li><a href="#how-long-deploys-take">How long deploys take</a></li>
                         <li><a href="#the-free-database-expires">The free database expires</a></li>
                         <li><a href="#what-the-paid-plans-cost">What the paid plans cost</a></li>
                         <li><a href="#when-render-fits">When Render fits and when it does not</a></li>
@@ -160,8 +161,8 @@
                     </ol>
                 </nav>
                 <!-- /POST-TOC -->
-                <h2 id="why-render-is-my-default">Why Render is my default</h2>
-                <p>This site's <code>render.yml</code> is 225 lines, almost all of them rewrites and headers. The take-home's <code>render.yaml</code> defines five web services and a cache in 159 lines. The CMS sign-in service took six fields in the dashboard. Secrets are typed into the dashboard and never reach git. Static sites are free and served from a global content delivery network (CDN). A web service without a persistent disk redeploys without downtime: per the deploy docs, the old instance takes all traffic until the new one is up.</p>
+                <h2 id="how-the-free-tier-behaves">How the free tier behaves</h2>
+                <p>A static site is files on a global content delivery network (CDN): it never sleeps and uses no instance hours. A web service sleeps after 15 minutes without a request, wakes on the next one, and uses instance hours only while awake. A web service without a persistent disk redeploys without downtime: per the deploy docs, the old instance takes all traffic until the new one is up. Secrets are typed into the dashboard and never reach git. Figure 1 puts the deploy steps, the sleep cycle and the database lifetime on one page.</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 500" role="img" aria-labelledby="fig-render-overview">
                     <title id="fig-render-overview">How Render runs my services. Top: a push goes through build and a start check to a live address, with the deploy times I measured. Middle left: a static site is served from the CDN and never sleeps. Middle right: a free web service cycles from awake to asleep after 15 idle minutes and takes 12 to 22 seconds to wake on the next request; only awake time uses the workspace's 750 free hours. Bottom: a free Postgres database expires at day 30 and is deleted at day 44.</title>
@@ -227,75 +228,6 @@
                     </svg>
                     <figcaption>Figure 1. How Render runs the services in this post: the deploy steps with the times I measured, what sleeps on the free tier and what that costs in hours, and the free database's lifetime.</figcaption>
                 </figure>
-
-                <h2 id="how-long-deploys-take">How long deploys take</h2>
-                <p>The deploy times come from records that already existed, so nothing was redeployed for them. For the take-home's Docker services, Render writes a GitHub deployment record when a deploy starts and adds a status when it succeeds or fails. Of 66 records, 12 still carry that status: the last successful deploy of each of the five services, all from one commit, and seven failures, which nothing marks inactive. The other 53 were marked inactive when a later deploy succeeded, which overwrote the time, and one never finished. The five successes are therefore one commit built five times, not five independent samples.</p>
-                <p>For the two static sites I compared the time of the commit that triggered the deploy with the <code>Last-Modified</code> header of the live site. That header is the deploy's write time, not the file's edit time: every file on this site, including a favicon unchanged for months, carries the same value to within a second.</p>
-                <figure class="post-figure">
-                    <svg viewBox="0 0 720 318" role="img" aria-labelledby="fig-render-deploys">
-                    <title id="fig-render-deploys">Time from the start of each deploy to its result, one bar per deploy, grouped by outcome, on a linear axis from 0 to 18 minutes</title>
-                    <text class="d-head" x="10" y="22">Start of deploy to result, per deploy (linear, minutes)</text>
-                    <line class="d-dash" x1="210.0" y1="36" x2="210.0" y2="288"/>
-                    <text class="d-small" x="210.0" y="306" text-anchor="middle">0 min</text>
-                    <line class="d-dash" x1="290.0" y1="36" x2="290.0" y2="288"/>
-                    <text class="d-small" x="290.0" y="306" text-anchor="middle">3 min</text>
-                    <line class="d-dash" x1="370.0" y1="36" x2="370.0" y2="288"/>
-                    <text class="d-small" x="370.0" y="306" text-anchor="middle">6 min</text>
-                    <line class="d-dash" x1="450.0" y1="36" x2="450.0" y2="288"/>
-                    <text class="d-small" x="450.0" y="306" text-anchor="middle">9 min</text>
-                    <line class="d-dash" x1="530.0" y1="36" x2="530.0" y2="288"/>
-                    <text class="d-small" x="530.0" y="306" text-anchor="middle">12 min</text>
-                    <line class="d-dash" x1="610.0" y1="36" x2="610.0" y2="288"/>
-                    <text class="d-small" x="610.0" y="306" text-anchor="middle">15 min</text>
-                    <line class="d-dash" x1="690.0" y1="36" x2="690.0" y2="288"/>
-                    <text class="d-small" x="690.0" y="306" text-anchor="middle">18 min</text>
-                    <line class="d-line" x1="610.0" y1="36" x2="610.0" y2="288"/>
-                    <text class="d-small" x="606.0" y="32" text-anchor="end">15-min start timeout</text>
-                    <text class="d-text" x="10" y="55">Docker, success</text>
-                    <text class="d-small" x="10" y="71">5 deploys</text>
-                    <rect class="d-box" x="210" y="44" width="37.8" height="12" rx="2"/>
-                    <text class="d-small" x="253.8" y="54">85 s</text>
-                    <rect class="d-box" x="210" y="62" width="52.9" height="12" rx="2"/>
-                    <text class="d-small" x="268.9" y="72">119 s</text>
-                    <rect class="d-box" x="210" y="80" width="56.4" height="12" rx="2"/>
-                    <text class="d-small" x="272.4" y="90">127 s</text>
-                    <rect class="d-box" x="210" y="98" width="81.8" height="12" rx="2"/>
-                    <text class="d-small" x="297.8" y="108">184 s</text>
-                    <rect class="d-box" x="210" y="116" width="147.1" height="12" rx="2"/>
-                    <text class="d-small" x="363.1" y="126">331 s</text>
-                    <text class="d-text" x="10" y="159">Docker, failure</text>
-                    <text class="d-small" x="10" y="175">7 deploys</text>
-                    <rect class="d-accent" x="210" y="148" width="11.1" height="12" rx="2"/>
-                    <text class="d-small" x="227.1" y="158">25 s</text>
-                    <rect class="d-accent" x="210" y="166" width="11.6" height="12" rx="2"/>
-                    <text class="d-small" x="227.6" y="176">26 s</text>
-                    <rect class="d-accent" x="210" y="184" width="12.4" height="12" rx="2"/>
-                    <text class="d-small" x="228.4" y="194">28 s</text>
-                    <rect class="d-accent" x="210" y="202" width="13.3" height="12" rx="2"/>
-                    <text class="d-small" x="229.3" y="212">30 s</text>
-                    <rect class="d-accent" x="210" y="220" width="13.3" height="12" rx="2"/>
-                    <text class="d-small" x="229.3" y="230">30 s</text>
-                    <rect class="d-accent" x="210" y="238" width="430.2" height="12" rx="2"/>
-                    <text class="d-small" x="646.2" y="248">968 s</text>
-                    <rect class="d-accent" x="210" y="256" width="432.9" height="12" rx="2"/>
-                    <text class="d-small" x="648.9" y="266">974 s</text>
-                    </svg>
-                    <figcaption>Figure 2. Deploy start to result for the 12 take-home Docker deploys whose GitHub record kept its timing. Outlined bars succeeded; filled bars failed.</figcaption>
-                </figure>
-                <div class="post-table"><table>
-                    <colgroup><col style="width:26%"><col style="width:8%"><col style="width:24%"><col style="width:42%"></colgroup>
-                    <thead><tr><th>Deploy</th><th class="nw">Count</th><th>Time</th><th>Notes</th></tr></thead>
-                    <tbody>
-                        <tr><td data-label="Deploy">This site, static</td><td class="nw" data-label="Count">1</td><td class="nw" data-label="Time">13 s</td><td data-label="Notes">Merge to live; no build step</td></tr>
-                        <tr><td data-label="Deploy">CMS site, static</td><td class="nw" data-label="Count">1</td><td class="nw" data-label="Time">35 s</td><td data-label="Notes">Commit to live: 19 s for GitHub Actions to start, 16 s for Render</td></tr>
-                        <tr><td data-label="Deploy">Docker, success</td><td class="nw" data-label="Count">5</td><td data-label="Time">median 127 s (85 to 331)</td><td data-label="Notes">Five services, one commit that changed only a funding file</td></tr>
-                        <tr><td data-label="Deploy">Docker, build error</td><td class="nw" data-label="Count">5</td><td class="nw" data-label="Time">25 to 30 s</td><td data-label="Notes">One commit; Dockerfile copied a file <code>.dockerignore</code> excluded</td></tr>
-                        <tr><td data-label="Deploy">Docker, never ready</td><td class="nw" data-label="Count">2</td><td class="nw" data-label="Time">968 and 974 s</td><td data-label="Notes">Built, never passed the start check; cause not recorded</td></tr>
-                    </tbody>
-                </table></div>
-                <p>A build error ended the deploy in half a minute, with the error in the build log. All five came from one commit whose Dockerfile copied a README that <code>.dockerignore</code> excluded, and the next commit fixed it. A service that builds but never becomes ready holds the deploy open until a timeout: the deploy docs give the start command 15 minutes, and these two failed about 16 minutes in, which fits roughly a minute of build plus that limit. They came from a commit that gave each service its own port, and the records do not say why those two never started. Whatever the cause, a start failure costs 16 minutes an attempt on Render and seconds on a laptop, so starting the image locally with <code>PORT</code> set before the first push is cheap.</p>
-                <p>The CMS site deploys through a GitHub Actions job that calls a Render deploy hook. The five Docker successes changed no code, and the records do not say whether cached layers were reused, so a deploy that changes dependencies may take longer. Two static and twelve Docker deploys give the scale, seconds for static and minutes for Docker, not a distribution.</p>
-                <p>The chatbot's Render dashboard gives a larger sample from one Docker service. It lists 30 deploys, all successful and all from 2025. By the dashboard's own duration they took 17 s to 5 min 28 s, with a median of 68 s and the middle half between 49 and 100 s; three took more than 3 minutes. The same commit, deployed five times, took 40 s, 43 s, 71 s, 116 s and 3 min 55 s, so most of the spread does not come from the code. The dashboard's duration may not start at the same moment as a GitHub deployment record, so these 30 are kept out of Figure 2.</p>
 
                 <h2 id="cold-starts-on-the-free-tier">Cold starts on the free tier</h2>
                 <p>Per Render's docs, only free instances spin down. The free-plan page says a free web service spins down after 15 minutes without inbound traffic (HTTP requests or WebSocket messages) and takes about one minute to wake. A free instance has 512 MB of RAM, no persistent disk and no shell.</p>
@@ -372,7 +304,7 @@
                     <circle class="d-box" cx="350" cy="248" r="6"/><text class="d-small" x="362" y="252">first request, not cold</text>
                     <circle class="d-box" cx="540" cy="248" r="3.5"/><text class="d-small" x="552" y="252">warm request</text>
                     </svg>
-                    <figcaption>Figure 3. Response times of my two free web services, rounds 1 to 6. Filled circles are cold first requests.</figcaption>
+                    <figcaption>Figure 2. Response times of my two free web services, rounds 1 to 6. Filled circles are cold first requests.</figcaption>
                 </figure>
                 <div class="post-table"><table>
                     <colgroup><col style="width:27%"><col style="width:18%"><col style="width:37%"><col style="width:18%"></colgroup>
@@ -425,7 +357,7 @@
                     <text class="d-small" x="690.0" y="318.0" text-anchor="middle">100</text>
                     <text class="d-small" x="380" y="340.0" text-anchor="middle">requests an hour, steady (log scale); hours on the left axis</text>
                     </svg>
-                    <figcaption>Figure 4. Monthly hours one free service is awake against its steady request rate, from the formula above. Two services above 2.8 requests an hour each, or three above 1.64, use the whole allowance. The shaded band is the chatbot's rate implied by the probe.</figcaption>
+                    <figcaption>Figure 3. Monthly hours one free service is awake against its steady request rate, from the formula above. Two services above 2.8 requests an hour each, or three above 1.64, use the whole allowance. The shaded band is the chatbot's rate implied by the probe.</figcaption>
                 </figure>
                 <div class="post-table"><table>
                     <colgroup><col style="width:34%"><col style="width:30%"><col style="width:36%"></colgroup>
@@ -480,7 +412,7 @@
                     <text class="d-small" x="10" y="250.0">not read yet</text>
                     <rect class="d-box" x="190.0" y="226.0" width="370.0" height="14" rx="2" stroke-dasharray="5 4" fill="none"/>
                     </svg>
-                    <figcaption>Figure 5. Monthly free hours that the evening probe predicts for the two services, with the Wilson 95% range. The usage page reading is the missing row.</figcaption>
+                    <figcaption>Figure 4. Monthly free hours that the evening probe predicts for the two services, with the Wilson 95% range. The usage page reading is the missing row.</figcaption>
                 </figure>
 
                 <h3>What the usage page would test</h3>
@@ -523,6 +455,75 @@
                     </tbody>
                 </table></div>
                 <p>For this burst shape the steady-rate figure overstates the hours, by 54 h at 2.8 requests an hour and 82 h at 4. A site with a quiet night would fit more services inside 750 h than the steady formula says, so the 2.8 requests an hour crossover is on the cautious side. Real traffic may be bursty in other ways, and the dashboard is the check.</p>
+
+                <h2 id="how-long-deploys-take">How long deploys take</h2>
+                <p>The deploy times come from records that already existed, so nothing was redeployed for them. For the Docker services of an interview take-home (project notes at the end), Render writes a GitHub deployment record when a deploy starts and adds a status when it succeeds or fails. Of 66 records, 12 still carry that status: the last successful deploy of each of the five services, all from one commit, and seven failures, which nothing marks inactive. The other 53 were marked inactive when a later deploy succeeded, which overwrote the time, and one never finished. The five successes are therefore one commit built five times, not five independent samples.</p>
+                <p>For the two static sites I compared the time of the commit that triggered the deploy with the <code>Last-Modified</code> header of the live site. That header is the deploy's write time, not the file's edit time: every file on this site, including a favicon unchanged for months, carries the same value to within a second.</p>
+                <figure class="post-figure">
+                    <svg viewBox="0 0 720 318" role="img" aria-labelledby="fig-render-deploys">
+                    <title id="fig-render-deploys">Time from the start of each deploy to its result, one bar per deploy, grouped by outcome, on a linear axis from 0 to 18 minutes</title>
+                    <text class="d-head" x="10" y="22">Start of deploy to result, per deploy (linear, minutes)</text>
+                    <line class="d-dash" x1="210.0" y1="36" x2="210.0" y2="288"/>
+                    <text class="d-small" x="210.0" y="306" text-anchor="middle">0 min</text>
+                    <line class="d-dash" x1="290.0" y1="36" x2="290.0" y2="288"/>
+                    <text class="d-small" x="290.0" y="306" text-anchor="middle">3 min</text>
+                    <line class="d-dash" x1="370.0" y1="36" x2="370.0" y2="288"/>
+                    <text class="d-small" x="370.0" y="306" text-anchor="middle">6 min</text>
+                    <line class="d-dash" x1="450.0" y1="36" x2="450.0" y2="288"/>
+                    <text class="d-small" x="450.0" y="306" text-anchor="middle">9 min</text>
+                    <line class="d-dash" x1="530.0" y1="36" x2="530.0" y2="288"/>
+                    <text class="d-small" x="530.0" y="306" text-anchor="middle">12 min</text>
+                    <line class="d-dash" x1="610.0" y1="36" x2="610.0" y2="288"/>
+                    <text class="d-small" x="610.0" y="306" text-anchor="middle">15 min</text>
+                    <line class="d-dash" x1="690.0" y1="36" x2="690.0" y2="288"/>
+                    <text class="d-small" x="690.0" y="306" text-anchor="middle">18 min</text>
+                    <line class="d-line" x1="610.0" y1="36" x2="610.0" y2="288"/>
+                    <text class="d-small" x="606.0" y="32" text-anchor="end">15-min start timeout</text>
+                    <text class="d-text" x="10" y="55">Docker, success</text>
+                    <text class="d-small" x="10" y="71">5 deploys</text>
+                    <rect class="d-box" x="210" y="44" width="37.8" height="12" rx="2"/>
+                    <text class="d-small" x="253.8" y="54">85 s</text>
+                    <rect class="d-box" x="210" y="62" width="52.9" height="12" rx="2"/>
+                    <text class="d-small" x="268.9" y="72">119 s</text>
+                    <rect class="d-box" x="210" y="80" width="56.4" height="12" rx="2"/>
+                    <text class="d-small" x="272.4" y="90">127 s</text>
+                    <rect class="d-box" x="210" y="98" width="81.8" height="12" rx="2"/>
+                    <text class="d-small" x="297.8" y="108">184 s</text>
+                    <rect class="d-box" x="210" y="116" width="147.1" height="12" rx="2"/>
+                    <text class="d-small" x="363.1" y="126">331 s</text>
+                    <text class="d-text" x="10" y="159">Docker, failure</text>
+                    <text class="d-small" x="10" y="175">7 deploys</text>
+                    <rect class="d-accent" x="210" y="148" width="11.1" height="12" rx="2"/>
+                    <text class="d-small" x="227.1" y="158">25 s</text>
+                    <rect class="d-accent" x="210" y="166" width="11.6" height="12" rx="2"/>
+                    <text class="d-small" x="227.6" y="176">26 s</text>
+                    <rect class="d-accent" x="210" y="184" width="12.4" height="12" rx="2"/>
+                    <text class="d-small" x="228.4" y="194">28 s</text>
+                    <rect class="d-accent" x="210" y="202" width="13.3" height="12" rx="2"/>
+                    <text class="d-small" x="229.3" y="212">30 s</text>
+                    <rect class="d-accent" x="210" y="220" width="13.3" height="12" rx="2"/>
+                    <text class="d-small" x="229.3" y="230">30 s</text>
+                    <rect class="d-accent" x="210" y="238" width="430.2" height="12" rx="2"/>
+                    <text class="d-small" x="646.2" y="248">968 s</text>
+                    <rect class="d-accent" x="210" y="256" width="432.9" height="12" rx="2"/>
+                    <text class="d-small" x="648.9" y="266">974 s</text>
+                    </svg>
+                    <figcaption>Figure 5. Deploy start to result for the 12 take-home Docker deploys whose GitHub record kept its timing. Outlined bars succeeded; filled bars failed.</figcaption>
+                </figure>
+                <div class="post-table"><table>
+                    <colgroup><col style="width:26%"><col style="width:8%"><col style="width:24%"><col style="width:42%"></colgroup>
+                    <thead><tr><th>Deploy</th><th class="nw">Count</th><th>Time</th><th>Notes</th></tr></thead>
+                    <tbody>
+                        <tr><td data-label="Deploy">This site, static</td><td class="nw" data-label="Count">1</td><td class="nw" data-label="Time">13 s</td><td data-label="Notes">Merge to live; no build step</td></tr>
+                        <tr><td data-label="Deploy">CMS site, static</td><td class="nw" data-label="Count">1</td><td class="nw" data-label="Time">35 s</td><td data-label="Notes">Commit to live: 19 s for GitHub Actions to start, 16 s for Render</td></tr>
+                        <tr><td data-label="Deploy">Docker, success</td><td class="nw" data-label="Count">5</td><td data-label="Time">median 127 s (85 to 331)</td><td data-label="Notes">Five services, one commit that changed only a funding file</td></tr>
+                        <tr><td data-label="Deploy">Docker, build error</td><td class="nw" data-label="Count">5</td><td class="nw" data-label="Time">25 to 30 s</td><td data-label="Notes">One commit; Dockerfile copied a file <code>.dockerignore</code> excluded</td></tr>
+                        <tr><td data-label="Deploy">Docker, never ready</td><td class="nw" data-label="Count">2</td><td class="nw" data-label="Time">968 and 974 s</td><td data-label="Notes">Built, never passed the start check; cause not recorded</td></tr>
+                    </tbody>
+                </table></div>
+                <p>A build error ended the deploy in half a minute, with the error in the build log. All five came from one commit whose Dockerfile copied a README that <code>.dockerignore</code> excluded, and the next commit fixed it. A service that builds but never becomes ready holds the deploy open until a timeout: the deploy docs give the start command 15 minutes, and these two failed about 16 minutes in, which fits roughly a minute of build plus that limit. They came from a commit that gave each service its own port, and the records do not say why those two never started. Whatever the cause, a start failure costs 16 minutes an attempt on Render and seconds on a laptop, so starting the image locally with <code>PORT</code> set before the first push is cheap.</p>
+                <p>The CMS site deploys through a GitHub Actions job that calls a Render deploy hook. The five Docker successes changed no code, and the records do not say whether cached layers were reused, so a deploy that changes dependencies may take longer. Two static and twelve Docker deploys give the scale, seconds for static and minutes for Docker, not a distribution.</p>
+                <p>The chatbot's Render dashboard gives a larger sample from one Docker service. It lists 30 deploys, all successful and all from 2025. By the dashboard's own duration they took 17 s to 5 min 28 s, with a median of 68 s and the middle half between 49 and 100 s; three took more than 3 minutes. The same commit, deployed five times, took 40 s, 43 s, 71 s, 116 s and 3 min 55 s, so most of the spread does not come from the code. The dashboard's duration may not start at the same moment as a GitHub deployment record, so these 30 are kept out of Figure 5.</p>
 
                 <h2 id="the-free-database-expires">The free database expires</h2>
                 <p>Render's free-plan page says free Postgres databases expire 30 days after creation, with 14 days of grace to upgrade, after which Render deletes them. A free database has 1 GB of storage and no backups, and a workspace can have one. Jile's notes from July 2026 said about 90 days, which was already out of date: Render's changelog records the limit falling from 90 to 30 days on 20 May 2024.</p>
@@ -567,10 +568,9 @@
                 </ol>
 
                 <h2 id="a-small-lab-you-can-run">A small lab you can run</h2>
-                <p><a href="/assets/blog/render/render-lab.zip">Download the lab (zip)</a>: six standard-library Python scripts, the data behind Figures 2 to 5 and 26 tests (<code>python3 -m pytest -q</code>). <code>coldstart.py</code> probes a list of URLs with curl, and <code>summarise.py</code> turns its output into the cold-start table and Figure 3 (<code>--from-round 1</code> drops a warm-up round). <code>deploys.py</code> reads a repository's GitHub deployment records into durations, without timestamps, and draws Figure 2. <code>hours.py</code> is the model behind Figure 4: <code>python3 hours.py 3 1</code> prints the cold share and hours for services at 3 and 1 requests an hour and checks the total against the allowance. <code>simulate.py</code> runs the seeded check above (<code>--bursty</code> for the second table, <code>--probe</code> for the probe check). <code>usage_check.py</code> makes Figure 5 and the table above. Probe only services you own.</p>
+                <p><a href="/assets/blog/render/render-lab.zip">Download the lab (zip)</a>: six standard-library Python scripts, the data behind Figures 2 to 5 and 26 tests (<code>python3 -m pytest -q</code>). <code>coldstart.py</code> probes a list of URLs with curl, and <code>summarise.py</code> turns its output into the cold-start table and Figure 2 (<code>--from-round 1</code> drops a warm-up round). <code>deploys.py</code> reads a repository's GitHub deployment records into durations, without timestamps, and draws Figure 5. <code>hours.py</code> is the model behind Figure 3: <code>python3 hours.py 3 1</code> prints the cold share and hours for services at 3 and 1 requests an hour and checks the total against the allowance. <code>simulate.py</code> runs the seeded check above (<code>--bursty</code> for the second table, <code>--probe</code> for the probe check). <code>usage_check.py</code> makes Figure 4 and the table above. Probe only services you own.</p>
 
                 <h2 id="what-i-ran-on-render">What I ran on Render</h2>
-                <p>The measurements come from these five projects; the notes under the table keep the details that did not fit them.</p>
                 <div class="post-table"><table>
                     <colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup>
                     <thead><tr><th>Project</th><th>On Render</th><th>Status on 6 December 2026</th></tr></thead>
@@ -582,101 +582,20 @@
                         <tr><td data-label="Project">Jile</td><td data-label="On Render">Static front end, Docker API, free Postgres</td><td data-label="Status on 6 December 2026">Deleted; moved to Cloud Run on 5 August 2026</td></tr>
                     </tbody>
                 </table></div>
-
                 <details class="post-details">
-                    <summary>This site: a static service and 62 rewrites</summary>
-                    <p>The portfolio has been deployed from <code>render.yml</code> since 27 August 2025, and 63 commits have touched that file. It is a static service with no build command that publishes <code>public/</code>, and merging to <code>main</code> deploys it. Each clean URL needs its own rewrite, 62 so far, so the site checker fails any page missing from <code>render.yml</code>. Cache lifetimes are short because file names carry no content hash: CSS and JS get one hour and images one day. A year with <code>immutable</code> would keep old styles in browsers after a deploy.</p>
-                </details>
-
-                <details class="post-details">
-                    <summary>A personal site with a CMS, for someone else</summary>
-                    <p>I built a multilingual personal site for someone else: a static site, plus a small Express service that is the GitHub OAuth provider for the Decap CMS admin panel. The site owner logs in at <code>/admin</code> with GitHub, edits a form in four languages and presses Publish. Decap commits to GitHub, and the site redeploys. The README promises an edit live in 1 to 2 minutes. The measured deploy took 35 s, so a first visit sees the edit within a minute, but the content file may be cached for 300 s, so a visitor who loaded the page just before can see the old text for up to about 5.5 minutes.</p>
-                    <p>The sign-in service took six fields in the dashboard: a web service from the same repository, root directory <code>oauth-proxy</code>, <code>npm install</code>, <code>npm start</code>, the free instance type, and three environment variables for the OAuth client. It is the CMS proxy of the cold-start table. It has to be reachable whenever the owner wants to edit, and on the free tier it sleeps, so the first login after a quiet spell waits 17 to 22 s. The deployment notes had guessed 30 s.</p>
-                </details>
-
-                <details class="post-details">
-                    <summary>The chatbot</summary>
-                    <p>The <a href="/blog/circassian-dna-chatbot">Circassian DNA chatbot</a> is a Flask retrieval-augmented generation (RAG) app in a Docker image, on Render since August 2025 as a web service built from the repository. The repository also has an AWS Lambda path, but Render was the quicker way to get a test deployment running, so that is where it stayed. Its Dockerfile ends with <code>gunicorn app:app --bind 0.0.0.0:${PORT:-8080}</code>, so it listens on the port Render assigns and falls back to 8080 locally. I plan to take this version down and rework it.</p>
-                </details>
-
-                <details class="post-details">
-                    <summary>An interview take-home as a Blueprint</summary>
-                    <p>A take-home for a job interview needed RAG, a database, caching, LLM requests, document chunking and Pinecone, deployed and working so that it could be shown. Free Render meant no cloud project to set up, and the demo was live after four days of work, 31 October to 3 November 2025. The deployed demo was part of what I showed, and the task led to the offer.</p>
-                    <p>Its <code>render.yaml</code> is a Blueprint, Render's name for a file that defines several services together: five Docker web services and one free Key Value instance, all on the free plan in <code>virginia</code>, in 159 lines. All five draw on the same 750 hours: as a demo opened a few times, they slept most of the time, but kept awake they would have used the month's allowance in about six days.</p>
-                    <pre><code class="language-yaml">  - type: web
-    name: qa-rag-simple
-    env: docker   # now runtime: docker
-    plan: free
-    region: virginia
-    envVars:
-      - key: REDIS_URL
-        fromService:
-          type: redis
-          name: qa-rag-cache
-          property: connectionString
-      - key: ANTHROPIC_API_KEY
-        sync: false
-  # ...
-  - type: redis   # now keyvalue
-    name: qa-rag-cache
-    plan: free
-    region: virginia</code></pre>
-                    <figure class="post-figure">
-                    <svg viewBox="0 0 720 340" role="img" aria-labelledby="fig-render-blueprint">
-                        <title id="fig-render-blueprint">Blueprint of the take-home: one free Key Value instance on the left feeds REDIS_URL to four of five free web services in the middle; API keys typed into the dashboard on the right reach the first four services; the documentation viewer has neither</title>
-                        <text class="d-head" x="10" y="22">One render.yaml: five web services, one shared Key Value instance</text>
-                        <rect class="d-accent" x="10" y="100" width="180" height="96" rx="6"/>
-                        <text class="d-text" x="24" y="128">qa-rag-cache</text>
-                        <text class="d-small" x="24" y="150">type: redis, plan: free</text>
-                        <text class="d-small" x="24" y="170">REDIS_URL by fromService,</text>
-                        <text class="d-small" x="24" y="186">property: connectionString</text>
-                        <rect class="d-box" x="260" y="44" width="210" height="40" rx="6"/>
-                        <text class="d-text" x="272" y="62">qa-rag-simple</text>
-                        <text class="d-small" x="272" y="78">Streamlit, port 8501</text>
-                        <rect class="d-box" x="260" y="96" width="210" height="40" rx="6"/>
-                        <text class="d-text" x="272" y="114">qa-rag-enhanced</text>
-                        <text class="d-small" x="272" y="130">Streamlit, port 8502</text>
-                        <rect class="d-box" x="260" y="148" width="210" height="40" rx="6"/>
-                        <text class="d-text" x="272" y="166">qa-rag-evaluator</text>
-                        <text class="d-small" x="272" y="182">Streamlit, port 8503</text>
-                        <rect class="d-box" x="260" y="200" width="210" height="40" rx="6"/>
-                        <text class="d-text" x="272" y="218">qa-generator</text>
-                        <text class="d-small" x="272" y="234">Streamlit, port 8504</text>
-                        <rect class="d-box" x="260" y="252" width="210" height="40" rx="6"/>
-                        <text class="d-text" x="272" y="270">qa-rag-docs</text>
-                        <text class="d-small" x="272" y="286">port 8505, no Redis, no keys</text>
-                        <path class="d-line" d="M190 148 H225 M225 64 V220 M225 64 H260 M225 116 H260 M225 168 H260 M225 220 H260"/>
-                        <rect class="d-box" x="530" y="100" width="180" height="96" rx="6"/>
-                        <text class="d-text" x="544" y="128">Dashboard</text>
-                        <text class="d-small" x="544" y="150">API keys, sync: false:</text>
-                        <text class="d-small" x="544" y="168">typed in once, never</text>
-                        <text class="d-small" x="544" y="186">committed to git</text>
-                        <path class="d-dash" d="M530 148 H500 M500 64 V220 M500 64 H470 M500 116 H470 M500 168 H470 M500 220 H470"/>
-                        <text class="d-small" x="10" y="322">All services: plan free, region virginia. Solid lines: private-network connection. Dashed lines: secrets.</text>
-                    </svg>
-                    <figcaption>Figure 6. The take-home Blueprint: four of five free web services read REDIS_URL from the shared Key Value instance, and API keys reach them only through the dashboard.</figcaption>
-                </figure>
-                    <p><code>fromService</code> passes the cache's connection string to each service without anyone copying it. With <code>sync: false</code>, Render asks for an API key in the dashboard when the Blueprint is first created, and per the docs later syncs ignore it, so a changed key is changed in the dashboard. The Blueprint reference now uses <code>runtime</code> in place of the deprecated <code>env</code>, and <code>keyvalue</code> in place of <code>redis</code>. After the build error and the two never-ready deploys of Figure 2, three more commits ("startCommand", "Redis schema - key/value to redis" and "deploy all") got every service running.</p>
-                </details>
-
-                <details class="post-details">
-                    <summary>Jile: three services, one pitfall, then a move</summary>
-                    <p><a href="/blog/jile-tree">Jile</a>, my closed-code Y-chromosome tree project, ran on Render from a Blueprint in July and August 2026: a static Svelte front end, a Docker API and a free Postgres database. The front end needed the API's address at build time, and I wired it with <code>fromService</code>:</p>
-                    <pre><code class="language-yaml">envVars:
-  - key: VITE_API_BASE
-    fromService:
-      type: web
-      name: api
-      property: host</code></pre>
-                    <p>The value was the bare service name, with no scheme and no domain. The app called it as a relative path, and every fetch on the Tree tab failed (versions 0.76.3 and 0.76.4, 28 July 2026). The Blueprint reference describes <code>host</code> as the hostname on Render's private network, which carries traffic between services; a browser cannot reach it, and static sites are not on that network at all. The fix was to write the public https URL in the Blueprint and make the client reject a host without a scheme or a dot. The take-home's <code>connectionString</code> never had this problem, because only services read it.</p>
-                    <p>Jile moved off Render on 5 August 2026 (version 0.146.0, decision record ADR-0034). Its data was already on Google Cloud in Paris, and Render's five regions (Oregon, Ohio, Virginia, Frankfurt and Singapore) are fixed when a service is created. One container on Cloud Run in Paris now serves app and API from one provider and one origin. After the move, the old services still answered with HTTP 200 for a while, because <code>render.yaml</code> stayed in the repository with auto-deploy on and a stale front-end bundle kept calling the retired API. Deleting the services ended it.</p>
+                    <summary>Notes on each project</summary>
+                    <p><strong>This site.</strong> <code>render.yml</code> publishes <code>public/</code> with no build command, and merging to <code>main</code> deploys it. The file is 225 lines, almost all of them rewrites and headers: each clean URL needs its own rewrite, 62 so far, so the site checker fails any page missing from it. Cache lifetimes are short (CSS and JS one hour, images one day) because file names carry no content hash.</p>
+                    <p><strong>A personal site with a CMS, for someone else.</strong> A multilingual static site plus a small Express service that is the GitHub OAuth provider for the Decap CMS admin panel. The sign-in service took six fields in the dashboard. The README promises an edit live in 1 to 2 minutes; the measured deploy took 35 s, but the content file may be cached for 300 s, so a visitor can see old text for up to about 5.5 minutes. On the free tier the sign-in service sleeps, so the first login after a quiet spell waits 17 to 22 s; the deployment notes had guessed 30 s.</p>
+                    <p><strong>The chatbot.</strong> The <a href="/blog/circassian-dna-chatbot">Circassian DNA chatbot</a> is a Flask retrieval-augmented generation (RAG) app in a Docker image, on Render since August 2025. The repository also has an AWS Lambda path, but Render was the quicker way to a test deployment, so that is where it stayed. The Dockerfile ends with <code>gunicorn app:app --bind 0.0.0.0:${PORT:-8080}</code>. I plan to take this version down and rework it.</p>
+                    <p><strong>An interview take-home.</strong> The take-home needed RAG, a database, caching, LLM requests, document chunking and Pinecone, deployed and working so that it could be shown. Free Render meant no cloud project to set up, and the demo was live after four days of work, 31 October to 3 November 2025. The deployed demo was part of what I showed, and the task led to the offer. Its <code>render.yaml</code> is a Blueprint (Render's name for a file that defines several services together) of five Docker web services and one free Key Value instance, 159 lines. All five draw on the same 750 hours: opened a few times as a demo they slept most of the time, but kept awake they would have used the month's allowance in about six days. After the build error and the two never-ready deploys above, three more commits ("startCommand", "Redis schema - key/value to redis" and "deploy all") got every service running.</p>
+                    <p><strong>Jile.</strong> <a href="/blog/jile-tree">Jile</a>, my closed-code Y-chromosome tree project, ran on Render from a Blueprint in July and August 2026: a static Svelte front end, a Docker API and a free Postgres database. The front end took the API's address at build time through <code>fromService</code> with <code>property: host</code>. That value is the bare service name on Render's private network, which a browser cannot reach, so every fetch on the Tree tab failed (versions 0.76.3 and 0.76.4, 28 July 2026). The fix was to write the public https URL in the Blueprint and make the client reject a host without a scheme or a dot. Jile moved off Render on 5 August 2026 (version 0.146.0, decision record ADR-0034): its data was already on Google Cloud in Paris, and Render's five regions (Oregon, Ohio, Virginia, Frankfurt and Singapore) are fixed when a service is created. After the move the old services kept answering HTTP 200 for a while, because <code>render.yaml</code> stayed in the repository with auto-deploy on; deleting the services ended it.</p>
                 </details>
 
                 <h2 id="limits">Limits</h2>
                 <ul>
                     <li>Cold starts: two services, one location, one evening, six rounds each.</li>
                     <li>Deploys: 2 static and 12 Docker deploys, the Docker ones from one repository between November 2025 and January 2026, plus the 30 chatbot deploys its dashboard lists, measured by Render's own duration. Render's build machines may have changed since.</li>
-                    <li>The traffic model assumes steady random arrivals, and the rates come from one evening. The simulation checks the formula's algebra on synthetic traffic; it does not test Render. The prediction of 496 h comes from one evening, and I have not compared either with the usage page.</li>
+                    <li>The traffic model assumes steady random arrivals, and the rates come from one evening. The simulation checks the formula's algebra on synthetic traffic, not Render. The 496 h prediction is untested: I have not read the usage page.</li>
                     <li>I did not test paid plans.</li>
                     <li>Render's prices and limits change; the free Postgres limit, for one, fell from 90 to 30 days in May 2024.</li>
                 </ul>
@@ -691,7 +610,7 @@
                     <li><a href="https://render.com/docs/blueprint-spec" target="_blank" rel="noopener noreferrer">Blueprint specification</a>, Render docs: <code>fromService</code>, <code>sync: false</code>, regions.</li>
                     <li><a href="https://render.com/docs/static-sites" target="_blank" rel="noopener noreferrer">Static sites</a>, Render docs: CDN, rewrites and headers.</li>
                     <li><a href="https://render.com/docs/private-network" target="_blank" rel="noopener noreferrer">Private network</a>, Render docs: private hostnames.</li>
-                    <li><a href="https://docs.github.com/en/rest/deployments" target="_blank" rel="noopener noreferrer">Deployments and deployment statuses</a>, GitHub REST API: the records behind Figure 2.</li>
+                    <li><a href="https://docs.github.com/en/rest/deployments" target="_blank" rel="noopener noreferrer">Deployments and deployment statuses</a>, GitHub REST API: the records behind Figure 5.</li>
                     <li>My own repositories and notes: this site's <code>render.yml</code>, the take-home's <code>render.yaml</code> and deployment records (<a href="https://github.com/kabartay/qa-rag-app" target="_blank" rel="noopener noreferrer">qa-rag-app</a>), the chatbot's Dockerfile (<a href="https://github.com/kabartay/circassiandna-chatbot" target="_blank" rel="noopener noreferrer">circassiandna-chatbot</a>), all public, and Jile's changelog and decision records, which are private.</li>
                 </ul>
 
@@ -706,7 +625,7 @@
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/why-svelte"><span>Previous</span>Why I Build My Frontends in Svelte</a><a class="post-pager-link post-pager-link--older" href="/blog/free-ml-courses"><span>Next</span>Free University ML Courses on One Page</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/why-svelte"><span>Previous</span>Why I Build My Frontends in Svelte</a><a class="post-pager-link post-pager-link--older" href="/blog/free-ml-courses"><span>Next</span>Free ML Courses: Shortlist and Recording Lag</a></nav>
         </article>
     </section>
     </main>

@@ -22,7 +22,7 @@
       <link>https://www.organokov.com/blog/neutrino-phd-road-field-people</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/neutrino-phd-road-field-people</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>From Nalchik to a neutrino PhD in Strasbourg: the road, the field, the HAWC agreement, the Nobel Prize and who helped.</description>
+      <description>From Nalchik to a PhD in Strasbourg: the 2018 HAWC data agreement that shaped my thesis, the defence and the move to ML.</description>
       <category>Astrophysics</category>
       <category>Projects</category>
     </item>
@@ -41,7 +41,7 @@
       <link>https://www.organokov.com/blog/eu-ai-act-for-ml-engineers</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/eu-ai-act-for-ml-engineers</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Triage, Articles 9 to 15 as artefacts, the 2026 dates, and the Annex IV check run on a real public model card: 3 of 23 items answered.</description>
+      <description>The EU AI Act as an engineer's walk: triage, the duties as artefacts, the 2026 dates, and checks on three public model cards.</description>
       <category>Responsible AI</category>
       <category> MLOps</category>
     </item>
@@ -75,7 +75,7 @@
       <category>Tools</category>
     </item>
     <item>
-      <title>Render in Practice: Five Projects, Deploys and Free Tier Limits</title>
+      <title>Render's Free Tier: Cold Starts, Hours and Deploys</title>
       <link>https://www.organokov.com/blog/render-in-practice</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/render-in-practice</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
@@ -291,7 +291,7 @@
       <link>https://www.organokov.com/blog/ancestry-kinship-ancient-genomes</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/ancestry-kinship-ancient-genomes</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A frozen PCA, a famous result that failed a pre-registered test, relatives who were one person, and why trait reports stop at alleles.</description>
+      <description>A frozen PCA map, an f3 tree that failed its pre-registered test, a kinship bug and runs of homozygosity, in ancient genomes.</description>
       <category>Genomics</category>
       <category>Projects</category>
     </item>
@@ -363,7 +363,7 @@
       <category>Responsible AI</category>
     </item>
     <item>
-      <title>Free University ML Courses on One Page</title>
+      <title>Free ML Courses: Shortlist and Recording Lag</title>
       <link>https://www.organokov.com/blog/free-ml-courses</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/free-ml-courses</guid>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
@@ -481,7 +481,7 @@
       <link>https://www.organokov.com/blog/zero-label-document-classification</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/zero-label-document-classification</guid>
       <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
-      <description>Sorting documents with no labelled data: label design, embedding similarity, abstention and a dev/test split, with lab code.</description>
+      <description>Sorting documents with no labelled data: embeddings scored 0.80, a small NLI model 0.62, and three examples per type 0.91.</description>
       <category>Document AI</category>
       <category>Machine Learning</category>
       <category>Evaluation</category>

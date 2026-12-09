@@ -4,17 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Eight engineering lessons from building a flood-risk pipeline: a grid edge let in by int(), a NaN that passed a gate, a river level and threshold on different datums, a grid placed from the wrong corner, tests that could not fail, a full disk and a missing input in paid cloud runs, and a budget over the wrong clock, each with a runnable fix.">
+    <meta name="description" content="Eight bugs in a flood-risk pipeline gave plausible output and no error, from a grid edge to a full disk. Each has a check that fails on it and a runnable fix.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/flood-pipeline-lessons">
     <meta property="og:title" content="Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline · Mukharbek Organokov">
-    <meta property="og:description" content="Eight engineering lessons from building a flood-risk pipeline: a grid edge let in by int(), a NaN that passed a gate, a river level and threshold on different datums, a grid placed from the wrong corner, tests that could not fail, a full disk and a missing input in paid cloud runs, and a budget over the wrong clock, each with a runnable fix.">
+    <meta property="og:description" content="Eight bugs in a flood-risk pipeline gave plausible output and no error, from a grid edge to a full disk. Each has a check that fails on it and a runnable fix.">
     <meta property="og:image" content="https://www.organokov.com/assets/og/flood-pipeline-lessons.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline · Mukharbek Organokov">
-    <meta name="twitter:description" content="Eight engineering lessons from building a flood-risk pipeline: a grid edge let in by int(), a NaN that passed a gate, a river level and threshold on different datums, a grid placed from the wrong corner, tests that could not fail, a full disk and a missing input in paid cloud runs, and a budget over the wrong clock, each with a runnable fix.">
+    <meta name="twitter:description" content="Eight bugs in a flood-risk pipeline gave plausible output and no error, from a grid edge to a full disk. Each has a check that fails on it and a runnable fix.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og/flood-pipeline-lessons.png">
     <title>Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline · Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/flood-pipeline-lessons" />
@@ -44,7 +44,7 @@
           "@type": "BlogPosting",
           "@id": "https://www.organokov.com/blog/flood-pipeline-lessons#article",
           "headline": "Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline",
-          "description": "Eight engineering lessons from building a flood-risk pipeline: a grid edge let in by int(), a NaN that passed a gate, a river level and threshold on different datums, a grid placed from the wrong corner, tests that could not fail, a full disk and a missing input in paid cloud runs, and a budget over the wrong clock, each with a runnable fix.",
+          "description": "Eight bugs in a flood-risk pipeline gave plausible output and no error, from a grid edge to a full disk. Each has a check that fails on it and a runnable fix.",
           "url": "https://www.organokov.com/blog/flood-pipeline-lessons",
           "mainEntityOfPage": "https://www.organokov.com/blog/flood-pipeline-lessons",
           "image": "https://www.organokov.com/assets/og/flood-pipeline-lessons.png",
@@ -140,9 +140,9 @@
             </nav>
             <!-- /POST-SERIES -->
             <div class="post-body">
-                <p>Most of what went wrong while I built a flood-risk pipeline was not the model. It was a grid placed three metres south of its terrain, a check that passed on a number that was not a number, a river level compared with a threshold measured from a different zero, and a paid cloud run that completed and was then paid for again. None of these raised an error. Each produced output that looked right, and each was found by accident or by a check written afterwards.</p>
-                <p>Eight of them follow. Each gets what happened in general terms, why it survived, the check that would have caught it, and how far the bug moves a result on synthetic inputs. Each has a small runnable version, the bug beside its fix, in a download. The details of the original system are left out. The mechanisms are not specific to it, and most apply to any pipeline that turns gridded data into numbers someone acts on.</p>
-                <p>A limit up front: the only figures from the real pipeline are the three-metre grid shift, the two false hits at one gauge, and the repeated paid runs after the full disk. Every other number is a toy input chosen to show a mechanism. How often each bug occurred, and what it cost, is not reported (see the last section).</p>
+                <p>Most of what went wrong while I built a flood-risk pipeline was not the model. Eight bugs gave plausible output and raised no error: a grid placed three metres south of its terrain, a check that passed on a NaN (a value that is "not a number"), a river level compared with a threshold measured from a different zero, and a paid cloud run that completed and was then paid for again. Each was found by accident or by a check written afterwards.</p>
+                <p>Each lesson says what happened in general terms, why it survived, the check that would have caught it, and how far the bug moves a result on synthetic inputs. The bug and its fix are also in a small runnable download. The original system's details are left out; the mechanisms apply to any pipeline that turns gridded data into numbers someone acts on. Figure 1 shows where each bug enters.</p>
+                <p>One limit changes how to read the numbers: the only figures from the real pipeline are the three-metre grid shift, the two false hits at one gauge, and the repeated paid runs after the full disk. Every other number is a toy input chosen to show a mechanism. How often each bug occurred, and what it cost, is not reported.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -153,6 +153,58 @@
                         <li>Paid work fails on its preconditions: disk space, and inputs nobody checked were there.</li>
                     </ul>
                 </div>
+
+                <figure class="post-figure">
+                        <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-pl-stages">
+                        <title id="fig-pl-stages">Five pipeline stages left to right: prepare the terrain grid, launch paid cloud runs, check each run, compare with gauge readings, serve depth at a point. Bugs enter at each: wrong grid corner at preparation; full disk and missing input at launch; NaN gate and clock drift at the run check; mixed datums at the gauge comparison; int() edge at serving. A band underneath shows tests that could not fail spanning every stage</title>
+                        <defs><marker id="v8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+                        <text class="d-head" x="10" y="22">The eight bugs entered at every stage, not only in the model</text>
+                        <rect class="d-box" x="8" y="44" width="124" height="56" rx="8"/>
+                        <text class="d-text" x="70" y="68" text-anchor="middle">Prepare</text>
+                        <text class="d-small" x="70" y="86" text-anchor="middle">terrain grid</text>
+                        <rect class="d-box" x="154" y="44" width="124" height="56" rx="8"/>
+                        <text class="d-text" x="216" y="68" text-anchor="middle">Launch</text>
+                        <text class="d-small" x="216" y="86" text-anchor="middle">paid cloud runs</text>
+                        <rect class="d-box" x="300" y="44" width="124" height="56" rx="8"/>
+                        <text class="d-text" x="362" y="68" text-anchor="middle">Check</text>
+                        <text class="d-small" x="362" y="86" text-anchor="middle">each run</text>
+                        <rect class="d-box" x="446" y="44" width="124" height="56" rx="8"/>
+                        <text class="d-text" x="508" y="68" text-anchor="middle">Compare</text>
+                        <text class="d-small" x="508" y="86" text-anchor="middle">with gauges</text>
+                        <rect class="d-box" x="592" y="44" width="120" height="56" rx="8"/>
+                        <text class="d-text" x="652" y="68" text-anchor="middle">Serve</text>
+                        <text class="d-small" x="652" y="86" text-anchor="middle">depth at a point</text>
+                        <line class="d-line" x1="132" y1="72" x2="152" y2="72" marker-end="url(#v8-arrow)"/>
+                        <line class="d-line" x1="278" y1="72" x2="298" y2="72" marker-end="url(#v8-arrow)"/>
+                        <line class="d-line" x1="424" y1="72" x2="444" y2="72" marker-end="url(#v8-arrow)"/>
+                        <line class="d-line" x1="570" y1="72" x2="590" y2="72" marker-end="url(#v8-arrow)"/>
+                        <rect class="d-accent" x="8" y="118" width="124" height="44" rx="8"/>
+                        <text class="d-small" x="70" y="137" text-anchor="middle">4. Wrong corner</text>
+                        <text class="d-small" x="70" y="153" text-anchor="middle">3 m shift</text>
+                        <rect class="d-accent" x="154" y="118" width="124" height="44" rx="8"/>
+                        <text class="d-small" x="216" y="137" text-anchor="middle">6. Full disk</text>
+                        <text class="d-small" x="216" y="153" text-anchor="middle">repeated runs</text>
+                        <rect class="d-accent" x="154" y="168" width="124" height="44" rx="8"/>
+                        <text class="d-small" x="216" y="187" text-anchor="middle">7. Missing</text>
+                        <text class="d-small" x="216" y="203" text-anchor="middle">input</text>
+                        <rect class="d-accent" x="300" y="118" width="124" height="44" rx="8"/>
+                        <text class="d-small" x="362" y="137" text-anchor="middle">2. NaN passes</text>
+                        <text class="d-small" x="362" y="153" text-anchor="middle">the gate</text>
+                        <rect class="d-accent" x="300" y="168" width="124" height="44" rx="8"/>
+                        <text class="d-small" x="362" y="187" text-anchor="middle">8. Clock</text>
+                        <text class="d-small" x="362" y="203" text-anchor="middle">drift</text>
+                        <rect class="d-accent" x="446" y="118" width="124" height="44" rx="8"/>
+                        <text class="d-small" x="508" y="137" text-anchor="middle">3. Two datums</text>
+                        <text class="d-small" x="508" y="153" text-anchor="middle">2 false hits</text>
+                        <rect class="d-accent" x="592" y="118" width="120" height="44" rx="8"/>
+                        <text class="d-small" x="652" y="137" text-anchor="middle">1. int() lets</text>
+                        <text class="d-small" x="652" y="153" text-anchor="middle">an edge in</text>
+                        <rect class="d-box" x="8" y="236" width="704" height="46" rx="8"/>
+                        <text class="d-text" x="360" y="256" text-anchor="middle">5. Tests that could not fail</text>
+                        <text class="d-small" x="360" y="273" text-anchor="middle">they passed over every stage and did not catch the bugs above</text>
+                        </svg>
+                        <figcaption>Figure 1. Where each of the eight bugs entered; the numbers match the sections.</figcaption>
+                </figure>
 
                 <!-- POST-TOC: generated by scripts/build_post_extras.py -->
                 <nav class="post-toc" aria-label="Contents">
@@ -208,7 +260,7 @@ if 0 &lt;= i &lt; cols: ...</code></pre>
                         <text class="d-small" x="20.0" y="174.0">floor(−0.5) = −1: refused by the bounds check, correctly outside</text>
                         <text class="d-small" x="20.0" y="198.0">East of the grid both give an index past the last cell, so only the west and north edges were wrong.</text>
                     </svg>
-                    <figcaption>Figure 1. The bug lived on two of four edges, which is why it survived.</figcaption>
+                    <figcaption>Figure 2. The bug lived on two of four edges, which is why it survived.</figcaption>
                 </figure>
                 <p>East and south of the grid the index runs past the last cell and the check catches it. And there was a test for exactly this case. It asked for a point a hundred kilometres away, where any arithmetic, right or wrong, gives an index far out of range. The test could not fail.</p>
                 <p>In the lab (synthetic, seeded), 1,000 probes were placed within one 1&nbsp;m cell outside each edge of a 100 × 100 grid. <code>int()</code> accepted all 1,000 outside the west edge and all 1,000 outside the north edge, and none outside the east or south edge; <code>floor()</code> accepted none.</p>
@@ -233,7 +285,7 @@ if 0 &lt;= i &lt; cols: ...</code></pre>
                 <pre><code>assert gate_fails(float("nan"), 0.003) and gate_fails(float("inf"), 0.003)</code></pre>
 
                 <h2 id="3-a-level-and-a-threshold-from-different-zeros">3. A level and a threshold from different zeros</h2>
-                <p>A comparison of modelled and observed floods took a river gauge's level and compared its peak with the gauge's published "typical high" level. Usually both are on the same datum. At one gauge, the level was reported above sea-level datum and the threshold above the gauge's own zero, which sat about a metre higher:</p>
+                <p>A comparison of modelled and observed floods took a river gauge's level and compared its peak with the gauge's published "typical high" level. Usually both are on the same datum, the zero a height is measured from. At one gauge, the level was reported above sea-level datum and the threshold above the gauge's own zero, which sat about a metre higher:</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 266" role="img" aria-labelledby="fig-pl-datum">
                         <title id="fig-pl-datum">Two bars on a vertical scale. A reading of 3.10 m above sea-level datum, and a threshold of 2.90 m above a gauge zero that sits 1.01 m above sea-level datum, so 3.91 m above sea level. Compared as plain numbers, the reading exceeds the threshold; on one datum it is 0.81 m below</title>
@@ -248,9 +300,9 @@ if 0 &lt;= i &lt; cols: ...</code></pre>
                         <text class="d-small" x="415.0" y="34.3" text-anchor="middle">threshold 2.90 m above gauge zero</text>
                         <line class="d-dash" x1="160.0" y1="42.3" x2="560.0" y2="42.3" style="opacity:0.5"/>
                         <text class="d-small" x="565.0" y="46.3">3.91 m above sea level</text>
-                        <text class="d-small" x="10.0" y="254.0">As plain numbers 3.10 > 2.90 is an exceedance; on one datum 3.10 &lt; 3.91, 0.81 m below the threshold.</text>
+                        <text class="d-small" x="10.0" y="254.0">As plain numbers 3.10 > 2.90 is an exceedance; on one datum 3.10 is below 3.91, 0.81 m below the threshold.</text>
                     </svg>
-                    <figcaption>Figure 2. Both numbers were right. Their comparison was not. (Illustrative values.)</figcaption>
+                    <figcaption>Figure 3. Both numbers were right. Their comparison was not. (Illustrative values.)</figcaption>
                 </figure>
                 <p>At that gauge the result was two false "hits" in a scorecard. A related shortcut, taking the first measure a gauge lists, picked one that never reports at some gauges. It was found because a different reading looked implausible, not by any check.</p>
                 <p>In the lab, a synthetic year of 365 daily peak levels (normal, mean 2.2 m, standard deviation 0.9 m above sea level, floored at 0) was compared with the 2.90 m threshold. As raw numbers it gave 79 exceedances; with the threshold converted to 3.91 m above sea level it gave 7. The 72 extra are all false hits.</p>
@@ -360,7 +412,7 @@ def exceeds(reading, threshold, offsets):
                         <text class="d-small" x="300.0" y="38.0">dashed: the terrain's north edge</text>
                         <text class="d-small" x="10.0" y="234.0">Copying the fine grid's south-west corner onto the coarse grid moves it south by the dropped strip.</text>
                     </svg>
-                    <figcaption>Figure 3. Copying the fine grid's south-west corner moves the coarse grid south by the strip that was dropped.</figcaption>
+                    <figcaption>Figure 4. Copying the fine grid's south-west corner moves the coarse grid south by the strip that was dropped.</figcaption>
                 </figure>
                 <p>Code that copied the fine grid's south-west corner onto the coarse grid put it south of its terrain by that strip: about three metres in the real pipeline, a fraction of a coarse cell. Nothing failed. A shift smaller than a cell looks right on a map, and most boxes were a whole number of blocks, so the bug appeared only in the odd one. When it was found, the same shape turned up in other places.</p>
                 <p>In the lab, a synthetic basin whose floor rises 1% in every direction from its centre was flooded to 3&nbsp;m, with the grid placed 3&nbsp;m south of its terrain. Of 20,000 random points, 65 (0.33%) changed between wet and dry, all within 0.03&nbsp;m of the waterline, because the ground height at any point was off by at most slope × shift = 0.01 × 3&nbsp;m = 0.03&nbsp;m. On a gentle basin the effect is small over the map and flips the points at the flood edge; it grows with slope and with the strip dropped.</p>
@@ -375,7 +427,7 @@ assert abs(coarse[-1][0] - centre) &lt; 1e-9</code></pre>
                 <h2 id="5-tests-that-could-not-fail">5. Tests that could not fail</h2>
                 <p>The far-away test above was not the only one. One test asserted a threshold was well clear of a danger zone, with an exemption written into the assertion for the one value that would have failed it, and the measured value was that value. Another checked a mask by reading the centre of an empty region, where a window averages to zero whether the mask works or not, so it passed with the mask deleted.</p>
                 <p>They survived for the simplest reason: they passed, and a test that passes for the wrong reason looks exactly like one that passes for the right one.</p>
-                <p><strong>What catches it:</strong> mutation testing. Break the code on purpose, one change at a time, and see which tests notice. Tools such as mutmut do this for Python automatically; on one function, doing it by hand is enough:</p>
+                <p><strong>What catches it:</strong> mutation testing (a mutant is a copy of the code with one deliberate change). Break the code on purpose, one change at a time, and see which tests notice. Tools such as mutmut do this for Python automatically; on one function, doing it by hand is enough:</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 188" role="img" aria-labelledby="fig-pl-mutation">
                         <title id="fig-pl-mutation">A flow: the code is copied with one small change, a mutant; the tests run on each mutant; a mutant the tests fail is killed; one they pass survives, and a survivor means a gap in the tests or code that can never run</title>
@@ -388,10 +440,10 @@ assert abs(coarse[-1][0] - centre) &lt; 1e-9</code></pre>
                         <text class="d-text" x="275.0" y="51.0" text-anchor="middle">mutant 1: int()</text>
                         <text class="d-small" x="275.0" y="67.0" text-anchor="middle"></text>
                         <rect class="d-box" x="200" y="78" width="150" height="30" rx="8"/>
-                        <text class="d-text" x="275.0" y="89.0" text-anchor="middle">mutant 2: &lt;= cols</text>
+                        <text class="d-text" x="275.0" y="89.0" text-anchor="middle">mutant 2: ≤ cols</text>
                         <text class="d-small" x="275.0" y="105.0" text-anchor="middle"></text>
                         <rect class="d-box" x="200" y="116" width="150" height="30" rx="8"/>
-                        <text class="d-text" x="275.0" y="127.0" text-anchor="middle">mutant 3: 1 &lt;= i</text>
+                        <text class="d-text" x="275.0" y="127.0" text-anchor="middle">mutant 3: 1 ≤ i</text>
                         <text class="d-small" x="275.0" y="143.0" text-anchor="middle"></text>
                         <line class="d-line" x1="150" y1="74" x2="198" y2="55" marker-end="url(#v5-arrow5)"/>
                         <line class="d-line" x1="150" y1="74" x2="198" y2="93" marker-end="url(#v5-arrow5)"/>
@@ -412,7 +464,7 @@ assert abs(coarse[-1][0] - centre) &lt; 1e-9</code></pre>
                         <line class="d-line" x1="532" y1="92" x2="578" y2="118" marker-end="url(#v5-arrow5)"/>
                         <text class="d-small" x="20.0" y="176.0">A survivor means a gap in the tests or code that can never run. The two need opposite responses: a new test, or deletion.</text>
                     </svg>
-                    <figcaption>Figure 4. A test suite is measured by the mutants it kills, not by its pass rate.</figcaption>
+                    <figcaption>Figure 5. A test suite is measured by the mutants it kills, not by its pass rate.</figcaption>
                 </figure>
                 <p>Applied by hand to the grid index from the first section, with seven mutants (one change each) and five boundary tests: a point 100 km west, a point 0.5 m west, a point 0.5 m east, the east edge itself, and a point inside the first cell. "Caught" means the test fails on that mutant. (Python's <code>round()</code> rounds halves to even, which is why the first-cell test misses "floor to round".)</p>
                 <div class="post-table"><table>
@@ -473,7 +525,7 @@ assert abs(coarse[-1][0] - centre) &lt; 1e-9</code></pre>
                         <text class="d-text" x="596.0" y="243.0" text-anchor="middle">Missing evidence</text>
                         <text class="d-small" x="596.0" y="259.0" text-anchor="middle">means no verdict, not failure</text>
                     </svg>
-                    <figcaption>Figure 5. How a full disk on the laptop turned finished runs into repeated, paid ones.</figcaption>
+                    <figcaption>Figure 6. How a full disk on the laptop turned finished runs into repeated, paid ones.</figcaption>
                 </figure>
                 <p><strong>What catches it:</strong> a free-space check before each launch and each download, which pauses the queue instead of starting machines whose results cannot land:</p>
                 <pre><code>free = shutil.disk_usage(download_dir).free
@@ -523,7 +575,7 @@ if free &lt; expected_bytes * 1.5:
                         <line class="d-line" x1="234" y1="251" x2="248" y2="251" marker-end="url(#v5-arrow7)"/>
                         <line class="d-line" x1="470" y1="251" x2="484" y2="251" marker-end="url(#v5-arrow7)"/>
                     </svg>
-                    <figcaption>Figure 6. The input check that was missing, and the run it would have stopped.</figcaption>
+                    <figcaption>Figure 7. The input check that was missing, and the run it would have stopped.</figcaption>
                 </figure>
                 <p><strong>What catches it:</strong> before any machine starts, list every object each case reads and confirm it exists, refusing the launch by naming the case and the missing object:</p>
                 <pre><code>missing = {case: [p for p in paths if p not in stored]
@@ -560,7 +612,7 @@ if missing:
                         <text class="d-small" x="10.0" y="172.0">Rain 10 mm/h, outflow 4 mm/h, 60 mm stored after 10 stepped hours: the balance closes exactly.</text>
                         <text class="d-small" x="10.0" y="190.0">Over the clock's 9.90 h: rain 99.0 mm, outflow 39.6 mm, stored 60 mm. That is 0.6 mm more than fell.</text>
                     </svg>
-                    <figcaption>Figure 7. The water balance was right on stepped time and wrong on the clock. (Illustrative values.)</figcaption>
+                    <figcaption>Figure 8. The water balance was right on stepped time and wrong on the clock. (Illustrative values.)</figcaption>
                 </figure>
                 <p><strong>What catches it:</strong> a check that also compares its time base with the simulator's own count of steps, and refuses to judge when they diverge by more than a tolerance:</p>
                 <pre><code>stepped = n_steps * dt
@@ -584,7 +636,7 @@ if abs(clock - stepped) / stepped &gt; clock_tol:
                         <tr><td data-label="Mistake">Budget over the wrong clock</td><td data-label="Why it survived">Small deficits look like lost water</td><td data-label="The check that catches it">Compare the clock with the step count; refuse to judge when they diverge</td></tr>
                     </tbody>
                 </table></div>
-                <p>Every one produced a plausible result, and every fix is a check that can fail on the case that mattered: the edge, the NaN, the second datum, the odd-sized box, the missing file. The habit that would have caught most of them early: before trusting a check, show it failing on purpose.</p>
+                <p>Every one produced a plausible result, and every fix is a check that can fail on the case that mattered: the edge, the NaN, the second datum, the odd-sized box, the missing file. The habit that would have caught most of them early is to show a check failing on purpose before trusting it.</p>
 
                 <h2 id="a-small-lab-you-can-run">A small lab you can run</h2>
                 <p>Each of the eight mechanisms has a toy version beside its fix, and <code>effects.py</code> measures each bug on seeded, synthetic inputs. <a href="/assets/blog/flood/pipeline-pitfalls.zip">Download the lab (zip)</a>, then run <code>python -m pytest -q</code>: 19 tests, each showing the bug and then the fix, for example that <code>int(-0.5)</code> puts a point inside the grid and <code>math.floor(-0.5)</code> does not. <code>python effects.py</code> prints the numbers below.</p>
@@ -605,7 +657,7 @@ if abs(clock - stepped) / stepped &gt; clock_tol:
                 <h2 id="limits-of-this-post">Limits of this post</h2>
                 <ul>
                     <li>The examples are reduced to their mechanism. The original cases involved more code, and some had more than one cause.</li>
-                    <li>Apart from the three metres of the grid shift, the two false hits, the full disk and the repeated paid runs, which are as they happened, the numbers in the figures and the lab are toy inputs chosen to show each mechanism. They are not measurements from the original system, so they show how large an effect can be, not how often it occurred there.</li>
+                    <li>Apart from the three real figures named at the top, the numbers in the figures and the lab are toy inputs. They show how large an effect can be, not how often it occurred in the original system.</li>
                     <li>The lab runs each bug and its fix once, on one seeded synthetic input per mechanism. It gives the direction and size under the stated assumptions, not a spread over inputs.</li>
                     <li>Eight lessons are a selection. The log they come from has many more, most of them variations on the same few shapes.</li>
                 </ul>
