@@ -153,6 +153,9 @@ services:
         source: /blog/neutrino-phd-road-field-people
         destination: /blog/neutrino-phd-road-field-people.html
       - type: rewrite
+        source: /blog/eight-practices-neutrino-phd
+        destination: /blog/eight-practices-neutrino-phd.html
+      - type: rewrite
         source: /blog/free-ml-courses
         destination: /blog/free-ml-courses.html
       - type: rewrite
