@@ -156,6 +156,12 @@ services:
         source: /blog/eight-practices-neutrino-phd
         destination: /blog/eight-practices-neutrino-phd.html
       - type: rewrite
+        source: /blog/graph-neural-networks-in-practice
+        destination: /blog/graph-neural-networks-in-practice.html
+      - type: rewrite
+        source: /blog/knowledge-graphs-for-ml-and-agents
+        destination: /blog/knowledge-graphs-for-ml-and-agents.html
+      - type: rewrite
         source: /blog/aether-network-digital-twin-gnn
         destination: /blog/aether-network-digital-twin-gnn.html
       - type: rewrite
