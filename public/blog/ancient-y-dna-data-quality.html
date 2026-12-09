@@ -142,7 +142,7 @@
             <div class="post-body">
                 <p>Jile places ancient and present-day men on the human Y-chromosome family tree. Until August 2026 its tree held 2,115 women, 1,159 of them in its strongest evidence tier, although a female genome has no Y chromosome. Nothing raised an error; Jile's engineering notes called the failure "silent and confident, not noisy". Each error in this post entered as output that looked like a result, and a check that could fail caught it, not a closer look at the output.</p>
                 <p>Four cases carry most of the evidence: women in the tree, men in the wrong clade, damage, and withholding. Figure 1 shows where each error entered; other cases are in appendix A and the release-by-release counts are in one table in appendix B. The post builds on <a href="/blog/placing-and-dating-y-tree">placing and dating</a> and <a href="/blog/ancestry-kinship-ancient-genomes">the rest of the genome</a>.</p>
-                <p>Jile's code is closed, so the counts come from release 0.318.0 (26 November 2026), its release files and its notes, and cannot be rerun from outside. The lab at the end simulates the mechanisms and checks that the printed aggregate counts add up, including the sex gate against AADR's sex records.</p>
+                <p>Jile's code is closed, so no count here can be rerun from outside; they come from release 0.318.0 (26 November 2026), its release files and its notes. What you can check yourself is in the lab at the end: it simulates the mechanisms (the chance-marker rule, the repeated marker names) and confirms that the printed aggregate counts add up, including the sex gate against AADR's sex records. Two figures in the notes do not add up; they are named in Limits and appendix B and the text relies on neither.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -186,6 +186,7 @@
                         <tr><td data-label="Term">Catalogue</td><td data-label="Meaning in this post">The list of named Y markers with positions and branches, here <a href="https://isogg.org/tree/" target="_blank" rel="noopener noreferrer">ISOGG</a> 2016; one position can carry several names</td></tr>
                         <tr><td data-label="Term">Support, conflict</td><td data-label="Meaning in this post">Catalogue markers that back a branch, and those that contradict it</td></tr>
                         <tr><td data-label="Term">Tiers</td><td data-label="Meaning in this post">T1: two or more agreeing markers; T2: one marker; T3: nested by a published label; T4: basal; T5, added later: support only from markers derived across unrelated clades</td></tr>
+                        <tr><td data-label="Term">Callset</td><td data-label="Meaning in this post">The file of variant calls for one sequenced library; a man or woman can have several</td></tr>
                         <tr><td data-label="Term">Callable</td><td data-label="Meaning in this post">Positions where a sample was actually read; a missing call is not an ancestral one</td></tr>
                         <tr><td data-label="Term">AADR, HGDP, 1000 Genomes</td><td data-label="Meaning in this post">Published collections of ancient (AADR) and present-day (HGDP, <a href="https://www.internationalgenome.org/" target="_blank" rel="noopener noreferrer">1000 Genomes</a>) genomes with metadata, including sex</td></tr>
                     </tbody>
@@ -324,7 +325,7 @@
                 <h3>Why one marker was enough</h3>
                 <p>The catalogue had 15,569 usable positions over about 10 Mb of callable Y, a density d of about 0.16%. If a woman's n = 740 spurious calls fell at random, she would expect λ chance hits, and the count would be close to Poisson:</p>
                 <p class="post-equation">λ = n · d ≈ 740 × 0.0016 ≈ 1.2, &nbsp;&nbsp; P(k hits) = e<sup>−λ</sup> λ<sup>k</sup> / k!</p>
-                <p>This treats artefacts as random. They are not: they cluster, which is why the same H marker recurs. It still gets the scale right: a woman with 740 spurious calls expects about one chance hit, and the rule asked for one.</p>
+                <p>This treats artefacts as random. They are not: they cluster, which is why the same H marker recurs. It still gets the scale right: a woman with 740 spurious calls expects about one chance hit, and the rule asked for one. By hand: exactly one hit has probability λe<sup>−λ</sup> = 1.2 × 0.30 = 0.36, and several hits usually fall in different clades and so conflict. That already gives about a third passing the rule, close to the lab's 38 to 41%.</p>
                 <p>The rule was <code>support ≥ 1 and conflict = 0</code>: at least one marker, and none from a different branch. The lab below, which models the conflict clause, places about two in five random samples. The tree took 42% of women (2,115 of 5,048), or 30% without the 624 copied files described next: the same order. The notes' verdict: "a bare support count of 1, with no denominator, is not a criterion."</p>
                 <p>Chance does not explain every placed woman. 624 of them had 20 or more catalogue hits, up to 1,289, because their files were copies of other individuals' data, a genotyping-loop bug fixed separately. Their sex records were right; their files were not.</p>
 
@@ -541,7 +542,7 @@
 
                 <h2 id="limits-of-this-post">Limits of this post</h2>
                 <ul>
-                    <li>Numbers come from Jile's notes and the 0.318.0 release files; 0.319.0 and 0.320.0 differences are in appendix B. None can be rerun from outside; the lab checks that the printed counts add up.</li>
+                    <li>Numbers come from Jile's notes and the 0.318.0 release files; 0.319.0 and 0.320.0 differences are in appendix B. The lab checks that the printed counts add up.</li>
                     <li>Two figures in the notes do not reconcile: the depth figures behind one rejected explanation, and the tier counts, 62 short of 2,115. Appendix B says what I could and could not resolve.</li>
                     <li>The tier mechanism for women is the notes' explanation, not a separate measurement. Other caveats about quoted figures are in appendix B.</li>
                     <li>The damage excess is measured on real data; the rejected damage fix was a simulation. The lab is synthetic.</li>

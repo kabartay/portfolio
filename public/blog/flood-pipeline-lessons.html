@@ -140,8 +140,8 @@
             </nav>
             <!-- /POST-SERIES -->
             <div class="post-body">
-                <p>While I built a flood-risk pipeline, most of what went wrong was not the model. Eight bugs gave plausible output and raised no error: a grid placed three metres south of its terrain, a check that passed on a NaN (a value that is "not a number"), a river level compared with a threshold measured from a different zero, and a paid cloud run that completed and was then paid for again. Each was found by accident or by a check written afterwards.</p>
-                <p>Each lesson gives what happened in general terms, why it survived, the check that would have caught it, and how far the bug moves a result on synthetic inputs. Each has a small runnable version, the bug beside its fix, in a download. The original system's details are left out; the mechanisms apply to any pipeline that turns gridded data into numbers someone acts on. Figure 1 shows where each bug enters.</p>
+                <p>Most of what went wrong while I built a flood-risk pipeline was not the model. Eight bugs gave plausible output and raised no error: a grid placed three metres south of its terrain, a check that passed on a NaN (a value that is "not a number"), a river level compared with a threshold measured from a different zero, and a paid cloud run that completed and was then paid for again. Each was found by accident or by a check written afterwards.</p>
+                <p>Each lesson says what happened in general terms, why it survived, the check that would have caught it, and how far the bug moves a result on synthetic inputs. The bug and its fix are also in a small runnable download. The original system's details are left out; the mechanisms apply to any pipeline that turns gridded data into numbers someone acts on. Figure 1 shows where each bug enters.</p>
                 <p>One limit changes how to read the numbers: the only figures from the real pipeline are the three-metre grid shift, the two false hits at one gauge, and the repeated paid runs after the full disk. Every other number is a toy input chosen to show a mechanism. How often each bug occurred, and what it cost, is not reported.</p>
 
                 <div class="post-summary">
@@ -636,7 +636,7 @@ if abs(clock - stepped) / stepped &gt; clock_tol:
                         <tr><td data-label="Mistake">Budget over the wrong clock</td><td data-label="Why it survived">Small deficits look like lost water</td><td data-label="The check that catches it">Compare the clock with the step count; refuse to judge when they diverge</td></tr>
                     </tbody>
                 </table></div>
-                <p>Every one produced a plausible result, and every fix is a check that can fail on the case that mattered: the edge, the NaN, the second datum, the odd-sized box, the missing file. The habit that would have caught most of them early: before trusting a check, show it failing on purpose.</p>
+                <p>Every one produced a plausible result, and every fix is a check that can fail on the case that mattered: the edge, the NaN, the second datum, the odd-sized box, the missing file. The habit that would have caught most of them early is to show a check failing on purpose before trusting it.</p>
 
                 <h2 id="a-small-lab-you-can-run">A small lab you can run</h2>
                 <p>Each of the eight mechanisms has a toy version beside its fix, and <code>effects.py</code> measures each bug on seeded, synthetic inputs. <a href="/assets/blog/flood/pipeline-pitfalls.zip">Download the lab (zip)</a>, then run <code>python -m pytest -q</code>: 19 tests, each showing the bug and then the fix, for example that <code>int(-0.5)</code> puts a point inside the grid and <code>math.floor(-0.5)</code> does not. <code>python effects.py</code> prints the numbers below.</p>
@@ -657,7 +657,7 @@ if abs(clock - stepped) / stepped &gt; clock_tol:
                 <h2 id="limits-of-this-post">Limits of this post</h2>
                 <ul>
                     <li>The examples are reduced to their mechanism. The original cases involved more code, and some had more than one cause.</li>
-                    <li>Apart from the three metres of the grid shift, the two false hits, the full disk and the repeated paid runs, which are as they happened, the numbers in the figures and the lab are toy inputs chosen to show each mechanism. They are not measurements from the original system, so they show how large an effect can be, not how often it occurred there.</li>
+                    <li>Apart from the three real figures named at the top, the numbers in the figures and the lab are toy inputs. They show how large an effect can be, not how often it occurred in the original system.</li>
                     <li>The lab runs each bug and its fix once, on one seeded synthetic input per mechanism. It gives the direction and size under the stated assumptions, not a spread over inputs.</li>
                     <li>Eight lessons are a selection. The log they come from has many more, most of them variations on the same few shapes.</li>
                 </ul>
