@@ -300,7 +300,7 @@ if 0 &lt;= i &lt; cols: ...</code></pre>
                         <text class="d-small" x="415.0" y="34.3" text-anchor="middle">threshold 2.90 m above gauge zero</text>
                         <line class="d-dash" x1="160.0" y1="42.3" x2="560.0" y2="42.3" style="opacity:0.5"/>
                         <text class="d-small" x="565.0" y="46.3">3.91 m above sea level</text>
-                        <text class="d-small" x="10.0" y="254.0">As plain numbers 3.10 > 2.90 is an exceedance; on one datum 3.10 &lt; 3.91, 0.81 m below the threshold.</text>
+                        <text class="d-small" x="10.0" y="254.0">As plain numbers 3.10 > 2.90 is an exceedance; on one datum 3.10 is below 3.91, 0.81 m below the threshold.</text>
                     </svg>
                     <figcaption>Figure 3. Both numbers were right. Their comparison was not. (Illustrative values.)</figcaption>
                 </figure>
@@ -440,10 +440,10 @@ assert abs(coarse[-1][0] - centre) &lt; 1e-9</code></pre>
                         <text class="d-text" x="275.0" y="51.0" text-anchor="middle">mutant 1: int()</text>
                         <text class="d-small" x="275.0" y="67.0" text-anchor="middle"></text>
                         <rect class="d-box" x="200" y="78" width="150" height="30" rx="8"/>
-                        <text class="d-text" x="275.0" y="89.0" text-anchor="middle">mutant 2: &lt;= cols</text>
+                        <text class="d-text" x="275.0" y="89.0" text-anchor="middle">mutant 2: ≤ cols</text>
                         <text class="d-small" x="275.0" y="105.0" text-anchor="middle"></text>
                         <rect class="d-box" x="200" y="116" width="150" height="30" rx="8"/>
-                        <text class="d-text" x="275.0" y="127.0" text-anchor="middle">mutant 3: 1 &lt;= i</text>
+                        <text class="d-text" x="275.0" y="127.0" text-anchor="middle">mutant 3: 1 ≤ i</text>
                         <text class="d-small" x="275.0" y="143.0" text-anchor="middle"></text>
                         <line class="d-line" x1="150" y1="74" x2="198" y2="55" marker-end="url(#v5-arrow5)"/>
                         <line class="d-line" x1="150" y1="74" x2="198" y2="93" marker-end="url(#v5-arrow5)"/>
