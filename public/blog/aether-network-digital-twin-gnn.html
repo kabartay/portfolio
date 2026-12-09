@@ -129,7 +129,7 @@
             <!-- /POST-TAGS -->
             <div class="post-body">
 <p>An agent that checks a network change before it goes live is only as good as two things: the network data it can query and the predictions it can ask for. At Cisco I worked on that layer of a system called Aether: the graph and snapshot data the agents read, and the graph neural network (GNN) that predicts traffic performance, with its training pipeline and serving. The agents themselves are the subject of a public paper, <a href="https://arxiv.org/abs/2604.18233" target="_blank" rel="noopener noreferrer">&ldquo;Aether: Network Validation Using Agentic AI and Digital Twin&rdquo;</a> (arXiv:2604.18233, April 2026), by Auge, Betts, Carofiglio, Grassi, Gysi and d&rsquo;Souza. I left Cisco before it was written and I am not a co-author. Every agentic result below is theirs, and I attribute each one to the paper.</p>
-<p>My part was mainly the AI-driven side: the GNN (RouteNet-Gauss), its training on generated traffic with Kubeflow, its serving with KServe, and the serving architecture I call GaussAPI here. I worked with another engineer on the knowledge graph and the network snapshot data, and I wrote an early prototype that turns Batfish output into a graph. I did not build the agents. I worked closely with the <a href="https://bnn.upc.edu/" target="_blank" rel="noopener noreferrer">Barcelona Neural Networking center (BNN)</a> at the Universitat Polit&egrave;cnica de Catalunya (UPC), the team behind <a href="https://github.com/BNN-UPC/RouteNet-Gauss" target="_blank" rel="noopener noreferrer">RouteNet-Gauss</a>, whose public code and weights we used.</p>
+<p>My part was mainly the AI-driven side: the GNN (RouteNet-Gauss), its training on generated traffic with Kubeflow, its serving with KServe, and the serving architecture I call GaussAPI here. I worked with another engineer on the knowledge graph and the network snapshot data, and I wrote an early prototype that turns Batfish output into a graph. I was only partially involved in the agents. I worked closely with the <a href="https://bnn.upc.edu/" target="_blank" rel="noopener noreferrer">Barcelona Neural Networking center (BNN)</a> at the Universitat Polit&egrave;cnica de Catalunya (UPC), the team behind <a href="https://github.com/BNN-UPC/RouteNet-Gauss" target="_blank" rel="noopener noreferrer">RouteNet-Gauss</a>, whose public code and weights we used.</p>
 <p>The paper's own measurements say why that layer matters. My serving system has no accuracy, latency or throughput figures here: none were kept. A small lab, linked at the end, reproduces the calculations in this post that are my own.</p>
 
 <div class="post-summary">
@@ -170,7 +170,7 @@
 <title id="fig-ae-stack">End-to-end stack: agents on top query a knowledge graph with snapshots and call tools; production network feeds ingestion, then the graph, Batfish and RouteNet-Gauss served through GaussAPI on KServe, then an SLA check</title>
 <defs><marker id="st-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
 <rect class="d-box" x="20" y="14" width="680" height="56" rx="8"/>
-<text class="d-text" x="360.0" y="38.0" text-anchor="middle" style="font-weight:600">Agents: not my work</text>
+<text class="d-text" x="360.0" y="38.0" text-anchor="middle" style="font-weight:600">Agents: partially involved</text>
 <text class="d-small" x="360.0" y="54.0" text-anchor="middle">Assistant, NDM Query, Impact Assessment, Test Plan, Test Executor (described in the paper)</text>
 <rect class="d-box" x="20" y="122" width="140" height="70" rx="8"/>
 <text class="d-text" x="90.0" y="153.0" text-anchor="middle" style="font-weight:600">Production network</text>
@@ -643,7 +643,7 @@
 <li>I report no accuracy, latency or throughput for the GNN or its serving: none were kept.</li>
 <li>The served RouteNet-Gauss weights were the released paper weights. The notebook training on MGEN traffic was exploratory.</li>
 <li>Loss and jitter were not computed, and the job state was not production-grade.</li>
-<li>The agentic evaluation, the compute shares and every figure attributed to the paper are the authors', on a lab replica and synthetic scenarios, with one LLM. It is not my work and I have not rerun it.</li>
+<li>The agentic evaluation, the compute shares and every figure attributed to the paper are the authors', on a lab replica and synthetic scenarios, with one LLM. I took no part in that evaluation and have not rerun it.</li>
 <li>The lab reproduces my arithmetic only. It contains no RouteNet, Batfish, graph database or real network data, and the toy message passing is not RouteNet.</li>
 <li>Figures 1, 3 and 8 are my own diagrams. Figures 2, 4 and 7 redraw ideas that the paper or the public code also state. The names in Figure 2 are invented, and Figure 7 is schematic.</li>
 </ul>
