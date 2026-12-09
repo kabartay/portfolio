@@ -246,7 +246,7 @@ print("empty vs non-empty truth:", dice(empty, truth))
                     </tbody>
                 </table></div>
 
-                <p><strong>Empty masks.</strong> In the lab, about half the pairs are empty, which makes the convention the biggest lever. At a threshold of 0.5 with no size filter, the lab model scores 0.367 under the competition rule. If an empty-on-empty pair were scored 0 instead, the same predictions would score 0.239. If only pairs with a non-empty truth were scored, they would score 0.510. And a model that predicts every mask empty scores 0.532, because 319 of the 600 truths are empty. In this generator the thresholded map is worse than saying nothing, because the speckle turns empty pairs into zeros.</p>
+                <p><strong>Empty masks.</strong> In the lab (seed 2019), about half the pairs are empty, which makes the convention the biggest lever. At a threshold of 0.5 with no size filter, the lab model scores 0.367 under the competition rule. If an empty-on-empty pair were scored 0 instead, the same predictions would score 0.239. If only pairs with a non-empty truth were scored, they would score 0.510. And a model that predicts every mask empty scores 0.532, because 319 of the 600 truths are empty. In this generator the thresholded map is worse than saying nothing, because the speckle turns empty pairs into zeros.</p>
 
                 <div class="post-table"><table>
                     <thead><tr><th>Scoring of the same predictions (threshold 0.5, no filter)</th><th>Mean Dice</th></tr></thead>
@@ -449,6 +449,7 @@ print("empty vs non-empty truth:", dice(empty, truth))
                 </ul>
 
                 <h2 id="the-science-why-cloud-patterns-matter">Background: why cloud patterns matter</h2>
+                <p>The sections from here to the result are the retrospective. They are read from the team repository, poster and slides, not measured, and the lab above does not test them.</p>
                 <p>Shallow clouds over the trade-wind oceans affect the Earth's radiation balance (how much sunlight is reflected and how much heat escapes), and climate models represent them poorly (<a href="https://arxiv.org/abs/1906.01906" target="_blank" rel="noopener noreferrer">Rasp et al.</a>). Meteorologists describe their mesoscale organisation, structure on scales of 20 to 2,000 kilometres, with four patterns named by <a href="https://rmets.onlinelibrary.wiley.com/doi/10.1002/qj.3662" target="_blank" rel="noopener noreferrer">Stevens et al.</a>: Sugar (small, low, weakly reflective clouds), Gravel (clouds lined up along gust fronts), Fish (skeletal, fishbone-like networks) and Flowers (circular, clumped, mostly stratiform features). A model that finds them automatically would let scientists map the patterns across the tropics and relate them to the large-scale environment.</p>
 
                 <figure class="post-figure">
@@ -515,11 +516,17 @@ print("empty vs non-empty truth:", dice(empty, truth))
 
 
                 <h2 id="what-the-poster-table-says-about-resolution-and-pseudo-labels">What the poster table says about resolution and pseudo-labels</h2>
+                <details class="post-details" id="what-the-poster-table-says-about-resolution-and-pseudo-labels-details">
+                    <summary>Poster Table 1: resolution and pseudo-label settings</summary>
                 <p>Table 1 of the poster holds 24 scores: four pseudo-label settings (confident only or all test images, in stage 1 only or in both stages) across six pairs of stage resolutions. The values range from 0.64518 to 0.65663, and the best, 0.65663, belongs to the setting where both stages were trained with the pseudo-labels of all test images. The poster does not say which leaderboard it reports, but both ends of the range are private scores of submissions from my account in July and August 2020, after the competition had closed. The table therefore reports private scores of late submissions, which Kaggle does not rank. Training at the largest resolution (768 by 1152) did not give the best result, which we called surprising. Confident-only pseudo-labels consistently did not beat using all test images.</p>
+                </details>
 
                 <h2 id="augmentations-tried-and-dropped-and-the-losses">Augmentations tried and dropped, and the losses</h2>
+                <details class="post-details" id="augmentations-tried-and-dropped-and-the-losses-details">
+                    <summary>Augmentations dropped and the two losses</summary>
                 <p>The README reports a bad augmentation result. We first tried a large set of non-geometric transforms from the <a href="https://www.mdpi.com/2078-2489/11/2/125" target="_blank" rel="noopener noreferrer">Albumentations</a> library: Blur, CLAHE, GaussNoise, GaussianBlur, HueSaturationValue, RGBShift, IAAAdditiveGaussianNoise, MedianBlur and MotionBlur. The idea was to mimic different weather and sunlight. The leaderboard result "was very bad", so we removed most of them. What remained were horizontal and vertical flips, ShiftScaleRotate (scale limit 0.3, rotation limit 15 degrees, shift limit 0.1), GridDistortion, OpticalDistortion and RandomBrightnessContrast, with probability 0.5 each.</p>
                 <p>For losses, the first stage used BCE Dice, a sum of binary cross-entropy and a Dice term. The second stage used a symmetric Lovasz loss applied independently to each of the four channels. The Lovasz-Softmax work by <a href="https://arxiv.org/abs/1705.08790" target="_blank" rel="noopener noreferrer">Berman, Rannen Triki and Blaschko</a> (CVPR 2018) proposes a tractable surrogate for optimising the intersection-over-union directly, and Dice and intersection-over-union are both overlap measures. The repository's version averages a Lovasz hinge on the logits with one on the flipped problem, so errors on both foreground and background are penalised. The README lists the independent per-channel loss among the reasons we expected the approach to work.</p>
+                </details>
 
                 <h2 id="the-result">The result</h2>
                 <p>We finished 95th of 1,538 teams, top 6.2 per cent, with private and public Dice scores of 0.65800 and 0.67007 (team README and EEML 2020 slides). On the public leaderboard, which Kaggle still shows, UnCloud is 59th. The Zenodo abstract for the poster gives "top 7%". Under Kaggle's <a href="https://www.kaggle.com/progression" target="_blank" rel="noopener noreferrer">medal rules</a> for competitions with more than 1,000 teams, bronze covers the top 10 per cent and silver the top 5 per cent, so 95th sits in the bronze band, about 19 places outside silver, which covers roughly the top 76 (5 per cent of 1,538 is 76.9).</p>
@@ -534,6 +541,8 @@ print("empty vs non-empty truth:", dice(empty, truth))
                 </table></div>
 
                 <h2 id="presented-at-and-how-to-cite">Presented at, and how to cite</h2>
+                <details class="post-details" id="presented-at-and-how-to-cite-details">
+                    <summary>Venues, Zenodo record and BibTeX</summary>
                 <p>According to the project README, the poster was presented at the SMILES 2020 and DS3 2021 summer schools, and the slides at the EEML 2020 summer school and at the DS3 2021 winter school, together with a one-page teaser. The EEML slides are dated 1 July 2020 and the DS3 slides January 2021. The README lists DS3 as both a summer and a winter school; the slides are headed "DS3 Summer School, January 2021".</p>
                 <p>The poster is archived on Zenodo under CC BY 4.0, dated 1 July 2021, with DOI <a href="https://doi.org/10.5281/zenodo.5055450" target="_blank" rel="noopener noreferrer">10.5281/zenodo.5055450</a>. The record lists Kirill A. Vishniakov and Mukharbek Organokov as authors. To cite it, use the BibTeX from the README:</p>
 
@@ -548,6 +557,7 @@ print("empty vs non-empty truth:", dice(empty, truth))
   doi          = {10.5281/zenodo.5055450},
   url          = {https://doi.org/10.5281/zenodo.5055450}
 }</code></pre>
+                </details>
 
                 <h2 id="limits-of-this-retrospective">Limits</h2>
                 <p>I did not re-run the competition code or download the data, because the data needs a Kaggle account. The numbers from the toy example and the two synthetic labs describe the lab generator, not the competition. The real effect of the empty-mask rule and the minimum area on competition data is therefore not measured here. Figure 5 is a schematic; no competition imagery is reproduced.</p>
@@ -607,12 +617,12 @@ print("empty vs non-empty truth:", dice(empty, truth))
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
                     <li><a href="/blog/solar-filament-segmentation">Segmenting Solar Filaments in H-alpha Images</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Kaggle</li><li>Computer Vision</li></ul></li>
-                    <li><a href="/blog/kagglex-mentorship-melanoma">Mentoring at KaggleX: From Melanoma to a PhD</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Kaggle</li><li>Computer Vision</li></ul></li>
+                    <li><a href="/blog/kagglex-mentorship-melanoma">Code Review Lessons from My Melanoma Notebooks</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Kaggle</li><li>Computer Vision</li></ul></li>
                     <li><a href="/blog/flood-model-held-out-terrain">Why Random Train-Test Splits Flatter Flood Models</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Climate</li><li>Evaluation</li><li>Geo</li></ul></li>
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/credit-card-fraud-honest-cv"><span>Previous</span>Card Fraud on Kaggle: Picking Models by Honest CV</a><a class="post-pager-link post-pager-link--older" href="/blog/kagglex-mentorship-melanoma"><span>Next</span>Mentoring at KaggleX: From Melanoma to a PhD</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/credit-card-fraud-honest-cv"><span>Previous</span>Card Fraud on Kaggle: Picking Models by Honest CV</a><a class="post-pager-link post-pager-link--older" href="/blog/kagglex-mentorship-melanoma"><span>Next</span>Code Review Lessons from My Melanoma Notebooks</a></nav>
         </article>
     </section>
     </main>

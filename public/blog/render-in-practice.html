@@ -134,7 +134,7 @@
                 <div class="post-summary">
                     <p>In short</p>
                     <ul>
-                        <li>Deploys, from small samples: two static deploys were live 13 s and 35 s after the commit, and one commit built as five Docker services took 85 to 331 s. A build error failed in 30 s; a service that never became ready failed after 16 minutes. The chatbot's 30 Docker deploys took a median of 68 s, from 17 s to 5 min 28 s.</li>
+                        <li>Deploys, from small samples: two static deploys were live 13 s and 35 s after the commit, and one commit built as five Docker services took 85 to 331 s. A build error failed in 25 to 30 s; a service that never became ready failed after 16 minutes. The chatbot's 30 Docker deploys took a median of 68 s, from 17 s to 5 min 28 s.</li>
                         <li>Cold starts: over six rounds on one evening, a sleeping free web service took 12 to 22 s to answer. Render's docs say about one minute.</li>
                         <li>Free hours: 750 a month for the whole workspace. Under steady traffic, two services that each get more than 2.8 requests an hour use them all. A seeded simulation matches the formula to within 2 h a month at six rates, which checks the algebra only. The test against Render, the usage page, is still to do.</li>
                         <li>Free Postgres expires 30 days after creation and is deleted 14 days later, so it only suits data you can recreate.</li>

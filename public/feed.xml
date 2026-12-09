@@ -12,7 +12,7 @@
       <link>https://www.organokov.com/blog/neutrino-phd-road-field-people</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/neutrino-phd-road-field-people</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>From physics in Nalchik to a neutrino PhD in Strasbourg: the field, the people, the 2026 Nobel Prize, and what carried over to machine learning.</description>
+      <description>Eight practices from a neutrino PhD, each with a synthetic worked example and its machine-learning counterpart, then the road, the field and the people.</description>
       <category>Astrophysics</category>
       <category>Projects</category>
     </item>
@@ -247,7 +247,7 @@
       <category>Agents</category>
     </item>
     <item>
-      <title>Kestrel: Quantitative Research for Daily Stock Selection</title>
+      <title>Kestrel: Backtest Controls Tested on Pure Noise</title>
       <link>https://www.organokov.com/blog/kestrel</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kestrel</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
@@ -309,7 +309,7 @@
       <link>https://www.organokov.com/blog/jile-tree</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/jile-tree</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Jile, a Y-chromosome tree with its own clock: 19 root ages against YFull to recompute, a known-age simulation of why they read young, and what it cannot show.</description>
+      <description>Jile, a Y-chromosome tree with its own clock: 19 root ages against YFull to recompute, a known-age simulation of why they read young, and its limits.</description>
       <category>Genomics</category>
       <category>Projects</category>
     </item>
@@ -372,7 +372,7 @@
       <category>MLOps</category>
     </item>
     <item>
-      <title>Designing an LLM Service on Vertex AI</title>
+      <title>An LLM Service on Vertex AI: Failures, Retries, Cost</title>
       <link>https://www.organokov.com/blog/llm-service-vertex-ai</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/llm-service-vertex-ai</guid>
       <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
@@ -382,7 +382,7 @@
       <category>Inference</category>
     </item>
     <item>
-      <title>Trustworthy LLM Table Extraction: Layered Validation</title>
+      <title>Layered Checks for LLM Table Extraction</title>
       <link>https://www.organokov.com/blog/llm-extraction-validation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/llm-extraction-validation</guid>
       <pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
@@ -392,7 +392,7 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>Turing Data Study Groups: Four Challenges in Six Years</title>
+      <title>Checking the Numbers in Turing Data Study Group Reports</title>
       <link>https://www.organokov.com/blog/turing-data-study-groups</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/turing-data-study-groups</guid>
       <pubDate>Sun, 20 Sep 2026 00:00:00 +0000</pubDate>
@@ -459,7 +459,7 @@
       <link>https://www.organokov.com/blog/cloud-native-threat-detection-graphs</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/cloud-native-threat-detection-graphs</guid>
       <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
-      <description>Container activity as graphs: features at five levels, eight deep models against XGBoost, unseen attacks and a synthetic lab.</description>
+      <description>XGBoost on hand-built graph features against eight deep models for container attacks, plus a synthetic lab on random-split bias.</description>
       <category>Machine Learning</category>
       <category>AI research</category>
       <category>Security</category>
@@ -477,7 +477,7 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>Mentoring at KaggleX: From Melanoma to a PhD</title>
+      <title>Code Review Lessons from My Melanoma Notebooks</title>
       <link>https://www.organokov.com/blog/kagglex-mentorship-melanoma</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kagglex-mentorship-melanoma</guid>
       <pubDate>Sun, 11 Jan 2026 00:00:00 +0000</pubDate>
@@ -488,15 +488,15 @@
       <category>Computer Vision</category>
     </item>
     <item>
-      <title>Kubeflow in 2026: Components, a Pipeline and the Cost</title>
+      <title>Kubeflow in 2026: Components and a Local Pipeline Run</title>
       <link>https://www.organokov.com/blog/kubeflow-mlops</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kubeflow-mlops</guid>
       <pubDate>Sun, 23 Nov 2025 00:00:00 +0000</pubDate>
-      <description>Kubeflow's 2026 components, a KFP 2.18 pipeline run locally with measured step times, the Katib deprecation, and a cost model.</description>
+      <description>Kubeflow's 2026 components, a KFP 2.18 pipeline run locally with measured step times, the Katib deprecation, and a cost model on assumed inputs.</description>
       <category>MLOps</category>
     </item>
     <item>
-      <title>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</title>
+      <title>vLLM on One L4: Sizing, Start-up and a KServe Review</title>
       <link>https://www.organokov.com/blog/kserve-meets-vllm</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kserve-meets-vllm</guid>
       <pubDate>Sun, 26 Oct 2025 00:00:00 +0000</pubDate>
@@ -506,7 +506,7 @@
       <category>Inference</category>
     </item>
     <item>
-      <title>A Retrieval Chatbot for the Circassian DNA Project</title>
+      <title>Testing Retrieval for the Circassian DNA Chatbot</title>
       <link>https://www.organokov.com/blog/circassian-dna-chatbot</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/circassian-dna-chatbot</guid>
       <pubDate>Sun, 21 Sep 2025 00:00:00 +0000</pubDate>
@@ -516,7 +516,7 @@
       <category>Projects</category>
     </item>
     <item>
-      <title>The Future of AGI: Definitions, Evidence and Open Problems</title>
+      <title>Benchmark Lifetimes and METR Time Horizons</title>
       <link>https://www.organokov.com/blog/future-of-agi</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/future-of-agi</guid>
       <pubDate>Sun, 14 Sep 2025 00:00:00 +0000</pubDate>

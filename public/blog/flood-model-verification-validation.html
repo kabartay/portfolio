@@ -141,7 +141,7 @@
             <!-- /POST-SERIES -->
             <div class="post-body">
                 <p>A flood simulator that solves the shallow-water equations on a terrain grid can take a long time for one storm over a large area. A machine-learning model trained on that simulator's runs can answer in a fraction of the time, which is the reason to build one. Fast models like this come with a reporting habit I have learned to distrust, including in my own work: a test score against the simulator presented as if it said how well the model predicts real floods.</p>
-                <p>Those are two different checks. Engineering has names for them. <strong>Verification</strong> asks whether a model reproduces the reference it was built to reproduce. <strong>Validation</strong> asks whether it matches what happened in the world. Here is why the difference matters for a fast flood model, what evidence each check needs, how a model can pass one and fail the other, and how to word results so that neither is passed off as the other. The numbers come from a small synthetic lab you can download and run, plus one published real-event comparison, cited with its source.</p>
+                <p>Those are two different checks. Engineering has names for them. <strong>Verification</strong> asks whether a model reproduces the reference it was built to reproduce. <strong>Validation</strong> asks whether it matches what happened in the world. Here is why the difference matters for a fast flood model, what evidence each check needs, how a model can pass one and fail the other, and how to word results so that neither is passed off as the other. The measured numbers come from a small synthetic lab you can download and run. The one real-event comparison is quoted from a published paper and involves a simulator, not a fast model. I have no measured comparison of a fast model with an observed flood, so the gap between the two checks is shown here on synthetic data only.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -644,7 +644,7 @@
                 <ul>
                     <li>The lab's water fills a valley by volume. Real floods flow, pond and drain over time, so the lab shows the logic of the checks, not realistic scores.</li>
                     <li>The simulator in the lab has one known flaw. Real simulators have many, and most are not known in advance.</li>
-                    <li>The real comparison is one event, one simulator and 17 survey points, quoted from a paper. I did not rerun it, and it says nothing about any fast model.</li>
+                    <li>The real comparison is one event, one simulator and 17 survey points, quoted from a paper. I did not rerun it, and it says nothing about any fast model. Measuring the real gap would take one fast model, the simulator runs it learned from and one observed event at the same place, scored against both references; the lab's size of gap should not be read as a prediction for real data.</li>
                     <li>A good validation score on one flood is one data point. Floods differ by place, season and cause, and a model needs scoring on many before its record means much.</li>
                 </ul>
 

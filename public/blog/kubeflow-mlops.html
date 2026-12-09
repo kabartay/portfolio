@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kubeflow's components in late 2026, a KFP 2.18 scikit-learn pipeline run locally with measured step times, the Katib deprecation, and a cost model.">
+    <meta name="description" content="Kubeflow's components in late 2026, a KFP 2.18 pipeline run locally with measured step times, the Katib deprecation, and a cost model on assumed inputs.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/kubeflow-mlops">
-    <meta property="og:title" content="Kubeflow in 2026: Components, a Pipeline and the Cost · Mukharbek Organokov">
-    <meta property="og:description" content="Kubeflow's components in late 2026, a KFP 2.18 scikit-learn pipeline run locally with measured step times, the Katib deprecation, and a cost model.">
+    <meta property="og:title" content="Kubeflow in 2026: Components and a Local Pipeline Run · Mukharbek Organokov">
+    <meta property="og:description" content="Kubeflow's components in late 2026, a KFP 2.18 pipeline run locally with measured step times, the Katib deprecation, and a cost model on assumed inputs.">
     <meta property="og:image" content="https://www.organokov.com/assets/og/kubeflow-mlops.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Kubeflow in 2026: Components, a Pipeline and the Cost · Mukharbek Organokov">
-    <meta name="twitter:description" content="Kubeflow's components in late 2026, a KFP 2.18 scikit-learn pipeline run locally with measured step times, the Katib deprecation, and a cost model.">
+    <meta name="twitter:title" content="Kubeflow in 2026: Components and a Local Pipeline Run · Mukharbek Organokov">
+    <meta name="twitter:description" content="Kubeflow's components in late 2026, a KFP 2.18 pipeline run locally with measured step times, the Katib deprecation, and a cost model on assumed inputs.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og/kubeflow-mlops.png">
-    <title>Kubeflow in 2026: Components, a Pipeline and the Cost · Mukharbek Organokov</title>
+    <title>Kubeflow in 2026: Components and a Local Pipeline Run · Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/kubeflow-mlops" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -43,8 +43,8 @@
         {
           "@type": "BlogPosting",
           "@id": "https://www.organokov.com/blog/kubeflow-mlops#article",
-          "headline": "Kubeflow in 2026: Components, a Pipeline and the Cost",
-          "description": "Kubeflow's components in late 2026, a KFP 2.18 scikit-learn pipeline run locally with measured step times, the Katib deprecation, and a cost model.",
+          "headline": "Kubeflow in 2026: Components and a Local Pipeline Run",
+          "description": "Kubeflow's components in late 2026, a KFP 2.18 pipeline run locally with measured step times, the Katib deprecation, and a cost model on assumed inputs.",
           "url": "https://www.organokov.com/blog/kubeflow-mlops",
           "mainEntityOfPage": "https://www.organokov.com/blog/kubeflow-mlops",
           "image": "https://www.organokov.com/assets/og/kubeflow-mlops.png",
@@ -76,7 +76,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Kubeflow in 2026: Components, a Pipeline and the Cost",
+              "name": "Kubeflow in 2026: Components and a Local Pipeline Run",
               "item": "https://www.organokov.com/blog/kubeflow-mlops"
             }
           ]
@@ -122,7 +122,7 @@
                         <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><line class="a-line" x1="78" y1="80" x2="148" y2="46"/><line class="a-line" x1="78" y1="80" x2="148" y2="114"/><line class="a-line" x1="148" y1="46" x2="218" y2="80"/><line class="a-line" x1="148" y1="114" x2="218" y2="80"/><line class="a-line" x1="218" y1="80" x2="288" y2="80"/><circle class="a-node" cx="78" cy="80" r="15"/><circle class="a-solid" cx="78" cy="80" r="4"/><circle class="a-node" cx="148" cy="46" r="15"/><circle class="a-solid" cx="148" cy="46" r="4"/><circle class="a-node" cx="148" cy="114" r="15"/><circle class="a-solid" cx="148" cy="114" r="4"/><circle class="a-hl" cx="218" cy="80" r="15"/><circle class="a-dark" cx="218" cy="80" r="4"/><circle class="a-node" cx="288" cy="80" r="15"/><circle class="a-solid" cx="288" cy="80" r="4"/></svg>
                         <span class="blog-kicker">MLOps</span>
                     </div>
-            <h1 class="post-title">Kubeflow in 2026: Components, a Pipeline and the Cost</h1>
+            <h1 class="post-title">Kubeflow in 2026: Components and a Local Pipeline Run</h1>
             <div class="post-meta"><span>Nov 23, 2025</span><span>Updated Dec 9, 2026</span><span>22 min read</span></div>
             <!-- POST-TAGS: generated by scripts/build_post_extras.py -->
             <ul class="tag-list post-tags" aria-label="Tags"><li>MLOps</li></ul>
@@ -378,7 +378,7 @@ run = client.create_run_from_pipeline_package(
                 </ul>
                 <p>The page gives no Kubernetes version, resource requirements or upgrade policy; take those from each subproject's docs.</p>
                 <h3>A cost model, with prices</h3>
-                <p>This first pass is arithmetic on assumed step durations; measured ones replace them in the next subsection. The prices are real: Azure Retail Prices API, Linux, pay as you go, UK South, in US dollars, read on 6 December 2026 and checked again on 8 December 2026 with the same values. A CPU node, Standard_D4s_v5 (4 vCPU, 16 GiB), costs 0.222 USD per hour. A GPU node, Standard_NC4as_T4_v3 (4 vCPU, 28 GiB, one T4), costs 0.615 USD per hour. The control plane is excluded: the AKS Free tier charges only for the underlying resources, with no SLA. A step that requests part of a node is charged that share of the node, with perfect packing. Here cpu<sub>i</sub>, mem<sub>i</sub> and gpu<sub>i</sub> are the step's requests, cpu<sub>node</sub>, mem<sub>node</sub> and gpu<sub>node</sub> the node's capacity, price<sub>node</sub> its hourly price and hours<sub>i</sub> the step's duration; the GPU term applies only on the GPU node:</p>
+                <p>No cluster ran and nothing was billed: every dollar figure below is arithmetic on stated inputs. This first pass uses assumed step durations; measured ones replace them in the next subsection. The prices are real: Azure Retail Prices API, Linux, pay as you go, UK South, in US dollars, read on 6 December 2026 and checked again on 8 December 2026 with the same values. A CPU node, Standard_D4s_v5 (4 vCPU, 16 GiB), costs 0.222 USD per hour. A GPU node, Standard_NC4as_T4_v3 (4 vCPU, 28 GiB, one T4), costs 0.615 USD per hour. The control plane is excluded: the AKS Free tier charges only for the underlying resources, with no SLA. A step that requests part of a node is charged that share of the node, with perfect packing. Here cpu<sub>i</sub>, mem<sub>i</sub> and gpu<sub>i</sub> are the step's requests, cpu<sub>node</sub>, mem<sub>node</sub> and gpu<sub>node</sub> the node's capacity, price<sub>node</sub> its hourly price and hours<sub>i</sub> the step's duration; the GPU term applies only on the GPU node:</p>
                 <p class="post-equation">share<sub>i</sub> = max(cpu<sub>i</sub> / cpu<sub>node</sub>, mem<sub>i</sub> / mem<sub>node</sub>, gpu<sub>i</sub> / gpu<sub>node</sub>), &nbsp;&nbsp; c<sub>i</sub> = share<sub>i</sub> × price<sub>node</sub> × hours<sub>i</sub></p>
                 <p>Kubernetes allocatable capacity is below the VM size, so real shares are higher and these costs are a floor. Storage, network transfer and idle node time are not counted. The example pipeline has four steps; the requests and durations are assumed (synthetic):</p>
                 <div class="post-table"><table><thead><tr><th>Step</th><th>Node</th><th>Request</th><th>Share</th><th>Hours</th><th>USD per run</th></tr></thead><tbody>
@@ -955,7 +955,7 @@ run = client.create_run_from_pipeline_package(
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kserve-meets-vllm"><span>Previous</span>KServe Meets vLLM: Scalable LLM Serving on Kubernetes</a><a class="post-pager-link post-pager-link--older" href="/blog/kestrel"><span>Next</span>Kestrel: Quantitative Research for Daily Stock Selection</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kserve-meets-vllm"><span>Previous</span>vLLM on One L4: Sizing, Start-up and a KServe Review</a><a class="post-pager-link post-pager-link--older" href="/blog/kestrel"><span>Next</span>Kestrel: Backtest Controls Tested on Pure Noise</a></nav>
         </article>
     </section>
     </main>

@@ -128,7 +128,7 @@
             <ul class="tag-list post-tags" aria-label="Tags"><li>LLM</li><li>Evaluation</li></ul>
             <!-- /POST-TAGS -->
             <div class="post-body">
-                <p>This autumn I tested Jev, TypeSafe AI's decision model, as the first stage of a text classifier that ran on Claude Sonnet 4.6. The hybrid never shipped. On 300 documents it matched the LLM at about a quarter of the cost, but I chose its threshold on the same documents. Chosen on one half and scored on the other, the threshold gave a cascade that matched the LLM in most splits, and in about half of them a confident mistake still got through. A separate check on a public set, with the same rules, shows the same gap between a tuned threshold and a tested one. The test also showed me which pipeline steps need an LLM at all.</p>
+                <p>A threshold chosen on the documents it is then scored on flatters a cascade that asks a cheap model first. I found this by testing Jev, TypeSafe AI's decision model, as the first stage of a text classifier that ran on Claude Sonnet 4.6; the hybrid never shipped. On 300 labelled documents, each with an "unknown" answer available, the cascade matched the LLM at about a quarter of the cost, but I had chosen its threshold on those same documents. Chosen on one random half and scored on the other, it matched the LLM in most splits, and in about half of them a confident mistake still got through. The 300 documents are private and cannot be rerun; a public set, CLINC150, and the lab show the same gap.</p>
                 <p>Jev does not write text. It takes a text and a question with a fixed set of answers, and returns a probability for each answer in a fraction of a second. Many steps in a product only need that: route a ticket, label a document, check a rule.</p>
 
                 <div class="post-summary">
@@ -902,7 +902,7 @@ def classify(text, ask_llm, threshold):
                 <ul>
                     <li><a href="/blog/prompts-caching-tracing">Prompts Are Code: Versioning, Caching and Tracing LLM Calls</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Evaluation</li></ul></li>
                     <li><a href="/blog/pseudonymising-personal-data-llm">Pseudonymising Personal Data Before It Reaches an LLM</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>Security</li><li>Evaluation</li><li>Responsible AI</li></ul></li>
-                    <li><a href="/blog/llm-extraction-validation">Trustworthy LLM Table Extraction: Layered Validation</a><ul class="tag-list" aria-label="Tags"><li>Document AI</li><li>LLM</li><li>Evaluation</li></ul></li>
+                    <li><a href="/blog/llm-extraction-validation">Layered Checks for LLM Table Extraction</a><ul class="tag-list" aria-label="Tags"><li>Document AI</li><li>LLM</li><li>Evaluation</li></ul></li>
                 </ul>
             </section>
             <!-- /POST-RELATED -->

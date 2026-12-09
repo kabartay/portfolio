@@ -128,7 +128,7 @@
             <ul class="tag-list post-tags" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Evaluation</li></ul>
             <!-- /POST-TAGS -->
             <div class="post-body">
-                <p>A prompt is code that is rarely treated like code: it is edited by hand, tuned in a chat window and shipped without a test. This post covers the part of prompt handling that I could measure, the cost and latency of provider prompt caching on Claude Sonnet 5.5, from 103 real calls on invented data. Around it are the habits I use for versioning and tracing prompts, a short note on where a registry such as Langfuse fits, and five lessons from production. The raw responses of those calls are not available, so none of the tables can be rerun; the <a href="#lab">lab</a> recomputes every cost from list prices and says what that check can and cannot show.</p>
+                <p>A prompt is code that is rarely treated like code: it is edited by hand, tuned in a chat window and shipped without a test. This post covers the part of prompt handling that I could measure, the cost and latency of provider prompt caching on Claude Sonnet 5.5, from 103 real calls on invented data. Around it are the habits I use for versioning and tracing prompts, a short note on where a registry such as Langfuse fits, and five lessons from production. The raw responses of those calls were not kept, so the tables cannot be rerun; the <a href="#lab">lab</a> recomputes every cost from list prices and says what that check can and cannot show. Three parts have different evidence: the caching and latency numbers are measured, the Langfuse section comes from its documentation, and the production lessons are my experience, not measurements.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -268,7 +268,7 @@
                     </svg>
                     <figcaption>Figure 2. Writes and reads, priced from the API's own token counts.</figcaption>
                 </figure>
-                <p>Five findings follow directly:</p>
+                <p>The table gives five findings:</p>
                 <ol>
                     <li><strong>A stable prefix pays immediately.</strong> The first call wrote 7,841 tokens for USD 0.0204; the next two read them for USD 0.0019 and 0.0015.</li>
                     <li><strong>One timestamp undoes it.</strong> "Current time" at the top of the system prompt made every call a fresh cache write, at USD 0.0204 each. Moving the same timestamp into the user message restored the reads, with the model still seeing the time.</li>
@@ -416,7 +416,7 @@ def test_nothing_volatile_in_the_stable_text():
 
                 <h2 id="where-langfuse-fits">Where Langfuse fits</h2>
                 <p>A prompt registry gives each saved prompt a version number, lets labels point at versions, and serves the version labelled <code>production</code> by default. In Langfuse, passing the prompt object to a generation links each trace to the version that produced it, so cost, latency and evaluation scores can be compared version by version. Its SDK caches each prompt for 60 seconds by default and serves the stale copy while refreshing; with an empty cache and Langfuse unreachable, <code>get_prompt</code> raises unless you pass a fallback prompt, and <code>prompt.is_fallback</code> tells you when it was used. I have not measured any of this: it is from the documentation in the sources.</p>
-                <p>The trade-offs are worth deciding before adoption:</p>
+                <p>Four trade-offs to settle before adopting a registry:</p>
                 <div class="post-table"><table>
                     <thead><tr><th>Issue</th><th>What happens</th><th>What I would do</th></tr></thead>
                     <tbody>
@@ -429,7 +429,7 @@ def test_nothing_volatile_in_the_stable_text():
                 <p>Personal data in traces deserves its own post, and has one: <a href="/blog/pseudonymising-personal-data-llm">Pseudonymising Personal Data Before It Reaches an LLM</a>. The same evaluation discipline applies to prompt versions as to models; <a href="/blog/reproducible-llm-evaluation-mlflow">Making LLM Evaluation Reproducible with MLflow</a> covers the mechanics.</p>
 
                 <h2 id="what-production-taught-me">What production taught me</h2>
-                <p>The measurements above are from invented data. These lessons are from LLM services I have worked on, and each one is in the checklist below because it happened:</p>
+                <p>The measurements above are from invented data. These lessons are from LLM services I have worked on. They are experience, not measurements, and most of them appear in the checklist below:</p>
                 <ul>
                     <li><strong>A harmless-looking edit is not harmless.</strong> A prompt change that read as a small clarification changed results for one type of document, and nobody noticed for days. Since then, every prompt change runs against a fixed evaluation set before release.</li>
                     <li><strong>The cache can be off for weeks without anyone knowing.</strong> Our hit rate sat near zero because the system prompt included the current date. Moving that one line after the cached prefix fixed it; a hit-rate chart would have caught it on day one.</li>

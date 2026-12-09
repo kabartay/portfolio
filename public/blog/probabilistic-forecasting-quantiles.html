@@ -255,6 +255,10 @@ best = grid[np.argmin([pinball(y, g, tau).mean() for g in grid])]
                 <!-- source: the owner's answers, the team's public write-up (models) and blend notebook (equal-weight mean of six submissions, two by the owner); input scores deliberately not quoted; teammate not named in text -->
                 <p>M5 was a team entry with one teammate. I tried three approaches. LightGBM quantile models and a point forecast with quantiles of its errors were early experiments; Keras neural networks trained with the pinball loss are what went into the final blend. Each approach has its own section in this post: the boosted models in <em>A learned quantile model</em>, the network's loss in <em>Quantiles and the pinball loss</em>, and the point forecast with error quantiles in <em>Baselines that are hard to beat</em>.</p>
                 <p>Our team write-up (see Sources) lists the networks behind the final blend: two stacked GRU sequence models and two dense networks, each ending in nine linear outputs, one per M5 quantile, and trained on a quantile loss, plus a public Keras quantile-regression baseline. The preprocessing and the starting network designs came from two public kernels by Ulrich GOUE, which we built on.</p>
+                <p>This post gives no M5 score and no ablation of the final blend: the blend is described, not measured here, and every number below comes from the lab. The network details follow for readers who want them.</p>
+                <details class="post-details" id="m5-network-details">
+                    <summary>The GRU and dense networks in our M5 blend</summary>
+
                 <p>The GRU models worked well. Each stacks three GRU layers of 400 units (410 in the second model), with dropout of 0.5 between them and a context input joined back in after the first two layers. The last layer keeps one output per step of the sequence, and a dense layer turns each step into nine linear outputs, one per quantile. They were trained with Adam on a weighted quantile loss, and the learning rate dropped by a factor of 5 whenever the validation loss stalled for 5 epochs. From the write-up, in Keras:</p>
                 <pre><code>x = L.GRU(400, return_sequences=True)(x)
 x = L.Dropout(0.5)(x)
@@ -313,6 +317,7 @@ model.compile(loss=wqloss, optimizer="adam")</code></pre>
                     <figcaption>Figure 3. The GRU models from our M5 write-up.</figcaption>
                 </figure>
                 <p>Nine outputs from one network share everything below the last layer, which is cheaper than nine separate models. A linear output layer does not force the nine into order, so check for crossings and sort, as the lab does for its booster. The two dense networks in the blend used the same nine-output head on three layers of 500 or 400 units, with a plain quantile loss.</p>
+                </details>
                 <p>Our final submission was a plain average of six of the team's submissions, two of them mine. For every series, quantile and day, the submitted value was the mean of the six:</p>
                 <p class="post-equation">q̂<sub>τ,t</sub> = (1/6) Σ<sub>m=1..6</sub> q̂<sup>(m)</sup><sub>τ,t</sub></p>
                 <p>The average keeps the quantiles in order: if every input gives a lower value for a lower quantile, so does their mean. Equal weights also need no fitting, so they cannot overfit a public leaderboard that covers only a short window. The lab uses its own small numpy booster, not LightGBM, and has no neural network.</p>
@@ -647,12 +652,12 @@ Q[u] = max(0, ref + quantile(res, u))                         # one value per qu
                 <p>Boosting was closest to nominal at item-store and item level (0.202 and 0.037, against 0.244 and 0.070 for seasonal naive). At store level the three were within 0.003 of each other. At the total it was furthest, 0.081 against 0.031: its total quantiles were too wide, with an observed share of 0.06 at the 0.25 quantile and 0.97 at 0.835. The item-store gaps are large for every method, mostly because of the zeros.</p>
                 <p>The last table sets the three methods side by side.</p>
                 <div class="post-table"><table>
-                    <colgroup><col style="width:20%"><col style="width:28%"><col style="width:22%"><col style="width:30%"></colgroup>
+                    <colgroup><col style="width:18%"><col style="width:26%"><col style="width:22%"><col style="width:34%"></colgroup>
                     <thead><tr><th class="nw">Method</th><th class="nw">Assumes</th><th class="nw">Cost</th><th class="nw">Did well in the lab</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Method">Seasonal naive + empirical quantiles</td><td data-label="Assumes">Next week repeats last week; the error spread is the same on every day</td><td data-label="Cost">No fitting beyond the error quantiles</td><td data-label="Did well in the lab">Closest to nominal coverage at the store and total levels (gap 0.020 and 0.031)</td></tr>
-                        <tr><td data-label="Method">4-week mean + empirical quantiles</td><td data-label="Assumes">The weekday average of 4 weeks is the centre; the error spread is the same on every day</td><td data-label="Cost">As above</td><td data-label="Did well in the lab">Lowest loss at the total (0.150); lower than seasonal naive on every level</td></tr>
-                        <tr><td data-label="Method">Quantile boosting</td><td data-label="Assumes">Series share patterns, so one pooled model can learn from all of them</td><td data-label="Cost">Nine models on 60,000 training rows; the whole lab run, scoring included, took 13 s a seed</td><td data-label="Did well in the lab">Lowest loss at item-store, item and store levels and in the weighted score; closest coverage at item-store and item</td></tr>
+                        <tr><td data-label="Method">Seasonal naive + empirical quantiles</td><td data-label="Assumes">Next week repeats last week; same error spread every day</td><td data-label="Cost">No fitting beyond the error quantiles</td><td data-label="Did well in the lab">Closest coverage at store and total (gaps 0.020, 0.031)</td></tr>
+                        <tr><td data-label="Method">4-week mean + empirical quantiles</td><td data-label="Assumes">4-week weekday mean as centre; same error spread every day</td><td data-label="Cost">As above</td><td data-label="Did well in the lab">Lowest loss at the total (0.150)</td></tr>
+                        <tr><td data-label="Method">Quantile boosting</td><td data-label="Assumes">Series share patterns, so one model learns from all</td><td data-label="Cost">Nine models, 60,000 rows; 13 s a seed for the lab run</td><td data-label="Did well in the lab">Lowest loss except at the total; closest coverage at item-store and item</td></tr>
                     </tbody>
                 </table></div>
 
@@ -687,7 +692,7 @@ Q[u] = max(0, ref + quantile(res, u))                         # one value per qu
                     <li>The data are synthetic: Poisson demand with a weekly pattern, shocks and promotions. Real retail data have holidays, price changes, stock-outs and a start and end for each product. The lab shows the logic of the checks, not scores to expect on real data.</li>
                     <li>One 28-day horizon is scored per seed, and the total is a single series, so its numbers are noisy. Five seeds are few; the spreads shown are standard deviations over them.</li>
                     <li>The booster is a small numpy implementation with fixed settings and no tuning. A tuned LightGBM, a neural network or a distributional model such as a negative binomial could do better.</li>
-                    <li>The post says nothing about how the winning M5 methods worked or ranked.</li>
+                    <li>The post says nothing about how the winning M5 methods worked or ranked, and reports no M5 score or ablation of our own blend.</li>
                     <li>Coverage is measured against the lab's own synthetic future, so it checks calibration on that data only.</li>
                 </ul>
 
