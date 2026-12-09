@@ -6,13 +6,23 @@
     <atom:link href="https://www.organokov.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Posts on production ML, MLOps, LLM serving, and my own projects.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>A Neutrino PhD: The Road, the Field and the People</title>
+      <title>Eight Practices from a Neutrino PhD</title>
+      <link>https://www.organokov.com/blog/eight-practices-neutrino-phd</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/eight-practices-neutrino-phd</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Eight statistical habits from a neutrino thesis, each set beside its ML counterpart with a seeded synthetic example and a rerunnable lab.</description>
+      <category>Astrophysics</category>
+      <category>Machine Learning</category>
+      <category>Evaluation</category>
+    </item>
+    <item>
+      <title>My Neutrino PhD: The Road, the Field, the People</title>
       <link>https://www.organokov.com/blog/neutrino-phd-road-field-people</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/neutrino-phd-road-field-people</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Eight practices from a neutrino PhD, each with a synthetic worked example and its machine-learning counterpart, then the road, the field and the people.</description>
+      <description>From Nalchik to a PhD in Strasbourg: the road, the neutrino field before and during the thesis, the HAWC agreement, the Nobel Prize and the people.</description>
       <category>Astrophysics</category>
       <category>Projects</category>
     </item>
@@ -31,7 +41,7 @@
       <link>https://www.organokov.com/blog/eu-ai-act-for-ml-engineers</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/eu-ai-act-for-ml-engineers</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>The EU AI Act as engineering work: triage, Articles 9 to 15 as artefacts, one worked credit-scoring example with its gaps, the 2026 omnibus dates and a lab.</description>
+      <description>Triage, Articles 9 to 15 as artefacts, the 2026 dates, and the Annex IV check run on a real public model card: 3 of 23 items answered.</description>
       <category>Responsible AI</category>
       <category> MLOps</category>
     </item>
@@ -195,7 +205,7 @@
       <category>Kaggle</category>
     </item>
     <item>
-      <title>Segmenting Cloud Patterns from Satellite Images</title>
+      <title>Empty Masks and Dice in Understanding Clouds</title>
       <link>https://www.organokov.com/blog/understanding-clouds-segmentation</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/understanding-clouds-segmentation</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
@@ -327,7 +337,7 @@
       <link>https://www.organokov.com/blog/vscode-extensions</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/vscode-extensions</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Poll interval and backoff from a measured 429 log, a two-window rate-limit simulation and layering checks, from three small VS Code status-bar extensions.</description>
+      <description>A measured 429 log from a VS Code extension: Retry-After breakdown, backoff floor and a two-window simulation of shared backoff.</description>
       <category>Tools</category>
       <category>Projects</category>
     </item>
