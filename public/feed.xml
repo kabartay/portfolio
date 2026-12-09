@@ -414,7 +414,7 @@
       <link>https://www.organokov.com/blog/memory-guards-python-workers</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/memory-guards-python-workers</guid>
       <pubDate>Sun, 16 Aug 2026 00:00:00 +0000</pubDate>
-      <description>A rerunnable 512 MiB Docker lab: why OOM kills hide their cause, how to read the real limit, a guard, memory.high stalls, and when a guard is a smell.</description>
+      <description>A 512 MiB Docker lab and a real worker load test: why OOM kills hide their cause, reading the real limit, a guard, and when it is a smell.</description>
       <category>MLOps</category>
       <category>Document AI</category>
     </item>
@@ -423,7 +423,7 @@
       <link>https://www.organokov.com/blog/concurrency-limits-ai-workers</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/concurrency-limits-ai-workers</guid>
       <pubDate>Sun, 12 Jul 2026 00:00:00 +0000</pubDate>
-      <description>Measured memory and CPU limits, plus a seeded lab of bulkheads, fan-out and an adaptive limit against a rate-limited provider.</description>
+      <description>Memory and CPU limits, a seeded lab of bulkheads and adaptive limits, and a 4-slot load test where twice the files took 6 times as long.</description>
       <category>MLOps</category>
       <category>LLM</category>
     </item>
@@ -432,7 +432,7 @@
       <link>https://www.organokov.com/blog/temporal-llm-pipelines</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/temporal-llm-pipelines</guid>
       <pubDate>Sun, 31 May 2026 00:00:00 +0000</pubDate>
-      <description>Why durable execution suits long LLM jobs, measured on a local Temporal dev server: retries, a killed worker, rate limits and history growth to the cap.</description>
+      <description>Retries, a killed worker, rate limits and history caps on a local Temporal dev server, plus three readings from a real worker's failures.</description>
       <category>Document AI</category>
       <category>MLOps</category>
     </item>
@@ -492,7 +492,7 @@
       <link>https://www.organokov.com/blog/kubeflow-mlops</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kubeflow-mlops</guid>
       <pubDate>Sun, 23 Nov 2025 00:00:00 +0000</pubDate>
-      <description>Which Kubeflow parts are current, what Katib's deprecation changes, when MLflow is enough, and a KFP pipeline.</description>
+      <description>Kubeflow's 2026 components, a KFP 2.18 pipeline run locally with measured step times, the Katib deprecation, and a cost model.</description>
       <category>MLOps</category>
     </item>
     <item>
@@ -500,7 +500,7 @@
       <link>https://www.organokov.com/blog/kserve-meets-vllm</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/kserve-meets-vllm</guid>
       <pubDate>Sun, 26 Oct 2025 00:00:00 +0000</pubDate>
-      <description>What KServe adds to vLLM on Kubernetes: manifests, autoscaling, cold starts and deployment modes, per the 0.21 docs.</description>
+      <description>vLLM's KV pool and start-up measured on one L4, replica sizing arithmetic, and a KServe 0.21 manifest checked against its schemas.</description>
       <category>LLM</category>
       <category>MLOps</category>
       <category>Inference</category>
@@ -510,7 +510,7 @@
       <link>https://www.organokov.com/blog/circassian-dna-chatbot</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/circassian-dna-chatbot</guid>
       <pubDate>Sun, 21 Sep 2025 00:00:00 +0000</pubDate>
-      <description>A Flask, Pinecone and OpenAI chatbot for the Circassian DNA Project: knowledge base, serving, CI, grounding limits.</description>
+      <description>Offline retrieval tests of a Circassian DNA chatbot on 23 and 44 answerable questions, a score threshold and the gaps found.</description>
       <category>LLM</category>
       <category>Genomics</category>
       <category>Projects</category>
@@ -528,7 +528,7 @@
       <link>https://www.organokov.com/blog/ethical-ai-bias-detection</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/ethical-ai-bias-detection</guid>
       <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
-      <description>Five mitigation arms on the Adult dataset with bootstrap intervals, sex and race as groups, a downloadable lab, and why fairness criteria conflict.</description>
+      <description>Five mitigations on two public datasets with bootstrap intervals, eight race-by-sex groups, and a noise floor for reading group gaps.</description>
       <category>Machine Learning</category>
       <category>AI research</category>
       <category>Evaluation</category>
