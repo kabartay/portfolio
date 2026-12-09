@@ -129,14 +129,14 @@
             <!-- /POST-TAGS -->
             <div class="post-body">
                 <p>In November 2026 I entered <a href="https://www.kaggle.com/competitions/playground-series-s6e11" target="_blank" rel="noopener noreferrer">Playground Series S6E11</a> on Kaggle: predict whether a card transaction is fraudulent, scored by ROC-AUC. I finished 358th of 3,769 teams with a private AUC of 0.94927. Both final files were chosen by nested five-fold cross-validation (CV), never by the public leaderboard, and the <a href="https://www.kaggle.com/competitions/playground-series-s6e11/writeups/picking-by-honest-cv" target="_blank" rel="noopener noreferrer">write-up</a> is called "Picking by honest CV" for that reason.</p>
-                <p>The post covers what the data turned out to be, the model, the validation rules, what the private board said, what did not help, and how my own tabular foundation model, FinTFM, fared on a task it was not built for. A short note on an earlier Home Credit entry sits near the end. The Kaggle working folder is deleted, so the sources are the public <a href="https://github.com/kabartay/playground-series-s6e11" target="_blank" rel="noopener noreferrer">code repository</a> and its documents; the last section maps each group of numbers to the file and section that holds it.</p>
+                <p>The post covers what the data turned out to be, the model, the validation rules, what the private board said, what did not help, and how my own tabular foundation model, FinTFM, fared on a task it was not built for. A short note on an earlier Home Credit entry sits near the end, mostly in a collapsed block. The Kaggle working folder is deleted, so the sources are the public <a href="https://github.com/kabartay/playground-series-s6e11" target="_blank" rel="noopener noreferrer">code repository</a> and its documents; the last section maps each group of numbers to the file and section that holds it.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
                     <ul>
                         <li>The synthetic data reuses values from a 20,000-row original, so exact values, digits and value counts carry fraud signal. In-fold encodings, a logistic regression and shallow trees started from its logit gave the best single model, CV 0.95098.</li>
                         <li>Stacks of own and fold-checked public models reached CV 0.95273. Every file lost 0.0029 to 0.0045 from public to private, and the final pick scored 0.94927, rank 358 of 3,769.</li>
-                        <li>A simulation on labelled rows showed that blends fitted to a 60,000-row "public" sample lost on the remaining rows in all 20 splits and at every strength. So blend weights should be fitted on CV, not on the public board. Choosing among finished stacks was a tie: CV and the public board ranked the 16 stacks equally well (rank correlation 0.83 with private for each).</li>
+                        <li>A simulation on labelled rows showed that blends fitted to a 60,000-row "public" sample lost on the remaining rows in all 20 splits and at every strength. So blend weights should be fitted on CV, not on the public board. Choosing among finished stacks was a tie: CV and the public board ranked the 16 stacks equally well (rank correlation 0.83 with private for each; an approximate 95 per cent interval is 0.51 to 0.95, so the tie is a tie, not a ranking of the two).</li>
                         <li>FinTFM, my credit-risk foundation model, was a reasonable single model but added nothing to the stack. Members that differ helped; more of the same did not.</li>
                     </ul>
                 </div>
@@ -270,9 +270,9 @@
                 </figure>
                 <ul>
                     <li><strong>Every file lost from public to private:</strong> 0.0030 to 0.0034 for own-model stacks, and 0.0029 to 0.0045 for stacks with public members, the most for those built on the public wide stack. The final pick lost 0.0040. A shift shared by every file leaves the order mostly intact.</li>
-                    <li><strong>CV and the public board ranked the 16 stacks equally well</strong>, rank correlation 0.83 with private for each. Picking by CV lost nothing against picking by public score here, but it did not win either.</li>
+                    <li><strong>CV and the public board ranked the 16 stacks equally well</strong>, rank correlation 0.83 with private for each. With 16 stacks the approximate 95 per cent interval for a correlation of 0.83 is 0.51 to 0.95 (Fisher transform, standard error sqrt((1 + r<sup>2</sup>/2) / (n &minus; 3)), computed here from the two numbers, not from the repository). The stacks share folds, so the true interval is wider. Picking by CV lost nothing against picking by public score here, but it did not win either.</li>
                     <li><strong>One component did not carry over.</strong> Against the 173-member stack, the public wide stack added 0.00024 CV and 0.00065 public but cost 0.00071 private. CV cannot see how a member's test predictions were made, so the cause is either there or in noise; the scores alone do not say. Diluting it with two other stacks recovered most of the gap: the final pick scored 0.00080 above the other pick.</li>
-                    <li><strong>What I would change:</strong> let one of the two picks leave out the single largest public component. The best private file, 0.94931, was such a file, 0.00004 above the pick.</li>
+                    <li><strong>What I would change:</strong> let one of the two picks leave out the single largest public component. The best private file, 0.94931, was such a file, but it was 0.00004 above the pick, a gap smaller than the 0.00004 to 0.00009 that early stopping on the scored fold was shown to move single-model scores. It is one sample, so I read it as a tie and not as evidence for the change.</li>
                 </ul>
 
                 <h2 id="the-public-board-simulated">The public board, simulated</h2>
@@ -328,7 +328,7 @@
                     <li><strong>Check imported predictions like code.</strong> Fold files, row counts, reported scores and each source's own notes screened out members whose out-of-fold scores were optimistic.</li>
                     <li><strong>Members that differ help; more of the same does not.</strong> Seed bags and wider stacks of similar models did nothing once the members' median rank correlation reached 0.976.</li>
                     <li><strong>Simulate the board before trusting it.</strong> A cheap simulation on labelled rows showed that fitting to the public sample loses on the rest, every time.</li>
-                    <li><strong>Keep one pick independent of the biggest outside component.</strong> In hindsight, and on one sample, the file that left out the public wide stack scored best on private, if only by 0.00004 over the pick.</li>
+                    <li><strong>Keep one pick independent of the biggest outside component.</strong> In hindsight, and on one sample, the file that left out the public wide stack scored best on private by 0.00004, which is within noise. The reason to keep one pick independent is the 0.00071 private cost of the public wide stack, not that gap.</li>
                 </ol>
 
                 <h2 id="limits-of-this-post">Limits of this post</h2>
@@ -377,7 +377,7 @@
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
                     <li><a href="/blog/solar-filament-segmentation">Segmenting Solar Filaments in H-alpha Images</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Kaggle</li><li>Computer Vision</li></ul></li>
-                    <li><a href="/blog/kestrel">Kestrel: Quantitative Research for Daily Stock Selection</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Finance</li></ul></li>
+                    <li><a href="/blog/kestrel">Kestrel: Backtest Controls Tested on Pure Noise</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Finance</li></ul></li>
                     <li><a href="/blog/fintfm">FinTFM: A Tabular Foundation Model for Credit Risk Scoring</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Finance</li></ul></li>
                 </ul>
             </section>

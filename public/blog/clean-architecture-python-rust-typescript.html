@@ -166,12 +166,12 @@
                 <p>The oldest argument still applies. In 1972 David Parnas compared two ways to split the same program into modules and concluded: "We propose instead that one begins with a list of difficult design decisions or design decisions which are likely to change. Each module is then designed to hide such a decision from the others." The database, the web framework, the model runtime and the message queue are such decisions. The business rules are the reason the program exists. Structure keeps the first from leaking into the second.</p>
                 <p>Is there evidence that structure pays off? Some, all of it about coupling in general rather than Clean Architecture in particular:</p>
                 <ul>
-                    <li>The 2017 State of DevOps report, a large practitioner survey, found that "Loosely coupled architectures and teams are the strongest predictor of continuous delivery." One of its markers of loose coupling: "Respondents could do testing without requiring an integrated environment."</li>
+                    <li>The 2017 State of DevOps report, a large practitioner survey, found that "Loosely coupled architectures and teams are the strongest predictor of continuous delivery." One of its markers of loose coupling was testing without an integrated environment.</li>
                     <li>MacCormack, Rusnak and Baldwin defined propagation cost as "the proportion of elements that could be affected, on average, when a change is made to one element in the system". After Mozilla's redesign, "the propagation cost of the design has dropped from 17.35% to 2.78%."</li>
-                    <li>A mapping study of 73 papers on architecture erosion, the gap "between the intended and implemented architectures", found undesired and cyclic dependencies among "the most frequently mentioned structural symptoms".</li>
+                    <li>A mapping study of 73 papers on architecture erosion, the gap between intended and implemented architecture, found undesired and cyclic dependencies among the most frequently mentioned structural symptoms.</li>
                     <li>In four systems studied by Oyetoyan and colleagues, "components that transition between dependency cycles have higher probability to be defect-prone". Le and colleagues used architectural decay in 10 open-source systems to predict future issue- and change-proneness. Mo and colleagues measured how well 108 open-source and 21 industrial projects decouple into independently replaceable modules.</li>
                 </ul>
-                <p>Read these with care. They are surveys and correlations, not experiments, and none of them tests Clean Architecture as such. DORA measures coupling between services and teams, not layers inside one codebase. Sas, Avgeriou and Uyumaz, after studying architectural smells in nine industrial C/C++ projects, write: "We cannot claim of course, that the presence of the two smells are directly the cause of the ripple effects of these changes in other components." What the literature supports is narrower and still useful: tangled dependencies go with costly change, and they creep in unless someone stops them.</p>
+                <p>Read these with care. They are surveys and correlations, not experiments, and none of them tests Clean Architecture as such. DORA measures coupling between services and teams, not layers inside one codebase. Sas, Avgeriou and Uyumaz, after studying architectural smells in nine industrial C/C++ projects, say they cannot claim that the two smells directly cause the ripple effects they saw. What the literature supports is narrower and still useful: tangled dependencies go with costly change, and they creep in unless someone stops them.</p>
 
                 <h2 id="one-rule-under-several-names">One rule under several names</h2>
                 <p>Clean Architecture, hexagonal architecture and onion architecture are usually presented as rivals. They are the same rule, stated by different people over forty years:</p>
@@ -211,7 +211,7 @@
                     </svg>
                     <figcaption>Figure 1. The lab's three layers. Every arrow is an import, and every arrow points inwards.</figcaption>
                 </figure>
-                <p>The rule is about source-code imports, not about which code calls which at run time. A use case must save a model version, so at run time it calls into SQLite, which lives outside. Martin's Dependency Inversion Principle makes the two directions compatible: "ABSTRACTIONS SHOULD NOT DEPEND UPON DETAILS. DETAILS SHOULD DEPEND UPON ABSTRACTIONS." The use case owns an abstraction, a port, that says what it needs. The SQLite adapter imports that port and implements it. The call goes out; the import points in.</p>
+                <p>The rule is about source-code imports, not about which code calls which at run time. A use case must save a model version, so at run time it calls into SQLite, which lives outside. Martin's Dependency Inversion Principle (the 1996 row above) makes the two directions compatible. The use case owns an abstraction, a port, that says what it needs. The SQLite adapter imports that port and implements it. The call goes out; the import points in.</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 228" role="img" aria-labelledby="fig-ca-flow">
                         <title id="fig-ca-flow">Four boxes in a row: web.py, PromoteVersion, ModelRepository and SqliteModels, joined by solid arrows that show the call flowing from the HTTP route to SQLite. Two dashed arrows show the imports: web.py imports the use case, and the SQLite adapter imports the port it implements, so no import leaves the middle towards SQLite or FastAPI.</title>
@@ -257,7 +257,7 @@
 
                 <h2 id="where-code-goes">Where code goes</h2>
                 <p>The everyday value of the rule is a map. When a new piece of code arrives, you ask what kind of code it is, and the layer follows. This is the map I use, with the lab's names:</p>
-                                <div class="post-table"><table>
+                                <div class="post-table wide"><table>
                     <thead><tr><th>Kind of code</th><th>Layer</th><th>In the lab</th><th class="w15">Test for it</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Kind of code">Business rules and the errors they raise</td><td data-label="Layer">Domain</td><td data-label="In the lab"><code>promote_over</code>, <code>NotBetter</code></td><td data-label="Test for it">A domain expert would recognise the rule and could argue about it.</td></tr>
@@ -387,6 +387,7 @@ class ModelVersion:
                 raise NotBetter(f&quot;gain {gain:.4f} is below the required {policy.min_gain}&quot;)
             champion.stage = Stage.RETIRED
         self.stage, self.promoted_by = Stage.CHAMPION, reviewer</code></pre>
+                <details class="post-details"><summary>Full source of the layered service: ports, use cases, HTTP adapter, composition root and web entry point</summary>
                 <p>The ports say what the use cases need, in their own terms. They are <code>Protocol</code> classes, so an adapter qualifies by having the right methods, without inheriting from anything:</p>
                 <pre><code class="language-python">&quot;&quot;&quot;What the use cases need from the outside world, stated as Protocols (structural interfaces).&quot;&quot;&quot;
 from __future__ import annotations
@@ -571,6 +572,8 @@ from registry.infrastructure.sqlite import SqliteModels
 from registry.infrastructure.web import create_app
 
 app = create_app(build_use_cases(SqliteModels(os.environ.get(&quot;REGISTRY_DB&quot;, &quot;registry.db&quot;)), FixedScores({}), SystemClock()))</code></pre>
+                </details>
+                <details class="post-details"><summary>The flat version in full: one FastAPI module</summary>
                 <p>For contrast, the whole flat version. It is shorter and easy to read, and it is how most small services start:</p>
                 <pre><code class="language-python">&quot;&quot;&quot;The same model registry as one FastAPI module: routes, SQL and promotion rules together.&quot;&quot;&quot;
 from __future__ import annotations
@@ -657,6 +660,7 @@ def post_promote(name: str, version: int, body: PromoteIn) -&gt; dict:
         db.execute(&quot;UPDATE versions SET stage=&#x27;champion&#x27;, promoted_by=? WHERE name=? AND version=?&quot;,
                    (body.reviewer, name, version))
     return row_dict(load(name, version))</code></pre>
+                </details>
 
                 <h2 id="what-layering-buys">What layering buys</h2>
                 <h3>Faster tests</h3>
@@ -855,11 +859,11 @@ def test_champion_lookup(models) -&gt; None:
 
                 <h3>Two real changes</h3>
                 <p>Claims about changeability are cheap, so I made two changes to both versions and measured the diffs. The first adds a second way in, a command-line tool that promotes a version. The second adds a rule: a candidate and its champion must have been scored on the same dataset.</p>
-                                <div class="post-table"><table>
+                                <div class="post-table wide"><table>
                     <thead><tr><th class="w10">Change</th><th>Flat</th><th>Layered</th><th>What the numbers hide</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Change">1. Add a command-line tool that promotes a version</td><td data-label="Flat">17 lines in 1 new file. Loads 313 modules, FastAPI included; refusals arrive as HTTP 409.</td><td data-label="Layered">32 lines in 2 new files; no existing file touched. Loads 112 modules, no web framework.</td><td data-label="What the numbers hide">The flat tool calls a route, so changing the route changes the command line.</td></tr>
-                        <tr><td data-label="Change">2. Candidate and champion must be scored on the same dataset</td><td data-label="Flat">8 added, 5 removed, all in <code>app.py</code>.</td><td data-label="Layered">16 added, 8 removed, in the domain, use case and SQLite adapter.</td><td data-label="What the numbers hide">A rule that adds data crosses every layer, so the flat app wins here. Only the layered rule can be tested without HTTP.</td></tr>
+                        <tr><td data-label="Change">1. Add a command-line tool that promotes a version</td><td data-label="Flat">17 lines in 1 new file. Loads 313 modules, FastAPI included; refusals are HTTP 409.</td><td data-label="Layered">32 lines in 2 new files; no existing file touched. Loads 112 modules, no web framework.</td><td data-label="What the numbers hide">The flat tool calls a route, so changing the route changes the command line.</td></tr>
+                        <tr><td data-label="Change">2. Candidate and champion must be scored on the same dataset</td><td data-label="Flat">8 added, 5 removed, all in <code>app.py</code>.</td><td data-label="Layered">16 added, 8 removed, in the domain, use case and SQLite adapter.</td><td data-label="What the numbers hide">Adding data crosses every layer, so flat wins here. Only the layered rule is testable without HTTP.</td></tr>
                     </tbody>
                 </table></div>
                 <p>The flat version needed fewer lines both times, so layering does not make every change smaller. What it changed was the shape of the work. The CLI was added without touching a single existing file, and it does not know HTTP exists. The new rule crossed all three layers, because it adds data, and that is the real cost of the structure: a rule that changes what is stored touches the domain, the use case that feeds it and the adapter that stores it.</p>
@@ -1045,6 +1049,7 @@ package `application v0.1.0 (&lt;lab&gt;/application)`
     ... which satisfies path dependency `application` (locked to 0.1.0) of package `app v0.1.0 (&lt;lab&gt;/app)`
 exit 101</code></pre>
                 <p>No extra tool, no CI step: the check runs on every build. Within a crate, items are private by default and <code>pub(crate)</code> keeps helpers out of the public surface, which is Parnas's information hiding as a language feature. The application crate holds the ports as traits and the use cases as one generic struct, so the adapters are resolved at compile time:</p>
+                <details class="post-details"><summary>Rust: application crate, ports and use cases (full source)</summary>
                 <pre><code class="language-rust">//! Ports (traits the outer crates implement) and use cases.
 use std::collections::BTreeMap;
 use domain::{ModelVersion, PromotionError, PromotionPolicy};
@@ -1101,7 +1106,9 @@ impl&lt;R: ModelRepository, E: Evaluator&gt; Registry&lt;R, E&gt; {
         self.models.get(name, version).ok_or_else(|| AppError::NotFound(name.into(), version))
     }
 }</code></pre>
+                </details>
                 <p>The domain returns business refusals as values of an enum inside <code>Result</code>. A caller cannot forget to handle one: a <code>match</code> that misses a case does not compile.</p>
+                <details class="post-details"><summary>Rust: domain crate (full source)</summary>
                 <pre><code class="language-rust">//! Model versions and the promotion rules. No I/O, no dependencies.
 use std::collections::BTreeMap;
 
@@ -1166,6 +1173,7 @@ impl ModelVersion {
         Ok(())
     }
 }</code></pre>
+                </details>
 
                 <h3>TypeScript: dependency-cruiser</h3>
                 <p>TypeScript has no crate boundary, so the rule needs a tool. dependency-cruiser checks forbidden paths between folders:</p>
@@ -1191,6 +1199,7 @@ x 3 dependency violations (3 errors, 0 warnings). 5 modules, 8 dependencies crui
 
 exit 3</code></pre>
                 <p>The domain models refusals as a discriminated union and returns them as values, so a caller must check <code>ok</code> before touching the result:</p>
+                <details class="post-details"><summary>TypeScript: domain module (full source)</summary>
                 <pre><code class="language-typescript">// Model versions and the promotion rules. No I/O, no framework.
 export type Stage = &quot;candidate&quot; | &quot;champion&quot; | &quot;retired&quot;;
 
@@ -1240,6 +1249,7 @@ export function promote(candidate: ModelVersion, champion: ModelVersion | null, 
   }
   return ok({ promoted: { ...candidate, stage: &quot;champion&quot;, promotedBy: reviewer }, retired });
 }</code></pre>
+                </details>
 
                 <h3>Fakes that drift</h3>
                 <p>Python Protocols and TypeScript interfaces are structural. The TypeScript handbook: "Structural typing is a way of relating types based solely on their members." The in-memory fake never declares that it implements the port:</p>
@@ -1271,7 +1281,7 @@ check_fake.py:4: note:     latest_version
 Found 1 error in 1 file (checked 1 source file)
 exit 1</code></pre>
                 <p>Rust traits are nominal: the same deletion fails at the <code>impl</code> block with error E0046, "not all trait items implemented". In all three, a type checker in CI catches a drifting fake; in Python only if mypy or a similar checker actually runs.</p>
-                                <div class="post-table"><table>
+                                <div class="post-table wide"><table>
                     <thead><tr><th class="w12">Planted violation</th><th>Python</th><th>Rust</th><th>TypeScript</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Planted violation">The domain imports an adapter</td><td data-label="Python">import-linter: contract BROKEN, exit 1</td><td data-label="Rust">rustc E0432, unresolved import, exit 101</td><td data-label="TypeScript">dependency-cruiser: <code>domain-is-pure</code>, exit 3</td></tr>
@@ -1283,7 +1293,7 @@ exit 1</code></pre>
 
                 <h2 id="python-rust-and-typescript-side-by-side">Python, Rust and TypeScript side by side</h2>
                 <p>The rule is the same in each language; the idioms are not. Do not copy one language's shape into another. Use each language's own tools for ports, errors and boundaries:</p>
-                                <div class="post-table"><table>
+                                <div class="post-table wide"><table>
                     <thead><tr><th>Concept</th><th>Python</th><th>Rust</th><th>TypeScript</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Concept">Port</td><td data-label="Python"><code>typing.Protocol</code> (by shape) or <code>abc.ABC</code> (by inheritance)</td><td data-label="Rust"><code>trait</code></td><td data-label="TypeScript"><code>interface</code> (by shape)</td></tr>
@@ -1299,7 +1309,7 @@ exit 1</code></pre>
 
                 <h2 id="how-much-structure-do-you-need">How much structure do you need?</h2>
                 <p>For most small services, less than the templates suggest; for code with real business rules, usually more than it has. Jeffrey Palermo was explicit about his own pattern: "This architecture is not appropriate for small websites. It is appropriate for long-lived business applications as well as applications with complex behavior." My rule of thumb is to scale the structure with two things: how long the code will live, and how much it costs when a rule is wrong.</p>
-                                <div class="post-table"><table>
+                                <div class="post-table wide"><table>
                     <thead><tr><th class="w12">Situation</th><th>What I would use</th><th>Why</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Situation">A script or a notebook that lives for days</td><td data-label="What I would use">One module</td><td data-label="Why">Nothing to protect yet.</td></tr>
@@ -1348,7 +1358,7 @@ exit 1</code></pre>
                 </ul>
 
                 <h2 id="limits-of-this-post">Limits of this post</h2>
-                <p>The lab is small: 238 lines of production code, three endpoints, four rules. At this size the flat version is perfectly readable, and the costs of layering show more clearly than its benefits; the benefits grow with the number of rules and entry points, which a lab this size cannot show. The timings come from one laptop, as medians of 100 to 5,000 runs, and they are meant for comparing levels with each other, not for quoting as absolutes. Martin's metrics were defined for classes in C++ packages, and counting Python modules is my adaptation. The research on coupling is correlational, and I found no study that measures Clean Architecture itself against an alternative. Treat this post as a careful argument with measurements, not as proof.</p>
+                <p>The lab is small: 238 lines of production code, three endpoints, four rules. At this size the flat version is perfectly readable, and the costs of layering show more clearly than its benefits; the benefits grow with the number of rules and entry points, which a lab this size cannot show. The timings come from one laptop, as medians of 100 to 5,000 runs, and they are meant for comparing levels with each other, not for quoting as absolutes. Martin's metrics were defined for classes in C++ packages, and counting Python modules is my adaptation. The research on coupling is correlational, and I found no study that measures Clean Architecture itself against an alternative. Treat this post as an argument with measurements, not as proof.</p>
 
                 <h2 id="sources-and-further-reading">Sources and further reading</h2>
                 <h3>Where the ideas come from</h3>

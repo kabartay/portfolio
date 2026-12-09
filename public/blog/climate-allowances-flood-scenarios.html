@@ -148,7 +148,7 @@
                     <p>In short</p>
                     <ul>
                         <li>The table gives eight uplifts for each of 92 management catchments in England: two epochs, two annual chances, central and upper end. For the 2070s at a 1% annual chance, the upper end is 40%, 45% or 50% depending on the catchment.</li>
-                        <li>The allowance scales the peak intensity of a design storm, most likely over 3 hours. Scaling a whole storm total by it adds water the allowance does not describe: 16 mm in a 60 mm example.</li>
+                        <li>The allowance scales the peak intensity of a design storm. The guidance page states no duration; the 3 hours is read from the map service's field names, not confirmed by the Environment Agency. Scaling a whole storm total by it adds water the allowance does not describe: 16 mm in a 60 mm example.</li>
                         <li>Rainfall allowances apply to small or urban catchments. For larger rural areas the guidance points to river flow allowances, which are not interchangeable with them.</li>
                         <li>A fast model also needs the uplifted storm inside the range it was trained on, in rainfall and in duration.</li>
                     </ul>
@@ -331,7 +331,7 @@
                     </svg>
                     <figcaption>Figure 3. The 2070s epoch runs well past the end of the projections it rests on.</figcaption>
                 </figure>
-                <p>The update note explains the choice of band by that gap. UKCP Local projects only to 2080, so for development lasting to 2100 the central allowance is judged robust, and for longer-lived development, such as housing, the upper end is used to cover the short horizon of the projections. A home counts as lasting at least a hundred years, so for most housing the answer is the 2070s upper end:</p>
+                <p>The update note explains the choice of band by that gap. UKCP Local projects only to 2080, so for development lasting to 2100 the central allowance is judged adequate, and for longer-lived development, such as housing, the upper end is used to cover the short horizon of the projections. A home counts as lasting at least a hundred years, so for most housing the answer is the 2070s upper end:</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 356" role="img" aria-labelledby="fig-ca-choose">
                         <title id="fig-ca-choose">A decision chart. First: is the catchment small or urban? If not, use peak river flow allowances. If so, the development&#x27;s lifetime chooses the allowance: beyond 2100, 2070s upper end, checked at both 1% and 3.3% AEP; 2061 to 2100, 2070s central; up to 2060, 2050s central. Then: if the 2050s value is higher, use the higher one</title>
@@ -397,7 +397,7 @@
                 <h2 id="what-the-number-scales">What the number scales</h2>
                 <p>This is where most scenario work goes wrong. The allowance changes peak rainfall intensity for a design event of a given annual chance. Written as a formula, for a design intensity i over a duration D:</p>
                 <p class="post-equation">i′(D, AEP) = i(D, AEP) × (1 + u)</p>
-                <p>where u is the allowance. Two things are fixed in that formula and easy to drop. The first is the duration. The published table does not state one, but the map service's field names carry <code>03hr</code>, which points to 3-hour rainfall. Applying a 3-hour intensity uplift to the total of a 24-hour or 48-hour storm stretches it well beyond what it describes. The second is the design event. The uplift is meant for a storm of known annual chance taken from a depth-duration-frequency curve for the site, not for any storm that happens to be at hand.</p>
+                <p>where u is the allowance. Two things are fixed in that formula and easy to drop. The first is the duration. Neither the published table nor the guidance page, read again in December 2026, states one. The map service's field names carry <code>03hr</code>, which points to 3-hour rainfall; this is an inference, and a question to the Environment Agency would settle it. Applying a 3-hour intensity uplift to the total of a 24-hour or 48-hour storm stretches it well beyond what it describes. The second is the design event. The uplift is meant for a storm of known annual chance taken from a depth-duration-frequency curve for the site, not for any storm that happens to be at hand.</p>
                 <p>The difference is large enough to matter. Take a 60 mm, 24-hour storm whose heaviest three hours bring 24.57 mm, and a 45% allowance:</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 250" role="img" aria-labelledby="fig-ca-hyeto">
@@ -532,7 +532,7 @@
                     </svg>
                     <figcaption>Figure 6. The uplift moves a storm along the rainfall axis; it does not change its duration.</figcaption>
                 </figure>
-                <p>Two checks belong before any uplifted run. Multiply the storm's rainfall multiple by one plus the allowance and confirm it stays inside the trained range. Then check the duration and the timing of the peak, which an uplift does not change: a storm longer than any in training is outside the range whatever its rainfall. Inside the range is necessary, not sufficient. A model can be inside its training range and still be least accurate near its edges, which is a question for its verification record, not for the allowance table.</p>
+                <p>The trained range in Figure 6 is illustrative: no real model's range is used in this post. Two checks belong before any uplifted run. Multiply the storm's rainfall multiple by one plus the allowance and confirm it stays inside the trained range. Then check the duration and the timing of the peak, which an uplift does not change: a storm longer than any in training is outside the range whatever its rainfall. As a hypothetical: a model trained on storms up to 1.3 times a reference storm cannot be asked about a 45% uplift of that reference, which is 1.45 times. Inside the range is necessary, not sufficient. A model can be inside its training range and still be least accurate near its edges, which is a question for its verification record, not for the allowance table.</p>
                 <p>Before an uplifted scenario leaves the team, each of these should be stated beside it:</p>
                 <div class="post-table"><table>
                     <colgroup><col style="width:52%"><col style="width:48%"></colgroup>

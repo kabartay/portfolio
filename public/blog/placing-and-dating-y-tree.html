@@ -544,10 +544,10 @@
                         <tr><td data-label="Tier">T2</td><td data-label="Evidence">One clean defining SNP of Jile's own</td><td data-label="Placed">yes</td><td data-label="Dated">floor, if clade-consistent</td><td data-label="Men">1,376</td></tr>
                         <tr><td data-label="Tier">T3</td><td data-label="Evidence">No usable own reads; nested by a trusted published Y call</td><td data-label="Placed">flagged</td><td data-label="Dated">never</td><td data-label="Men">488</td></tr>
                         <tr><td data-label="Tier">T4</td><td data-label="Evidence">Own reads, but no conflict-free placement and no label</td><td data-label="Placed">at the deepest node the reads reach</td><td data-label="Dated">never</td><td data-label="Men">1,382</td></tr>
-                        <tr><td data-label="Tier">T5</td><td data-label="Evidence">Support only from markers derived in six or more unrelated clades; about two thirds expected in the wrong clade, and flagged</td><td data-label="Placed">flagged</td><td data-label="Dated">never</td><td data-label="Men">89</td></tr>
+                        <tr><td data-label="Tier">T5</td><td data-label="Evidence">Only markers derived in six or more unrelated clades</td><td data-label="Placed">flagged</td><td data-label="Dated">never</td><td data-label="Men">89</td></tr>
                     </tbody>
                 </table></div>
-                <p>The dating gate is an allow-list, so any new tier is undateable by default. That was tested the day T5 arrived: the first rebuild with it produced 134 nodes younger than one of their own members, all from T5 men, and none of them was allowed to set a floor.</p>
+                <p>T5 men are flagged, and about two thirds of them are expected to be in the wrong clade. The dating gate is an allow-list, so any new tier is undateable by default. That was tested the day T5 arrived: the first rebuild with it produced 134 nodes younger than one of their own members, all from T5 men, and none of them was allowed to set a floor.</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 306" role="img" aria-labelledby="fig-jl-tiers">
                         <title id="fig-jl-tiers">Stacked horizontal bars for eight releases from 0.300.0 to 0.318.0, each split into tiers T1 to T5, with totals and the share placed on Jile&#x27;s own reads</title>
@@ -1154,9 +1154,9 @@
                                 <div class="post-table"><table>
                     <thead><tr><th class="nw">Tree</th><th class="w15">What it is</th><th>How Jile can use it</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Tree">FamilyTreeDNA haplotree</td><td data-label="What it is">Built from customers' Big Y-700 tests and curated in house: 110,636 branches and 900,872 variants (vendor figure, October 2026). Ages from SNPs and STRs, method published only in outline. Coordinates on hg38</td><td data-label="How Jile can use it">Public pages only, no bulk download. 38 clade ages copied by hand for comparison</td></tr>
-                        <tr><td data-label="Tree">YFull YTree</td><td data-label="What it is">Customer uploads plus published genomes, ancient ones included: 69,676 nodes in v14.06.0. Ages from the published rate (Adamov et al. 2015), 144.41 years per SNP, recalculated about monthly</td><td data-label="How Jile can use it">A tree file on GitHub with a CC BY 4.0 licence text, names but no coordinates. Names, and ages of about 5,000 nodes that share a name with Jile's</td></tr>
-                        <tr><td data-label="Tree">TheYTree</td><td data-label="What it is">Built from published samples, ancient ones included: 50,786 haplogroups (site figure). Shows each sample's placement and branch age, not his SNP calls</td><td data-label="How Jile can use it">A read-only API. Used in a nine-man pilot, as a consistency check</td></tr>
+                        <tr><td data-label="Tree">FamilyTreeDNA haplotree</td><td data-label="What it is">Customers' Big Y-700 tests: 110,636 branches, 900,872 variants (vendor figures, October 2026). hg38 coordinates</td><td data-label="How Jile can use it">Public pages only. 38 clade ages copied by hand</td></tr>
+                        <tr><td data-label="Tree">YFull YTree</td><td data-label="What it is">69,676 nodes (v14.06.0). 144.41 years per SNP (Adamov et al. 2015 rate)</td><td data-label="How Jile can use it">Names and ages of about 5,000 shared nodes, from a GitHub file (CC BY 4.0 text)</td></tr>
+                        <tr><td data-label="Tree">TheYTree</td><td data-label="What it is">50,786 haplogroups (site figure). Shows each sample's placement and branch age, not his SNP calls</td><td data-label="How Jile can use it">A read-only API. Used in a nine-man pilot, as a consistency check</td></tr>
                         <tr><td data-label="Tree">ISOGG 2016</td><td data-label="What it is">The community catalogue: 20,904 SNPs, no ages. The tree was last updated in 2019 to 2020</td><td data-label="How Jile can use it">The 2016 file shipped with yhaplo supplies Jile's names</td></tr>
                     </tbody>
                 </table></div>
@@ -1472,7 +1472,7 @@
                 <p>The test has a blind spot: floors come from the oldest dated man beneath a node, so it cannot catch a node that reads too young with no old man beneath it. That is exactly where the YFull comparison finds the problem.</p>
 
                 <h2 id="a-small-lab-you-can-run">A small lab you can run</h2>
-                <p>The lab is synthetic: no genomes, no Jile code, every number simulated. It reproduces three effects from this post in a few seconds. <a href="/assets/blog/jile/count-dating-lab.zip">Download the lab (zip)</a>, then run <code>python run_all.py</code> and <code>python -m pytest -q</code>. Its core is the clock and the exact interval:</p>
+                <p>The lab is synthetic: no genomes, no Jile code, every number simulated. It reproduces three effects from this post in a few seconds. <a href="/assets/blog/jile/count-dating-lab.zip">Download the lab (zip)</a>, then run <code>python run_all.py</code> and <code>python -m pytest -q</code>. Its core is the clock and the exact interval. What it checks: the clock arithmetic, the exact interval and how its coverage fails under a rate bias, the shape that time-free differences give to ages, and the sample-free check that exposes an off-by-one. What it does not check: the headline numbers (20,522 placed men, 90.5% on own reads, 18 of 19 roots younger than YFull), the tier rules, the placement walk or the BEAST2 runs. Those come from Jile's closed code and data.</p>
                 <pre><code class="language-python">from scipy.stats import chi2
 
 MU = 8.2e-10      # mutations per base pair per year
@@ -2123,7 +2123,7 @@ print([round(v) for v in age_interval(300, spread=0.22)])    # [15756, 31006]</c
                     <li>"Validation" means agreement with other estimates and with radiocarbon lower bounds. YFull is a cross-check, not an answer key: Jile never takes topology or ages from it.</li>
                     <li>Callset mixing is the leading explanation for the compressed ages, supported by simulated controls; the direct test, the joint run, has not finished.</li>
                     <li>Figures marked as illustrations use made-up numbers to show a mechanism.</li>
-                    <li>Jile's code is closed, so nothing here can be rerun except the lab.</li>
+                    <li>Jile's code is closed, so nothing here can be rerun except the lab, and the lab reproduces effects, not Jile's measured numbers.</li>
                 </ul>
 
                 <h2 id="sources">Sources</h2>

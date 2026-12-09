@@ -140,7 +140,7 @@
                         <li>On the full V4FinBench panel the zero-shot model scores 0.1986 mean AP against 0.4005 for CatBoost at library defaults, so it loses to gradient boosting on real credit panels.</li>
                         <li>The model is pretrained on synthetic tasks only and predicts new rows in one forward pass; cell attention (+0.0520 mean AP), partitioned contexts (+0.0375) and out-of-fold target encoding were the changes that held up.</li>
                         <li>The checkpoint is binary-only, takes at most 136 features and comes from one seed; version 1.0.0 is final and the TabArena pull request was closed on 2026-11-19.</li>
-                        <li>If you are evaluating a new model, the six checks after the credit-risk rationale come from the postmortem; the main one is to run a matched control before trusting a gain.</li>
+                        <li>If you are evaluating a new model, the six checks in "Lessons that transfer", after the results, come from the postmortem; the main one is to run a matched control before trusting a gain.</li>
                     </ul>
                 </div>
 
@@ -150,12 +150,12 @@
                     <ol>
                         <li><a href="#what-a-tabular-foundation-model-is">What a tabular foundation model is</a></li>
                         <li><a href="#why-a-tabular-foundation-model-for-credit-risk">Why a tabular foundation model for credit risk</a></li>
-                        <li><a href="#lessons-that-transfer">Lessons that transfer</a></li>
                         <li><a href="#the-prior-what-the-model-is-pretrained-on">The prior: what the model is pretrained on</a></li>
                         <li><a href="#the-model-and-training-setup">The model and training setup</a></li>
                         <li><a href="#how-i-evaluated-it">How I evaluated it</a></li>
                         <li><a href="#the-tabarena-submission">The TabArena submission</a></li>
                         <li><a href="#what-worked-and-what-did-not">What worked and what did not</a></li>
+                        <li><a href="#lessons-that-transfer">Lessons that transfer</a></li>
                         <li><a href="#install-and-use">Install and use</a></li>
                         <li><a href="#limits-and-where-this-leaves-it">Limits, and where this leaves it</a></li>
                         <li><a href="#appendix-entries-and-minor-results">Appendix: log entries and minor results</a></li>
@@ -172,19 +172,6 @@
                 <h2 id="why-a-tabular-foundation-model-for-credit-risk">Why a tabular foundation model for credit risk</h2>
 
                 <p>Credit risk is a hard setting for this idea. Defaults are rare: V4FinBench has positive rates between 0.19% and 0.36%. Tables are wide. Regulated users want to know what a model was trained on, so I chose synthetic-only pretraining: a model that never saw a real table cannot have memorised a benchmark. The cost is that it learns real credit data only through a generator I wrote.</p>
-
-                <h2 id="lessons-that-transfer">Lessons that transfer</h2>
-
-                <p>Six checks for any new tabular model, whatever its architecture, each taken from a failure in this project (entry numbers in the appendix).</p>
-
-                <ol>
-                    <li><strong>Test that the input matters before tuning anything.</strong> An early version of FinTFM ignored its context: shuffling the context labels left predictions almost unchanged (rank correlation 0.977), and AUC was higher with random labels than with true ones. Shuffling the labels takes minutes; doing it first would have saved four experiments.</li>
-                    <li><strong>Use several seeds, and know your noise floor.</strong> A single-seed sweep gave a +0.008 gain that three seeds erased. A 10-times training-volume result of -0.0106 sits inside the 0.0117 mean AP seed-noise yardstick. A difference smaller than the yardstick is no result.</li>
-                    <li><strong>Add a matched control that uses none of the model.</strong> A decision tree with a logistic regression per leaf, described under the TabArena submission below, matched the TabArena entry on binary tasks, so the Elo said nothing about the representation.</li>
-                    <li><strong>Check probability levels, not only ranking.</strong> A term-structure path that skipped its base-rate correction made out-of-time default probabilities 27 times too high. AUC and the coherence check could not see it, because every prediction inflated alike. The mean prediction was in the output file but never printed. Report it beside the observed rate.</li>
-                    <li><strong>Check a cheap screening score against the real task.</strong> Held-out synthetic AUC ranked a 16-layer model below a 4-layer one, while the five-fold credit protocol ranked it above. Across the project the screening signal agreed with the real measurement once in four checks, so I now score candidates on the credit protocol directly.</li>
-                    <li><strong>Read the baseline's settings and the benchmark's own paper.</strong> LightGBM scores 0.2666 mean AP at defaults with 100 trees and 0.3908 at 1,000 trees, so an under-trained baseline moves the gap more than most model changes do. Three of eight early candidate claims were superseded or retracted after one paper and one comparison.</li>
-                </ol>
 
                 <h2 id="the-prior-what-the-model-is-pretrained-on">The prior: what the model is pretrained on</h2>
 
@@ -448,6 +435,19 @@
                 <p>The postmortem file records what went wrong in my process. One verdict, that a readout per partition leaf harmed V4FinBench (-0.0570 mean AP), came from a sampler defect in my harness; with the fix it was +0.0580 on 5 of 5 folds. My README has been wrong about its own results at least three times, each corrected in place.</p>
 
 
+                <h2 id="lessons-that-transfer">Lessons that transfer</h2>
+
+                <p>Six checks for any new tabular model, whatever its architecture, each taken from a failure in this project (entry numbers in the appendix).</p>
+
+                <ol>
+                    <li><strong>Test that the input matters before tuning anything.</strong> An early version of FinTFM ignored its context: shuffling the context labels left predictions almost unchanged (rank correlation 0.977), and AUC was higher with random labels than with true ones. Shuffling the labels takes minutes; doing it first would have saved four experiments.</li>
+                    <li><strong>Use several seeds, and know your noise floor.</strong> A single-seed sweep gave a +0.008 gain that three seeds erased. A 10-times training-volume result of -0.0106 sits inside the 0.0117 mean AP seed-noise yardstick. A difference smaller than the yardstick is no result.</li>
+                    <li><strong>Add a matched control that uses none of the model.</strong> A decision tree with a logistic regression per leaf, described under the TabArena submission above, matched the TabArena entry on binary tasks, so the Elo said nothing about the representation.</li>
+                    <li><strong>Check probability levels, not only ranking.</strong> A term-structure path that skipped its base-rate correction made out-of-time default probabilities 27 times too high. AUC and the coherence check could not see it, because every prediction inflated alike. The mean prediction was in the output file but never printed. Report it beside the observed rate.</li>
+                    <li><strong>Check a cheap screening score against the real task.</strong> Held-out synthetic AUC ranked a 16-layer model below a 4-layer one, while the five-fold credit protocol ranked it above. Across the project the screening signal agreed with the real measurement once in four checks, so I now score candidates on the credit protocol directly.</li>
+                    <li><strong>Read the baseline's settings and the benchmark's own paper.</strong> LightGBM scores 0.2666 mean AP at defaults with 100 trees and 0.3908 at 1,000 trees, so an under-trained baseline moves the gap more than most model changes do. Three of eight early candidate claims were superseded or retracted after one paper and one comparison.</li>
+                </ol>
+
                 <h2 id="install-and-use">Install and use</h2>
 
                 <p><code>fintfm</code> 1.0.0 is on PyPI: released on 19 November 2026, Apache-2.0, for Python 3.12 or later, and classified as inactive. The checkpoint is a separate artifact on Hugging Face and is ungated.</p>
@@ -519,7 +519,7 @@ pd_estimates = clf.predict_proba(X_test)[:, 1]</code></pre>
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
                     <li><a href="/blog/credit-card-fraud-honest-cv">Card Fraud on Kaggle: Picking Models by Honest CV</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Finance</li><li>Kaggle</li></ul></li>
-                    <li><a href="/blog/kestrel">Kestrel: Quantitative Research for Daily Stock Selection</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Finance</li></ul></li>
+                    <li><a href="/blog/kestrel">Kestrel: Backtest Controls Tested on Pure Noise</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Finance</li></ul></li>
                     <li><a href="/blog/solar-filament-segmentation">Segmenting Solar Filaments in H-alpha Images</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Kaggle</li><li>Computer Vision</li></ul></li>
                 </ul>
             </section>

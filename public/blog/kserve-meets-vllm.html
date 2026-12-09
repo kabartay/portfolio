@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="How KServe wraps vLLM on Kubernetes: deployment modes, request path, a KServe 0.21 manifest, KEDA scaling on vLLM metrics, and cold-start trade-offs.">
+    <meta name="description" content="Measured vLLM KV cache and start-up on one L4, replica sizing arithmetic and a KServe 0.21 configuration review that was not run on a cluster.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/kserve-meets-vllm">
-    <meta property="og:title" content="KServe Meets vLLM: Scalable LLM Serving on Kubernetes · Mukharbek Organokov">
-    <meta property="og:description" content="How KServe wraps vLLM on Kubernetes: deployment modes, request path, a KServe 0.21 manifest, KEDA scaling on vLLM metrics, and cold-start trade-offs.">
+    <meta property="og:title" content="vLLM on One L4: Sizing, Start-up and a KServe Review · Mukharbek Organokov">
+    <meta property="og:description" content="Measured vLLM KV cache and start-up on one L4, replica sizing arithmetic and a KServe 0.21 configuration review that was not run on a cluster.">
     <meta property="og:image" content="https://www.organokov.com/assets/og/kserve-meets-vllm.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="KServe Meets vLLM: Scalable LLM Serving on Kubernetes · Mukharbek Organokov">
-    <meta name="twitter:description" content="How KServe wraps vLLM on Kubernetes: deployment modes, request path, a KServe 0.21 manifest, KEDA scaling on vLLM metrics, and cold-start trade-offs.">
+    <meta name="twitter:title" content="vLLM on One L4: Sizing, Start-up and a KServe Review · Mukharbek Organokov">
+    <meta name="twitter:description" content="Measured vLLM KV cache and start-up on one L4, replica sizing arithmetic and a KServe 0.21 configuration review that was not run on a cluster.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og/kserve-meets-vllm.png">
-    <title>KServe Meets vLLM: Scalable LLM Serving on Kubernetes · Mukharbek Organokov</title>
+    <title>vLLM on One L4: Sizing, Start-up and a KServe Review · Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/kserve-meets-vllm" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -43,8 +43,8 @@
         {
           "@type": "BlogPosting",
           "@id": "https://www.organokov.com/blog/kserve-meets-vllm#article",
-          "headline": "KServe Meets vLLM: Scalable LLM Serving on Kubernetes",
-          "description": "How KServe wraps vLLM on Kubernetes: deployment modes, request path, a KServe 0.21 manifest, KEDA scaling on vLLM metrics, and cold-start trade-offs.",
+          "headline": "vLLM on One L4: Sizing, Start-up and a KServe Review",
+          "description": "Measured vLLM KV cache and start-up on one L4, replica sizing arithmetic and a KServe 0.21 configuration review that was not run on a cluster.",
           "url": "https://www.organokov.com/blog/kserve-meets-vllm",
           "mainEntityOfPage": "https://www.organokov.com/blog/kserve-meets-vllm",
           "image": "https://www.organokov.com/assets/og/kserve-meets-vllm.png",
@@ -76,7 +76,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "KServe Meets vLLM: Scalable LLM Serving on Kubernetes",
+              "name": "vLLM on One L4: Sizing, Start-up and a KServe Review",
               "item": "https://www.organokov.com/blog/kserve-meets-vllm"
             }
           ]
@@ -122,7 +122,7 @@
                         <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-solid" x="70" y="62" width="60" height="36" rx="10"/><rect class="a-dark" x="84" y="77" width="32" height="6" rx="3"/><rect class="a-card" x="204" y="30" width="92" height="28" rx="8"/><rect class="a-hl" x="214" y="38" width="12" height="12" rx="3"/><rect class="a-faint" x="234" y="41" width="46" height="6" rx="3"/><path class="a-line" d="M130 80 C 165 80 170 44 202 44"/><rect class="a-card" x="204" y="66" width="92" height="28" rx="8"/><rect class="a-hl" x="214" y="74" width="12" height="12" rx="3"/><rect class="a-faint" x="234" y="77" width="46" height="6" rx="3"/><path class="a-line" d="M130 80 C 165 80 170 80 202 80"/><rect class="a-dash" x="204" y="102" width="92" height="28" rx="8"/><rect class="a-faint" x="214" y="110" width="12" height="12" rx="3"/><rect class="a-faint" x="234" y="113" width="34" height="6" rx="3"/><path class="a-line" d="M130 80 C 165 80 170 116 202 116"/></svg>
                         <span class="blog-kicker">Kubernetes</span>
                     </div>
-            <h1 class="post-title">KServe Meets vLLM: Scalable LLM Serving on Kubernetes</h1>
+            <h1 class="post-title">vLLM on One L4: Sizing, Start-up and a KServe Review</h1>
             <div class="post-meta"><span>Oct 26, 2025</span><span>Updated Dec 9, 2026</span><span>22 min read</span></div>
             <!-- POST-TAGS: generated by scripts/build_post_extras.py -->
             <ul class="tag-list post-tags" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Inference</li></ul>
@@ -161,6 +161,7 @@
                         <li><a href="#vllm-alone-and-under-kserve">vLLM alone and under KServe</a></li>
                         <li><a href="#autoscaling-what-to-scale-on">Autoscaling: what to scale on</a></li>
                         <li><a href="#cold-start-and-model-loading">Cold start and model loading</a></li>
+                        <li><a href="#what-a-cluster-run-would-measure">What a cluster run would measure</a></li>
                         <li><a href="#before-production">Before production</a></li>
                         <li><a href="#sources">Sources</a></li>
                     </ol>
@@ -189,7 +190,7 @@
                         <tr><td data-label="Quantity">Engine set-up</td><td data-label="Arithmetic or assumption">none</td><td data-label="Measured on the L4">59 s empty, 27 s local (compiling 23 s, 12 s)</td></tr>
                     </tbody>
                 </table></div>
-                <p>The driver reports 22.49 GiB, not 24, so with the same 2 GiB overhead the formula gives 76,000 tokens. vLLM's start-up log reported 79,872 tokens on two starts and 71,680 on the first, which had an empty compile cache; against the formula that means 1.7 to 2.1 GiB of overhead, close to the 2 GiB assumed. At 1,300 tokens per sequence, 79,872 tokens hold 60 sequences, not 77, and the worked example below would still need 2 replicas (80 / (60 &times; 0.8) = 1.67). Under load the pool behaved as the arithmetic says: with 128 concurrent requests of 1,152 tokens, about 69 fit, the engine ran 66 to 73 at a time and queued the rest, and median time to first token rose from 2.4 s at 64 requests to 28.8 s. The sweep is in <a href="/blog/vllm-throughput#measured-on-one-l4">the vLLM post</a>.</p>
+                <p>The driver reports 22.49 GiB, not 24, so with the same 2 GiB overhead the formula gives 76,000 tokens. vLLM's start-up log reported 79,872 tokens on two starts and 71,680 on the first, which had an empty compile cache; against the formula that means 1.7 to 2.1 GiB of overhead, close to the 2 GiB assumed. At 1,300 tokens per sequence, 79,872 tokens hold 60 sequences, not 77, and the worked example below would still need 2 replicas (80 / (60 &times; 0.8) = 1.67). Under load the pool behaved as the arithmetic says: with 128 concurrent requests of 1,152 tokens, about 69 fit, the engine ran 66 to 73 at a time and queued the rest, and median time to first token rose from 2.4 s at 64 requests to 28.8 s at 128. The sweep is in <a href="/blog/vllm-throughput#measured-on-one-l4">the vLLM post</a>.</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 200" role="img" aria-labelledby="fig-start-title">
                         <title id="fig-start-title">Start-up of vLLM 0.35.0 on one L4 split into weight loading, engine set-up and other time, from an empty disk and from local disk</title>
@@ -210,9 +211,9 @@
                         <text class="d-small" x="20" y="198">0 s</text>
                         <text class="d-small" x="589.7" y="198" text-anchor="end">211 s</text>
                     </svg>
-                    <figcaption>Figure 1. Time from launching <code>vllm serve</code> to a successful health check, Qwen2.5-7B-Instruct on one L4, drawn to one time scale. Single starts; the local-disk bar is one of two (65 and 66 s). The unlabelled segment is process start-up and the API server, not broken down.</figcaption>
+                    <figcaption>Figure 1. Time from launching <code>vllm serve</code> to a successful health check, Qwen2.5-7B-Instruct on one L4, drawn to one time scale. Single starts; the local-disk bar is one of two (65 and 66 s). The segment labelled other is process start-up and the API server, not broken down.</figcaption>
                 </figure>
-                <p>On the empty-disk start, loading the weights took 96 s, nearly all of it the download (reading them from disk took 4.6 s), and engine set-up took 59 s, 23 s of it compiling. On the later starts, loading took 7.3 s and set-up 27 s, with 12 s of compiling from cache. The remaining 57 s and 31 s are process start-up and the API server, which I did not break down. Weights on local disk therefore removed about two thirds of this engine's start-up. These are the only measured numbers in the post: everything about KServe below is configuration and documentation reading.</p>
+                <p>On the empty-disk start, loading the weights took 96 s, nearly all of it the download (reading them from disk took 4.6 s), and engine set-up took 59 s, 23 s of it compiling. On the later starts, loading took 7.3 s and set-up 27 s, with 12 s of compiling from cache. The remaining 56 s and 31 s (by subtraction) are process start-up and the API server, which I did not break down. Weights on local disk therefore removed about two thirds of this engine's start-up. These and the KV pool figures above are the only GPU measurements in the post: everything about KServe below is configuration and documentation reading.</p>
 
                 <h2 id="how-many-replicas">How many replicas</h2>
                 <p>Replica count follows from four steps: memory per token, tokens that fit, sequences that fit, and requests in flight. The model dimensions below come from the public <code>config.json</code> files of <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/config.json" target="_blank" rel="noopener noreferrer">Qwen2.5-0.5B-Instruct</a> (the model in the manifest) and <a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/config.json" target="_blank" rel="noopener noreferrer">Qwen2.5-7B-Instruct</a>. Everything else is an assumption I chose, not a measurement: a 24 GiB GPU, memory fraction u = 0.90, 2 GiB for activations and CUDA overhead, bfloat16 weights and KV cache, KV block size 16 tokens, 1,300 tokens per sequence (1,000 prompt plus 300 output), a scheduler cap of 128 sequences, 10 requests/s arriving and 8 s per request.</p>
@@ -314,7 +315,7 @@
                     <figcaption>Figure 2. Replicas against requests in flight N for the 7B model with cap c = 77. Black: mean rule with f = 0.8. Coloured: Poisson 99th percentile under the cap. Both rules use assumed inputs and ignore queueing.</figcaption>
                 </figure>
                 <ul>
-                    <li><strong>Time per request moves the answer as much as the arrival rate.</strong> At 10 requests/s, T from 2 s to 32 s moves the count from 1 to 6. At 8 s, λ from 2 to 40 requests/s moves it from 1 to 6 as well, so a tenfold error in either input is a tenfold error in replicas once N is large.</li>
+                    <li><strong>Time per request moves the answer as much as the arrival rate.</strong> At 10 requests/s, T from 2 s to 32 s moves the count from 1 to 6. At 8 s, λ from 2 to 40 requests/s moves it from 1 to 6 as well, so an error in either input carries into the replica count in proportion once N is large.</li>
                     <li><strong>The two rules agree up to N = 160 and part ways above 300.</strong> At N = 320 the margin f = 0.8 asks for 6 replicas and the 99th percentile for 5; at N = 1,280 it is 21 against 18. At large N the relative spread shrinks, so a fixed 20% margin overpays.</li>
                     <li><strong>Both rules are lower bounds on a real deployment.</strong> They assume nothing queues. Once a replica is full, requests wait, T grows and N grows with it, so under-provisioning compounds. Real traffic is also burstier than Poisson (retries, batch clients, a shared gateway), which widens the spread.</li>
                 </ul>
@@ -502,7 +503,7 @@ spec:
 
                 <h2 id="autoscaling-what-to-scale-on">Autoscaling: what to scale on</h2>
                 <p>In my view CPU utilisation is a poor signal for an LLM replica, since the work is on the GPU and CPU load can stay low while requests queue. The KServe autoscaling docs scale on vLLM request metrics instead. Their example uses <code>vllm:num_requests_running</code>, with a target of 2 per pod for the Prometheus method and 4 for the OpenTelemetry method; 6 requests at target 2 gives 3 replicas. vLLM also exposes <code>vllm:kv_cache_usage_perc</code>, the fraction of used KV cache blocks (0 to 1). The KServe docs do not use it as a scaling metric, so check it yourself.</p>
-                <p>Figure 4 shows the loop that the manifest below sets up.</p>
+                <p>Figure 4 shows the loop that the fragment below sets up.</p>
                 <figure class="post-figure">
                     <svg viewBox="0 0 720 230" role="img" aria-labelledby="fig-sl-title">
                         <title id="fig-sl-title">Scaling loop in Standard mode: vLLM metrics to Prometheus, KEDA, the HPA and the Deployment, and back to new pods</title>
@@ -560,13 +561,22 @@ spec:
                 <p class="post-equation">desired replicas = ceil(Σ running requests / threshold)</p>
                 <p>For Knative mode, the <a href="https://knative.dev/docs/serving/autoscaling/concurrency/" target="_blank" rel="noopener noreferrer">Knative concurrency docs</a> give a utilisation factor with a default of 70%:</p>
                 <p class="post-equation">pods = ceil(N / (containerConcurrency × utilisation))</p>
-                <p>Take the 7B replica from the previous section, with c = 77 and N = 80. A threshold of floor(0.8 × 77) = 61 gives ceil(80 / 61) = 2 replicas. Knative with <code>containerConcurrency</code> 77 gives ceil(80 / (77 × 0.7)) = ceil(1.48) = 2 pods. Both give 2 here. The headroom differs (20% against 30%), so the two routes can diverge for other values of N.</p>
+                <p>Take the 7B replica from the sizing section, with c = 77 and N = 80. A threshold of floor(0.8 × 77) = 61 gives ceil(80 / 61) = 2 replicas. Knative with <code>containerConcurrency</code> 77 gives ceil(80 / (77 × 0.7)) = ceil(1.48) = 2 pods. Both give 2 here. The headroom differs (20% against 30%), so the two routes can diverge for other values of N.</p>
                 <p>One pitfall follows directly from the formula. A replica cannot run more than c sequences, so Σ running is at most c × replicas. A threshold above c never triggers: with 77 running and a threshold of 80, ceil(77 / 80) = 1 and the deployment stays at one saturated replica while requests queue. Keep the threshold below c. Queued requests are not counted in <code>vllm:num_requests_running</code>; vLLM also exports <code>vllm:num_requests_waiting</code> (<a href="https://github.com/vllm-project/vllm/blob/main/vllm/v1/metrics/loggers.py" target="_blank" rel="noopener noreferrer">metrics source</a>), and summing both is an option I have not tested.</p>
 
                 <h2 id="cold-start-and-model-loading">Cold start and model loading</h2>
                 <p>A new replica must pull the image, fetch the weights, load them into GPU memory and start the engine. With <code>storageUri</code>, a storage initialiser downloads the model when the pod starts. The <a href="https://kserve.github.io/website/docs/model-serving/generative-inference/modelcache/localmodel" target="_blank" rel="noopener noreferrer">LocalModelCache docs</a> describe pre-downloading to each node's local disk in a job, so pods read from a local volume instead. The docs say startup can be greatly improved but give no figures.</p>
                 <p>Local caching is off by default and needs nodes with NVMe storage, a <code>local-storage</code> class, node labels and a <code>local.path</code> that matches the agent DaemonSet <code>hostPath</code> (a mismatch causes repeated duplicate download jobs). The storage initialiser can fail with <code>Init:OOMKilled</code> if its memory limit is too low.</p>
                 <p>The choice is between keeping one replica warm (<code>minReplicas: 1</code>, Standard mode, paying for an idle GPU) and accepting cold starts (Knative, scale to zero). For interactive traffic I would keep one warm replica: a cold start runs image pull, weight download and engine start before the first token. No KServe cold-start figure is published. The engine part I measured on one L4 outside Kubernetes (<a href="#measured-on-one-l4">above</a>) took 211 s from an empty disk and 65 to 66 s with the weights on local disk, so a node-local copy, which is what LocalModelCache provides, removed about two thirds of that start-up. About a minute remained before image pull and scheduling are counted, which is why I would still keep one warm replica for interactive traffic.</p>
+
+                <h2 id="what-a-cluster-run-would-measure">What a cluster run would measure</h2>
+                <p>Four things in this post stay unmeasured until the manifest runs on a GPU cluster, and the L4 figures bound only the first.</p>
+                <ul>
+                    <li><strong>Time from scale-up decision to a ready pod.</strong> The engine part is the 65 to 66 s measured above with local weights. Image pull, scheduling and the storage initialiser come on top and were not timed.</li>
+                    <li><strong>Reaction of the KEDA loop.</strong> Polling interval, HPA stabilisation and the effect of the <code>sum()</code> query on a real scrape are untested.</li>
+                    <li><strong>Overhead of the KServe path.</strong> Whether the gateway and runtime change time to first token against vLLM alone is unknown.</li>
+                    <li><strong>The threshold of 61 in a real run.</strong> It follows from the assumed cap of 77, and the measured cap on the L4 was 60 (threshold floor(0.8 × 60) = 48).</li>
+                </ul>
 
                 <h2 id="before-production">Before production</h2>
                 <ol>
@@ -601,13 +611,13 @@ spec:
             <section class="post-related" aria-labelledby="related-heading">
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
-                    <li><a href="/blog/llm-service-vertex-ai">Designing an LLM Service on Vertex AI</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Inference</li></ul></li>
+                    <li><a href="/blog/llm-service-vertex-ai">An LLM Service on Vertex AI: Failures, Retries, Cost</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Inference</li></ul></li>
                     <li><a href="/blog/vllm-throughput">Sizing LLM Serving on vLLM from First Principles</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>MLOps</li><li>Evaluation</li><li>Inference</li></ul></li>
                     <li><a href="/blog/openspec-coding-agents">How I Use OpenSpec with Coding Agents</a><ul class="tag-list" aria-label="Tags"><li>LLM</li><li>Tools</li><li>MLOps</li><li>Agents</li></ul></li>
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/vllm-throughput"><span>Previous</span>Sizing LLM Serving on vLLM from First Principles</a><a class="post-pager-link post-pager-link--older" href="/blog/kubeflow-mlops"><span>Next</span>Kubeflow in 2026: Components, a Pipeline and the Cost</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/vllm-throughput"><span>Previous</span>Sizing LLM Serving on vLLM from First Principles</a><a class="post-pager-link post-pager-link--older" href="/blog/kubeflow-mlops"><span>Next</span>Kubeflow in 2026: Components and a Local Pipeline Run</a></nav>
         </article>
     </section>
     </main>

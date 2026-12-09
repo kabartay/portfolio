@@ -307,7 +307,7 @@
                     <thead><tr><th class="nw">Step</th><th class="nw">Python</th><th class="nw">Rust</th></tr></thead>
                     <tbody>
                         <tr><td class="nw" data-label="Step">Import the genotyper module</td><td data-label="Python">0.047 s</td><td data-label="Rust">0.047 s</td></tr>
-                        <tr><td class="nw" data-label="Step">Load the 20,230-site panel</td><td data-label="Python">0.140 s</td><td data-label="Rust">0.140* s</td></tr>
+                        <tr><td class="nw" data-label="Step">Load the 20,230-site panel</td><td data-label="Python">0.140 s</td><td data-label="Rust">0.140 s*</td></tr>
                         <tr><td class="nw" data-label="Step">Genotype the slice, with its evidence file</td><td data-label="Python">0.795 s</td><td data-label="Rust">0.065 s</td></tr>
                         <tr><td class="nw" data-label="Step">One sample, start to finish</td><td data-label="Python">0.98 s</td><td data-label="Rust">0.25 s</td></tr>
                     </tbody>
@@ -412,7 +412,7 @@
                 <p>That is about 6 elements per call. The direct comparison above, parity near 8, agrees. Below that, batch before you cross.</p>
 
                 <h2 id="passing-numpy-arrays-without-copying">Passing numpy arrays without copying</h2>
-                <p>rust-numpy 0.30.0 provides "Rust interfaces for NumPy C APIs, especially for the ndarray class". Its read-only borrow is <code>PyReadonlyArray2&lt;'py, u8&gt;</code> for a two-dimensional byte array. The docs call it a "Read-only borrow of an array" and say that it rules out any <code>PyReadwriteArray</code> on the same array. Its <code>as_slice</code> method gives "an immutable slice view of the interior of the NumPy array if it is contiguous", or an <code>AsSliceError</code> if not. Here is the lab's single-thread entry point:</p>
+                <p>rust-numpy 0.30.0 wraps NumPy's C API for Rust. Its read-only borrow is <code>PyReadonlyArray2&lt;'py, u8&gt;</code> for a two-dimensional byte array, and while it is held the docs rule out a <code>PyReadwriteArray</code> on the same array. Its <code>as_slice</code> method gives "an immutable slice view of the interior of the NumPy array if it is contiguous", or an <code>AsSliceError</code> if not. Here is the lab's single-thread entry point:</p>
                 <pre><code class="language-rust">#[pyfunction]
 #[pyo3(signature = (arr, threshold, min_run, release_gil=true))]
 fn score_st&lt;&#x27;py&gt;(
@@ -565,9 +565,9 @@ scores = r.score_par(batch, 128, 3, 8)                # whole batch, one call, 8
                         <text class="d-small" x="520.0" y="212.0">98% (large), 76% (small)</text>
                         <text class="d-small" x="10.0" y="306.0">Tinted points: 100,000 rows. Plain points: 4,000 rows. Medians; the thread pool is rebuilt on each call.</text>
                     </svg>
-                    <figcaption>Figure 7. Measured speed-up against the ideal line. The 4,000-row input scales less well.</figcaption>
+                    <figcaption>Figure 7. Measured speed-up against the ideal line. The 4,000-row input scales less well; the lab rebuilds its thread pool on every call, so part of that gap may be set-up cost, not scaling.</figcaption>
                 </figure>
-                <p>The lab builds a new thread pool on every call so that it can vary the thread count. I did not measure how much of the small input's lower efficiency that explains. A service would build one pool and keep it. On the large input, eight threads were 34 times faster than numpy (489 ms against 14.3 ms).</p>
+                <p>The lab builds a new thread pool on every call so that it can vary the thread count. I did not measure how much of the small input's lower efficiency that explains, so treat the 76% at eight threads on 4,000 rows as a likely underestimate for a service, which would build one pool and keep it. The 100,000-row column is less affected, because the set-up is spread over 25 times more work. On the large input, eight threads were 34 times faster than numpy (489 ms against 14.3 ms).</p>
                 <p>Another pipeline shared the machine, so expect different speed-ups elsewhere. The PyO3 guide also mentions free-threaded Python, "supported since Python 3.14", as another route to parallel threads.</p>
 
                 <h2 id="errors-become-python-exceptions">Errors become Python exceptions</h2>
@@ -766,17 +766,17 @@ nice python bench.py</code></pre>
                     <colgroup><col style="width:46%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup>
                     <thead><tr><th class="nw">Median (ms)</th><th class="nw">Run A</th><th class="nw">Run B</th><th class="nw">B against A</th></tr></thead>
                     <tbody>
-                        <tr><td class="nw" data-label="Median (ms)">Kernel 1, pure Python</td><td data-label="Run A">177</td><td data-label="Run B">170</td><td data-label="B against A">-3.7%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Kernel 1, numpy</td><td data-label="Run A">23.5</td><td data-label="Run B">23.0</td><td data-label="B against A">-1.9%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Kernel 1, Rust 1 thread</td><td data-label="Run A">4.44</td><td data-label="Run B">4.40</td><td data-label="B against A">-0.9%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Kernel 1, Rust 8 threads</td><td data-label="Run A">0.73</td><td data-label="Run B">0.71</td><td data-label="B against A">-3.6%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Kernel 1 large, numpy</td><td data-label="Run A">489</td><td data-label="Run B">456</td><td data-label="B against A">-6.7%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Kernel 1 large, Rust 1 thread</td><td data-label="Run A">112</td><td data-label="Run B">109</td><td data-label="B against A">-2.1%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Kernel 1 large, Rust 8 threads</td><td data-label="Run A">14.3</td><td data-label="Run B">14.2</td><td data-label="B against A">-0.4%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Kernel 2, numpy</td><td data-label="Run A">11.2</td><td data-label="Run B">10.9</td><td data-label="B against A">-2.9%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Kernel 2, Rust 1 thread</td><td data-label="Run A">2.52</td><td data-label="Run B">2.45</td><td data-label="B against A">-2.8%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Counting kernel, numpy</td><td data-label="Run A">19.6</td><td data-label="Run B">18.8</td><td data-label="B against A">-3.9%</td></tr>
-                        <tr><td class="nw" data-label="Median (ms)">Counting kernel, Rust 1 thread</td><td data-label="Run A">14.1</td><td data-label="Run B">13.7</td><td data-label="B against A">-2.5%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Kernel 1, pure Python</td><td data-label="Run A">177</td><td data-label="Run B">170</td><td data-label="B against A">&minus;3.7%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Kernel 1, numpy</td><td data-label="Run A">23.5</td><td data-label="Run B">23.0</td><td data-label="B against A">&minus;1.9%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Kernel 1, Rust 1 thread</td><td data-label="Run A">4.44</td><td data-label="Run B">4.40</td><td data-label="B against A">&minus;0.9%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Kernel 1, Rust 8 threads</td><td data-label="Run A">0.73</td><td data-label="Run B">0.71</td><td data-label="B against A">&minus;3.6%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Kernel 1 large, numpy</td><td data-label="Run A">489</td><td data-label="Run B">456</td><td data-label="B against A">&minus;6.7%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Kernel 1 large, Rust 1 thread</td><td data-label="Run A">112</td><td data-label="Run B">109</td><td data-label="B against A">&minus;2.1%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Kernel 1 large, Rust 8 threads</td><td data-label="Run A">14.3</td><td data-label="Run B">14.2</td><td data-label="B against A">&minus;0.4%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Kernel 2, numpy</td><td data-label="Run A">11.2</td><td data-label="Run B">10.9</td><td data-label="B against A">&minus;2.9%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Kernel 2, Rust 1 thread</td><td data-label="Run A">2.52</td><td data-label="Run B">2.45</td><td data-label="B against A">&minus;2.8%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Counting kernel, numpy</td><td data-label="Run A">19.6</td><td data-label="Run B">18.8</td><td data-label="B against A">&minus;3.9%</td></tr>
+                        <tr><td class="nw" data-label="Median (ms)">Counting kernel, Rust 1 thread</td><td data-label="Run A">14.1</td><td data-label="Run B">13.7</td><td data-label="B against A">&minus;2.5%</td></tr>
                         <tr><td class="nw" data-label="Median (ms)">Load average (1 min) at start</td><td data-label="Run A">2.9</td><td data-label="Run B">4.2</td><td data-label="B against A"></td></tr>
                     </tbody>
                 </table></div>

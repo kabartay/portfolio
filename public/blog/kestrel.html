@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A personal project in development: Python research with walk-forward validation, deflated Sharpe and PBO, and Rust risk checks. Gaps first, no results.">
+    <meta name="description" content="What deflated Sharpe, PBO and Newey-West checks do to pure noise, from a rerunnable synthetic lab, then the paper-trading system behind them. No results.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/kestrel">
-    <meta property="og:title" content="Kestrel: Quantitative Research for Daily Stock Selection · Mukharbek Organokov">
-    <meta property="og:description" content="A personal project in development: Python research with walk-forward validation, deflated Sharpe and PBO, and Rust risk checks. Gaps first, no results.">
+    <meta property="og:title" content="Kestrel: Backtest Controls Tested on Pure Noise · Mukharbek Organokov">
+    <meta property="og:description" content="What deflated Sharpe, PBO and Newey-West checks do to pure noise, from a rerunnable synthetic lab, then the paper-trading system behind them. No results.">
     <meta property="og:image" content="https://www.organokov.com/assets/og/kestrel.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Kestrel: Quantitative Research for Daily Stock Selection · Mukharbek Organokov">
-    <meta name="twitter:description" content="A personal project in development: Python research with walk-forward validation, deflated Sharpe and PBO, and Rust risk checks. Gaps first, no results.">
+    <meta name="twitter:title" content="Kestrel: Backtest Controls Tested on Pure Noise · Mukharbek Organokov">
+    <meta name="twitter:description" content="What deflated Sharpe, PBO and Newey-West checks do to pure noise, from a rerunnable synthetic lab, then the paper-trading system behind them. No results.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og/kestrel.png">
-    <title>Kestrel: Quantitative Research for Daily Stock Selection · Mukharbek Organokov</title>
+    <title>Kestrel: Backtest Controls Tested on Pure Noise · Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/kestrel" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -43,8 +43,8 @@
         {
           "@type": "BlogPosting",
           "@id": "https://www.organokov.com/blog/kestrel#article",
-          "headline": "Kestrel: Quantitative Research for Daily Stock Selection",
-          "description": "A personal project in development: Python research with walk-forward validation, deflated Sharpe and PBO, and Rust risk checks. Gaps first, no results.",
+          "headline": "Kestrel: Backtest Controls Tested on Pure Noise",
+          "description": "What deflated Sharpe, PBO and Newey-West checks do to pure noise, from a rerunnable synthetic lab, then the paper-trading system behind them. No results.",
           "url": "https://www.organokov.com/blog/kestrel",
           "mainEntityOfPage": "https://www.organokov.com/blog/kestrel",
           "image": "https://www.organokov.com/assets/og/kestrel.png",
@@ -76,7 +76,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Kestrel: Quantitative Research for Daily Stock Selection",
+              "name": "Kestrel: Backtest Controls Tested on Pure Noise",
               "item": "https://www.organokov.com/blog/kestrel"
             }
           ]
@@ -122,7 +122,7 @@
                         <svg class="blog-art" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-hl" x="96" y="28" width="196" height="10" rx="3"/><text class="a-tx a-tx--muted" x="84" y="37" text-anchor="end">1</text><rect class="a-hl" x="96" y="43" width="178" height="10" rx="3"/><text class="a-tx a-tx--muted" x="84" y="52" text-anchor="end">2</text><rect class="a-solid a-solid--dim" x="96" y="58" width="160" height="10" rx="3"/><text class="a-tx a-tx--muted" x="84" y="67" text-anchor="end">3</text><rect class="a-solid a-solid--dim" x="96" y="73" width="136" height="10" rx="3"/><text class="a-tx a-tx--muted" x="84" y="82" text-anchor="end">4</text><rect class="a-solid a-solid--dim" x="96" y="88" width="118" height="10" rx="3"/><text class="a-tx a-tx--muted" x="84" y="97" text-anchor="end">5</text><rect class="a-solid a-solid--dim" x="96" y="103" width="96" height="10" rx="3"/><text class="a-tx a-tx--muted" x="84" y="112" text-anchor="end">6</text><rect class="a-solid a-solid--dim" x="96" y="118" width="74" height="10" rx="3"/><text class="a-tx a-tx--muted" x="84" y="127" text-anchor="end">7</text><line class="a-dash-line" x1="70" y1="55.5" x2="310" y2="55.5"/></svg>
                         <span class="blog-kicker">Quant research</span>
                     </div>
-            <h1 class="post-title">Kestrel: Quantitative Research for Daily Stock Selection</h1>
+            <h1 class="post-title">Kestrel: Backtest Controls Tested on Pure Noise</h1>
             <div class="post-meta"><span>Nov 29, 2026</span><span>Updated Dec 9, 2026</span><span>16 min read</span></div>
             <!-- POST-TAGS: generated by scripts/build_post_extras.py -->
             <ul class="tag-list post-tags" aria-label="Tags"><li>Machine Learning</li><li>Projects</li><li>Evaluation</li><li>Finance</li></ul>
@@ -130,7 +130,7 @@
             <div class="post-body">
                 <p>This is a method post. It shows, on seeded synthetic returns, what a research setup built to resist overfitting does to pure noise, and the lab is a download you can rerun. Kestrel, the private daily stock-ranking system the setup was built for, is a personal project in paper trading. I report no result from it, I have no evidence yet that its ranking carries information, and nothing here is investment advice.</p>
 
-                <p>The result: with no edge anywhere, the best of 200 strategies still shows an annualised Sharpe ratio of 1.19, and across 20 further such worlds the deflated Sharpe ratio of the best strategy never reached 0.95. The system section and its open items follow the lab: the stock universe was picked with hindsight and the holdout is unused.</p>
+                <p>The result: with no edge anywhere, the best of 200 strategies still shows an annualised Sharpe ratio of 1.19, and across 20 further such worlds the deflated Sharpe ratio of the best strategy never reached 0.95. The system description, folded away by default, and its open items follow the lab: the stock universe was picked with hindsight and the holdout is unused.</p>
 
                 <div class="post-summary">
                     <p>In short</p>
@@ -138,7 +138,7 @@
                         <li>Method post with a synthetic lab: no Kestrel result is reported, and the real shuffled-label numbers behind one design choice were not kept.</li>
                         <li>On seeded synthetic returns with no edge, the best of 200 strategies shows an annualised Sharpe ratio of 1.19, and the deflated Sharpe ratio says 0.49, no better than a coin toss (<a href="#worked-example-dsr-pbo">worked example</a>).</li>
                         <li>Over 20 further no-edge worlds the best strategy's deflated Sharpe ratio ranged from 0.30 to 0.83 and never reached 0.95; the probability of backtest overfitting ranged from 0.23 to 0.70.</li>
-                        <li>On synthetic zero-mean IC series with persistence, a five-lag Newey-West t-test rejects 32 to 59 per cent of series at |t| above 1.96, not 5; the shuffled-label control exists to catch exactly this.</li>
+                        <li>On synthetic zero-mean IC series with persistence, a five-lag Newey-West t-test rejects 32 to 59 per cent of series at |t| above 1.96, not 5, and 33 to 55 per cent when the persistence comes from a synthetic stock panel; the shuffled-label control exists to catch exactly this.</li>
                         <li>Kestrel's own gaps: the universe was picked with hindsight, so every backtest is an upper bound, the holdout is unused, and the honesty check that gates real money fails today.</li>
                         <li>If you test trading ideas of your own, the <a href="#backtest-checklist">checklist</a> gives eight steps for any backtest.</li>
                     </ul>
@@ -153,9 +153,6 @@
                         <li><a href="#worked-example-dsr-pbo">A worked example on synthetic returns</a></li>
                         <li><a href="#backtest-checklist">A checklist for any backtest</a></li>
                         <li><a href="#architecture">The system the controls serve</a></li>
-                        <li><a href="#why-python-for-research-and-rust-for-risk">Why Python for research and Rust for risk</a></li>
-                        <li><a href="#paper-trading-and-how-it-is-run">Paper trading, and how it is run</a></li>
-                        <li><a href="#safety-and-security-design">Safety and security design</a></li>
                         <li><a href="#what-is-still-open">What is still open</a></li>
                         <li><a href="#sources">Sources</a></li>
                     </ol>
@@ -200,15 +197,18 @@ DSR      = PSR(SR0)
                   <tr><td data-label="Check">Locked holdout, one look</td><td data-label="Guards against">Tuning on the final test</td><td data-label="Does not guard against">Low power: over 156 weeks an annualised Sharpe edge below about 1.6 is missed more than once in five (standard error 0.58)</td></tr>
                 </tbody></table></div>
 
-                <p>One choice came from the controls, not the literature. A five-lag HAC t-statistic was too optimistic under shuffled labels, because a model fixed for a year keeps its factor tilt for the whole fold, so the daily IC is autocorrelated. The IC statistic now uses at least 21 Newey-West lags, or twice the horizon if larger. I have not kept the real shuffled-label numbers. The <a href="#worked-example-dsr-pbo">lab</a> reproduces the mechanism on synthetic IC series with an assumed AR(1) persistence: the protocol passes the control only if 1 to 10 per cent of shuffled runs show |t| above 1.96, and the table shows where each lag count lands.</p>
+                <p>One choice came from the controls, not the literature. A five-lag HAC t-statistic was too optimistic under shuffled labels, because a model fixed for a year keeps its factor tilt for the whole fold, so the daily IC is autocorrelated. The IC statistic now uses at least 21 Newey-West lags, or twice the horizon if larger. I have not kept the real shuffled-label numbers. The <a href="#worked-example-dsr-pbo">lab</a> reproduces the mechanism twice: on synthetic IC series with an assumed AR(1) persistence, and on a synthetic stock panel where the persistence is produced rather than assumed. The protocol passes the control only if 1 to 10 per cent of shuffled runs show |t| above 1.96; the table shows where each lag count lands.</p>
 
                 <div class="post-table"><table><thead><tr><th>Synthetic zero-mean IC series, 252 days</th><th>0 lags</th><th>5 lags</th><th>21 lags</th><th>42 lags</th></tr></thead><tbody>
                   <tr><td data-label="Synthetic zero-mean IC series, 252 days">Independent (AR(1) 0)</td><td data-label="0 lags" class="nw">5.3%</td><td data-label="5 lags" class="nw">5.6%</td><td data-label="21 lags" class="nw">7.7%</td><td data-label="42 lags" class="nw">9.8%</td></tr>
                   <tr><td data-label="Synthetic zero-mean IC series, 252 days">Persistent (AR(1) 0.9)</td><td data-label="0 lags" class="nw">65%</td><td data-label="5 lags" class="nw">32%</td><td data-label="21 lags" class="nw">17%</td><td data-label="42 lags" class="nw">16%</td></tr>
                   <tr><td data-label="Synthetic zero-mean IC series, 252 days">Very persistent (AR(1) 0.97)</td><td data-label="0 lags" class="nw">81%</td><td data-label="5 lags" class="nw">59%</td><td data-label="21 lags" class="nw">39%</td><td data-label="42 lags" class="nw">32%</td></tr>
+                  <tr><td data-label="Synthetic zero-mean IC series, 252 days">Panel, 5-day labels only</td><td data-label="0 lags" class="nw">35.6%</td><td data-label="5 lags" class="nw">10.0%</td><td data-label="21 lags" class="nw">8.6%</td><td data-label="42 lags" class="nw">11.2%</td></tr>
+                  <tr><td data-label="Synthetic zero-mean IC series, 252 days">Panel, style AR(1) 0.9</td><td data-label="0 lags" class="nw">63.8%</td><td data-label="5 lags" class="nw">33.4%</td><td data-label="21 lags" class="nw">18.4%</td><td data-label="42 lags" class="nw">19.0%</td></tr>
+                  <tr><td data-label="Synthetic zero-mean IC series, 252 days">Panel, style AR(1) 0.97</td><td data-label="0 lags" class="nw">80.4%</td><td data-label="5 lags" class="nw">55.4%</td><td data-label="21 lags" class="nw">37.8%</td><td data-label="42 lags" class="nw">32.4%</td></tr>
                 </tbody></table></div>
 
-                <p>Share of 2000 zero-mean series per cell with |t| above 1.96; the nominal rate is 5 per cent. The statistic is t = mean / sqrt(V/T) with V = g<sub>0</sub> + 2 &sum;<sub>k=1..L</sub> (1 &minus; k/(L+1)) g<sub>k</sub>, where g<sub>k</sub> is the lag-k autocovariance and L the lag count. The AR(1) coefficients 0.9 and 0.97 are illustrative, not fitted to Kestrel: they give a persistence half-life of about 6.6 and 23 days. More lags help but do not cure strong persistence, and on independent data they cost some size (9.8 per cent at 42 lags). That is why the lag rule is paired with the shuffled-label control rather than trusted alone. The hurdle of t at 3 for the mean IC is borrowed from Harvey, Liu and Zhu, who argue that a newly discovered factor needs a t-ratio greater than 3.0, not 2.0 (<a href="https://www.nber.org/papers/w20592" target="_blank" rel="noopener noreferrer">NBER w20592</a>). They derived it for factor premia, so applying it to an IC is a convention, and the protocol says so.</p>
+                <p>Share of zero-mean series per cell (2000 for the AR(1) rows, 500 for the panel rows) with |t| above 1.96; the nominal rate is 5 per cent. The panel rows use 40 stocks and 5-day overlapping labels; in the first panel row the style return is independent from day to day, so only the label overlap persists. Each stock has a fixed style loading, the model scores stocks by that loading (what a model fixed for a fold does), and the daily return is the loading times a persistent zero-mean style return plus noise, so the true mean IC is zero and its autocorrelation comes out of the construction (lag-1 autocorrelation 0.93 and 0.96 in the seed-1 example for the 0.9 and 0.97 rows). The statistic is t = mean / sqrt(V/T) with V = g<sub>0</sub> + 2 &sum;<sub>k=1..L</sub> (1 &minus; k/(L+1)) g<sub>k</sub>, where g<sub>k</sub> is the lag-k autocovariance and L the lag count. The AR(1) coefficients 0.9 and 0.97 are illustrative, not fitted to Kestrel: they give a persistence half-life of about 6.6 and 23 days. More lags help but do not cure strong persistence in either construction, and on independent data they cost some size (9.8 per cent at 42 lags). Both constructions are mine and synthetic: they show the direction and rough size of the problem, not what Kestrel's own series do. That is why the lag rule is paired with the shuffled-label control rather than trusted alone. The hurdle of t at 3 for the mean IC is borrowed from Harvey, Liu and Zhu, who argue that a newly discovered factor needs a t-ratio greater than 3.0, not 2.0 (<a href="https://www.nber.org/papers/w20592" target="_blank" rel="noopener noreferrer">NBER w20592</a>). They derived it for factor premia, so applying it to an IC is a convention, and the protocol says so.</p>
 
                 <p>The gates are written before results exist: integrity (look-ahead, purge and parity tests), controls, signal, selection (DSR, PBO, minimum backtest length), economics, robustness and a one-look holdout. A failed gate is reported as "no edge demonstrated", with the gate named. A sub-test whose input was never stored is "not evaluated", and a gate containing one cannot pass. A pass is a necessary filter, not proof.</p>
 
@@ -300,7 +300,7 @@ DSR      = PSR(SR0)
 
                 <p>The lab also shows one control firing on a planted bug, the truncation test from step 1 of the checklist: remove the latest dates and check that no earlier feature value moves. A trailing five-day return passes. A centred window (the value at day t reads day t+2) fails as soon as the history is cut to 60 days. A feature normalised with the full-sample mean fails at its first defined value. Neither bug raises an error, and look-ahead normally flatters a backtest, which is why the check has to be a test.</p>
 
-                <p><a href="/assets/blog/kestrel/kestrel-lab.zip">Download the lab (zip)</a>. It uses only the Python standard library. Run <code>nice python3 run_lab.py</code> (under a minute) and <code>python3 -m pytest -q</code> (16 tests). The lab also computes the Newey-West table above and the holdout figures in the checks table (standard error sqrt(52/155) = 0.58, with n - 1 = 155 for 156 weeks; 80 per cent power at two sides and 5 per cent needs 2.8 standard errors, 1.6). The tests check the formulas against hand values and each claim above against the alternative it rejects.</p>
+                <p><a href="/assets/blog/kestrel/kestrel-lab.zip">Download the lab (zip)</a>. It uses only the Python standard library. Run <code>nice python3 run_lab.py</code> (about 35 seconds on my machine) and <code>python3 -m pytest -q</code> (18 tests). The lab also computes the Newey-West table above and the holdout figures in the checks table (standard error sqrt(52/155) = 0.58, with n - 1 = 155 for 156 weeks; 80 per cent power at two sides and 5 per cent needs 2.8 standard errors, 1.6). The tests check the formulas against hand values and each claim above against the alternative it rejects.</p>
 
                 <h2 id="backtest-checklist">A checklist for any backtest</h2>
 
@@ -364,6 +364,9 @@ DSR      = PSR(SR0)
                   <figcaption>Figure 2. The daily loop. The data jobs write a targets file; the execute job turns it into an order plan, checks it against the risk rules, and sends market-on-open orders.</figcaption>
                 </figure>
 
+                <details class="post-details" id="data-features-risk">
+                    <summary>Data, features, ranking, portfolio and risk checks</summary>
+
                 <h3>Data, features and ranking</h3>
 
                 <p>Live data are daily adjusted bars downloaded from Yahoo. A tested Rust ingest crate for IBKR bars is not in the schedule. For each stock the features are momentum over several windows, volatility, trend and distance from the high, each turned into a cross-sectional percentile rank per date. The label is the forward return from the next open, converted to a centred cross-sectional rank. Models are a ridge baseline first and a regularised LightGBM only if it beats ridge.</p>
@@ -389,20 +392,26 @@ max_price_gap  = &lt;share&gt;  # drop a symbol on a possible split
 </code></pre>
 
                 <p>These are keys from the research-default config file, trimmed and with the values left out; the paper-test file sets its own. Both languages read the same config files, so a limit cannot drift between research and execution.</p>
+                </details>
 
-                <h2 id="why-python-for-research-and-rust-for-risk">Why Python for research and Rust for risk</h2>
+                <details class="post-details" id="why-python-for-research-and-rust-for-risk">
+                    <summary>Why Python for research and Rust for risk</summary>
 
                 <p>Rust was not chosen for speed: my decision record says ingest is bound by the broker's request pacing, the daily engine handles a handful of orders, and the research stack already runs on native code (polars, numpy, LightGBM). It gives strict types and exhaustive tests for the code that decides what may be sent, written as one pure function with no I/O.</p>
 
                 <p>The costs are two languages joined by file contracts, and a build step that has to stay in sync: the execute command refuses to transmit when the compiled extension does not match the Rust sources. I rejected an all-Rust loop because it would have put the less-used broker client on the riskiest path. The Rust engine binary is a differential oracle: tests check that Python gets the same orders from the compiled core as the binary does on the same files. An intraday strategy would reverse the split.</p>
+                </details>
 
-                <h2 id="paper-trading-and-how-it-is-run">Paper trading, and how it is run</h2>
+                <details class="post-details" id="paper-trading-and-how-it-is-run">
+                    <summary>Paper trading, and how it is run</summary>
 
                 <p>A local scheduler runs the jobs in order. A data job downloads bars and computes targets, and is retried if none exist; then a read-only preflight and the execute step, which retries after a transient failure; then a reconcile job records fills and commissions and checks the drawdown breaker. Paper trading runs on the broker's paper account with the setup above. It is a plumbing test, not a performance test. The first transmitting runs exercised the pre-trade checks, including a cash check that defers orders the account cannot yet pay for.</p>
 
                 <p>Each run is a dry run by default. A dry run snapshots positions, open orders of every client, executions and account values, runs the guards, builds the plan, and records the intended orders in the ledger without sending anything. Only an explicit transmit flag or setting sends. Each order carries a reference built from strategy, as-of date and symbol, so a rerun cannot send the same order twice, and every non-zero exit runs an alert command.</p>
+                </details>
 
-                <h2 id="safety-and-security-design">Safety and security design</h2>
+                <details class="post-details" id="safety-and-security-design">
+                    <summary>Safety and security design</summary>
 
                 <p>Kestrel's checks protect against its own mistakes, not against other software; the notes are a threat model for one owner on one machine.</p>
 
@@ -412,6 +421,7 @@ max_price_gap  = &lt;share&gt;  # drop a symbol on a possible split
                   <li><strong>Credentials.</strong> Kestrel stores no broker password; it only uses a session that is already authenticated.</li>
                   <li><strong>Read-only LLM access.</strong> The default MCP server has no acting tool and opens the ledger read-only; a separate opt-in server can only engage the kill switch or write drafts.</li>
                 </ul>
+                </details>
 
                 <h2 id="what-is-still-open">What is still open</h2>
 
@@ -443,7 +453,7 @@ max_price_gap  = &lt;share&gt;  # drop a symbol on a possible split
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kubeflow-mlops"><span>Previous</span>Kubeflow in 2026: Components, a Pipeline and the Cost</a><a class="post-pager-link post-pager-link--older" href="/blog/circassian-dna-chatbot"><span>Next</span>A Retrieval Chatbot for the Circassian DNA Project</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/kubeflow-mlops"><span>Previous</span>Kubeflow in 2026: Components and a Local Pipeline Run</a><a class="post-pager-link post-pager-link--older" href="/blog/circassian-dna-chatbot"><span>Next</span>Testing Retrieval for the Circassian DNA Chatbot</a></nav>
         </article>
     </section>
     </main>
