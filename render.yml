@@ -174,6 +174,9 @@ services:
         source: /blog/conformal-prediction-shift-surrogates
         destination: /blog/conformal-prediction-shift-surrogates.html
       - type: rewrite
+        source: /blog/probability-calibration
+        destination: /blog/probability-calibration.html
+      - type: rewrite
         source: /blog/aether-network-digital-twin-gnn
         destination: /blog/aether-network-digital-twin-gnn.html
       - type: rewrite
