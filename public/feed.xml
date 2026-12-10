@@ -8,6 +8,26 @@
     <language>en</language>
     <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Conformal Prediction: What the Guarantee Means and What Breaks It</title>
+      <link>https://www.organokov.com/blog/conformal-prediction-exchangeability</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/conformal-prediction-exchangeability</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Why conformal intervals cover in finite samples, how coverage varies by calibration set, and which score functions to use.</description>
+      <category>Machine Learning</category>
+      <category>Evaluation</category>
+      <category>AI research</category>
+    </item>
+    <item>
+      <title>Conformal Prediction Under Shift and for Surrogate Models</title>
+      <link>https://www.organokov.com/blog/conformal-prediction-shift-surrogates</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/conformal-prediction-shift-surrogates</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Weighted conformal under shift, adaptive intervals on drifting bike data, joint field coverage and a surrogate calibrated by run.</description>
+      <category>Machine Learning</category>
+      <category>Evaluation</category>
+      <category>Forecasting</category>
+    </item>
+    <item>
       <title>Coverage and Codecov: What the Numbers Do Not Say</title>
       <link>https://www.organokov.com/blog/testing-pytest-coverage-codecov</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/testing-pytest-coverage-codecov</guid>

@@ -168,6 +168,12 @@ services:
         source: /blog/knowledge-graphs-for-ml-and-agents
         destination: /blog/knowledge-graphs-for-ml-and-agents.html
       - type: rewrite
+        source: /blog/conformal-prediction-exchangeability
+        destination: /blog/conformal-prediction-exchangeability.html
+      - type: rewrite
+        source: /blog/conformal-prediction-shift-surrogates
+        destination: /blog/conformal-prediction-shift-surrogates.html
+      - type: rewrite
         source: /blog/aether-network-digital-twin-gnn
         destination: /blog/aether-network-digital-twin-gnn.html
       - type: rewrite
