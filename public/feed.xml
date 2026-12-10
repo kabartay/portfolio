@@ -42,17 +42,17 @@
       <link>https://www.organokov.com/blog/testing-pytest-coverage-codecov</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/testing-pytest-coverage-codecov</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>What coverage measures and misses, how Codecov really gates a merge, and a lab where full coverage still lets bugs through.</description>
+      <description>Seven real modules at 90 to 98% line coverage kill only 54% of mutants; plus how Codecov really gates a merge.</description>
       <category>Tools</category>
       <category>MLOps</category>
       <category>Evaluation</category>
     </item>
     <item>
-      <title>How I Test: Counts, Gates and Gaps Across Eleven Repositories</title>
+      <title>Green CI That Checked Nothing: Three Reproduced Traps</title>
       <link>https://www.organokov.com/blog/testing-in-practice-across-my-repos</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/testing-in-practice-across-my-repos</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Counts, gates and gaps in eleven of my repositories: how the suites grew, where coverage is enforced and where I fall short.</description>
+      <description>Three CI traps rebuilt in a lab: an xdist slowdown, skipped fixtures and a pipe that hides the exit status.</description>
       <category>Tools</category>
       <category>MLOps</category>
       <category>Projects</category>
@@ -78,7 +78,7 @@
       <category>Agents</category>
     </item>
     <item>
-      <title>Network Data for AI Agents: Graphs, Snapshots, a GNN</title>
+      <title>Aether Digital Twin: Data and GNN Design Notes</title>
       <link>https://www.organokov.com/blog/aether-network-digital-twin-gnn</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/aether-network-digital-twin-gnn</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
@@ -561,7 +561,7 @@
       <link>https://www.organokov.com/blog/zero-label-document-classification</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/zero-label-document-classification</guid>
       <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
-      <description>Sorting documents with no labelled data: embeddings scored 0.80, a small NLI model 0.62, and three examples per type 0.91.</description>
+      <description>Sorting documents with no labels, on synthetic snippets and 560 real abstracts: embeddings, NLI and a small local LLM.</description>
       <category>Document AI</category>
       <category>Machine Learning</category>
       <category>Evaluation</category>
