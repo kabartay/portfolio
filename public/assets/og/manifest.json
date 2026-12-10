@@ -1,8 +1,8 @@
 {
   "aava-game": "50851662f22c776b23a6ab9790a9baab8d2b38425f7144ba308a48eab6204bc2",
-  "aether-network-digital-twin-gnn": "0e2e058972de0ed05e7d759fd7044b04905f0e3bcaa86b7e924e33a5b5884d40",
+  "aether-network-digital-twin-gnn": "d9701b409161d4ae31d4f9d9735255d65ae3b9e67d9692b05ae995cf6af4913d",
   "agent-harness-engineering": "198e75ad51f333bcd74c95ce2c7439cb624b0997bbb2fc86b46f10edfd54b1e4",
-  "agent-skills-in-practice": "c47012f858dcc6eea3120a22aa9cd2cc546a0231d1e08120c7c07bd366f55a69",
+  "agent-skills-in-practice": "5fff935863172aca82d5d8cef5386676c55ff3d6eaf27f884a3681b3a68491b7",
   "ancestry-kinship-ancient-genomes": "7d5224aa599033007a06e68d7b92f2677a65600a025b457449b311dd426fec52",
   "ancient-y-dna-data-quality": "a02d9678e7f629bf66e6fddf7a290340e6f4512c5e9c21f3d983139ed177fcbe",
   "backtesting-forecasts-without-leakage": "0e2ced09a9ba3eba71ce6196b31fcb42fa70604c304c9a8b26d647e0dcdca60c",
@@ -52,12 +52,12 @@
   "sentinel-1-flood-check": "704c397bac32d4eabe5aaa42ceb25b2001d6717e8058ea419a1dd6ec0214e40f",
   "solar-filament-segmentation": "278f081a550418e3eb0ac081ae6041f604d7f27a75e6b550fce96fff0a94a275",
   "temporal-llm-pipelines": "a0afb28da5b4e7f2a78a4513241a3ee77587d1087ba5d6e7ac7f59c5e3ba729a",
-  "testing-in-practice-across-my-repos": "69fae899e619013e5c7b0c31ae23c7a077ec3509e81154ada86b780f0a63d088",
+  "testing-in-practice-across-my-repos": "2f6511532ecfb6eacfd031e0594a74ec22da8bf4b1cef3de2a4d95df394674ff",
   "testing-pytest-coverage-codecov": "4b02c37199c6e145aa71f6e645888fca8a446e0fe6709b5473979f7e1ae85e93",
   "turing-data-study-groups": "2b12ad86591e0fce16b0da9cbd099b9aad8c934d322a0232924ad91772bf575a",
   "understanding-clouds-segmentation": "3e02feca85d368941c5abd3eee14f3f0913fdea5f9b5f0dfc07bea31fa0182f0",
   "vllm-throughput": "8b7db25cc16f502b133a9e178bafd18caf8e0724fc393c1add9132e2f7d64044",
-  "vscode-extensions": "6f446badc69653484579d2956fe49efc6e501abebd061f71febed05bd7436fdd",
+  "vscode-extensions": "6c6f54e2a83c8b7dddfb3f674cf9d5122a1381203d655ad9d7533585b576f4f1",
   "why-svelte": "c544a9444076271b0e98e74b19bfbe95224046a18753f7bbdd23558d46466e3a",
   "zero-label-document-classification": "54da5ee92a2cb843338ab5f428f81aea7c7f5b63e623516c788d638c3a9d619f"
 }
