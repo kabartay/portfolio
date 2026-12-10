@@ -2153,6 +2153,10 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
     .post-table th { text-wrap: balance; }
     .post-table td { text-wrap: pretty; }
     .post-table .nw { white-space: nowrap; }   /* a column whose header or labels should stay on one line */
+    .post-table.oneline th, .post-table.oneline td { white-space: nowrap; text-wrap: nowrap; }   /* every header and value on one line; a table wider than the column scrolls sideways */
+    .post-table.oneline th.two { white-space: normal; text-wrap: balance; }   /* a long header that may take two lines */
+    .post-table.oneline tr.group td { white-space: normal; }   /* a heading row inside the table spans it and may wrap */
+    .post-table.oneline th, .post-table.oneline td { padding-left: 0.7rem; padding-right: 0.7rem; }   /* slightly tighter so more one-line tables fit without scrolling */
     .post-table .w10 { min-width: 10rem; }
     .post-table .w12 { min-width: 12rem; }
     .post-table .w15 { min-width: 15rem; }
