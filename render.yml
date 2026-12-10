@@ -159,6 +159,9 @@ services:
         source: /blog/testing-pytest-coverage-codecov
         destination: /blog/testing-pytest-coverage-codecov.html
       - type: rewrite
+        source: /blog/testing-in-practice-across-my-repos
+        destination: /blog/testing-in-practice-across-my-repos.html
+      - type: rewrite
         source: /blog/graph-neural-networks-in-practice
         destination: /blog/graph-neural-networks-in-practice.html
       - type: rewrite

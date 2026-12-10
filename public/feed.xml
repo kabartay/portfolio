@@ -12,10 +12,20 @@
       <link>https://www.organokov.com/blog/testing-pytest-coverage-codecov</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/testing-pytest-coverage-codecov</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>What coverage measures and misses, how Codecov gates a merge, and what my repos show, with a mutation-testing lab.</description>
+      <description>What coverage measures and misses, how Codecov really gates a merge, and a lab where full coverage still lets bugs through.</description>
       <category>Tools</category>
       <category>MLOps</category>
       <category>Evaluation</category>
+    </item>
+    <item>
+      <title>How I Test: Counts, Gates and Gaps Across Eleven Repositories</title>
+      <link>https://www.organokov.com/blog/testing-in-practice-across-my-repos</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/testing-in-practice-across-my-repos</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Counts, gates and gaps in eleven of my repositories: how the suites grew, where coverage is enforced and where I fall short.</description>
+      <category>Tools</category>
+      <category>MLOps</category>
+      <category>Projects</category>
     </item>
     <item>
       <title>Graph Neural Networks: What They Learn and When They Help</title>
