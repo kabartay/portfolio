@@ -212,7 +212,7 @@
 </svg>
 <figcaption>Figure 1. A test pyramid with real numbers for two repositories (Fowler's &ldquo;test pyramid&rdquo;, from Mike Cohn). The integration tier is not counted.</figcaption>
 </figure>
-<p>Test counts grew in steps, not smoothly. The genomics pipeline went from 206 test functions on 1 August 2026 to 14,975 on 10 December. The flood platform went from 1,042 on 1 September to 29,885. A gap in Figure 2 means the pattern search found no tests, probably after a restructure. It does not mean zero tests.</p>
+<p>Test counts grew in steps, not smoothly. The genomics pipeline went from 206 test functions on 1 August 2026 to 14,975 on 10 December. The flood platform went from 1,042 on 1 September to 29,885. The jumps follow the commit rate, not a testing campaign. The genomics pipeline went from 350 commits to about 9,000 in those four months, and many changes added a small test file: its 1,769 test files hold a median of 6 tests each, and 901 of them are named after the numbered change that added them. The flood platform took about 8,200 commits since September. A gap in Figure 2 means the pattern search found no tests, probably after a restructure. It does not mean zero tests.</p>
 <figure class="post-figure">
 <svg viewBox="0 0 720 614" role="img" aria-labelledby="fig-tl-counts">
 <title id="fig-tl-counts">Test function counts over time for eleven repositories on a shared logarithmic axis; every repository grows, most in steps; gaps mark samples with no tests found</title>
@@ -877,7 +877,7 @@ def test_permutation_attribution_meets_recorded_thresholds_on_pinned_prior_task(
 </ul>
 
 <h2 id="lab">A small lab</h2>
-<p><a href="/assets/blog/testing/testing-lab.zip">Download the lab (zip)</a>: the same archive as in the <a href="/blog/testing-pytest-coverage-codecov">first post</a>. Part (d) of <code>python run_all.py</code> reads the anonymised series in <code>data/coverage_series.json</code>. It prints the final test counts and the gate events, and it writes Figures 2, 3 and 5 as SVG. Parts (a) to (c), the coverage and mutation experiments, belong to the first post. <code>python -m pytest -q</code> runs the lab's twelve tests.</p>
+<p><a href="/assets/blog/testing/testing-lab.zip">Download the lab (zip)</a>: the same archive as in the <a href="/blog/testing-pytest-coverage-codecov">first post</a>. Part (d) of <code>python run_all.py</code> reads the anonymised series in <code>data/coverage_series.json</code>. It prints the final test counts and the gate events, and it writes Figures 2, 3 and 5 as SVG. Parts (a) to (c), the coverage and mutation experiments, belong to the first post. <code>python -m pytest -q</code> runs the lab&rsquo;s thirteen tests. The counter behind Figure 2 is in the lab too: <code>python -m tlab.counttests /path/to/repo --since 2026-01-01 --every 15</code> samples a repository&rsquo;s history with <code>git grep</code>, without a checkout, and prints the same counts as CSV, so the method can be checked on any repository.</p>
 
 <h2 id="sources">Sources</h2>
 <ul class="post-sources">
