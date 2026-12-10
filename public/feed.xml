@@ -88,15 +88,6 @@
       <category>Evaluation</category>
     </item>
     <item>
-      <title>My Neutrino PhD Journey: The Road, the Field, the People</title>
-      <link>https://www.organokov.com/blog/neutrino-phd-road-field-people</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/neutrino-phd-road-field-people</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>From Nalchik to a PhD in Strasbourg: the 2018 HAWC data agreement that shaped my thesis, the defence and the move to ML.</description>
-      <category>Astrophysics</category>
-      <category>Projects</category>
-    </item>
-    <item>
       <title>Running Many Coding Agents at Once: What Broke</title>
       <link>https://www.organokov.com/blog/parallel-coding-agents-lessons</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/parallel-coding-agents-lessons</guid>
@@ -107,6 +98,15 @@
       <category>LLM</category>
     </item>
     <item>
+      <title>My Neutrino PhD Journey: The Road, the Field, the People</title>
+      <link>https://www.organokov.com/blog/neutrino-phd-road-field-people</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/neutrino-phd-road-field-people</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>From Nalchik to a PhD in Strasbourg: the 2018 HAWC data agreement that shaped my thesis, the defence and the move to ML.</description>
+      <category>Astrophysics</category>
+      <category>Projects</category>
+    </item>
+    <item>
       <title>What the EU AI Act Asks of a Machine Learning Engineer</title>
       <link>https://www.organokov.com/blog/eu-ai-act-for-ml-engineers</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/eu-ai-act-for-ml-engineers</guid>
@@ -114,6 +114,15 @@
       <description>The EU AI Act as an engineer's walk: triage, the duties as artefacts, the 2026 dates, and checks on three public model cards.</description>
       <category>Responsible AI</category>
       <category> MLOps</category>
+    </item>
+    <item>
+      <title>Backtesting Forecasts Without Leakage</title>
+      <link>https://www.organokov.com/blog/backtesting-forecasts-without-leakage</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/backtesting-forecasts-without-leakage</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How to estimate a forecaster's future error honestly: rolling origins, buffers, purging, embargoes and nested tuning, with a lab.</description>
+      <category>Forecasting</category>
+      <category> Evaluation</category>
     </item>
     <item>
       <title>Forecasting Many Related Time Series with Quantiles</title>
@@ -127,13 +136,14 @@
       <category>Forecasting</category>
     </item>
     <item>
-      <title>Backtesting Forecasts Without Leakage</title>
-      <link>https://www.organokov.com/blog/backtesting-forecasts-without-leakage</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/backtesting-forecasts-without-leakage</guid>
+      <title>Render's Free Tier: Cold Starts, Hours and Deploys</title>
+      <link>https://www.organokov.com/blog/render-in-practice</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/render-in-practice</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>How to estimate a forecaster's future error honestly: rolling origins, buffers, purging, embargoes and nested tuning, with a lab.</description>
-      <category>Forecasting</category>
-      <category> Evaluation</category>
+      <description>Render free-tier cold starts measured at 12 to 22 s, deploy times, and a simulated model of the 750 free hours, with a small lab.</description>
+      <category>Tools</category>
+      <category>MLOps</category>
+      <category>Projects</category>
     </item>
     <item>
       <title>Why I Build My Frontends in Svelte</title>
@@ -145,14 +155,13 @@
       <category>Tools</category>
     </item>
     <item>
-      <title>Render's Free Tier: Cold Starts, Hours and Deploys</title>
-      <link>https://www.organokov.com/blog/render-in-practice</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/render-in-practice</guid>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Render free-tier cold starts measured at 12 to 22 s, deploy times, and a simulated model of the 750 free hours, with a small lab.</description>
+      <title>Moving a Python Pipeline's Hot Loop into Rust with PyO3</title>
+      <link>https://www.organokov.com/blog/rust-inside-python-pipeline</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/rust-inside-python-pipeline</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>In the lab a branchy loop ran 5.3 times faster in Rust than in numpy, a vectorised one only 1.4 times: when Rust pays, and the traps.</description>
       <category>Tools</category>
       <category>MLOps</category>
-      <category>Projects</category>
     </item>
     <item>
       <title>Plausible but Wrong: Eight Bugs in a Flood-Risk Pipeline</title>
@@ -163,15 +172,6 @@
       <category>Climate</category>
       <category>MLOps</category>
       <category>Geo</category>
-    </item>
-    <item>
-      <title>Moving a Python Pipeline's Hot Loop into Rust with PyO3</title>
-      <link>https://www.organokov.com/blog/rust-inside-python-pipeline</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/rust-inside-python-pipeline</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <description>In the lab a branchy loop ran 5.3 times faster in Rust than in numpy, a vectorised one only 1.4 times: when Rust pays, and the traps.</description>
-      <category>Tools</category>
-      <category>MLOps</category>
     </item>
     <item>
       <title>Cheap GPU Runs for Side Projects: What They Cost</title>
@@ -192,15 +192,6 @@
       <category>Geo</category>
     </item>
     <item>
-      <title>Neutrinos from Flaring Blazars: A PhD in the Multimessenger Era</title>
-      <link>https://www.organokov.com/blog/neutrinos-from-flaring-blazars</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/neutrinos-from-flaring-blazars</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Four years searching for neutrinos from two flaring blazars with a telescope under the Mediterranean, and why it found nothing.</description>
-      <category>Astrophysics</category>
-      <category>Machine Learning</category>
-    </item>
-    <item>
       <title>From "+50% Rainfall by the 2070s" to a Flood Scenario</title>
       <link>https://www.organokov.com/blog/climate-allowances-flood-scenarios</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/climate-allowances-flood-scenarios</guid>
@@ -210,14 +201,13 @@
       <category>Machine Learning</category>
     </item>
     <item>
-      <title>Agent Harnesses: The Model Decides, the Code Enforces</title>
-      <link>https://www.organokov.com/blog/agent-harness-engineering</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/agent-harness-engineering</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>The model decides; the harness enforces. A tested minimal harness measures context policies, tool output and permission checks.</description>
-      <category>Tools</category>
-      <category>LLM</category>
-      <category>Agents</category>
+      <title>Neutrinos from Flaring Blazars: A PhD in the Multimessenger Era</title>
+      <link>https://www.organokov.com/blog/neutrinos-from-flaring-blazars</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/neutrinos-from-flaring-blazars</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Four years searching for neutrinos from two flaring blazars with a telescope under the Mediterranean, and why it found nothing.</description>
+      <category>Astrophysics</category>
+      <category>Machine Learning</category>
     </item>
     <item>
       <title>Why Random Train-Test Splits Flatter Flood Models</title>
@@ -231,15 +221,14 @@
       <category>Geo</category>
     </item>
     <item>
-      <title>Verification Is Not Validation: Checking Flood Models</title>
-      <link>https://www.organokov.com/blog/flood-model-verification-validation</link>
-      <guid isPermaLink="true">https://www.organokov.com/blog/flood-model-verification-validation</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A flood model scores 0.988 against its own simulator and 0.932 against reality: why verification is not validation, and a lab.</description>
-      <category>Machine Learning</category>
-      <category>Climate</category>
-      <category>Evaluation</category>
-      <category>Geo</category>
+      <title>Agent Harnesses: The Model Decides, the Code Enforces</title>
+      <link>https://www.organokov.com/blog/agent-harness-engineering</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/agent-harness-engineering</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The model decides; the harness enforces. A tested minimal harness measures context policies, tool output and permission checks.</description>
+      <category>Tools</category>
+      <category>LLM</category>
+      <category>Agents</category>
     </item>
     <item>
       <title>Segmenting Solar Filaments in H-alpha Images</title>
@@ -261,6 +250,17 @@
       <description>Decision models like Jev return a probability per answer, not text. How they work, early findings, and a decision-model-first test.</description>
       <category>LLM</category>
       <category>Evaluation</category>
+    </item>
+    <item>
+      <title>Verification Is Not Validation: Checking Flood Models</title>
+      <link>https://www.organokov.com/blog/flood-model-verification-validation</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/flood-model-verification-validation</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A flood model scores 0.988 against its own simulator and 0.932 against reality: why verification is not validation, and a lab.</description>
+      <category>Machine Learning</category>
+      <category>Climate</category>
+      <category>Evaluation</category>
+      <category>Geo</category>
     </item>
     <item>
       <title>Card Fraud on Kaggle: Picking Models by Honest CV</title>
