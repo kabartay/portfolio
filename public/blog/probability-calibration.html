@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.4ee69655e6.css">
+    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -1028,14 +1028,14 @@
 
 <h3 id="sklearn">In scikit-learn</h3>
 <p>Each method has a direct counterpart in scikit-learn 1.10 (documentation read on 10 December 2026). The optional <code>check_sklearn.py</code> compared the lab with 1.6.1: <code>calibration_curve</code>, Brier score, AUC and <code>IsotonicRegression</code> matched, and the sigmoid method differed from the lab's Platt scaling by at most 0.0007, probably because of scikit-learn's smoothed targets.</p>
-<div class="post-table spread"><table>
+<div class="post-table wide"><table>
     <thead><tr><th>Need</th><th>In scikit-learn</th><th>Notes</th></tr></thead>
     <tbody>
         <tr><td data-label="Need" class="nw">Reliability diagram data</td><td data-label="In scikit-learn"><code class="wrap">calibration_curve(y_true, y_prob, n_bins, strategy)</code></td><td data-label="Notes">Frequency and mean prediction per bin; <code class="wrap">strategy</code> is <code class="wrap">"uniform"</code> or <code class="wrap">"quantile"</code>.</td></tr>
         <tr><td data-label="Need" class="nw">Platt scaling</td><td data-label="In scikit-learn"><code class="wrap">method="sigmoid"</code></td><td data-label="Notes">Logistic regression on the score. The default.</td></tr>
         <tr><td data-label="Need" class="nw">Isotonic regression</td><td data-label="In scikit-learn"><code class="wrap">method="isotonic"</code></td><td data-label="Notes">Non-parametric. Guide: not well below 1,000 rows; the lab's crossover is higher.</td></tr>
         <tr><td data-label="Need" class="nw">Temperature scaling</td><td data-label="In scikit-learn"><code class="wrap">method="temperature"</code></td><td data-label="Notes">Added in 1.8. softmax(logits/<i>T</i>); multiclass; accuracy unchanged.</td></tr>
-        <tr><td data-label="Need" class="nw">Cross-fitted calibrator</td><td data-label="In scikit-learn"><code class="wrap">cv=5, ensemble=True</code> or <code class="wrap">False</code></td><td data-label="Notes">True: one pair per fold, averaged. False: out-of-fold scores fit one calibrator; the full-data model predicts.</td></tr>
+        <tr><td data-label="Need" class="nw">Cross-fitted calibrator</td><td data-label="In scikit-learn"><code class="wrap">cv=5, ensemble=True</code> or <code class="wrap">False</code></td><td data-label="Notes">True: per-fold pairs, averaged. False: a full-data model, one calibrator on out-of-fold scores.</td></tr>
         <tr><td data-label="Need" class="nw">Prefit model</td><td data-label="In scikit-learn"><code class="wrap">FrozenEstimator(model)</code> as the estimator</td><td data-label="Notes">All data passed to <code class="wrap">fit</code> calibrates; keep it apart from training data.</td></tr>
         <tr><td data-label="Need" class="nw">More than two classes</td><td data-label="In scikit-learn">same class</td><td data-label="Notes">Sigmoid and isotonic: one class against the rest, then renormalised. Temperature: native.</td></tr>
     </tbody>
@@ -1373,7 +1373,7 @@
 </svg>
 <figcaption>Figure 15. Decision guide: the solid arrow answers yes, the dashed arrow no.</figcaption>
 </figure>
-<div class="post-table spread"><table>
+<div class="post-table wide"><table>
     <thead><tr><th>Step</th><th>What to do</th></tr></thead>
     <tbody>
         <tr><td data-label="Step" class="nw">1. Decide the use</td><td data-label="Do">Ranking, a threshold with known costs, or probabilities to read?</td></tr>
