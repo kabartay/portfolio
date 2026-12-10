@@ -103,6 +103,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.organokov.com/blog/conformal-prediction-exchangeability</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/conformal-prediction-shift-surrogates</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.organokov.com/blog/aether-network-digital-twin-gnn</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
