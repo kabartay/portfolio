@@ -131,13 +131,13 @@
             <nav class="post-series" aria-label="Conformal series">
                 <p class="post-series-title">Conformal series, part 2 of 2</p>
                 <ol>
-                    <li><a href="/blog/conformal-prediction-exchangeability">Conformal Prediction: What the Guarantee Means and What Breaks It</a></li>
+                    <li><a href="/blog/conformal-prediction-exchangeability">Conformal Prediction: The Guarantee and Its Limits</a></li>
                     <li aria-current="page">Conformal Prediction Under Shift and for Surrogate Models</li>
                 </ol>
             </nav>
             <!-- /POST-SERIES -->
             <div class="post-body">
-<p>Part 1, <a href="/blog/conformal-prediction-exchangeability">Conformal Prediction: What the Guarantee Means and What Breaks It</a>, derives the guarantee: if the calibration and test scores are exchangeable, the set built from the <i>k</i>-th smallest calibration score, <i>k</i> = &lceil;(<i>n</i> + 1)(1 &minus; &alpha;)&rceil;, covers with probability at least 1 &minus; &alpha;, and the coverage given one calibration set follows a Beta(<i>n</i> + 1 &minus; <i>l</i>, <i>l</i>) law. The guarantee needs the model and the score fixed before calibration, and an exchangeable sequence. Real data often break the second condition, and a surrogate of a simulator makes it easy to count the wrong unit.</p>
+<p>Part 1, <a href="/blog/conformal-prediction-exchangeability">Conformal Prediction: The Guarantee and Its Limits</a>, derives the guarantee: if the calibration and test scores are exchangeable, the set built from the <i>k</i>-th smallest calibration score, <i>k</i> = &lceil;(<i>n</i> + 1)(1 &minus; &alpha;)&rceil;, covers with probability at least 1 &minus; &alpha;, and the coverage given one calibration set follows a Beta(<i>n</i> + 1 &minus; <i>l</i>, <i>l</i>) law. The guarantee needs the model and the score fixed before calibration, and an exchangeable sequence. Real data often break the second condition, and a surrogate of a simulator makes it easy to count the wrong unit.</p>
 <p>This part states what survives when the data shift or drift, with a lab on two years of hourly bike counts, and then works through a toy surrogate of a simulator. Every number comes from a seeded lab or a cited paper.</p>
 
 <div class="post-summary">
@@ -900,7 +900,7 @@
     <li><a href="https://arxiv.org/abs/1204.3251" target="_blank" rel="noopener noreferrer">Fedorova, Gammerman, Nouretdinov, Vovk, Plug-in martingales for testing exchangeability on-line, ICML 2012, arXiv:1204.3251</a>; <a href="https://doi.org/10.1214/20-AOS2020" target="_blank" rel="noopener noreferrer">Vovk, Wang, E-values: Calibration, combination and applications, Annals of Statistics 49(3), 1736-1754, 2021</a></li>
     <li><a href="https://arxiv.org/abs/2208.02814" target="_blank" rel="noopener noreferrer">Angelopoulos, Bates, Fisch, Lei, Schuster, Conformal Risk Control, arXiv:2208.02814</a></li>
     <li><a href="https://arxiv.org/abs/2210.01408" target="_blank" rel="noopener noreferrer">Jin, Cand&egrave;s, Selection by Prediction with Conformal p-values, arXiv:2210.01408</a> (JMLR)</li>
-    <li>Part 1: <a href="/blog/conformal-prediction-exchangeability">Conformal Prediction: What the Guarantee Means and What Breaks It</a>; related: <a href="/blog/backtesting-forecasts-without-leakage">backtesting forecasts without leakage</a></li>
+    <li>Part 1: <a href="/blog/conformal-prediction-exchangeability">Conformal Prediction: The Guarantee and Its Limits</a>; related: <a href="/blog/backtesting-forecasts-without-leakage">backtesting forecasts without leakage</a></li>
     <li><a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset" target="_blank" rel="noopener noreferrer">Fanaee-T, Bike Sharing Dataset, UCI Machine Learning Repository (CC BY 4.0), doi:10.24432/C5W894</a>; <a href="https://doi.org/10.1007/s13748-013-0040-3" target="_blank" rel="noopener noreferrer">Fanaee-T, Gama, Event labeling combining ensemble detectors and background knowledge, Progress in Artificial Intelligence 2(2-3), 113-127</a>. Downloaded 10 December 2026; zip SHA-256 b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401</li>
     <li>Related: <a href="/blog/aether-network-digital-twin-gnn">network data for AI agents</a></li>
     <li><a href="/assets/blog/conformal/conformal-lab.zip">conformal-lab.zip</a>, the lab described above</li>
@@ -912,12 +912,12 @@
                 <h2 id="related-heading">Related posts</h2>
                 <ul>
                     <li><a href="/blog/probabilistic-forecasting-quantiles">Forecasting Many Related Time Series with Quantiles</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Kaggle</li><li>Evaluation</li><li>Forecasting</li></ul></li>
-                    <li><a href="/blog/conformal-prediction-exchangeability">Conformal Prediction: What the Guarantee Means and What Breaks It</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Evaluation</li><li>AI research</li></ul></li>
+                    <li><a href="/blog/conformal-prediction-exchangeability">Conformal Prediction: The Guarantee and Its Limits</a><ul class="tag-list" aria-label="Tags"><li>Machine Learning</li><li>Evaluation</li><li>AI research</li></ul></li>
                     <li><a href="/blog/eight-practices-neutrino-phd">Eight Statistical Habits from a Neutrino PhD for ML</a><ul class="tag-list" aria-label="Tags"><li>Astrophysics</li><li>Machine Learning</li><li>Evaluation</li></ul></li>
                 </ul>
             </section>
             <!-- /POST-RELATED -->
-            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/conformal-prediction-exchangeability"><span>Previous</span>Conformal Prediction: What the Guarantee Means and What Breaks It</a><a class="post-pager-link post-pager-link--older" href="/blog/testing-pytest-coverage-codecov"><span>Next</span>Coverage and Codecov: What the Numbers Do Not Say</a></nav>
+            <nav class="post-pager" aria-label="More posts"><a class="post-pager-link post-pager-link--newer" href="/blog/conformal-prediction-exchangeability"><span>Previous</span>Conformal Prediction: The Guarantee and Its Limits</a><a class="post-pager-link post-pager-link--older" href="/blog/testing-pytest-coverage-codecov"><span>Next</span>Coverage and Codecov: What the Numbers Do Not Say</a></nav>
         </article>
     </section>
     </main>
