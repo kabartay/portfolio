@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Test counts and coverage gates across eleven repositories, with rerunnable coverage for three public extensions and a lab reproducing three CI traps.">
+    <meta name="description" content="Three CI traps rebuilt in a lab (xdist slowdown, skipped fixtures, a pipe that hides the exit status), coverage runs of three public extensions, and my private repositories in one paragraph.">
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.organokov.com/blog/testing-in-practice-across-my-repos">
-    <meta property="og:title" content="How I Test: Counts, Gates and Gaps Across Eleven Repositories · Mukharbek Organokov">
-    <meta property="og:description" content="Test counts and coverage gates across eleven repositories, with rerunnable coverage for three public extensions and a lab reproducing three CI traps.">
+    <meta property="og:title" content="Green CI That Checked Nothing: Three Reproduced Traps · Mukharbek Organokov">
+    <meta property="og:description" content="Three CI traps rebuilt in a lab (xdist slowdown, skipped fixtures, a pipe that hides the exit status), coverage runs of three public extensions, and my private repositories in one paragraph.">
     <meta property="og:image" content="https://www.organokov.com/assets/og/testing-in-practice-across-my-repos.png">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How I Test: Counts, Gates and Gaps Across Eleven Repositories · Mukharbek Organokov">
-    <meta name="twitter:description" content="Test counts and coverage gates across eleven repositories, with rerunnable coverage for three public extensions and a lab reproducing three CI traps.">
+    <meta name="twitter:title" content="Green CI That Checked Nothing: Three Reproduced Traps · Mukharbek Organokov">
+    <meta name="twitter:description" content="Three CI traps rebuilt in a lab (xdist slowdown, skipped fixtures, a pipe that hides the exit status), coverage runs of three public extensions, and my private repositories in one paragraph.">
     <meta name="twitter:image" content="https://www.organokov.com/assets/og/testing-in-practice-across-my-repos.png">
-    <title>How I Test: Counts, Gates and Gaps Across Eleven Repositories · Mukharbek Organokov</title>
+    <title>Green CI That Checked Nothing: Three Reproduced Traps · Mukharbek Organokov</title>
     <link rel="canonical" href="https://www.organokov.com/blog/testing-in-practice-across-my-repos" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -43,8 +43,8 @@
         {
           "@type": "BlogPosting",
           "@id": "https://www.organokov.com/blog/testing-in-practice-across-my-repos#article",
-          "headline": "How I Test: Counts, Gates and Gaps Across Eleven Repositories",
-          "description": "Test counts and coverage gates across eleven repositories, with rerunnable coverage for three public extensions and a lab reproducing three CI traps.",
+          "headline": "Green CI That Checked Nothing: Three Reproduced Traps",
+          "description": "Three CI traps rebuilt in a lab (xdist slowdown, skipped fixtures, a pipe that hides the exit status), coverage runs of three public extensions, and my private repositories in one paragraph.",
           "url": "https://www.organokov.com/blog/testing-in-practice-across-my-repos",
           "mainEntityOfPage": "https://www.organokov.com/blog/testing-in-practice-across-my-repos",
           "image": "https://www.organokov.com/assets/og/testing-in-practice-across-my-repos.png",
@@ -76,7 +76,7 @@
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "How I Test: Counts, Gates and Gaps Across Eleven Repositories",
+              "name": "Green CI That Checked Nothing: Three Reproduced Traps",
               "item": "https://www.organokov.com/blog/testing-in-practice-across-my-repos"
             }
           ]
@@ -122,8 +122,8 @@
                         <svg class="blog-art" viewBox="8 28 344 116" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true"><rect class="a-node" x="50" y="116" width="40" height="14" rx="5"/><rect class="a-node" x="108" y="110" width="40" height="20" rx="5"/><rect class="a-node" x="166" y="96" width="40" height="34" rx="5"/><rect class="a-node" x="224" y="78" width="40" height="52" rx="5"/><rect class="a-hl" x="282" y="52" width="40" height="78" rx="5"/><path class="a-hl-line" d="M70 112 L128 106 L186 92 L244 74 L302 48"/><path class="a-line" d="M40 130 L340 130"/><path class="a-line" d="M40 80 L340 80" style="opacity:0.4"/><text class="a-tx" x="322" y="76" text-anchor="end" style="font-size:12px">70 %</text></svg>
                         <span class="blog-kicker">Testing</span>
                     </div>
-            <h1 class="post-title">How I Test: Counts, Gates and Gaps Across Eleven Repositories</h1>
-            <div class="post-meta"><span>Dec 10, 2026</span><span>17 min read</span></div>
+            <h1 class="post-title">Green CI That Checked Nothing: Three Reproduced Traps</h1>
+            <div class="post-meta"><span>Dec 10, 2026</span><span>15 min read</span></div>
             <!-- POST-TAGS: generated by scripts/build_post_extras.py -->
             <ul class="tag-list post-tags" aria-label="Tags"><li>Tools</li><li>MLOps</li><li>Projects</li></ul>
             <!-- /POST-TAGS -->
@@ -132,19 +132,19 @@
                 <p class="post-series-title">Testing series, part 2 of 2</p>
                 <ol>
                     <li><a href="/blog/testing-pytest-coverage-codecov">Coverage and Codecov: What the Numbers Do Not Say</a></li>
-                    <li aria-current="page">How I Test: Counts, Gates and Gaps Across Eleven Repositories</li>
+                    <li aria-current="page">Green CI That Checked Nothing: Three Reproduced Traps</li>
                 </ol>
             </nav>
             <!-- /POST-SERIES -->
             <div class="post-body">
-<p>My repositories test behaviour better than they measure it. They have golden checks, leakage guards, parity tests and architecture tests. They have few coverage gates, no mutation testing and no stored overall coverage for the large code bases.</p>
-<p>The evidence comes in two kinds. Three small VS Code extensions are public, so their coverage and test counts (Table 2) can be rerun, and three CI failures are rebuilt in a downloadable lab. The rest comes from private repositories, which appear only as labels such as &ldquo;a SaaS platform monorepo&rdquo;. For those, a reader cannot rerun my numbers. They are text counts of <code>def test_</code> and <code>it(</code> lines from git history, so parametrised cases are not expanded, plus settings read from config files. The lab ships the counter, so the method can be checked on any repository. <a href="/blog/testing-pytest-coverage-codecov">Tests, Coverage and Codecov</a> covers what the coverage numbers mean.</p>
+<p>My repositories test behaviour better than they measure it, and the recurring bug is not low coverage but a green build that checked nothing. Three such traps are rebuilt here in a downloadable lab, each with a model or a measurement: pytest-xdist slowing a suite of cheap tests, a skipped fixture that left a green build, and <code>pytest | tail</code> exiting 0 on a failed run. Three small public VS Code extensions give rerunnable coverage runs, and <a href="/blog/testing-pytest-coverage-codecov">the first post</a> shows by mutation testing what coverage figures like these leave out.</p>
+<p>Everything from private repositories is condensed into one paragraph, because a reader cannot rerun it: those are text counts of <code>def test_</code> and <code>it(</code> lines from git history, so parametrised cases are not expanded, plus settings read from config files. The lab ships the counter, so the method can be checked on any repository.</p>
 
 <div class="post-summary">
     <p>In short</p>
     <ul>
+        <li>Reproduced in the lab: xdist is slower on a suite of cheap tests (0.75x at 0 ms per test, 1.80x at 2 ms), a skipped fixture gives a green build, and <code>pytest | tail</code> exits 0 on a failed run.</li>
         <li>Measured on three public extensions: 49 to 79 tests, 94 to 97 per cent line and 81 to 89 per cent branch coverage, with no gate set.</li>
-        <li>Reproduced in the lab: xdist is slower on a suite of cheap tests, a skipped fixture gives a green build, and <code>pytest | tail</code> exits 0 on a failed run.</li>
         <li>Four coverage floors exist in private repositories: 70, 80, 90 and 100 per cent. None has been raised. Codecov is informational in both platform repositories.</li>
         <li>Cost shaped CI more than doctrine. One workflow used 1,488 of 1,814 monthly minutes, so per-push pytest left CI.</li>
         <li>Gaps: no mutation testing, Hypothesis in a handful of files, no coverage gate on any public repository.</li>
@@ -155,242 +155,25 @@
 <nav class="post-toc" aria-label="Contents">
     <p class="post-toc-title">Contents</p>
     <ol>
-        <li><a href="#census">The eleven repositories</a></li>
+        <li><a href="#census">The private repositories in one paragraph</a></li>
         <li><a href="#public">Measured on the public repositories</a></li>
-        <li><a href="#gates">Gates and measured coverage</a></li>
         <li><a href="#ci">What CI costs</a></li>
         <li><a href="#green">Green, and verifying nothing</a></li>
         <li><a href="#code">Test code that earns its place</a></li>
         <li><a href="#ml">Testing ML and scientific code</a></li>
         <li><a href="#stance">My quality gates and CI stages</a></li>
-        <li><a href="#tools">Tools in use</a></li>
-        <li><a href="#gaps">Where I fall short</a></li>
+        <li><a href="#tools">Tools and gaps</a></li>
         <li><a href="#limits">Limits</a></li>
         <li><a href="#lab">A small lab</a></li>
         <li><a href="#sources">Sources</a></li>
     </ol>
 </nav>
 <!-- /POST-TOC -->
-<h2 id="census">The eleven repositories</h2>
-<p>Eleven repositories have tests: seven private and four public. Table 1 lists all eleven, from a 217-test prototype to a 29,885-test flood platform. Figure 2 plots the same eleven. The personal site and a game project have none.</p>
-<div class="post-table"><table>
-    <thead><tr><th>Repository</th><th>Test functions</th><th>Coverage tooling and gate</th><th>Codecov</th></tr></thead>
-    <tbody>
-        <tr><td data-label="Repository">SaaS platform monorepo</td><td class="nw" data-label="Test functions">11,879</td><td data-label="Coverage tooling and gate">pytest-cov; vitest with the v8 provider. No gate</td><td data-label="Codecov">informational; 6 flags, about 19 components</td></tr>
-        <tr><td data-label="Repository">Earlier platform</td><td class="nw" data-label="Test functions">2,681*</td><td data-label="Coverage tooling and gate">pytest-cov. <code>fail_under</code> 80 in config, hooks at 80 in manual stage</td><td data-label="Codecov">informational; patch 80</td></tr>
-        <tr><td data-label="Repository">Flood platform</td><td class="nw" data-label="Test functions">29,885</td><td data-label="Coverage tooling and gate"><code>branch = true</code>, not run in CI. No gate</td><td data-label="Codecov">none</td></tr>
-        <tr><td data-label="Repository">Genomics pipeline</td><td class="nw" data-label="Test functions">14,975</td><td data-label="Coverage tooling and gate">pytest-cov. <code>fail_under</code> 70, set when measured at 76</td><td data-label="Codecov">none</td></tr>
-        <tr><td data-label="Repository">Trading research system</td><td class="nw" data-label="Test functions">2,272</td><td data-label="Coverage tooling and gate">pytest-cov, branch. <code>fail_under</code> 90 since CI&rsquo;s first day</td><td data-label="Codecov">none</td></tr>
-        <tr><td data-label="Repository">Flood emulator prototype</td><td class="nw" data-label="Test functions">217</td><td data-label="Coverage tooling and gate">pytest-cov. <code>fail_under</code> 100 since day three</td><td data-label="Codecov">none</td></tr>
-        <tr><td data-label="Repository">Flood-model validation harness</td><td class="nw" data-label="Test functions">716</td><td data-label="Coverage tooling and gate">not surveyed beyond the count</td><td data-label="Codecov">not surveyed</td></tr>
-        <tr><td data-label="Repository"><a href="https://github.com/kabartay/fintfm" target="_blank" rel="noopener noreferrer">fintfm</a> (public)</td><td class="nw" data-label="Test functions">1,518</td><td data-label="Coverage tooling and gate">none</td><td data-label="Codecov">not active</td></tr>
-        <tr><td data-label="Repository"><a href="https://github.com/kabartay/tokenwatchclaude" target="_blank" rel="noopener noreferrer">tokenwatchclaude</a> (public)</td><td class="nw" data-label="Test functions">79</td><td data-label="Coverage tooling and gate"><code>node:test</code>; opt-in coverage script, no gate</td><td data-label="Codecov">not active</td></tr>
-        <tr><td data-label="Repository"><a href="https://github.com/kabartay/jobwatch" target="_blank" rel="noopener noreferrer">jobwatch</a> (public)</td><td class="nw" data-label="Test functions">68</td><td data-label="Coverage tooling and gate">same as tokenwatchclaude</td><td data-label="Codecov">not active</td></tr>
-        <tr><td data-label="Repository"><a href="https://github.com/kabartay/citewatch" target="_blank" rel="noopener noreferrer">citewatch</a> (public)</td><td class="nw" data-label="Test functions">49</td><td data-label="Coverage tooling and gate">same as tokenwatchclaude</td><td data-label="Codecov">not active</td></tr>
-    </tbody>
-</table></div>
-<p class="post-table-note">Table 1. Text counts of 10 December 2026 (Python <code>def test_</code> plus TypeScript <code>it(</code> and <code>test(</code>), one row per repository. *The earlier platform&rsquo;s 2,681 counts test functions tracked on its default branch (last commit 19 June 2026). A count over the whole working tree is ten times larger because it also reads untracked copies of old code. Count what git tracks. The flood platform includes about 4,000 frontend cases and the SaaS monorepo about 2,700. The runner collects 71 tests in jobwatch against its text count of 68 (see Table 2).</p>
-<p>Figure 1 shows the shape of two suites. Each has a very wide base of test functions and a thin browser layer. The marked middle layer is not counted.</p>
-<figure class="post-figure">
-<svg viewBox="0 0 720 360" role="img" aria-labelledby="fig-tl-pyramid">
-<title id="fig-tl-pyramid">Test pyramid with real suite shapes: a SaaS platform monorepo has about 11,900 test functions in Python and TypeScript and 24 browser specs; a flood platform has about 29,900 test functions with slow and real-data markers; the middle layer is marked but not counted</title>
-<path class="d-box" d="M170 30 L208 100 L132 100 Z"/>
-<text class="d-small" x="170" y="80" text-anchor="middle">e2e</text>
-<path class="d-box" d="M132 104 L208 104 L250 190 L90 190 Z"/>
-<text class="d-small" x="170" y="152" text-anchor="middle">integration, slow</text>
-<path class="d-accent" d="M90 194 L250 194 L310 300 L30 300 Z"/>
-<text class="d-text" x="170" y="252" text-anchor="middle">test functions</text>
-<text class="d-small" x="170" y="330" text-anchor="middle">Widths are schematic, not to scale.</text>
-<text class="d-head" x="340" y="26" text-anchor="start">SaaS platform monorepo</text>
-<text class="d-small" x="340" y="62" text-anchor="start">browser (Playwright): 24 specs on a deployed staging environment</text>
-<text class="d-small" x="340" y="118" text-anchor="start">integration, slow: marked and excluded in CI, not counted</text>
-<text class="d-small" x="340" y="150" text-anchor="start">Python: 9,199 test functions; TypeScript: about 2,700</text>
-<text class="d-small" x="340" y="168" text-anchor="start">(1,023 Python tests are asyncio-marked)</text>
-<line class="d-dash" x1="340" y1="196" x2="706" y2="196"/>
-<text class="d-head" x="340" y="222" text-anchor="start">Flood platform</text>
-<text class="d-small" x="340" y="244" text-anchor="start">browser tests: Playwright, count not taken</text>
-<text class="d-small" x="340" y="266" text-anchor="start">slow: an 87 s test; realdata: 774 registered sites,</text>
-<text class="d-small" x="340" y="284" text-anchor="start">only a representative subset runs by default</text>
-<text class="d-small" x="340" y="310" text-anchor="start">Python: 25,844 test functions; frontend: about 4,000</text>
-</svg>
-<figcaption>Figure 1. A test pyramid with real numbers for two repositories (Fowler's &ldquo;test pyramid&rdquo;, from Mike Cohn). The integration tier is not counted.</figcaption>
-</figure>
-<p>Test counts grew in steps, not smoothly. The genomics pipeline went from 206 test functions on 1 August 2026 to 14,975 on 10 December, and the flood platform from 1,042 on 1 September to 29,885. The jumps follow the commit rate, not a testing campaign: the genomics pipeline went from 350 commits to about 9,000 in those four months, and many changes added a small test file. Its 1,769 test files hold a median of 6 tests each. A gap in Figure 2 means the pattern search found no tests, probably after a restructure, not zero tests.</p>
-<figure class="post-figure">
-<svg viewBox="0 0 720 614" role="img" aria-labelledby="fig-tl-counts">
-<title id="fig-tl-counts">Test function counts over time for eleven repositories on a shared logarithmic axis; every repository grows, most in steps; gaps mark samples with no tests found</title>
-<text class="d-head" x="12.0" y="20.0" text-anchor="start">platform monorepo</text>
-<line class="d-dash" x1="44" y1="87.6" x2="224" y2="87.6"/>
-<text class="d-small" x="40.0" y="91.6" text-anchor="end">10</text>
-<line class="d-dash" x1="44" y1="58.8" x2="224" y2="58.8"/>
-<text class="d-small" x="40.0" y="62.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="44" y1="30.0" x2="224" y2="30.0"/>
-<text class="d-small" x="40.0" y="34.0" text-anchor="end">100k</text>
-<line class="d-line" x1="44" y1="102" x2="224" y2="102"/>
-<line class="d-line" x1="81.1" y1="102" x2="81.1" y2="106"/>
-<text class="d-small" x="81.1" y="117.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="154.8" y1="102" x2="154.8" y2="106"/>
-<text class="d-small" x="154.8" y="117.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="111.6,75.8 114.4,76.1 117.7,76.3 120.5,76.3" style="stroke-width:2"/>
-<polyline class="d-line" fill="none" points="172.9,72.8 175.8,60.8 179.0,58.1 181.8,55.8 185.3,54.0 188.1,53.4 191.3,52.9 194.1,52.6 197.6,51.4 200.4,50.2 203.8,48.5 206.6,47.6 209.9,46.9 212.7,46.0 216.1,44.0 219.0,44.2 222.2,43.3 224.0,43.3" style="stroke-width:2"/>
-<circle class="d-accent" cx="224.0" cy="43.3" r="3.5"/>
-<text class="d-small" x="226.0" y="20.0" text-anchor="end">11,879</text>
-<text class="d-head" x="252.0" y="20.0" text-anchor="start">earlier platform</text>
-<line class="d-dash" x1="284" y1="87.6" x2="464" y2="87.6"/>
-<text class="d-small" x="280.0" y="91.6" text-anchor="end">10</text>
-<line class="d-dash" x1="284" y1="58.8" x2="464" y2="58.8"/>
-<text class="d-small" x="280.0" y="62.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="284" y1="30.0" x2="464" y2="30.0"/>
-<text class="d-small" x="280.0" y="34.0" text-anchor="end">100k</text>
-<line class="d-line" x1="284" y1="102" x2="464" y2="102"/>
-<line class="d-line" x1="321.1" y1="102" x2="321.1" y2="106"/>
-<text class="d-small" x="321.1" y="117.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="394.8" y1="102" x2="394.8" y2="106"/>
-<text class="d-small" x="394.8" y="117.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="284.0,89.8 286.8,90.8 290.3,90.8 293.1,90.8 296.5,90.8 299.3,90.8 302.6,90.8 305.4,90.8 308.8,90.8 311.6,90.8 314.9,90.8 317.7,90.8 321.1,77.2 324.0,77.2 327.4,76.6 330.2,76.6 333.0,76.6 335.9,76.6 339.3,76.6 342.1,76.6 345.3,76.6 348.2,76.6 351.6,76.6 354.4,76.6 357.7,76.6 360.5,76.6 363.9,74.7 366.7,73.8 370.2,74.4 373.0,75.9 376.2,71.4 379.0,71.9 382.5,71.6 385.3,69.0 388.5,69.2 391.4,69.5 394.8,69.0 397.6,69.0 401.0,68.7 403.9,69.0 406.7,63.7 409.5,58.9 412.9,54.6 415.8,53.3 419.0,52.7 421.8,52.6 425.3,52.6 428.1,52.6 431.3,52.6 434.1,52.6 437.6,52.6 440.4,52.6 443.8,52.6 446.6,52.6 449.9,52.6 452.7,52.6 456.1,52.6 459.0,52.6 462.2,52.6 464.0,52.6" style="stroke-width:2"/>
-<circle class="d-accent" cx="464.0" cy="52.6" r="3.5"/>
-<text class="d-small" x="466.0" y="20.0" text-anchor="end">2,681</text>
-<text class="d-head" x="492.0" y="20.0" text-anchor="start">flood platform</text>
-<line class="d-dash" x1="524" y1="87.6" x2="704" y2="87.6"/>
-<text class="d-small" x="520.0" y="91.6" text-anchor="end">10</text>
-<line class="d-dash" x1="524" y1="58.8" x2="704" y2="58.8"/>
-<text class="d-small" x="520.0" y="62.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="524" y1="30.0" x2="704" y2="30.0"/>
-<text class="d-small" x="520.0" y="34.0" text-anchor="end">100k</text>
-<line class="d-line" x1="524" y1="102" x2="704" y2="102"/>
-<line class="d-line" x1="561.1" y1="102" x2="561.1" y2="106"/>
-<text class="d-small" x="561.1" y="117.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="634.8" y1="102" x2="634.8" y2="106"/>
-<text class="d-small" x="634.8" y="117.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="683.8,58.5 686.6,56.0 689.9,54.1 692.7,51.2 696.1,42.1 699.0,39.3 702.2,37.7 704.0,37.6" style="stroke-width:2"/>
-<circle class="d-accent" cx="704.0" cy="37.6" r="3.5"/>
-<text class="d-small" x="706.0" y="20.0" text-anchor="end">29,885</text>
-<text class="d-head" x="12.0" y="166.0" text-anchor="start">genomics pipeline</text>
-<line class="d-dash" x1="44" y1="233.6" x2="224" y2="233.6"/>
-<text class="d-small" x="40.0" y="237.6" text-anchor="end">10</text>
-<line class="d-dash" x1="44" y1="204.8" x2="224" y2="204.8"/>
-<text class="d-small" x="40.0" y="208.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="44" y1="176.0" x2="224" y2="176.0"/>
-<text class="d-small" x="40.0" y="180.0" text-anchor="end">100k</text>
-<line class="d-line" x1="44" y1="248" x2="224" y2="248"/>
-<line class="d-line" x1="81.1" y1="248" x2="81.1" y2="252"/>
-<text class="d-small" x="81.1" y="263.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="154.8" y1="248" x2="154.8" y2="252"/>
-<text class="d-small" x="154.8" y="263.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="197.6,214.7 200.4,206.6 203.8,203.0 206.6,201.3 209.9,201.2 212.7,200.0 216.1,197.9 219.0,192.8 222.2,188.9 224.0,187.9" style="stroke-width:2"/>
-<circle class="d-accent" cx="224.0" cy="187.9" r="3.5"/>
-<text class="d-small" x="226.0" y="166.0" text-anchor="end">14,975</text>
-<text class="d-head" x="252.0" y="166.0" text-anchor="start">trading research system</text>
-<line class="d-dash" x1="284" y1="233.6" x2="464" y2="233.6"/>
-<text class="d-small" x="280.0" y="237.6" text-anchor="end">10</text>
-<line class="d-dash" x1="284" y1="204.8" x2="464" y2="204.8"/>
-<text class="d-small" x="280.0" y="208.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="284" y1="176.0" x2="464" y2="176.0"/>
-<text class="d-small" x="280.0" y="180.0" text-anchor="end">100k</text>
-<line class="d-line" x1="284" y1="248" x2="464" y2="248"/>
-<line class="d-line" x1="321.1" y1="248" x2="321.1" y2="252"/>
-<text class="d-small" x="321.1" y="263.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="394.8" y1="248" x2="394.8" y2="252"/>
-<text class="d-small" x="394.8" y="263.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="459.0,199.8 462.2,199.7 464.0,199.7" style="stroke-width:2"/>
-<circle class="d-accent" cx="464.0" cy="199.7" r="3.5"/>
-<text class="d-small" x="466.0" y="166.0" text-anchor="end">2,272</text>
-<text class="d-head" x="492.0" y="166.0" text-anchor="start">flood validation harness</text>
-<line class="d-dash" x1="524" y1="233.6" x2="704" y2="233.6"/>
-<text class="d-small" x="520.0" y="237.6" text-anchor="end">10</text>
-<line class="d-dash" x1="524" y1="204.8" x2="704" y2="204.8"/>
-<text class="d-small" x="520.0" y="208.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="524" y1="176.0" x2="704" y2="176.0"/>
-<text class="d-small" x="520.0" y="180.0" text-anchor="end">100k</text>
-<line class="d-line" x1="524" y1="248" x2="704" y2="248"/>
-<line class="d-line" x1="561.1" y1="248" x2="561.1" y2="252"/>
-<text class="d-small" x="561.1" y="263.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="634.8" y1="248" x2="634.8" y2="252"/>
-<text class="d-small" x="634.8" y="263.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="686.6,212.0 689.9,211.6 692.7,211.2 696.1,208.3 699.0,207.8 702.2,206.9 704.0,206.9" style="stroke-width:2"/>
-<circle class="d-accent" cx="704.0" cy="206.9" r="3.5"/>
-<text class="d-small" x="706.0" y="166.0" text-anchor="end">716</text>
-<text class="d-head" x="12.0" y="312.0" text-anchor="start">fintfm</text>
-<line class="d-dash" x1="44" y1="379.6" x2="224" y2="379.6"/>
-<text class="d-small" x="40.0" y="383.6" text-anchor="end">10</text>
-<line class="d-dash" x1="44" y1="350.8" x2="224" y2="350.8"/>
-<text class="d-small" x="40.0" y="354.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="44" y1="322.0" x2="224" y2="322.0"/>
-<text class="d-small" x="40.0" y="326.0" text-anchor="end">100k</text>
-<line class="d-line" x1="44" y1="394" x2="224" y2="394"/>
-<line class="d-line" x1="81.1" y1="394" x2="81.1" y2="398"/>
-<text class="d-small" x="81.1" y="409.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="154.8" y1="394" x2="154.8" y2="398"/>
-<text class="d-small" x="154.8" y="409.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="206.6,362.0 209.9,359.4 212.7,357.3 216.1,352.3 219.0,350.8 222.2,348.2 224.0,348.2" style="stroke-width:2"/>
-<circle class="d-accent" cx="224.0" cy="348.2" r="3.5"/>
-<text class="d-small" x="226.0" y="312.0" text-anchor="end">1,518</text>
-<text class="d-head" x="252.0" y="312.0" text-anchor="start">flood emulator prototype</text>
-<line class="d-dash" x1="284" y1="379.6" x2="464" y2="379.6"/>
-<text class="d-small" x="280.0" y="383.6" text-anchor="end">10</text>
-<line class="d-dash" x1="284" y1="350.8" x2="464" y2="350.8"/>
-<text class="d-small" x="280.0" y="354.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="284" y1="322.0" x2="464" y2="322.0"/>
-<text class="d-small" x="280.0" y="326.0" text-anchor="end">100k</text>
-<line class="d-line" x1="284" y1="394" x2="464" y2="394"/>
-<line class="d-line" x1="321.1" y1="394" x2="321.1" y2="398"/>
-<text class="d-small" x="321.1" y="409.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="394.8" y1="394" x2="394.8" y2="398"/>
-<text class="d-small" x="394.8" y="409.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="437.6,360.4 440.4,360.4 443.8,360.4 446.6,360.4 449.9,360.4 452.7,360.4 456.1,360.4 459.0,360.4 462.2,360.4 464.0,360.4" style="stroke-width:2"/>
-<circle class="d-accent" cx="464.0" cy="360.4" r="3.5"/>
-<text class="d-small" x="466.0" y="312.0" text-anchor="end">217</text>
-<text class="d-head" x="492.0" y="312.0" text-anchor="start">tokenwatchclaude</text>
-<line class="d-dash" x1="524" y1="379.6" x2="704" y2="379.6"/>
-<text class="d-small" x="520.0" y="383.6" text-anchor="end">10</text>
-<line class="d-dash" x1="524" y1="350.8" x2="704" y2="350.8"/>
-<text class="d-small" x="520.0" y="354.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="524" y1="322.0" x2="704" y2="322.0"/>
-<text class="d-small" x="520.0" y="326.0" text-anchor="end">100k</text>
-<line class="d-line" x1="524" y1="394" x2="704" y2="394"/>
-<line class="d-line" x1="561.1" y1="394" x2="561.1" y2="398"/>
-<text class="d-small" x="561.1" y="409.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="634.8" y1="394" x2="634.8" y2="398"/>
-<text class="d-small" x="634.8" y="409.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="692.7,366.7 696.1,366.7 699.0,366.7 702.2,366.7 704.0,366.7" style="stroke-width:2"/>
-<circle class="d-accent" cx="704.0" cy="366.7" r="3.5"/>
-<text class="d-small" x="706.0" y="312.0" text-anchor="end">79</text>
-<text class="d-head" x="12.0" y="458.0" text-anchor="start">jobwatch</text>
-<line class="d-dash" x1="44" y1="525.6" x2="224" y2="525.6"/>
-<text class="d-small" x="40.0" y="529.6" text-anchor="end">10</text>
-<line class="d-dash" x1="44" y1="496.8" x2="224" y2="496.8"/>
-<text class="d-small" x="40.0" y="500.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="44" y1="468.0" x2="224" y2="468.0"/>
-<text class="d-small" x="40.0" y="472.0" text-anchor="end">100k</text>
-<line class="d-line" x1="44" y1="540" x2="224" y2="540"/>
-<line class="d-line" x1="81.1" y1="540" x2="81.1" y2="544"/>
-<text class="d-small" x="81.1" y="555.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="154.8" y1="540" x2="154.8" y2="544"/>
-<text class="d-small" x="154.8" y="555.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="212.7,513.6 216.1,513.6 219.0,513.6 222.2,513.6 224.0,513.6" style="stroke-width:2"/>
-<circle class="d-accent" cx="224.0" cy="513.6" r="3.5"/>
-<text class="d-small" x="226.0" y="458.0" text-anchor="end">68</text>
-<text class="d-head" x="252.0" y="458.0" text-anchor="start">citewatch</text>
-<line class="d-dash" x1="284" y1="525.6" x2="464" y2="525.6"/>
-<text class="d-small" x="280.0" y="529.6" text-anchor="end">10</text>
-<line class="d-dash" x1="284" y1="496.8" x2="464" y2="496.8"/>
-<text class="d-small" x="280.0" y="500.8" text-anchor="end">1k</text>
-<line class="d-dash" x1="284" y1="468.0" x2="464" y2="468.0"/>
-<text class="d-small" x="280.0" y="472.0" text-anchor="end">100k</text>
-<line class="d-line" x1="284" y1="540" x2="464" y2="540"/>
-<line class="d-line" x1="321.1" y1="540" x2="321.1" y2="544"/>
-<text class="d-small" x="321.1" y="555.0" text-anchor="middle">2025</text>
-<line class="d-line" x1="394.8" y1="540" x2="394.8" y2="544"/>
-<text class="d-small" x="394.8" y="555.0" text-anchor="middle">2026</text>
-<polyline class="d-line" fill="none" points="452.7,515.7 456.1,515.7 459.0,515.7 462.2,515.7 464.0,515.7" style="stroke-width:2"/>
-<circle class="d-accent" cx="464.0" cy="515.7" r="3.5"/>
-<text class="d-small" x="466.0" y="458.0" text-anchor="end">49</text>
-</svg>
-<figcaption>Figure 2. Test functions per repository on a shared logarithmic axis (static text counts, git history). Gaps are samples with no tests found, not zeros. Labels are the last sample, 10 December 2026. The eleven repositories of Table 1.</figcaption>
-</figure>
+<h2 id="census">The private repositories in one paragraph</h2>
+<p>Eleven repositories have tests: seven private and four public (fintfm and three small extensions). The personal site and a game project have none. Text counts of 10 December 2026 run from 217 test functions in a prototype to 29,885 in a flood platform, so they show scale, not quality. Count what git tracks: for one platform a count over the whole working tree is ten times larger, because it also reads untracked copies of old code. The counts grew in steps that follow the commit rate. The genomics pipeline went from 206 test functions on 1 August to 14,975 on 10 December across 1,966 test files, while its commits went from 350 to about 9,000. Coverage floors exist in four private repositories: 70 per cent in the genomics pipeline (set when coverage measured 76, and set to 99 once to confirm a non-zero exit), 80 in an earlier platform, 90 in the trading research system since CI&rsquo;s first day and 100 in a 217-test prototype since day three. None has been raised since it was set. Codecov is informational in both platform repositories. The monorepo has six flags, all with <code>carryforward: true</code>, about 19 components, one per AI-worker area, and a separate workflow that uploads from <code>main</code> so that pull requests have a base. The flood platform sets <code>branch = true</code> but does not run coverage in CI. Stored measured coverage is sparse: 100 per cent for the prototype and, for the genomics pipeline, 87 per cent on 27 July and 76 per cent on 19 August, when two database modules read 0 per cent because CI has no database. Codecov&rsquo;s API reports none of my five public repositories (fintfm, the three extensions and this site) as active.</p>
 
 <h2 id="public">Measured on the public repositories</h2>
-<p>The three VS Code extensions use Node&rsquo;s built-in test runner and its coverage flag, with no test framework and no coverage dependency. Their <code>test:coverage</code> script compiles with <code>tsc</code> and runs <code>node --test --experimental-test-coverage --test-coverage-exclude="out/test/**"</code>. CI runs <code>npm test</code> and never the coverage script, and no threshold is set. Table 2 is one run of that script per repository on 10 December 2026.</p>
+<p>The three VS Code extensions use Node&rsquo;s built-in test runner and its coverage flag, with no test framework and no coverage dependency. Their <code>test:coverage</code> script compiles with <code>tsc</code> and runs <code>node --test --experimental-test-coverage --test-coverage-exclude="out/test/**"</code>. CI runs <code>npm test</code> and never the coverage script, and no threshold is set. Table 1 is one run of that script per repository on 10 December 2026.</p>
 <div class="post-table"><table>
     <thead><tr><th>Repository, version, commit</th><th>Tests (pass, fail)</th><th>Text count</th><th>Line %</th><th>Branch %</th><th>Function %</th></tr></thead>
     <tbody>
@@ -399,226 +182,13 @@
         <tr><td data-label="Repository"><a href="https://github.com/kabartay/citewatch" target="_blank" rel="noopener noreferrer">citewatch</a> 0.1.2, <code>2d9dd2a</code></td><td class="nw" data-label="Tests (pass, fail)">49, 0</td><td class="nw" data-label="Text count">49</td><td class="nw" data-label="Line">94.31</td><td class="nw" data-label="Branch">81.49</td><td class="nw" data-label="Function">93.75</td></tr>
     </tbody>
 </table></div>
-<p class="post-table-note">Table 2. Node v25.8.1, npm 11.11.0, TypeScript 5.9.3, macOS on Apple silicon, dependencies already installed. The extensions&rsquo; CI uses Node 22, which I did not run. Coverage is of the compiled JavaScript in <code>out/</code>. Skipped, cancelled and todo tests: 0 in all three.</p>
+<p class="post-table-note">Table 1. Node v25.8.1, npm 11.11.0, TypeScript 5.9.3, macOS on Apple silicon, dependencies already installed. The extensions&rsquo; CI uses Node 22, which I did not run. Coverage is of the compiled JavaScript in <code>out/</code>. Skipped, cancelled and todo tests: 0 in all three.</p>
 <p>To rerun one, from a clean clone:</p>
 <pre><code>git clone https://github.com/kabartay/jobwatch &amp;&amp; cd jobwatch
 git checkout ca7116c
 npm ci
 npm run test:coverage</code></pre>
 <p>Three things limit these numbers. First, the text count differs from the runner&rsquo;s count in one repository: jobwatch has 68 <code>it(</code> lines but runs 71 tests, because three of them sit inside <code>for</code> loops and run once per element. A text count is a lower bound. Second, tsc&rsquo;s compiled import helper, lines 16 to 29 of several output files, counts as uncovered code, so the infrastructure files read a little low. Third, the weakest branch figures are in the layers that talk to the outside world: 71 to 72 per cent in tokenwatchclaude&rsquo;s file reader and API client, 72 in jobwatch&rsquo;s HTTP client and 58 in citewatch&rsquo;s. I did not check which branches those are. fintfm has no coverage tooling and I did not run its suite, so it has no measured figure here.</p>
-
-<h2 id="gates">Gates and measured coverage</h2>
-<p>I use coverage floors as tripwires, and Figure 3 dates them. The genomics floor was set at 70 per cent when coverage measured 76. Its author then set the floor to 99 once and confirmed a non-zero exit, so the gate was known to bite. None of the four floors has been raised since it was set. The only 100 per cent gate guards a 217-test suite; four gates are too few to claim a pattern.</p>
-<figure class="post-figure">
-<svg viewBox="0 0 720 588" role="img" aria-labelledby="fig-tl-gates">
-<title id="fig-tl-gates">Timeline of coverage gates and Codecov adoption for five repositories between February and December 2026</title>
-<line class="d-dash" x1="196.0" y1="26" x2="196.0" y2="554"/>
-<text class="d-small" x="196.0" y="18.0" text-anchor="middle">Feb</text>
-<line class="d-dash" x1="241.2" y1="26" x2="241.2" y2="554"/>
-<text class="d-small" x="241.2" y="18.0" text-anchor="middle">Mar</text>
-<line class="d-dash" x1="291.3" y1="26" x2="291.3" y2="554"/>
-<text class="d-small" x="291.3" y="18.0" text-anchor="middle">Apr</text>
-<line class="d-dash" x1="339.8" y1="26" x2="339.8" y2="554"/>
-<text class="d-small" x="339.8" y="18.0" text-anchor="middle">May</text>
-<line class="d-dash" x1="389.8" y1="26" x2="389.8" y2="554"/>
-<text class="d-small" x="389.8" y="18.0" text-anchor="middle">Jun</text>
-<line class="d-dash" x1="438.3" y1="26" x2="438.3" y2="554"/>
-<text class="d-small" x="438.3" y="18.0" text-anchor="middle">Jul</text>
-<line class="d-dash" x1="488.4" y1="26" x2="488.4" y2="554"/>
-<text class="d-small" x="488.4" y="18.0" text-anchor="middle">Aug</text>
-<line class="d-dash" x1="538.5" y1="26" x2="538.5" y2="554"/>
-<text class="d-small" x="538.5" y="18.0" text-anchor="middle">Sep</text>
-<line class="d-dash" x1="586.9" y1="26" x2="586.9" y2="554"/>
-<text class="d-small" x="586.9" y="18.0" text-anchor="middle">Oct</text>
-<line class="d-dash" x1="637.0" y1="26" x2="637.0" y2="554"/>
-<text class="d-small" x="637.0" y="18.0" text-anchor="middle">Nov</text>
-<line class="d-dash" x1="685.5" y1="26" x2="685.5" y2="554"/>
-<text class="d-small" x="685.5" y="18.0" text-anchor="middle">Dec</text>
-<text class="d-head" x="8.0" y="82.0" text-anchor="start">earlier platform</text>
-<text class="d-small" x="8.0" y="98.0" text-anchor="start">2,681 tests now</text>
-<line class="d-line" x1="196" y1="82" x2="700" y2="82" style="opacity:0.3"/>
-<line class="d-line" x1="8" y1="138" x2="700" y2="138" style="opacity:0.15"/>
-<circle class="d-accent" cx="252.5" cy="82" r="7"/>
-<line class="d-dash" x1="252.5" y1="90" x2="252.5" y2="96"/>
-<text class="d-small" x="248.5" y="108.0" text-anchor="end">fail_under 80 + hooks</text>
-<path class="d-box" d="M255.8 52.0 L263.8 60.0 L255.8 68.0 L247.8 60.0 Z"/>
-<text class="d-small" x="267.8" y="64.0" text-anchor="start">Codecov, informational, patch 80</text>
-<circle class="d-box" cx="288.1" cy="82" r="6"/>
-<line class="d-dash" x1="288.1" y1="90" x2="288.1" y2="112"/>
-<text class="d-small" x="288.1" y="124.0" text-anchor="middle">utils CI floor 0</text>
-<rect class="d-accent" x="307.9" y="76" width="12" height="12" rx="2"/>
-<line class="d-dash" x1="313.9" y1="90" x2="313.9" y2="96"/>
-<text class="d-small" x="317.9" y="108.0" text-anchor="start">hook 80</text>
-<text class="d-head" x="8.0" y="186.0" text-anchor="start">flood emulator prototype</text>
-<text class="d-small" x="8.0" y="202.0" text-anchor="start">217 tests now</text>
-<line class="d-line" x1="196" y1="186" x2="700" y2="186" style="opacity:0.3"/>
-<line class="d-line" x1="8" y1="242" x2="700" y2="242" style="opacity:0.15"/>
-<circle class="d-accent" cx="467.4" cy="186" r="7"/>
-<line class="d-dash" x1="467.4" y1="194" x2="467.4" y2="200"/>
-<text class="d-small" x="471.4" y="212.0" text-anchor="start">fail_under 100</text>
-<text class="d-head" x="8.0" y="290.0" text-anchor="start">genomics pipeline</text>
-<text class="d-small" x="8.0" y="306.0" text-anchor="start">14,975 tests now</text>
-<line class="d-line" x1="196" y1="290" x2="700" y2="290" style="opacity:0.3"/>
-<line class="d-line" x1="8" y1="346" x2="700" y2="346" style="opacity:0.15"/>
-<circle class="d-accent" cx="517.5" cy="290" r="7"/>
-<line class="d-dash" x1="517.5" y1="298" x2="517.5" y2="304"/>
-<text class="d-small" x="521.5" y="316.0" text-anchor="start">fail_under 70</text>
-<text class="d-head" x="8.0" y="394.0" text-anchor="start">platform monorepo</text>
-<text class="d-small" x="8.0" y="410.0" text-anchor="start">11,879 tests now</text>
-<line class="d-line" x1="196" y1="394" x2="700" y2="394" style="opacity:0.3"/>
-<line class="d-line" x1="8" y1="450" x2="700" y2="450" style="opacity:0.15"/>
-<path class="d-box" d="M627.3 364.0 L635.3 372.0 L627.3 380.0 L619.3 372.0 Z"/>
-<text class="d-small" x="615.3" y="376.0" text-anchor="end">Codecov, informational</text>
-<text class="d-head" x="8.0" y="498.0" text-anchor="start">trading research system</text>
-<text class="d-small" x="8.0" y="514.0" text-anchor="start">2,272 tests now</text>
-<line class="d-line" x1="196" y1="498" x2="700" y2="498" style="opacity:0.3"/>
-<line class="d-line" x1="8" y1="554" x2="700" y2="554" style="opacity:0.15"/>
-<circle class="d-accent" cx="648.3" cy="498" r="7"/>
-<line class="d-dash" x1="648.3" y1="506" x2="648.3" y2="512"/>
-<text class="d-small" x="644.3" y="524.0" text-anchor="end">fail_under 90</text>
-<circle class="d-accent" cx="200" cy="576" r="5"/><text class="d-small" x="210.0" y="580.0" text-anchor="start">enforced floor</text>
-<rect class="d-accent" x="316" y="571" width="10" height="10" rx="2"/><text class="d-small" x="332.0" y="580.0" text-anchor="start">manual hook</text>
-<path class="d-box" d="M424 570 L432 576 L424 582 L416 576 Z"/><text class="d-small" x="440.0" y="580.0" text-anchor="start">Codecov, info only</text>
-<circle class="d-box" cx="578" cy="576" r="5"/><text class="d-small" x="588.0" y="580.0" text-anchor="start">report only</text>
-</svg>
-<figcaption>Figure 3. Coverage gates and Codecov adoption, 2026. The earlier platform's Codecov marker is the date its 80 per cent patch target appears in the history; its config file first appeared on 10 February. For the emulator prototype and the trading system the first test-count sample falls after the gate date.</figcaption>
-</figure>
-<p>Figure 4 sets those floors beside Google's levels. The scopes differ, so the dots show levels, not equivalence.</p>
-<figure class="post-figure">
-<svg viewBox="0 0 720 330" role="img" aria-labelledby="fig-tl-levels">
-<title id="fig-tl-levels">Google's coverage levels of 60, 75 and 90 per cent for projects against the coverage floors in four of my repositories: 70, 80, 90 and 100 per cent</title>
-<line class="d-dash" x1="383.3" y1="44" x2="383.3" y2="268"/>
-<text class="d-head" x="383.33333333333337" y="22" text-anchor="middle">60 %</text>
-<text class="d-small" x="383.33333333333337" y="38" text-anchor="middle">acceptable</text>
-<line class="d-dash" x1="498.3" y1="44" x2="498.3" y2="268"/>
-<text class="d-head" x="498.3333333333333" y="22" text-anchor="middle">75 %</text>
-<text class="d-small" x="498.3333333333333" y="38" text-anchor="middle">commendable</text>
-<line class="d-dash" x1="613.3" y1="44" x2="613.3" y2="268"/>
-<text class="d-head" x="613.3333333333333" y="22" text-anchor="middle">90 %</text>
-<text class="d-small" x="613.3333333333333" y="38" text-anchor="middle">exemplary</text>
-<line class="d-line" x1="230.0" y1="268" x2="230.0" y2="274"/>
-<text class="d-small" x="230.0" y="290" text-anchor="middle">40</text>
-<line class="d-line" x1="306.7" y1="268" x2="306.7" y2="274"/>
-<text class="d-small" x="306.6666666666667" y="290" text-anchor="middle">50</text>
-<line class="d-line" x1="383.3" y1="268" x2="383.3" y2="274"/>
-<text class="d-small" x="383.33333333333337" y="290" text-anchor="middle">60</text>
-<line class="d-line" x1="460.0" y1="268" x2="460.0" y2="274"/>
-<text class="d-small" x="460.0" y="290" text-anchor="middle">70</text>
-<line class="d-line" x1="536.7" y1="268" x2="536.7" y2="274"/>
-<text class="d-small" x="536.6666666666667" y="290" text-anchor="middle">80</text>
-<line class="d-line" x1="613.3" y1="268" x2="613.3" y2="274"/>
-<text class="d-small" x="613.3333333333333" y="290" text-anchor="middle">90</text>
-<line class="d-line" x1="690.0" y1="268" x2="690.0" y2="274"/>
-<text class="d-small" x="690.0" y="290" text-anchor="middle">100</text>
-<line class="d-line" x1="230" y1="268" x2="690" y2="268"/>
-<text class="d-small" x="14" y="70" text-anchor="start">Google project levels 3, 4, 5</text>
-<line class="d-line" x1="230" y1="66" x2="690" y2="66" style="opacity:0.2"/>
-<circle class="d-box" cx="383.3" cy="66" r="7"/>
-<circle class="d-box" cx="498.3" cy="66" r="7"/>
-<circle class="d-box" cx="613.3" cy="66" r="7"/>
-<text class="d-small" x="14" y="104" text-anchor="start">Google changelist levels</text>
-<line class="d-line" x1="230" y1="100" x2="690" y2="100" style="opacity:0.2"/>
-<circle class="d-box" cx="460.0" cy="100" r="7"/>
-<circle class="d-box" cx="536.7" cy="100" r="7"/>
-<circle class="d-box" cx="613.3" cy="100" r="7"/>
-<text class="d-small" x="14" y="138" text-anchor="start">genomics pipeline</text>
-<line class="d-line" x1="230" y1="134" x2="690" y2="134" style="opacity:0.2"/>
-<circle class="d-accent" cx="460.0" cy="134" r="7"/>
-<text class="d-small" x="474.0" y="138" text-anchor="start">fail_under, line</text>
-<text class="d-small" x="14" y="172" text-anchor="start">earlier platform</text>
-<line class="d-line" x1="230" y1="168" x2="690" y2="168" style="opacity:0.2"/>
-<circle class="d-accent" cx="536.7" cy="168" r="7"/>
-<text class="d-small" x="522.6666666666667" y="172" text-anchor="end">fail_under, plus informational Codecov</text>
-<text class="d-small" x="14" y="206" text-anchor="start">trading research system</text>
-<line class="d-line" x1="230" y1="202" x2="690" y2="202" style="opacity:0.2"/>
-<circle class="d-accent" cx="613.3" cy="202" r="7"/>
-<text class="d-small" x="599.3333333333333" y="206" text-anchor="end">fail_under, branch coverage</text>
-<text class="d-small" x="14" y="240" text-anchor="start">flood emulator prototype</text>
-<line class="d-line" x1="230" y1="236" x2="690" y2="236" style="opacity:0.2"/>
-<circle class="d-accent" cx="690.0" cy="236" r="7"/>
-<text class="d-small" x="676.0" y="240" text-anchor="end">fail_under on 217 tests</text>
-</svg>
-<figcaption>Figure 4. Google's project and changelist levels against the floors in four of my repositories. Line and branch coverage are mixed, and so are whole packages and measured subsets.</figcaption>
-</figure>
-<p>Stored measured coverage in the private repositories is sparse. Figure 5 shows all seven values I could find. Three are whole-package or whole-repository values: the emulator prototype at 100 per cent, and the genomics pipeline at 87 per cent on 27 July (58 tests) and 76 per cent on 19 August, when two database modules reported 0 per cent because CI has no database. The rest are one app, module or route file.</p>
-<figure class="post-figure">
-<svg viewBox="0 0 720 400" role="img" aria-labelledby="fig-tl-measured">
-<title id="fig-tl-measured">Seven stored measured coverage values in 2026, from 76 to 100 per cent; three are whole-package or whole-repository values</title>
-<line class="d-dash" x1="56" y1="250.0" x2="700" y2="250.0"/>
-<text class="d-small" x="50.0" y="254.0" text-anchor="end">0</text>
-<line class="d-dash" x1="56" y1="193.5" x2="700" y2="193.5"/>
-<text class="d-small" x="50.0" y="197.5" text-anchor="end">25</text>
-<line class="d-dash" x1="56" y1="137.0" x2="700" y2="137.0"/>
-<text class="d-small" x="50.0" y="141.0" text-anchor="end">50</text>
-<line class="d-dash" x1="56" y1="80.5" x2="700" y2="80.5"/>
-<text class="d-small" x="50.0" y="84.5" text-anchor="end">75</text>
-<line class="d-dash" x1="56" y1="24.0" x2="700" y2="24.0"/>
-<text class="d-small" x="50.0" y="28.0" text-anchor="end">100</text>
-<line class="d-line" x1="56.0" y1="250" x2="56.0" y2="254"/>
-<text class="d-small" x="56.0" y="267.0" text-anchor="middle">Feb</text>
-<line class="d-line" x1="113.8" y1="250" x2="113.8" y2="254"/>
-<text class="d-small" x="113.8" y="267.0" text-anchor="middle">Mar</text>
-<line class="d-line" x1="177.8" y1="250" x2="177.8" y2="254"/>
-<text class="d-small" x="177.8" y="267.0" text-anchor="middle">Apr</text>
-<line class="d-line" x1="239.7" y1="250" x2="239.7" y2="254"/>
-<text class="d-small" x="239.7" y="267.0" text-anchor="middle">May</text>
-<line class="d-line" x1="303.7" y1="250" x2="303.7" y2="254"/>
-<text class="d-small" x="303.7" y="267.0" text-anchor="middle">Jun</text>
-<line class="d-line" x1="365.6" y1="250" x2="365.6" y2="254"/>
-<text class="d-small" x="365.6" y="267.0" text-anchor="middle">Jul</text>
-<line class="d-line" x1="429.6" y1="250" x2="429.6" y2="254"/>
-<text class="d-small" x="429.6" y="267.0" text-anchor="middle">Aug</text>
-<line class="d-line" x1="493.6" y1="250" x2="493.6" y2="254"/>
-<text class="d-small" x="493.6" y="267.0" text-anchor="middle">Sep</text>
-<line class="d-line" x1="555.5" y1="250" x2="555.5" y2="254"/>
-<text class="d-small" x="555.5" y="267.0" text-anchor="middle">Oct</text>
-<line class="d-line" x1="619.5" y1="250" x2="619.5" y2="254"/>
-<text class="d-small" x="619.5" y="267.0" text-anchor="middle">Nov</text>
-<line class="d-line" x1="681.4" y1="250" x2="681.4" y2="254"/>
-<text class="d-small" x="681.4" y="267.0" text-anchor="middle">Dec</text>
-<line class="d-line" x1="56" y1="250" x2="700" y2="250"/>
-<circle class="d-box" cx="105.5" cy="28.7" r="9"/>
-<text class="d-small" x="105.5" y="32.7" text-anchor="middle">A</text>
-<circle class="d-accent" cx="402.8" cy="24.0" r="9"/>
-<text class="d-small" x="402.8" y="28.0" text-anchor="middle">B</text>
-<circle class="d-accent" cx="419.3" cy="53.4" r="9"/>
-<text class="d-small" x="419.3" y="57.4" text-anchor="middle">C</text>
-<circle class="d-accent" cx="466.8" cy="78.2" r="9"/>
-<text class="d-small" x="466.8" y="82.2" text-anchor="middle">D</text>
-<circle class="d-box" cx="468.8" cy="26.3" r="9"/>
-<text class="d-small" x="468.8" y="30.3" text-anchor="middle">E</text>
-<circle class="d-box" cx="485.3" cy="39.8" r="9"/>
-<text class="d-small" x="485.3" y="43.8" text-anchor="middle">F</text>
-<circle class="d-box" cx="567.9" cy="39.8" r="9"/>
-<text class="d-small" x="567.9" y="43.8" text-anchor="middle">G</text>
-<text class="d-small" x="16.0" y="137.0" text-anchor="middle" transform="rotate(-90 16 137.0)">per cent</text>
-<circle class="d-box" cx="23" cy="292" r="8"/>
-<text class="d-small" x="23.0" y="296.0" text-anchor="middle">A</text>
-<text class="d-small" x="38.0" y="296.0" text-anchor="start">earlier platform, one app, 25 Feb: 97.91 %</text>
-<circle class="d-accent" cx="23" cy="312" r="8"/>
-<text class="d-small" x="23.0" y="316.0" text-anchor="middle">B</text>
-<text class="d-small" x="38.0" y="316.0" text-anchor="start">flood emulator prototype, whole repo, 19 Jul: 100 %</text>
-<circle class="d-accent" cx="23" cy="332" r="8"/>
-<text class="d-small" x="23.0" y="336.0" text-anchor="middle">C</text>
-<text class="d-small" x="38.0" y="336.0" text-anchor="start">genomics pipeline, whole package, 27 Jul: 87 %</text>
-<circle class="d-accent" cx="23" cy="352" r="8"/>
-<text class="d-small" x="23.0" y="356.0" text-anchor="middle">D</text>
-<text class="d-small" x="38.0" y="356.0" text-anchor="start">genomics pipeline, whole package, 19 Aug: 76 %</text>
-<circle class="d-box" cx="387" cy="292" r="8"/>
-<text class="d-small" x="387.0" y="296.0" text-anchor="middle">E</text>
-<text class="d-small" x="402.0" y="296.0" text-anchor="start">genomics pipeline, one route file, 20 Aug: 99 %</text>
-<circle class="d-box" cx="387" cy="312" r="8"/>
-<text class="d-small" x="387.0" y="316.0" text-anchor="middle">F</text>
-<text class="d-small" x="402.0" y="316.0" text-anchor="start">earlier platform, one module, 28 Aug: 93 %</text>
-<circle class="d-box" cx="387" cy="332" r="8"/>
-<text class="d-small" x="387.0" y="336.0" text-anchor="middle">G</text>
-<text class="d-small" x="402.0" y="336.0" text-anchor="start">platform monorepo, one module, 7 Oct: 93 %</text>
-<circle class="d-accent" cx="23" cy="386" r="5"/><text class="d-small" x="33.0" y="390.0" text-anchor="start">whole package or repository</text>
-<circle class="d-box" cx="250" cy="386" r="5"/><text class="d-small" x="260.0" y="390.0" text-anchor="start">one app, module or route file</text>
-</svg>
-<figcaption>Figure 5. Measured coverage values stored in READMEs and changelogs: seven points from four repositories, with different scopes. Do not read a trend into them.</figcaption>
-</figure>
-<p>The SaaS monorepo has no floor, only Codecov. It has six flags, all with <code>carryforward: true</code>, so a path-filtered pull request that skips a suite shows no false drop. It has about 19 components, one per AI-worker area. Both statuses are informational. A separate workflow uploads from <code>main</code> so pull requests have a base. Codecov's API reports none of my five public repositories (fintfm, the three extensions and this site) as active.</p>
 
 <h2 id="ci">What CI costs</h2>
 <p>Cost shaped my pipelines more than doctrine.</p>
@@ -627,7 +197,7 @@ npm run test:coverage</code></pre>
 <p>Each xdist worker is a fresh process that imports and collects every test module, then runs its share. With <i>N</i> tests, a mean cost <i>c</i> per test and <i>W</i> workers, the wall times are:</p>
 <p>T<sub>serial</sub> = R + N&middot;c &nbsp;&nbsp;&nbsp; T<sub>xdist</sub> = S + R + N&middot;c / W</p>
 <p><i>R</i> is what one process always pays: interpreter, plugins, the import chain, collection. <i>S</i> is the extra cost of spawning workers and moving results. The workers repeat <i>R</i> at the same time, so it appears once in wall time while every worker has a free core. xdist wins when N&middot;c&middot;(1 &minus; 1/W) &gt; S, that is when c &gt; S / (N&middot;(1 &minus; 1/W)).</p>
-<p>The synthetic suite has 2,000 tests in 40 files and a shared helper that burns 300 ms of CPU at import, standing in for a heavy import chain. Each test burns <i>c</i> ms. Table 3 gives the median of 5 runs for each setting. The machine is an Apple M3 Max with 16 logical cores. It was shared with other jobs: the one-minute load average was 12.4 after the timings. All times are local to it.</p>
+<p>The synthetic suite has 2,000 tests in 40 files and a shared helper that burns 300 ms of CPU at import, standing in for a heavy import chain. Each test burns <i>c</i> ms. Table 2 gives the median of 5 runs for each setting. The machine is an Apple M3 Max with 16 logical cores. It was shared with other jobs: the one-minute load average was 12.4 after the timings. All times are local to it.</p>
 <div class="post-table"><table>
     <thead><tr><th>Per-test cost</th><th>Serial, median (range)</th><th>-n 4, median (range)</th><th>Speed-up</th><th>Model, -n 4</th></tr></thead>
     <tbody>
@@ -636,8 +206,8 @@ npm run test:coverage</code></pre>
         <tr><td class="nw" data-label="Per-test cost">2 ms</td><td data-label="Serial">6.39 s (6.25 to 6.45)</td><td data-label="-n 4">3.56 s (3.50 to 3.63)</td><td class="nw" data-label="Speed-up">1.80x</td><td class="nw" data-label="Model, -n 4">3.79 s</td></tr>
     </tbody>
 </table></div>
-<p class="post-table-note">Table 3. 2,000 tests, 40 files, 300 ms import chain, pytest 9.2.0, pytest-xdist 3.8.0, Python 3.14.5. The model sets R = 2.01 s (serial time at 0 ms) and S = 0.68 s (the extra time of -n 4 at 0 ms), so its first row matches by construction. It takes <i>N</i>&middot;<i>c</i> from the serial run (serial time minus <i>R</i>), so <i>c</i> includes pytest&rsquo;s own cost per test: 2.19 ms at a nominal 2 ms, which gives 0.68 + 2.01 + 4.38/4 = 3.79 s. The other two rows are predictions. Bytecode caching is off, so R includes recompiling every test module.</p>
-<p>The shape holds. When tests are nearly free, four workers are slower than one (0.75x). At 0.5 ms per test, close to the model&rsquo;s break-even of 0.45 ms, there is no gain. At 2 ms the run is 1.80x faster, short of the ideal 4x. The model overestimates the last two rows by 12 and 6 per cent. Two earlier runs on the same busy machine gave 0.72x to 0.86x, 1.03x to 1.15x and 1.69x to 1.77x, so the second digit is noise.</p>
+<p class="post-table-note">Table 2. 2,000 tests, 40 files, 300 ms import chain, pytest 9.2.0, pytest-xdist 3.8.0, Python 3.14.5. The model sets R = 2.01 s (serial time at 0 ms) and S = 0.68 s (the extra time of -n 4 at 0 ms), so its first row matches by construction. It takes <i>N</i>&middot;<i>c</i> from the serial run (serial time minus <i>R</i>), so <i>c</i> includes pytest&rsquo;s own cost per test: 2.19 ms at a nominal 2 ms, which gives 0.68 + 2.01 + 4.38/4 = 3.79 s. The other two rows are predictions. Bytecode caching is off, so R includes recompiling every test module.</p>
+<p>The shape holds. When tests are nearly free, four workers are slower than one (0.75x). At 0.5 ms per test, close to the model&rsquo;s break-even of 0.45 ms, there is no gain. At 2 ms the run is 1.80x faster, short of the ideal 4x. The model overestimates the last two rows by 12 and 6 per cent. Two earlier runs on the same busy machine gave 0.72x to 0.86x, 1.03x to 1.15x and 1.69x to 1.77x, so the second digit is noise. A rerun for this edit, under heavier load (Python 3.13.7, load average 21.9 after the timings), gave 3.27 s serial against 3.86 s with <code>-n 4</code> (0.85x), 3.97 against 3.63 s (1.09x) and 6.89 against 4.70 s (1.47x). The signs agree, the speed-up at 2 ms is smaller, and the refitted break-even is 0.39 ms.</p>
 <p>This reproduces the sign of the slowdown, not its size. I cannot restrict a 16-core machine to 4 vCPUs, and I do not know the real suite&rsquo;s split between <i>R</i> and <i>c</i>, so the toy does not explain 182 s against 130 s. The practical rule survives: time the suite with and without <code>-n</code> on the machine that will run it.</p>
 <h3>The CI minutes budget moved the suite</h3>
 <p>One flood-platform workflow used 1,488 of the account&rsquo;s 1,814 monthly minutes. The suite took 175 s of a 4.5-minute job, so on 11 October 2026 per-push pytest left CI. Lint, types, import contracts and frontend checks stay per push. The full suite runs in the release workflow (90-minute budget, two xdist workers) and in a pre-push hook that stops at the first failure or runs only the tests marked for the changed tree. A three-version Python matrix in the genomics pipeline cost 239 minutes a month and was cut to one version.</p>
@@ -658,7 +228,7 @@ size 4096</code></pre>
 SKIPPED [1] suite/test_weights.py:17: data/weights.bin is a Git LFS pointer; run `git lfs pull` or set `lfs: true`
 SKIPPED [1] suite/test_weights.py:23: data/weights.bin is a Git LFS pointer; run `git lfs pull` or set `lfs: true`
 1 passed, 2 skipped        (exit status 0)</code></pre>
-<p>Two guards live in the suite&rsquo;s <code>conftest.py</code>. <code>--fail-on-skip</code> makes any skip fail the run. <code>REQUIRE_FIXTURES=1</code> makes a pointer fail the test with its reason, the pattern my trading system uses with <code>REQUIRE_CORE=1</code>. Table 4 shows every combination, including that neither guard breaks a run with the real file.</p>
+<p>Two guards live in the suite&rsquo;s <code>conftest.py</code>. <code>--fail-on-skip</code> makes any skip fail the run. <code>REQUIRE_FIXTURES=1</code> makes a pointer fail the test with its reason, the pattern my trading system uses with <code>REQUIRE_CORE=1</code>. Table 3 shows every combination, including that neither guard breaks a run with the real file.</p>
 <div class="post-table"><table>
     <thead><tr><th>Command</th><th>Fixture</th><th>Exit</th><th>Summary</th></tr></thead>
     <tbody>
@@ -669,10 +239,10 @@ SKIPPED [1] suite/test_weights.py:23: data/weights.bin is a Git LFS pointer; run
         <tr><td data-label="Command"><code class="wrap">REQUIRE_FIXTURES=1 pytest</code></td><td data-label="Fixture">real file</td><td class="nw" data-label="Exit">0</td><td data-label="Summary">3 passed</td></tr>
     </tbody>
 </table></div>
-<p class="post-table-note">Table 4. Lab output, part (e). The <code>REQUIRE_FIXTURES</code> failure is reported as an error because it is raised in a fixture. The source fix is <code>lfs: true</code> on the checkout step.</p>
+<p class="post-table-note">Table 3. Lab output, part (e). The <code>REQUIRE_FIXTURES</code> failure is reported as an error because it is raised in a fixture. The source fix is <code>lfs: true</code> on the checkout step.</p>
 <p>The skip-count gate is blunt: a test that skips for a good reason, such as a platform, fails the run too. The environment variable is finer, because only the fixtures that must exist are required.</p>
 <h3>Case study 3: a pipe that hid the exit status</h3>
-<p>In the genomics pipeline, <code>pytest | tail</code> exited 0 while tests failed. A pipeline&rsquo;s status is the status of its last command unless <code>pipefail</code> is set (<a href="https://www.gnu.org/software/bash/manual/html_node/Pipelines.html" target="_blank" rel="noopener noreferrer">Bash manual, Pipelines</a>). A GitHub Actions <code>run:</code> step without a <code>shell:</code> key runs <code>bash -e {0}</code>, which has no <code>pipefail</code>; <code>shell: bash</code> adds <code>-eo pipefail</code> (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener noreferrer">workflow syntax</a>). Table 5 shows the lab&rsquo;s run of a two-test file with one failure under bash 3.2.57, with no network:</p>
+<p>In the genomics pipeline, <code>pytest | tail</code> exited 0 while tests failed. A pipeline&rsquo;s status is the status of its last command unless <code>pipefail</code> is set (<a href="https://www.gnu.org/software/bash/manual/html_node/Pipelines.html" target="_blank" rel="noopener noreferrer">Bash manual, Pipelines</a>). A GitHub Actions <code>run:</code> step without a <code>shell:</code> key runs <code>bash -e {0}</code>, which has no <code>pipefail</code>; <code>shell: bash</code> adds <code>-eo pipefail</code> (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener noreferrer">workflow syntax</a>). Table 4 shows the lab&rsquo;s run of a two-test file with one failure under bash 3.2.57, with no network:</p>
 <div class="post-table"><table>
     <thead><tr><th>Variant</th><th>Command</th><th>Exit</th></tr></thead>
     <tbody>
@@ -682,7 +252,7 @@ SKIPPED [1] suite/test_weights.py:23: data/weights.bin is a Git LFS pointer; run
         <tr><td data-label="Variant">no pipe</td><td data-label="Command"><code class="wrap">pytest pipe_target.py</code></td><td class="nw" data-label="Exit">1</td></tr>
     </tbody>
 </table></div>
-<p class="post-table-note">Table 5. Lab output, part (e). All four print the same last line, &ldquo;1 failed, 1 passed&rdquo;. With <code>bash -e</code>, <code>false | tail -1</code> exits 0; with <code>-o pipefail</code> it exits 1. Every <code>run:</code> step in that pipeline now sets <code>pipefail</code>.</p>
+<p class="post-table-note">Table 4. Lab output, part (e). All four print the same last line, &ldquo;1 failed, 1 passed&rdquo;. With <code>bash -e</code>, <code>false | tail -1</code> exits 0; with <code>-o pipefail</code> it exits 1. Every <code>run:</code> step in that pipeline now sets <code>pipefail</code>.</p>
 <p>Three more come from the genomics and trading repositories.</p>
 <ul>
 <li><b>A frontend type-check job</b> had never run. When it did, 14 type errors had accumulated. One was a button that could not fire.</li>
@@ -728,20 +298,6 @@ def test_one_ulp_perturbation_fails_the_fingerprint(name):
     for nudged in one_ulp_variants(stored):
         assert not matches(recorded, nudged)</code></pre>
 <p class="post-table-note">Snippet 2. <a href="https://github.com/kabartay/fintfm" target="_blank" rel="noopener noreferrer">kabartay/fintfm</a>, <code class="wrap">tests/test_golden_outputs.py</code>, lines 155 to 162, copied exactly.</p>
-<p>Determinism is checked at byte level. The last assertion guards against measuring only the fallback path.</p>
-<pre><code>def test_partition_fits_predicts_and_is_deterministic():
-    X, y = _data()
-    model = _model()
-    kw = {"max_depth": 2, "min_samples_leaf": 0.1, "min_leaf_rows": 20, "random_state": 3}
-    a = PartitionedTFMClassifier(_base(model), **kw).fit(X, y)
-    b = PartitionedTFMClassifier(_base(model), **kw).fit(X, y)
-    pa = a.predict_proba(X[:50])
-    _valid(pa, 50)
-    assert pa.tobytes() == b.predict_proba(X[:50]).tobytes()
-    assert set(a.predict(X[:50])) &lt;= set(a.classes_)
-    # at least one leaf really got its own context, or the test measures only the fallback
-    assert any(e is not None for e in a.leaf_estimators_[0].values())</code></pre>
-<p class="post-table-note">Snippet 3. <a href="https://github.com/kabartay/fintfm" target="_blank" rel="noopener noreferrer">kabartay/fintfm</a>, <code class="wrap">tests/test_large_n.py</code>, lines 51 to 62, copied exactly.</p>
 <p>The extensions&rsquo; client tests use no mocking library. They start a real HTTP server on an ephemeral port in <code>src/test/infrastructure/usageApiClient.test.ts</code> and let each test choose the response, such as a 429 with a numeric or a date-form <code>Retry-After</code> header.</p>
 <p>The next test takes about 13 minutes on a loaded CPU, so it is skipped unless an environment variable and a gitignored checkpoint exist. It is also a strict xfail with the measured failure in the reason. If it ever starts passing, the run fails and someone must look.</p>
 <pre><code>@pytest.mark.skipif(
@@ -755,10 +311,10 @@ def test_one_ulp_perturbation_fails_the_fingerprint(name):
     "on the pinned task; the thresholds are not edited after measuring",
 )
 def test_permutation_attribution_meets_recorded_thresholds_on_pinned_prior_task() -&gt; None:</code></pre>
-<p class="post-table-note">Snippet 4. <a href="https://github.com/kabartay/fintfm" target="_blank" rel="noopener noreferrer">kabartay/fintfm</a>, <code class="wrap">tests/test_attribution_stability.py</code>, lines 74 to 84, copied exactly.</p>
+<p class="post-table-note">Snippet 3. <a href="https://github.com/kabartay/fintfm" target="_blank" rel="noopener noreferrer">kabartay/fintfm</a>, <code class="wrap">tests/test_attribution_stability.py</code>, lines 74 to 84, copied exactly.</p>
 
 <h2 id="ml">Testing ML and scientific code</h2>
-<p>A prediction that does not crash is not yet a meaningful one. ML and scientific code need tests in layers, because a bug in any layer leaves aggregate scores looking fine. Figure 6 lists five layers with an example from my code for each.</p>
+<p>A prediction that does not crash is not yet a meaningful one. ML and scientific code need tests in layers, because a bug in any layer leaves aggregate scores looking fine. Figure 1 lists five layers with an example from my code for each.</p>
 <figure class="post-figure">
 <svg viewBox="0 0 720 390" role="img" aria-labelledby="fig-tl-ml">
 <title id="fig-tl-ml">Five test layers for ML and scientific code, each with the checks to write and an example from my repositories: data, features, model, evaluation, deployment</title>
@@ -806,7 +362,7 @@ def test_permutation_attribution_meets_recorded_thresholds_on_pinned_prior_task(
 <text class="d-small" x="560.0" y="338.5" text-anchor="middle">Python, TypeScript and GraphQL tables</text>
 <text class="d-small" x="560.0" y="355.5" text-anchor="middle">compared; 600 s per-test timeout</text>
 </svg>
-<figcaption>Figure 6. Five layers, the checks that belong in each, and a real example from my repositories, mostly fintfm and the flood platform.</figcaption>
+<figcaption>Figure 1. Five layers, the checks that belong in each, and a real example from my repositories, mostly fintfm and the flood platform.</figcaption>
 </figure>
 <p>For time series, add chronological splits, per-horizon metrics and seasonality (<a href="/blog/backtesting-forecasts-without-leakage">backtesting without leakage</a>, <a href="/blog/credit-card-fraud-honest-cv">honest cross-validation</a>). For physical models, add coordinate-system checks, boundary conditions and conservation laws (<a href="/blog/flood-model-verification-validation">flood model verification</a>, <a href="/blog/flood-model-held-out-terrain">held-out terrain</a>).</p>
 <p>The <a href="/blog/cloud-native-threat-detection-graphs">cyberattack-detection pipeline</a> from an earlier post used five techniques.</p>
@@ -820,7 +376,7 @@ def test_permutation_attribution_meets_recorded_thresholds_on_pinned_prior_task(
 <p>I give no coverage figure for that pipeline.</p>
 
 <h2 id="stance">My quality gates and CI stages</h2>
-<p>This is my stance, not an external standard, and my repositories do not meet it: branch coverage measured on every pull request, a 90 per cent patch target, overall coverage of 80 to 85 per cent on main, mutation testing on critical modules, and full end-to-end validation at release. The nearest public analogue is Google&rsquo;s 90 per cent as a good per-commit lower bound. Figure 7 sets the three CI stages beside what my pipelines run.</p>
+<p>This is my stance, not an external standard, and my repositories do not meet it: branch coverage measured on every pull request, a 90 per cent patch target, overall coverage of 80 to 85 per cent on main, mutation testing on critical modules, and full end-to-end validation at release. The nearest public analogue is Google&rsquo;s 90 per cent as a good per-commit lower bound. Figure 2 sets the three CI stages beside what my pipelines run.</p>
 <figure class="post-figure">
 <svg viewBox="0 0 720 334" role="img" aria-labelledby="fig-tl-ci">
 <title id="fig-tl-ci">Three CI stages: fast feedback with lint, types and unit tests; pre-merge with integration, coverage, security and contracts; scheduled or release with end-to-end, performance, mutation and extended ML evaluation; with what my repositories run at each stage</title>
@@ -866,50 +422,39 @@ def test_permutation_attribution_meets_recorded_thresholds_on_pinned_prior_task(
 <text class="d-small" x="600.0" y="276.0" text-anchor="middle">post-deploy end-to-end blocks tags;</text>
 <text class="d-small" x="600.0" y="293.0" text-anchor="middle">no mutation testing anywhere</text>
 </svg>
-<figcaption>Figure 7. The three CI stages. &ldquo;What I run today&rdquo; is a composite of several repositories, mostly the flood platform and the SaaS monorepo.</figcaption>
+<figcaption>Figure 2. The three CI stages. &ldquo;What I run today&rdquo; is a composite of several repositories, mostly the flood platform and the SaaS monorepo.</figcaption>
 </figure>
 
-<h2 id="tools">Tools in use</h2>
-<p>These are the tools that appear in my repositories, taken from their config files and workflows on 10 December 2026.</p>
+<h2 id="tools">Tools and gaps</h2>
+<p>From config files and workflows on 10 December 2026. Python: <a href="https://docs.pytest.org/en/stable/" target="_blank" rel="noopener noreferrer">pytest</a> 8 and 9 with pytest-asyncio, pytest-cov, <a href="https://pytest-xdist.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">pytest-xdist</a> (local, and two workers in one release job; off in the monorepo&rsquo;s CI), pytest-timeout (600 s per test in the flood platform) and <a href="https://hypothesis.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Hypothesis</a> (3 files in one repository, 4 in another). TypeScript: vitest with the v8 coverage provider, Playwright (24 specs against a staging environment) and <code>node:test</code> in the extensions. Rust: <code>cargo test --locked</code> with clippy at <code>-D warnings</code>. Static checks: Ruff, mypy (flood platform) and import-linter (12 contracts). Codecov, informational, in the two platform repositories.</p>
+<p>Not found in any repository: a mutation tool, a fuzzer, Pact-style contract tests, and Bandit, Semgrep or pip-audit. Where I fall short of the stance above:</p>
 <ul>
-<li><b>Python tests:</b> <a href="https://docs.pytest.org/en/stable/" target="_blank" rel="noopener noreferrer">pytest</a> (8 and 9) with <a href="https://pytest-asyncio.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">pytest-asyncio</a>, pytest-cov on <a href="https://coverage.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">coverage.py</a>, <a href="https://pytest-xdist.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">pytest-xdist</a> (local, and two workers in one release job; off in the monorepo&rsquo;s CI), <a href="https://pypi.org/project/pytest-timeout/" target="_blank" rel="noopener noreferrer">pytest-timeout</a> (600 s per test in the flood platform) and <a href="https://hypothesis.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Hypothesis</a> (3 files in one repository, 4 in another).</li>
-<li><b>TypeScript and browser:</b> <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">vitest</a> with the v8 coverage provider, <a href="https://playwright.dev/" target="_blank" rel="noopener noreferrer">Playwright</a> (24 specs against a staging environment) and <a href="https://nodejs.org/api/test.html" target="_blank" rel="noopener noreferrer">node:test</a> in the extensions.</li>
-<li><b>Rust:</b> <code>cargo test --locked</code> with clippy at <code>-D warnings</code>.</li>
-<li><b>Static checks:</b> <a href="https://docs.astral.sh/ruff/" target="_blank" rel="noopener noreferrer">Ruff</a>, <a href="https://mypy.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">mypy</a> (flood platform) and <a href="https://import-linter.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">import-linter</a> (12 contracts).</li>
-<li><b>Reporting:</b> <a href="https://docs.codecov.com/" target="_blank" rel="noopener noreferrer">Codecov</a>, informational, in the two platform repositories.</li>
-</ul>
-<p>Not found in any repository: a mutation tool, a fuzzer, Pact-style contract tests, and Bandit, Semgrep or pip-audit.</p>
-
-<h2 id="gaps">Where I fall short</h2>
-<ul>
-<li>No stored overall coverage for the two platform repositories, the flood platform or the trading system. Codecov may hold figures for the private ones. I did not query it.</li>
-<li>The patch gate I recommend is not enforced by Codecov. I cannot see the branch-protection settings.</li>
-<li>No mutation testing anywhere. Hypothesis appears in 3 files of the flood platform and 4 of the trading system, and in none of the others. Golden tests are hand-rolled SHA-256 fingerprints, and contract tests are in-house parity checks.</li>
+<li>No stored overall coverage for the two platform repositories, the flood platform or the trading system. Codecov may hold figures for the private ones. I did not query it. The patch gate I recommend is not enforced by Codecov, and I cannot see the branch-protection settings.</li>
+<li>No mutation testing anywhere. Golden tests are hand-rolled SHA-256 fingerprints, and contract tests are in-house parity checks.</li>
 <li>The public repositories have no coverage gate. aava, a game, has no test framework. It has a headless Godot script of about 658 checks, each tied to a bug that really happened.</li>
 <li>Typing and security scanning are thinner than I recommend. mypy runs in the flood platform, a type checker is informational in fintfm, and the extensions use strict tsc. I found a secret scanner on commit and a dependency-licence check, nothing more.</li>
 </ul>
 
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Only Tables 2 to 5 and the lab can be rerun. Every other first-hand number is a text count or a setting read from a private repository on 10 December 2026, not a collected test count.</li>
+<li>Only Tables 1 to 4 and the lab can be rerun. Every other first-hand number is a text count or a setting read from a private repository on 10 December 2026, not a collected test count.</li>
 <li>These are one engineer&rsquo;s repositories. They illustrate the advice. They do not test it.</li>
 <li>The coverage figures cover three small extensions of 49 to 79 tests. They say nothing about a large code base.</li>
 <li>The xdist timings come from one shared machine and a synthetic suite. The 182 s against 130 s figure is a single private run. I have no measured flaky-test rate.</li>
 </ul>
 
 <h2 id="lab">A small lab</h2>
-<p><a href="/assets/blog/testing/testing-lab.zip">Download the lab (zip)</a>, shared with the <a href="/blog/testing-pytest-coverage-codecov">first post</a>. Parts (a) to (c), the coverage and mutation experiments, belong to that post. Part (d) reads the anonymised series in <code>data/coverage_series.json</code> and writes Figures 2, 3 and 5. <code>python -m pytest -q</code> runs the thirteen tests of parts (a) to (d).</p>
-<p>Part (e) is new here. It lives in <code>case_studies/</code>: <code>xdist_suite.py</code> (Case study 1), <code>lfs_suite/</code> (Case study 2) and <code>pipe_target.py</code> with the bash commands in <code>run_case_studies.py</code> (Case study 3). <code>python run_all.py</code> prints every number in Tables 3 to 5 and the machine, and takes about two minutes. <code>python -m pytest -q case_studies/tests</code> runs its eight tests. It needs pytest-xdist and bash as well as pytest and pytest-cov.</p>
-<p>The counter behind Figure 2 is in the lab too. <code>python -m tlab.counttests /path/to/repo --since 2026-01-01 --every 15</code> samples a repository&rsquo;s history with <code>git grep</code>, without a checkout, and prints CSV.</p>
+<p><a href="/assets/blog/testing/testing-lab.zip">Download the lab (zip)</a>, shared with the <a href="/blog/testing-pytest-coverage-codecov">first post</a>. Parts (a) to (c) and (f), the coverage and mutation experiments, belong to that post. Part (d) reads the anonymised series in <code>data/coverage_series.json</code> behind the counts above and writes three SVG plots. <code>python -m pytest -q</code> runs the 18 tests of parts (a) to (d) and (f).</p>
+<p>Part (e) is new here. It lives in <code>case_studies/</code>: <code>xdist_suite.py</code> (Case study 1), <code>lfs_suite/</code> (Case study 2) and <code>pipe_target.py</code> with the bash commands in <code>run_case_studies.py</code> (Case study 3). <code>python run_all.py</code> prints every number in Tables 2 to 4 and the machine, and takes about two minutes (three on a loaded machine). <code>python -m pytest -q case_studies/tests</code> runs its eight tests. It needs pytest-xdist and bash as well as pytest and pytest-cov.</p>
+<p>The counter behind the test counts is in the lab too. <code>python -m tlab.counttests /path/to/repo --since 2026-01-01 --every 15</code> samples a repository&rsquo;s history with <code>git grep</code>, without a checkout, and prints CSV.</p>
 
 <h2 id="sources">Sources</h2>
 <ul class="post-sources">
     <li>Ivankovi&#263;, Petrovi&#263;, Just, Fraser, <a href="https://doi.org/10.1145/3338906.3340459" target="_blank" rel="noopener noreferrer">Code Coverage at Google, ESEC/FSE 2019, pp. 955 to 963</a> (Table 2; read the PDF)</li>
-    <li>Fowler, <a href="https://martinfowler.com/bliki/TestPyramid.html" target="_blank" rel="noopener noreferrer">Test Pyramid</a> (2012, origin Mike Cohn)</li>
-    <li>CI behaviour: <a href="https://www.gnu.org/software/bash/manual/html_node/Pipelines.html" target="_blank" rel="noopener noreferrer">Bash manual, Pipelines</a> (pipefail); <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener noreferrer">GitHub Actions workflow syntax</a> (default shell); <a href="https://github.com/actions/checkout" target="_blank" rel="noopener noreferrer">actions/checkout</a> (<code>lfs</code> input); <a href="https://github.com/git-lfs/git-lfs/blob/main/docs/spec.md" target="_blank" rel="noopener noreferrer">Git LFS specification</a> (pointer files); <a href="https://docs.pytest.org/en/stable/how-to/skipping.html" target="_blank" rel="noopener noreferrer">pytest, skipping tests</a>; <a href="https://pytest-xdist.readthedocs.io/en/stable/distribution.html" target="_blank" rel="noopener noreferrer">pytest-xdist, running tests in parallel</a></li>
+        <li>CI behaviour: <a href="https://www.gnu.org/software/bash/manual/html_node/Pipelines.html" target="_blank" rel="noopener noreferrer">Bash manual, Pipelines</a> (pipefail); <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener noreferrer">GitHub Actions workflow syntax</a> (default shell); <a href="https://github.com/actions/checkout" target="_blank" rel="noopener noreferrer">actions/checkout</a> (<code>lfs</code> input); <a href="https://github.com/git-lfs/git-lfs/blob/main/docs/spec.md" target="_blank" rel="noopener noreferrer">Git LFS specification</a> (pointer files); <a href="https://docs.pytest.org/en/stable/how-to/skipping.html" target="_blank" rel="noopener noreferrer">pytest, skipping tests</a>; <a href="https://pytest-xdist.readthedocs.io/en/stable/distribution.html" target="_blank" rel="noopener noreferrer">pytest-xdist, running tests in parallel</a></li>
     <li>Tools named in &ldquo;Tools in use&rdquo;: <a href="https://docs.pytest.org/en/stable/" target="_blank" rel="noopener noreferrer">pytest</a>, <a href="https://pytest-asyncio.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">pytest-asyncio</a>, <a href="https://coverage.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">coverage.py</a>, <a href="https://pytest-xdist.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">pytest-xdist</a>, <a href="https://pypi.org/project/pytest-timeout/" target="_blank" rel="noopener noreferrer">pytest-timeout</a>, <a href="https://hypothesis.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Hypothesis</a>, <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">vitest</a>, <a href="https://playwright.dev/" target="_blank" rel="noopener noreferrer">Playwright</a>, <a href="https://nodejs.org/api/test.html" target="_blank" rel="noopener noreferrer">node:test</a>, <a href="https://docs.astral.sh/ruff/" target="_blank" rel="noopener noreferrer">Ruff</a>, <a href="https://mypy.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">mypy</a>, <a href="https://import-linter.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">import-linter</a>, <a href="https://docs.codecov.com/" target="_blank" rel="noopener noreferrer">Codecov</a></li>
     <li>Public repositories quoted: <a href="https://github.com/kabartay/fintfm" target="_blank" rel="noopener noreferrer">fintfm</a>, <a href="https://github.com/kabartay/tokenwatchclaude" target="_blank" rel="noopener noreferrer">tokenwatchclaude</a>, <a href="https://github.com/kabartay/jobwatch" target="_blank" rel="noopener noreferrer">jobwatch</a>, <a href="https://github.com/kabartay/citewatch" target="_blank" rel="noopener noreferrer">citewatch</a>, <a href="https://github.com/kabartay/aava" target="_blank" rel="noopener noreferrer">aava</a></li>
-    <li>Related posts: <a href="/blog/testing-pytest-coverage-codecov">Tests, Coverage and Codecov</a>, <a href="/blog/cloud-native-threat-detection-graphs">cyberattack detection in two stages</a>, <a href="/blog/backtesting-forecasts-without-leakage">backtesting without leakage</a>, <a href="/blog/credit-card-fraud-honest-cv">honest cross-validation</a>, <a href="/blog/flood-model-verification-validation">flood model verification</a>, <a href="/blog/flood-model-held-out-terrain">held-out terrain</a>, <a href="/blog/aava-game">aava</a></li>
+    <li>Related posts: <a href="/blog/testing-pytest-coverage-codecov">Coverage and Codecov: What the Numbers Do Not Say</a>, <a href="/blog/cloud-native-threat-detection-graphs">cyberattack detection in two stages</a>, <a href="/blog/backtesting-forecasts-without-leakage">backtesting without leakage</a>, <a href="/blog/credit-card-fraud-honest-cv">honest cross-validation</a>, <a href="/blog/flood-model-verification-validation">flood model verification</a>, <a href="/blog/flood-model-held-out-terrain">held-out terrain</a>, <a href="/blog/aava-game">aava</a></li>
     <li><a href="/assets/blog/testing/testing-lab.zip">testing-lab.zip</a>, the lab described above</li>
 </ul>
 
