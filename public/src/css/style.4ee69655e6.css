@@ -2153,6 +2153,13 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
     .post-table th { text-wrap: balance; }
     .post-table td { text-wrap: pretty; }
     .post-table .nw { white-space: nowrap; }   /* a column whose header or labels should stay on one line */
+    .post-table.oneline th, .post-table.oneline td { white-space: nowrap; text-wrap: nowrap; }   /* every header and value on one line; a table wider than the column scrolls sideways */
+    .post-table.oneline th.two { white-space: normal; text-wrap: balance; }   /* a long header that may take two lines */
+    .post-table.oneline tr.group td { white-space: normal; }   /* a heading row inside the table spans it and may wrap */
+}
+/* Wide screens: a one-line or spread table may grow past the text column, centred on it, before it scrolls */
+@media (min-width: 1100px) {
+    .post-table.oneline, .post-table.spread { width: max-content; min-width: 100%; max-width: min(980px, calc(100vw - 6rem)); margin-left: 50%; transform: translateX(-50%); }
     .post-table .w10 { min-width: 10rem; }
     .post-table .w12 { min-width: 12rem; }
     .post-table .w15 { min-width: 15rem; }
