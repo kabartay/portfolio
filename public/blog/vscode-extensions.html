@@ -295,22 +295,22 @@ return Math.max(err.retryAfterSeconds ?? 0, MIN_RATE_LIMIT_BACKOFF_SECONDS);</co
 
                 <h2 id="diagnosing">Diagnosing it with a window id</h2>
 
-                <p>The missing piece is a line for every request, not only the failures, tagged with the window that sent it. The id has to be per window. <code>vscode.env.sessionId</code> is documented as "A unique identifier for the current session. Changes each time the editor is started" (<a href="https://code.visualstudio.com/api/references/vscode-api" target="_blank" rel="noopener noreferrer">VS Code API reference</a>, read 2026-12-10), so windows of one launch should share it; it identifies the launch, which is useful for grouping log files but not for telling windows apart. A random id drawn at activation does, because each window has its own extension host. This is proposed code, not in the repository:</p>
+                <p>The missing piece is a line for every request, not only the failures, tagged with the window that sent it. The id has to be per window. <code>vscode.env.sessionId</code> is documented as "A unique identifier for the current session. Changes each time the editor is started" (<a href="https://code.visualstudio.com/api/references/vscode-api" target="_blank" rel="noopener noreferrer">VS Code API reference</a>, read 2026-12-10), so windows of one launch should share it; it identifies the launch, which is useful for grouping log files but not for telling windows apart. A random id drawn at activation does, because each window has its own extension host. Tokenwatch now does this. The change was merged on 10 December 2026 and ships in the next release; in <code>src/extension.ts</code> and <code>src/application/usageService.ts</code> it reduces to:</p>
 
-                <pre><code class="language-typescript">import { randomBytes } from 'crypto';
+                <pre><code class="language-typescript">import { randomUUID } from 'crypto';
 
 // Once per activation, so once per window.
-const WINDOW_ID = randomBytes(3).toString('hex');
+const windowId = randomUUID().slice(0, 8);
 
 // In UsageService.resolve(), for every outcome, success or failure:
-log.info(`req win=${WINDOW_ID} status=${status} retry_after=${retryAfter ?? 'none'}`);</code></pre>
+log.info(`request window=${windowId} status=${status} retry_after=${retryAfter ?? '-'}`);</code></pre>
 
-                <p>VS Code's log channel adds the timestamp, so a day of logs looks like this (invented lines showing the format; the lab prints a simulated day in the same shape, with seconds since the start for the time):</p>
+                <p>VS Code's log channel adds the timestamp, so a day of logs looks like this (invented lines showing the format; the lab prints a simulated day with the same fields, with seconds since the start for the time):</p>
 
-                <pre><code class="language-text">2026-12-10 09:14:02.113 [info] req win=a3f9c1 status=200 retry_after=none
-2026-12-10 09:17:02.108 [info] req win=a3f9c1 status=200 retry_after=none
-2026-12-10 09:18:41.870 [info] req win=7be204 status=429 retry_after=0
-2026-12-10 09:21:41.902 [info] req win=7be204 status=200 retry_after=none</code></pre>
+                <pre><code class="language-text">2026-12-10 09:14:02.113 [info] request window=a3f9c1d2 status=200 retry_after=-
+2026-12-10 09:17:02.108 [info] request window=a3f9c1d2 status=200 retry_after=-
+2026-12-10 09:18:41.870 [info] request window=7be204e1 status=429 retry_after=0
+2026-12-10 09:21:41.902 [info] request window=7be204e1 status=200 retry_after=-</code></pre>
 
                 <p>The analysis needs only the log files from every window, merged and sorted by time:</p>
 
