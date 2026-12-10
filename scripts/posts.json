@@ -2,6 +2,7 @@
   "start_here": ["cloud-native-threat-detection-graphs", "fintfm", "jile-tree"],
   "series": {"Jile": ["jile-tree", "placing-and-dating-y-tree", "ancestry-kinship-ancient-genomes", "ancient-y-dna-data-quality", "building-y-branches-ancient-dna"], "Flood models": ["flood-model-verification-validation", "flood-model-held-out-terrain", "climate-allowances-flood-scenarios", "sentinel-1-flood-check", "flood-pipeline-lessons"], "PhD": ["neutrinos-from-flaring-blazars", "neutrino-phd-road-field-people", "eight-practices-neutrino-phd"]},
   "posts": {
+    "testing-pytest-coverage-codecov": {"tags": ["Tools", "MLOps", "Evaluation"]},
     "graph-neural-networks-in-practice": {"tags": ["Machine Learning", "AI research", "Agents"]},
     "knowledge-graphs-for-ml-and-agents": {"tags": ["Machine Learning", "LLM", "Agents"]},
     "aether-network-digital-twin-gnn": {"tags": ["Machine Learning", "MLOps", "Agents"]},

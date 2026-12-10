@@ -6,7 +6,17 @@
     <atom:link href="https://www.organokov.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Posts on production ML, MLOps, LLM serving, and my own projects.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Tests, Coverage and Codecov: What the Numbers Do and Do Not Say</title>
+      <link>https://www.organokov.com/blog/testing-pytest-coverage-codecov</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/testing-pytest-coverage-codecov</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>What coverage measures and misses, how Codecov gates a merge, and what my repos show, with a mutation-testing lab.</description>
+      <category>Tools</category>
+      <category>MLOps</category>
+      <category>Evaluation</category>
+    </item>
     <item>
       <title>Graph Neural Networks: What They Learn and When They Help</title>
       <link>https://www.organokov.com/blog/graph-neural-networks-in-practice</link>

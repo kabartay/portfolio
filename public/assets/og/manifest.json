@@ -52,6 +52,7 @@
   "sentinel-1-flood-check": "704c397bac32d4eabe5aaa42ceb25b2001d6717e8058ea419a1dd6ec0214e40f",
   "solar-filament-segmentation": "278f081a550418e3eb0ac081ae6041f604d7f27a75e6b550fce96fff0a94a275",
   "temporal-llm-pipelines": "a0afb28da5b4e7f2a78a4513241a3ee77587d1087ba5d6e7ac7f59c5e3ba729a",
+  "testing-pytest-coverage-codecov": "17a6745ab3c3c4e6603bef4807d127689235628b3fff3f3d4e0612509ceb017d",
   "turing-data-study-groups": "2b12ad86591e0fce16b0da9cbd099b9aad8c934d322a0232924ad91772bf575a",
   "understanding-clouds-segmentation": "3e02feca85d368941c5abd3eee14f3f0913fdea5f9b5f0dfc07bea31fa0182f0",
   "vllm-throughput": "8b7db25cc16f502b133a9e178bafd18caf8e0724fc393c1add9132e2f7d64044",
