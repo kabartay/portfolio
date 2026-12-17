@@ -1,70 +1,486 @@
 {
-  "start_here": ["cloud-native-threat-detection-graphs", "fintfm", "jile-tree"],
-  "series": {"Jile": ["jile-tree", "placing-and-dating-y-tree", "ancestry-kinship-ancient-genomes", "ancient-y-dna-data-quality", "building-y-branches-ancient-dna"], "Flood models": ["flood-model-verification-validation", "flood-model-held-out-terrain", "climate-allowances-flood-scenarios", "sentinel-1-flood-check", "flood-pipeline-lessons"], "PhD": ["neutrinos-from-flaring-blazars", "neutrino-phd-road-field-people", "eight-practices-neutrino-phd"], "Testing": ["testing-pytest-coverage-codecov", "testing-in-practice-across-my-repos"], "Graphs": ["graph-neural-networks-in-practice", "knowledge-graphs-for-ml-and-agents"], "Conformal": ["conformal-prediction-exchangeability", "conformal-prediction-shift-surrogates"]},
+  "start_here": [
+    "cloud-native-threat-detection-graphs",
+    "fintfm",
+    "jile-tree"
+  ],
+  "series": {
+    "Jile": [
+      "jile-tree",
+      "placing-and-dating-y-tree",
+      "ancestry-kinship-ancient-genomes",
+      "ancient-y-dna-data-quality",
+      "building-y-branches-ancient-dna"
+    ],
+    "Flood models": [
+      "flood-model-verification-validation",
+      "flood-model-held-out-terrain",
+      "climate-allowances-flood-scenarios",
+      "sentinel-1-flood-check",
+      "flood-pipeline-lessons"
+    ],
+    "PhD": [
+      "neutrinos-from-flaring-blazars",
+      "neutrino-phd-road-field-people",
+      "eight-practices-neutrino-phd"
+    ],
+    "Testing": [
+      "testing-pytest-coverage-codecov",
+      "testing-in-practice-across-my-repos"
+    ],
+    "Graphs": [
+      "graph-neural-networks-in-practice",
+      "knowledge-graphs-for-ml-and-agents"
+    ],
+    "Conformal": [
+      "conformal-prediction-exchangeability",
+      "conformal-prediction-shift-surrogates"
+    ]
+  },
   "posts": {
-    "probability-calibration": {"tags": ["Machine Learning", "Evaluation", "AI research"]},
-    "conformal-prediction-exchangeability": {"tags": ["Machine Learning", "Evaluation", "AI research"]},
-    "conformal-prediction-shift-surrogates": {"tags": ["Machine Learning", "Evaluation", "Forecasting"]},
-    "testing-pytest-coverage-codecov": {"tags": ["Tools", "MLOps", "Evaluation"]},
-    "testing-in-practice-across-my-repos": {"tags": ["Tools", "MLOps", "Projects"]},
-    "graph-neural-networks-in-practice": {"tags": ["Machine Learning", "AI research", "Agents"]},
-    "knowledge-graphs-for-ml-and-agents": {"tags": ["Machine Learning", "LLM", "Agents"]},
-    "aether-network-digital-twin-gnn": {"tags": ["Machine Learning", "MLOps", "Agents"]},
-    "eight-practices-neutrino-phd": {"tags": ["Astrophysics", "Machine Learning", "Evaluation"]},
-    "neutrino-phd-road-field-people": {"tags": ["Astrophysics", "Projects"]},
-    "backtesting-forecasts-without-leakage": {"tags": ["Forecasting", " Evaluation"]},
-    "eu-ai-act-for-ml-engineers": {"tags": ["Responsible AI", " MLOps"]},
-    "cheap-gpu-runs-side-projects": {"tags": ["Tools", " MLOps"]},
-    "why-svelte": {"tags": ["Projects", "Tools"]},
-    "render-in-practice": {"tags": ["Tools", "MLOps", "Projects"]},
-    "probabilistic-forecasting-quantiles": {"tags": ["Machine Learning", "Kaggle", "Evaluation", "Forecasting"]},
-    "parallel-coding-agents-lessons": {"tags": ["Agents", "Tools", "LLM"]},
-    "rust-inside-python-pipeline": {"tags": ["Tools", "MLOps"]},
-    "flood-pipeline-lessons": {"tags": ["Climate", "MLOps", "Geo"]},
-    "sentinel-1-flood-check": {"tags": ["Climate", "Geo"]},
-    "climate-allowances-flood-scenarios": {"tags": ["Climate", "Machine Learning"]},
-    "flood-model-held-out-terrain": {"tags": ["Machine Learning", "Climate", "Evaluation", "Geo"]},
-    "flood-model-verification-validation": {"tags": ["Machine Learning", "Climate", "Evaluation", "Geo"]},
-    "building-y-branches-ancient-dna": {"tags": ["Genomics", "Projects"]},
-    "ancient-y-dna-data-quality": {"tags": ["Genomics", "Projects"]},
-    "ancestry-kinship-ancient-genomes": {"tags": ["Genomics", "Projects"]},
-    "placing-and-dating-y-tree": {"tags": ["Genomics", "Projects"]},
-    "neutrinos-from-flaring-blazars": {"tags": ["Astrophysics", "Machine Learning"]},
-    "agent-harness-engineering": {"tags": ["Tools", "LLM", "Agents"]},
-    "agent-skills-in-practice": {"tags": ["Tools", "LLM", "Agents"]},
-    "claude-md-in-practice": {"tags": ["Tools", "LLM", "Agents"]},
-    "clean-architecture-python-rust-typescript": {"tags": ["Tools", "MLOps"]},
-    "llm-observability": {"tags": ["LLM", "MLOps"]},
-    "resilient-llm-client": {"tags": ["LLM", "MLOps"]},
-    "concurrency-limits-ai-workers": {"tags": ["MLOps", "LLM"]},
-    "memory-guards-python-workers": {"tags": ["MLOps", "Document AI"]},
-    "prompts-caching-tracing": {"tags": ["LLM", "MLOps", "Evaluation"]},
-    "openspec-coding-agents": {"tags": ["LLM", "Tools", "MLOps", "Agents"]},
-    "cloud-native-threat-detection-graphs": {"tags": ["Machine Learning", "AI research", "Security", "Evaluation", "MLOps"]},
-    "pseudonymising-personal-data-llm": {"tags": ["LLM", "Security", "Evaluation", "Responsible AI"]},
-    "decision-models-jev": {"tags": ["LLM", "Evaluation"]},
-    "fintfm": {"tags": ["Machine Learning", "Projects", "Evaluation", "Finance"]},
-    "jile-tree": {"tags": ["Genomics", "Projects"]},
-    "kestrel": {"tags": ["Machine Learning", "Projects", "Evaluation", "Finance"]},
-    "llm-extraction-validation": {"tags": ["Document AI", "LLM", "Evaluation"]},
-    "pdf-tables-to-spreadsheets": {"tags": ["Document AI"]},
-    "zero-label-document-classification": {"tags": ["Document AI", "Machine Learning", "Evaluation"]},
-    "temporal-llm-pipelines": {"tags": ["Document AI", "MLOps"]},
-    "reproducible-llm-evaluation-mlflow": {"tags": ["LLM", "MLOps", "Evaluation"]},
-    "llm-service-vertex-ai": {"tags": ["LLM", "MLOps", "Inference"]},
-    "vllm-throughput": {"tags": ["LLM", "MLOps", "Evaluation", "Inference"]},
-    "credit-card-fraud-honest-cv": {"tags": ["Machine Learning", "Projects", "Evaluation", "Finance", "Kaggle"]},
-    "solar-filament-segmentation": {"tags": ["Machine Learning", "Projects", "Evaluation", "Kaggle", "Computer Vision"]},
-    "kagglex-mentorship-melanoma": {"tags": ["Machine Learning", "Projects", "Kaggle", "Computer Vision"]},
-    "turing-data-study-groups": {"tags": ["Machine Learning", "AI research"]},
-    "understanding-clouds-segmentation": {"tags": ["Machine Learning", "Projects", "Kaggle", "Computer Vision", "Climate", "Geo"]},
-    "kserve-meets-vllm": {"tags": ["LLM", "MLOps", "Inference"]},
-    "kubeflow-mlops": {"tags": ["MLOps"]},
-    "free-ml-courses": {"tags": ["Machine Learning", "Projects", "Tools"]},
-    "aava-game": {"tags": ["Projects"]},
-    "vscode-extensions": {"tags": ["Tools", "Projects"]},
-    "circassian-dna-chatbot": {"tags": ["LLM", "Genomics", "Projects"]},
-    "ethical-ai-bias-detection": {"tags": ["Machine Learning", "AI research", "Evaluation", "Responsible AI"]},
-    "future-of-agi": {"tags": ["AI research"]}
+    "probability-calibration": {
+      "tags": [
+        "Machine Learning",
+        "Evaluation",
+        "AI research"
+      ]
+    },
+    "conformal-prediction-exchangeability": {
+      "tags": [
+        "Machine Learning",
+        "Evaluation",
+        "AI research"
+      ]
+    },
+    "conformal-prediction-shift-surrogates": {
+      "tags": [
+        "Machine Learning",
+        "Evaluation",
+        "Forecasting"
+      ]
+    },
+    "testing-pytest-coverage-codecov": {
+      "tags": [
+        "Tools",
+        "MLOps",
+        "Evaluation"
+      ]
+    },
+    "testing-in-practice-across-my-repos": {
+      "tags": [
+        "Tools",
+        "MLOps",
+        "Projects"
+      ]
+    },
+    "graph-neural-networks-in-practice": {
+      "tags": [
+        "Machine Learning",
+        "AI research",
+        "Agents"
+      ]
+    },
+    "knowledge-graphs-for-ml-and-agents": {
+      "tags": [
+        "Machine Learning",
+        "LLM",
+        "Agents"
+      ]
+    },
+    "aether-network-digital-twin-gnn": {
+      "tags": [
+        "Machine Learning",
+        "MLOps",
+        "Agents"
+      ]
+    },
+    "eight-practices-neutrino-phd": {
+      "tags": [
+        "Astrophysics",
+        "Machine Learning",
+        "Evaluation"
+      ]
+    },
+    "neutrino-phd-road-field-people": {
+      "tags": [
+        "Astrophysics",
+        "Projects"
+      ]
+    },
+    "backtesting-forecasts-without-leakage": {
+      "tags": [
+        "Forecasting",
+        " Evaluation"
+      ]
+    },
+    "eu-ai-act-for-ml-engineers": {
+      "tags": [
+        "Responsible AI",
+        " MLOps"
+      ]
+    },
+    "cheap-gpu-runs-side-projects": {
+      "tags": [
+        "Tools",
+        " MLOps"
+      ]
+    },
+    "why-svelte": {
+      "tags": [
+        "Projects",
+        "Tools"
+      ]
+    },
+    "render-in-practice": {
+      "tags": [
+        "Tools",
+        "MLOps",
+        "Projects"
+      ]
+    },
+    "probabilistic-forecasting-quantiles": {
+      "tags": [
+        "Machine Learning",
+        "Kaggle",
+        "Evaluation",
+        "Forecasting"
+      ]
+    },
+    "parallel-coding-agents-lessons": {
+      "tags": [
+        "Agents",
+        "Tools",
+        "LLM"
+      ]
+    },
+    "rust-inside-python-pipeline": {
+      "tags": [
+        "Tools",
+        "MLOps"
+      ]
+    },
+    "flood-pipeline-lessons": {
+      "tags": [
+        "Climate",
+        "MLOps",
+        "Geo"
+      ]
+    },
+    "sentinel-1-flood-check": {
+      "tags": [
+        "Climate",
+        "Geo"
+      ]
+    },
+    "climate-allowances-flood-scenarios": {
+      "tags": [
+        "Climate",
+        "Machine Learning"
+      ]
+    },
+    "flood-model-held-out-terrain": {
+      "tags": [
+        "Machine Learning",
+        "Climate",
+        "Evaluation",
+        "Geo"
+      ]
+    },
+    "flood-model-verification-validation": {
+      "tags": [
+        "Machine Learning",
+        "Climate",
+        "Evaluation",
+        "Geo"
+      ]
+    },
+    "building-y-branches-ancient-dna": {
+      "tags": [
+        "Genomics",
+        "Projects"
+      ]
+    },
+    "ancient-y-dna-data-quality": {
+      "tags": [
+        "Genomics",
+        "Projects"
+      ]
+    },
+    "ancestry-kinship-ancient-genomes": {
+      "tags": [
+        "Genomics",
+        "Projects"
+      ]
+    },
+    "placing-and-dating-y-tree": {
+      "tags": [
+        "Genomics",
+        "Projects"
+      ]
+    },
+    "neutrinos-from-flaring-blazars": {
+      "tags": [
+        "Astrophysics",
+        "Machine Learning"
+      ]
+    },
+    "agent-harness-engineering": {
+      "tags": [
+        "Tools",
+        "LLM",
+        "Agents"
+      ]
+    },
+    "agent-skills-in-practice": {
+      "tags": [
+        "Tools",
+        "LLM",
+        "Agents"
+      ]
+    },
+    "claude-md-in-practice": {
+      "tags": [
+        "Tools",
+        "LLM",
+        "Agents"
+      ]
+    },
+    "clean-architecture-python-rust-typescript": {
+      "tags": [
+        "Tools",
+        "MLOps"
+      ]
+    },
+    "llm-observability": {
+      "tags": [
+        "LLM",
+        "MLOps"
+      ]
+    },
+    "resilient-llm-client": {
+      "tags": [
+        "LLM",
+        "MLOps"
+      ]
+    },
+    "concurrency-limits-ai-workers": {
+      "tags": [
+        "MLOps",
+        "LLM"
+      ]
+    },
+    "memory-guards-python-workers": {
+      "tags": [
+        "MLOps",
+        "Document AI"
+      ]
+    },
+    "prompts-caching-tracing": {
+      "tags": [
+        "LLM",
+        "MLOps",
+        "Evaluation"
+      ]
+    },
+    "openspec-coding-agents": {
+      "tags": [
+        "LLM",
+        "Tools",
+        "MLOps",
+        "Agents"
+      ]
+    },
+    "cloud-native-threat-detection-graphs": {
+      "tags": [
+        "Machine Learning",
+        "AI research",
+        "Security",
+        "Evaluation",
+        "MLOps"
+      ]
+    },
+    "pseudonymising-personal-data-llm": {
+      "tags": [
+        "LLM",
+        "Security",
+        "Evaluation",
+        "Responsible AI"
+      ]
+    },
+    "decision-models-jev": {
+      "tags": [
+        "LLM",
+        "Evaluation"
+      ]
+    },
+    "fintfm": {
+      "tags": [
+        "Machine Learning",
+        "Projects",
+        "Evaluation",
+        "Finance"
+      ]
+    },
+    "jile-tree": {
+      "tags": [
+        "Genomics",
+        "Projects"
+      ]
+    },
+    "kestrel": {
+      "tags": [
+        "Machine Learning",
+        "Projects",
+        "Evaluation",
+        "Finance"
+      ]
+    },
+    "llm-extraction-validation": {
+      "tags": [
+        "Document AI",
+        "LLM",
+        "Evaluation"
+      ]
+    },
+    "pdf-tables-to-spreadsheets": {
+      "tags": [
+        "Document AI"
+      ]
+    },
+    "zero-label-document-classification": {
+      "tags": [
+        "Document AI",
+        "Machine Learning",
+        "Evaluation"
+      ]
+    },
+    "temporal-llm-pipelines": {
+      "tags": [
+        "Document AI",
+        "MLOps"
+      ]
+    },
+    "reproducible-llm-evaluation-mlflow": {
+      "tags": [
+        "LLM",
+        "MLOps",
+        "Evaluation"
+      ]
+    },
+    "llm-service-vertex-ai": {
+      "tags": [
+        "LLM",
+        "MLOps",
+        "Inference"
+      ]
+    },
+    "vllm-throughput": {
+      "tags": [
+        "LLM",
+        "MLOps",
+        "Evaluation",
+        "Inference"
+      ]
+    },
+    "credit-card-fraud-honest-cv": {
+      "tags": [
+        "Machine Learning",
+        "Projects",
+        "Evaluation",
+        "Finance",
+        "Kaggle"
+      ]
+    },
+    "solar-filament-segmentation": {
+      "tags": [
+        "Machine Learning",
+        "Projects",
+        "Evaluation",
+        "Kaggle",
+        "Computer Vision"
+      ]
+    },
+    "kagglex-mentorship-melanoma": {
+      "tags": [
+        "Machine Learning",
+        "Projects",
+        "Kaggle",
+        "Computer Vision"
+      ]
+    },
+    "turing-data-study-groups": {
+      "tags": [
+        "Machine Learning",
+        "AI research"
+      ]
+    },
+    "humanitys-first-exam-tasks": {
+      "tags": [
+        "Kaggle",
+        "Evaluation",
+        "LLM",
+        "Computer Vision"
+      ]
+    },
+    "understanding-clouds-segmentation": {
+      "tags": [
+        "Machine Learning",
+        "Projects",
+        "Kaggle",
+        "Computer Vision",
+        "Climate",
+        "Geo"
+      ]
+    },
+    "kserve-meets-vllm": {
+      "tags": [
+        "LLM",
+        "MLOps",
+        "Inference"
+      ]
+    },
+    "kubeflow-mlops": {
+      "tags": [
+        "MLOps"
+      ]
+    },
+    "free-ml-courses": {
+      "tags": [
+        "Machine Learning",
+        "Projects",
+        "Tools"
+      ]
+    },
+    "aava-game": {
+      "tags": [
+        "Projects"
+      ]
+    },
+    "vscode-extensions": {
+      "tags": [
+        "Tools",
+        "Projects"
+      ]
+    },
+    "circassian-dna-chatbot": {
+      "tags": [
+        "LLM",
+        "Genomics",
+        "Projects"
+      ]
+    },
+    "ethical-ai-bias-detection": {
+      "tags": [
+        "Machine Learning",
+        "AI research",
+        "Evaluation",
+        "Responsible AI"
+      ]
+    },
+    "future-of-agi": {
+      "tags": [
+        "AI research"
+      ]
+    }
   }
 }
