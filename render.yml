@@ -177,6 +177,9 @@ services:
         source: /blog/probability-calibration
         destination: /blog/probability-calibration.html
       - type: rewrite
+        source: /blog/humanitys-first-exam-tasks
+        destination: /blog/humanitys-first-exam-tasks.html
+      - type: rewrite
         source: /blog/aether-network-digital-twin-gnn
         destination: /blog/aether-network-digital-twin-gnn.html
       - type: rewrite
