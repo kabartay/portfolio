@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -178,7 +178,7 @@
 
                 <h2 id="four-ways-to-score-a-document">Four ways to score a document</h2>
                 <p>Once labels have descriptions, there are four common ways to pick one. They differ in cost, in how they fail, and in what you must supply.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <thead><tr><th>Method</th><th>How it scores</th><th>Cost per document</th><th>Main weakness</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Method">Embedding similarity</td><td data-label="How it scores">Cosine to label vectors</td><td data-label="Cost per document">One encode per document</td><td data-label="Main weakness">Similar classes blur</td></tr>
@@ -517,7 +517,7 @@ def score(texts):                      # base = cached prompt prefix: instructio
                 <p><strong>Limits of this section.</strong> It is one corpus. Wikipedia abstracts open with a defining sentence ("X is a Y") and are well represented in what these models were trained on, which makes classes easier than a contract bundle; the ranking on a construction bundle needs its own measurement. The labels are machine-generated, so some errors are the dataset's. The LLM is one small model with one prompt, scored on first tokens; a larger or hosted model, or a different answer format, could score differently, and I did not run either.</p>
 
                 <h2 id="decision-guide">Decision guide</h2>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <thead><tr><th>Situation</th><th>Start with</th><th>Evidence</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Situation">No examples, clear descriptions</td><td data-label="Start with">Descriptions plus margin threshold</td><td data-label="Evidence">0.80 synthetic, 0.81 real</td></tr>

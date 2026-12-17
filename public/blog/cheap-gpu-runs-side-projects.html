@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -191,16 +191,16 @@
 
                 <h2 id="the-model-behind-the-numbers">The model behind the numbers</h2>
                 <p>The lab prices every run under five assumptions, which later sections refer back to. Where each kind of number comes from:</p>
-<div class="post-table"><table>
+<div class="post-table wide"><table>
 <thead><tr><th class="nw">Quantity</th><th class="nw">Kind</th><th class="nw">Source</th></tr></thead>
 <tbody>
-<tr><td data-label="Quantity">Hourly prices, limits, billing rules</td><td data-label="Kind">Quoted</td><td data-label="Source">Provider pages, read 5 and 7 December 2026</td></tr>
-<tr><td data-label="Quantity">One pod run: 178 s training, 7 min total</td><td data-label="Kind">Measured once</td><td data-label="Source">My RunPod A40 run, November 2026</td></tr>
-<tr><td data-label="Quantity">Start-up 4 min</td><td data-label="Kind">Assumed</td><td data-label="Source">Taken from that one run; varied 2 to 8 min below</td></tr>
-<tr><td data-label="Quantity">Failure rate 0.02 per hour</td><td data-label="Kind">Assumed</td><td data-label="Source">No provider figure</td></tr>
-<tr><td data-label="Quantity">Preemption rate 0.25 per hour</td><td data-label="Kind">Assumed</td><td data-label="Source">No provider figure; varied below, and compared with my measured rates in the Spot section</td></tr>
-<tr><td data-label="Quantity">Preemptions per VM-hour, by machine family</td><td data-label="Kind">Measured</td><td data-label="Source">Audit-log counts of my own Spot VMs, 6 to 8 December 2026</td></tr>
-<tr><td data-label="Quantity">Break-even rates, spreads, costs</td><td data-label="Kind">Computed</td><td data-label="Source">The lab, from the inputs above</td></tr>
+<tr><td data-label="Quantity" class="nw">Hourly prices, limits, billing rules</td><td data-label="Kind" class="nw">Quoted</td><td data-label="Source">Provider pages, read 5 and 7 December 2026</td></tr>
+<tr><td data-label="Quantity" class="nw">One pod run: 178 s training, 7 min total</td><td data-label="Kind" class="nw">Measured once</td><td data-label="Source">My RunPod A40 run, November 2026</td></tr>
+<tr><td data-label="Quantity" class="nw">Start-up 4 min</td><td data-label="Kind" class="nw">Assumed</td><td data-label="Source">Taken from that one run; varied 2 to 8 min below</td></tr>
+<tr><td data-label="Quantity" class="nw">Failure rate 0.02 per hour</td><td data-label="Kind" class="nw">Assumed</td><td data-label="Source">No provider figure</td></tr>
+<tr><td data-label="Quantity" class="nw">Preemption rate 0.25 per hour</td><td data-label="Kind" class="nw">Assumed</td><td data-label="Source">No provider figure; varied below, and compared with my measured rates in the Spot section</td></tr>
+<tr><td data-label="Quantity" class="nw">Preemptions per VM-hour, by machine family</td><td data-label="Kind" class="nw">Measured</td><td data-label="Source">Audit-log counts of my own Spot VMs, 6 to 8 December 2026</td></tr>
+<tr><td data-label="Quantity" class="nw">Break-even rates, spreads, costs</td><td data-label="Kind" class="nw">Computed</td><td data-label="Source">The lab, from the inputs above</td></tr>
 </tbody>
 </table></div>
 
@@ -373,12 +373,12 @@
                 </figure>
                 <p>What the counts do not support is a constant rate. Three of the five T4 preemptions fell within two hours of each other on one day, and two of the five preempted runs lasted under 15 minutes, after one run of about 23 hours. The Poisson spreads above therefore understate how bunched bad hours can be. The T4 VM also logged 26 start or insert events for 5 preemptions: many were retries that failed on quota, which the log extract does not show as an error. Waiting for quota or capacity is a cost this model leaves out. Two inputs stay unmeasured: start-up (the log records the API call, not boot time) and failure rate (it holds no job outcomes).</p>
                 <p>Rerunning the 8-hour case at these rates, with the lab's 0.02 failures per hour and 4-minute start-up, on the Spot L4 price (the VMs measured are not L4 machines, so this shows the effect of the rate, not the price of those VMs):</p>
-                <div class="post-table"><table>
-<thead><tr><th class="nw">Preemptions per hour</th><th class="nw">Spot, no checkpoints (USD)</th><th class="nw">Spot, checkpoint every 15 min (USD)</th></tr></thead>
+                <div class="post-table tight"><table>
+<thead><tr><th class="nw">Preemptions per hour</th><th class="nw">Spot, no checkpoints (USD)</th><th class="nw">Spot, 15 min checkpoints (USD)</th></tr></thead>
 <tbody>
-<tr><td class="nw" data-label="Preemptions per hour">0.10 (measured, low)</td><td class="nw" data-label="Spot, no checkpoints (USD)">5.79</td><td class="nw" data-label="Spot, checkpoint every 15 min (USD)">3.61</td></tr>
-<tr><td class="nw" data-label="Preemptions per hour">0.17 (measured, high)</td><td class="nw" data-label="Spot, no checkpoints (USD)">7.97</td><td class="nw" data-label="Spot, checkpoint every 15 min (USD)">3.65</td></tr>
-<tr><td class="nw" data-label="Preemptions per hour">0.25 (assumed)</td><td class="nw" data-label="Spot, no checkpoints (USD)">12.26</td><td class="nw" data-label="Spot, checkpoint every 15 min (USD)">3.71</td></tr>
+<tr><td class="nw" data-label="Preemptions per hour">0.10 (measured, low)</td><td class="nw" data-label="Spot, no checkpoints (USD)">5.79</td><td class="nw" data-label="Spot, 15 min checkpoints (USD)">3.61</td></tr>
+<tr><td class="nw" data-label="Preemptions per hour">0.17 (measured, high)</td><td class="nw" data-label="Spot, no checkpoints (USD)">7.97</td><td class="nw" data-label="Spot, 15 min checkpoints (USD)">3.65</td></tr>
+<tr><td class="nw" data-label="Preemptions per hour">0.25 (assumed)</td><td class="nw" data-label="Spot, no checkpoints (USD)">12.26</td><td class="nw" data-label="Spot, 15 min checkpoints (USD)">3.71</td></tr>
 </tbody>
 </table></div>
                 <p>Compute Engine on demand costs USD 6.19 and RunPod Community USD 3.85 for the same run. At the measured range, Spot without checkpoints sits on either side of on demand, as the break-even of 0.12 per hour implies. Checkpoints make the rate nearly irrelevant: USD 3.61 to 3.71 across the whole range. Against RunPod Community the break-evens for 8 hours are 0.010 per hour without checkpoints and 0.040 with them, so the measured point range is above both, and only the bottom of the T4 interval (0.033) is below the second. The RunPod figure of USD 3.85 pays for failures without checkpoints, which those break-evens do not assume. Everything here is three days, one zone, one project, and one T4 VM.</p>

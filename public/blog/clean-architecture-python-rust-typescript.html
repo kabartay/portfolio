@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -175,14 +175,14 @@
 
                 <h2 id="one-rule-under-several-names">One rule under several names</h2>
                 <p>Clean Architecture, hexagonal architecture and onion architecture are usually presented as rivals. They are the same rule, stated by different people over forty years:</p>
-                                <div class="post-table"><table>
-                    <thead><tr><th>Idea</th><th class="nw">Year</th><th>Author</th><th>The rule, in the author's words</th></tr></thead>
+                                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Idea</th><th class="nw">Year</th><th class="nw">Author</th><th class="nw">The rule, in the author's words</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Idea">Information hiding</td><td data-label="Year">1972</td><td data-label="Author">D. L. Parnas</td><td data-label="The rule, in the author's words">"Each module is then designed to hide such a decision from the others."</td></tr>
-                        <tr><td data-label="Idea">Dependency inversion</td><td data-label="Year">1996</td><td data-label="Author">Robert C. Martin</td><td data-label="The rule, in the author's words">"ABSTRACTIONS SHOULD NOT DEPEND UPON DETAILS. DETAILS SHOULD DEPEND UPON ABSTRACTIONS."</td></tr>
-                        <tr><td data-label="Idea">Ports and adapters (hexagonal)</td><td data-label="Year">2005</td><td data-label="Author">Alistair Cockburn</td><td data-label="The rule, in the author's words">"The rule to obey is that code pertaining to the inside part should not leak into the outside part."</td></tr>
-                        <tr><td data-label="Idea">Onion architecture</td><td data-label="Year">2008</td><td data-label="Author">Jeffrey Palermo</td><td data-label="The rule, in the author's words">"In other words, all coupling is toward the center."</td></tr>
-                        <tr><td data-label="Idea">Clean Architecture</td><td data-label="Year">2012</td><td data-label="Author">Robert C. Martin</td><td data-label="The rule, in the author's words">"This rule says that source code dependencies can only point inwards."</td></tr>
+                        <tr><td data-label="Idea" class="nw">Information hiding</td><td data-label="Year" class="nw">1972</td><td data-label="Author" class="nw">D. L. Parnas</td><td data-label="The rule, in the author's words">"Each module is then designed to hide such a decision from the others."</td></tr>
+                        <tr><td data-label="Idea" class="nw">Dependency inversion</td><td data-label="Year" class="nw">1996</td><td data-label="Author" class="nw">Robert C. Martin</td><td data-label="The rule, in the author's words">"ABSTRACTIONS SHOULD NOT DEPEND UPON DETAILS. DETAILS SHOULD DEPEND UPON ABSTRACTIONS."</td></tr>
+                        <tr><td data-label="Idea" class="nw">Ports and adapters (hexagonal)</td><td data-label="Year" class="nw">2005</td><td data-label="Author" class="nw">Alistair Cockburn</td><td data-label="The rule, in the author's words">"The rule to obey is that code pertaining to the inside part should not leak into the outside part."</td></tr>
+                        <tr><td data-label="Idea" class="nw">Onion architecture</td><td data-label="Year" class="nw">2008</td><td data-label="Author" class="nw">Jeffrey Palermo</td><td data-label="The rule, in the author's words">"In other words, all coupling is toward the center."</td></tr>
+                        <tr><td data-label="Idea" class="nw">Clean Architecture</td><td data-label="Year" class="nw">2012</td><td data-label="Author" class="nw">Robert C. Martin</td><td data-label="The rule, in the author's words">"This rule says that source code dependencies can only point inwards."</td></tr>
                     </tbody>
                 </table></div>
                 <p>Robert Martin's 2012 post gives the reason for the direction: "The outer circles are mechanisms. The inner circles are policies." Policy is what the business decides: who may approve what, which model goes live. Mechanism is how the program talks to the world: HTTP, SQL, a GPU. Policy changes when the business changes; mechanism changes when technology does. Keeping them apart means each kind of change stays in its own place.</p>
@@ -242,36 +242,36 @@
                     <figcaption>Figure 2. Calls flow outwards to SQLite; imports point inwards. Dependency inversion makes both possible.</figcaption>
                 </figure>
                 <p>The same few terms come up in every book on the subject. This is what they mean here:</p>
-                                <div class="post-table"><table>
-                    <thead><tr><th class="nw">Term</th><th>Meaning</th><th>In the lab</th></tr></thead>
+                                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">Term</th><th class="nw">Meaning</th><th class="nw">In the lab</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Term">Entity</td><td data-label="Meaning">An object with identity, and the rules that protect it</td><td data-label="In the lab"><code>ModelVersion</code></td></tr>
-                        <tr><td data-label="Term">Value object</td><td data-label="Meaning">An immutable value, compared by its contents</td><td data-label="In the lab"><code>PromotionPolicy</code></td></tr>
-                        <tr><td data-label="Term">Use case</td><td data-label="Meaning">One thing a user can do; it loads, applies rules and saves</td><td data-label="In the lab"><code>PromoteVersion</code></td></tr>
-                        <tr><td data-label="Term">Port</td><td data-label="Meaning">An interface owned by the inner layers, stating what they need from outside</td><td data-label="In the lab"><code>ModelRepository</code>, <code>Evaluator</code></td></tr>
-                        <tr><td data-label="Term">Adapter</td><td data-label="Meaning">Code that implements a port with a real technology, or turns a request into a use-case call</td><td data-label="In the lab"><code>SqliteModels</code>, <code>web.py</code></td></tr>
-                        <tr><td data-label="Term">DTO</td><td data-label="Meaning">Plain data that crosses a boundary</td><td data-label="In the lab"><code>VersionView</code></td></tr>
-                        <tr><td data-label="Term">Composition root</td><td data-label="Meaning">The one place that picks concrete classes and builds the object graph</td><td data-label="In the lab"><code>bootstrap.py</code>, <code>main.py</code></td></tr>
+                        <tr><td data-label="Term" class="nw">Entity</td><td data-label="Meaning" class="nw">An object with identity, and the rules that protect it</td><td data-label="In the lab" class="nw"><code>ModelVersion</code></td></tr>
+                        <tr><td data-label="Term" class="nw">Value object</td><td data-label="Meaning" class="nw">An immutable value, compared by its contents</td><td data-label="In the lab" class="nw"><code>PromotionPolicy</code></td></tr>
+                        <tr><td data-label="Term" class="nw">Use case</td><td data-label="Meaning" class="nw">One thing a user can do; it loads, applies rules and saves</td><td data-label="In the lab" class="nw"><code>PromoteVersion</code></td></tr>
+                        <tr><td data-label="Term" class="nw">Port</td><td data-label="Meaning" class="nw">An interface owned by the inner layers, stating what they need from outside</td><td data-label="In the lab" class="nw"><code>ModelRepository</code>, <code>Evaluator</code></td></tr>
+                        <tr><td data-label="Term" class="nw">Adapter</td><td data-label="Meaning" class="nw">Code that implements a port with a real technology, or turns a request into a use-case call</td><td data-label="In the lab" class="nw"><code>SqliteModels</code>, <code>web.py</code></td></tr>
+                        <tr><td data-label="Term" class="nw">DTO</td><td data-label="Meaning" class="nw">Plain data that crosses a boundary</td><td data-label="In the lab" class="nw"><code>VersionView</code></td></tr>
+                        <tr><td data-label="Term" class="nw">Composition root</td><td data-label="Meaning" class="nw">The one place that picks concrete classes and builds the object graph</td><td data-label="In the lab" class="nw"><code>bootstrap.py</code>, <code>main.py</code></td></tr>
                     </tbody>
                 </table></div>
 
                 <h2 id="where-code-goes">Where code goes</h2>
                 <p>The everyday value of the rule is a map. When a new piece of code arrives, you ask what kind of code it is, and the layer follows. This is the map I use, with the lab's names:</p>
                                 <div class="post-table wide"><table>
-                    <thead><tr><th>Kind of code</th><th>Layer</th><th>In the lab</th><th class="w15">Test for it</th></tr></thead>
+                    <thead><tr><th class="nw">Kind of code</th><th class="nw">Layer</th><th class="nw">In the lab</th><th class="w15 nw">Test for it</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Kind of code">Business rules and the errors they raise</td><td data-label="Layer">Domain</td><td data-label="In the lab"><code>promote_over</code>, <code>NotBetter</code></td><td data-label="Test for it">A domain expert would recognise the rule and could argue about it.</td></tr>
-                        <tr><td data-label="Kind of code">Orchestration: load, apply the rule, save</td><td data-label="Layer">Application (use case)</td><td data-label="In the lab"><code>PromoteVersion</code></td><td data-label="Test for it">One class per thing a user can do. No SQL, no HTTP.</td></tr>
-                        <tr><td data-label="Kind of code">What a use case needs from outside</td><td data-label="Layer">Application (port)</td><td data-label="In the lab"><code>ModelRepository</code>, <code>Evaluator</code>, <code>Clock</code></td><td data-label="Test for it">Named after the need, not the technology.</td></tr>
-                        <tr><td data-label="Kind of code">Data that crosses the boundary</td><td data-label="Layer">Application (DTO)</td><td data-label="In the lab"><code>VersionView</code></td><td data-label="Test for it">Plain values. No ORM rows, no request models.</td></tr>
-                        <tr><td data-label="Kind of code">SQL, ORM models, migrations</td><td data-label="Layer">Infrastructure</td><td data-label="In the lab"><code>sqlite.py</code></td><td data-label="Test for it">The schema can change without touching a rule.</td></tr>
-                        <tr><td data-label="Kind of code">Routes, request schemas, status codes</td><td data-label="Layer">Infrastructure (delivery)</td><td data-label="In the lab"><code>web.py</code></td><td data-label="Test for it">Translate in, call one use case, translate out.</td></tr>
-                        <tr><td data-label="Kind of code">Model runtime: tensors, batching, GPU memory, ONNX or PyTorch</td><td data-label="Layer">Infrastructure</td><td data-label="In the lab">behind <code>Evaluator</code></td><td data-label="Test for it">The threshold is policy; computing the metric is mechanism.</td></tr>
-                        <tr><td data-label="Kind of code">Choosing concrete classes, reading configuration</td><td data-label="Layer">Composition root</td><td data-label="In the lab"><code>bootstrap.py</code>, <code>main.py</code></td><td data-label="Test for it">The only code that names every adapter.</td></tr>
+                        <tr><td data-label="Kind of code">Business rules and the errors they raise</td><td data-label="Layer" class="nw">Domain</td><td data-label="In the lab"><code>promote_over</code>, <code>NotBetter</code></td><td data-label="Test for it">A domain expert would recognise the rule and could argue about it.</td></tr>
+                        <tr><td data-label="Kind of code">Orchestration: load, apply the rule, save</td><td data-label="Layer" class="nw">Application (use case)</td><td data-label="In the lab"><code>PromoteVersion</code></td><td data-label="Test for it">One class per thing a user can do. No SQL, no HTTP.</td></tr>
+                        <tr><td data-label="Kind of code">What a use case needs from outside</td><td data-label="Layer" class="nw">Application (port)</td><td data-label="In the lab"><code>ModelRepository</code>, <code>Evaluator</code>, <code>Clock</code></td><td data-label="Test for it">Named after the need, not the technology.</td></tr>
+                        <tr><td data-label="Kind of code">Data that crosses the boundary</td><td data-label="Layer" class="nw">Application (DTO)</td><td data-label="In the lab"><code>VersionView</code></td><td data-label="Test for it">Plain values. No ORM rows, no request models.</td></tr>
+                        <tr><td data-label="Kind of code">SQL, ORM models, migrations</td><td data-label="Layer" class="nw">Infrastructure</td><td data-label="In the lab"><code>sqlite.py</code></td><td data-label="Test for it">The schema can change without touching a rule.</td></tr>
+                        <tr><td data-label="Kind of code">Routes, request schemas, status codes</td><td data-label="Layer" class="nw">Infrastructure (delivery)</td><td data-label="In the lab"><code>web.py</code></td><td data-label="Test for it">Translate in, call one use case, translate out.</td></tr>
+                        <tr><td data-label="Kind of code">Model runtime: tensors, batching, GPU memory, ONNX or PyTorch</td><td data-label="Layer" class="nw">Infrastructure</td><td data-label="In the lab">behind <code>Evaluator</code></td><td data-label="Test for it">The threshold is policy; computing the metric is mechanism.</td></tr>
+                        <tr><td data-label="Kind of code">Choosing concrete classes, reading configuration</td><td data-label="Layer" class="nw">Composition root</td><td data-label="In the lab"><code>bootstrap.py</code>, <code>main.py</code></td><td data-label="Test for it">The only code that names every adapter.</td></tr>
                     </tbody>
                 </table></div>
                 <p>There is no standard folder tree. Martin's post names circles, not folders, and two Python books with published code, Percival and Gregory's <em>Architecture Patterns with Python</em> and Keen's <em>Clean Architecture with Python</em>, choose different names for the same roles. The lab's own names are in the tree below.</p>
-                                <div class="post-table"><table>
+                                <div class="post-table oneline"><table>
                     <thead><tr><th>Role</th><th>Percival and Gregory</th><th>Keen</th><th>Martin (2012)</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Role">Business rules</td><td data-label="Percival and Gregory"><code>domain/</code></td><td data-label="Keen"><code>domain/</code></td><td data-label="Martin (2012)">Entities</td></tr>
@@ -301,15 +301,15 @@ tests/                       # domain, use cases, one contract suite for both re
                 <p>The service is a small model registry with four rules. A version is registered as a candidate. It cannot be promoted until it has been evaluated on the deciding metric. Whoever trained it cannot approve it. And it must beat the current champion by a set margin, at which point the old champion retires. Three HTTP endpoints expose it: register, evaluate and promote. The data lives in SQLite.</p>
                 <p>The flat version is one FastAPI module of 65 lines: routes, SQL and rules together, written the way a tidy small service usually looks. The layered version has a domain, an application layer with ports and use cases, adapters for SQLite, memory and HTTP, and a composition root. A behaviour test sends the same 12 HTTP requests to both, covering a self-review, a gain that is too small, a retired champion and an unknown version, and checks that every status code and response body match. They do.</p>
                 <p>The full lab, with every script and output behind the numbers in this post, is a 60 KB download: <a href="/assets/blog/clean-architecture/registry-lab.zip">registry-lab.zip</a>. It includes the two changed versions of each app and the planted violations as outputs.</p>
-                                <div class="post-table"><table>
-                    <thead><tr><th class="w12">Measurement</th><th>Flat (one module)</th><th>Layered</th></tr></thead>
+                                <div class="post-table snug"><table>
+                    <thead><tr><th class="w12 nw">Measurement</th><th class="nw">Flat (one module)</th><th class="nw">Layered</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Measurement">Production code</td><td data-label="Flat (one module)">65 lines in 1 file</td><td data-label="Layered">238 lines in 8 files</td></tr>
-                        <tr><td data-label="Measurement">Functions that mix HTTP, SQL and rules</td><td data-label="Flat (one module)">4 of 4</td><td data-label="Layered">0 of 13</td></tr>
-                        <tr><td data-label="Measurement">Fastest test that exercises a promotion rule</td><td data-label="Flat (one module)">10.5&nbsp;ms (through HTTP)</td><td data-label="Layered">1.9&nbsp;µs (domain objects)</td></tr>
-                        <tr><td data-label="Measurement">Modules loaded to import the rule</td><td data-label="Flat (one module)">274</td><td data-label="Layered">44</td></tr>
-                        <tr><td data-label="Measurement">Change 1: add a command-line tool</td><td data-label="Flat (one module)">17 lines added; the tool loads FastAPI</td><td data-label="Layered">32 lines added in 2 new files; no existing file changed</td></tr>
-                        <tr><td data-label="Measurement">Change 2: a new promotion rule</td><td data-label="Flat (one module)">8 added, 5 removed, in 1 file</td><td data-label="Layered">16 added, 8 removed, in 3 files</td></tr>
+                        <tr><td data-label="Measurement" class="nw">Production code</td><td data-label="Flat (one module)" class="nw">65 lines in 1 file</td><td data-label="Layered" class="nw">238 lines in 8 files</td></tr>
+                        <tr><td data-label="Measurement" class="nw">Functions that mix HTTP, SQL and rules</td><td data-label="Flat (one module)" class="nw">4 of 4</td><td data-label="Layered" class="nw">0 of 13</td></tr>
+                        <tr><td data-label="Measurement" class="nw">Fastest test that exercises a promotion rule</td><td data-label="Flat (one module)" class="nw">10.5&nbsp;ms (through HTTP)</td><td data-label="Layered" class="nw">1.9&nbsp;µs (domain objects)</td></tr>
+                        <tr><td data-label="Measurement" class="nw">Modules loaded to import the rule</td><td data-label="Flat (one module)" class="nw">274</td><td data-label="Layered" class="nw">44</td></tr>
+                        <tr><td data-label="Measurement" class="nw">Change 1: add a command-line tool</td><td data-label="Flat (one module)" class="nw">17 lines added; the tool loads FastAPI</td><td data-label="Layered" class="nw">32 lines added in 2 new files; no existing file changed</td></tr>
+                        <tr><td data-label="Measurement" class="nw">Change 2: a new promotion rule</td><td data-label="Flat (one module)" class="nw">8 added, 5 removed, in 1 file</td><td data-label="Layered" class="nw">16 added, 8 removed, in 3 files</td></tr>
                     </tbody>
                 </table></div>
                 <p>The domain holds the rules and nothing else. It imports only the standard library:</p>
@@ -1281,8 +1281,8 @@ check_fake.py:4: note:     latest_version
 Found 1 error in 1 file (checked 1 source file)
 exit 1</code></pre>
                 <p>Rust traits are nominal: the same deletion fails at the <code>impl</code> block with error E0046, "not all trait items implemented". In all three, a type checker in CI catches a drifting fake; in Python only if mypy or a similar checker actually runs.</p>
-                                <div class="post-table wide"><table>
-                    <thead><tr><th class="w12">Planted violation</th><th>Python</th><th>Rust</th><th>TypeScript</th></tr></thead>
+                                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="w12 nw">Planted violation</th><th class="nw">Python</th><th class="nw">Rust</th><th class="nw">TypeScript</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Planted violation">The domain imports an adapter</td><td data-label="Python">import-linter: contract BROKEN, exit 1</td><td data-label="Rust">rustc E0432, unresolved import, exit 101</td><td data-label="TypeScript">dependency-cruiser: <code>domain-is-pure</code>, exit 3</td></tr>
                         <tr><td data-label="Planted violation">A dependency cycle</td><td data-label="Python">Reported with the full import chain</td><td data-label="Rust">Cargo: cyclic package dependency, exit 101</td><td data-label="TypeScript"><code>no-cycles</code> rule, exit 3</td></tr>
@@ -1293,24 +1293,24 @@ exit 1</code></pre>
 
                 <h2 id="python-rust-and-typescript-side-by-side">Python, Rust and TypeScript side by side</h2>
                 <p>The rule is the same in each language; the idioms are not. Do not copy one language's shape into another. Use each language's own tools for ports, errors and boundaries:</p>
-                                <div class="post-table wide"><table>
-                    <thead><tr><th>Concept</th><th>Python</th><th>Rust</th><th>TypeScript</th></tr></thead>
+                                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Concept</th><th class="nw">Python</th><th class="nw">Rust</th><th class="nw">TypeScript</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Concept">Port</td><td data-label="Python"><code>typing.Protocol</code> (by shape) or <code>abc.ABC</code> (by inheritance)</td><td data-label="Rust"><code>trait</code></td><td data-label="TypeScript"><code>interface</code> (by shape)</td></tr>
-                        <tr><td data-label="Concept">How an adapter qualifies</td><td data-label="Python">Matches the shape, or subclasses the ABC</td><td data-label="Rust"><code>impl Trait for Type</code>, always explicit</td><td data-label="TypeScript">Matches the shape; <code>implements</code> is optional</td></tr>
-                        <tr><td data-label="Concept">Where a missing method is reported</td><td data-label="Python">Where the adapter is passed in (mypy)</td><td data-label="Rust">At the <code>impl</code> (rustc E0046)</td><td data-label="TypeScript">Where the adapter is passed in (tsc TS2345)</td></tr>
-                        <tr><td data-label="Concept">Business errors</td><td data-label="Python">An exception hierarchy</td><td data-label="Rust">An <code>enum</code> inside <code>Result&lt;T, E&gt;</code></td><td data-label="TypeScript">A discriminated union returned as a value</td></tr>
-                        <tr><td data-label="Concept">Injection</td><td data-label="Python">Constructor arguments, wired in one bootstrap module</td><td data-label="Rust">Generic parameters (static dispatch) or <code>Box&lt;dyn Trait&gt;</code></td><td data-label="TypeScript">Constructor or factory arguments</td></tr>
-                        <tr><td data-label="Concept">Boundary check</td><td data-label="Python"><code>import-linter</code> in CI</td><td data-label="Rust">The crate graph: rustc and Cargo, on every build</td><td data-label="TypeScript"><code>dependency-cruiser</code> or an ESLint plugin, in CI</td></tr>
-                        <tr><td data-label="Concept">Hiding details</td><td data-label="Python">Convention (<code>_name</code>) and contracts</td><td data-label="Rust">Private by default, <code>pub(crate)</code></td><td data-label="TypeScript">Unexported names, <code>#private</code> fields</td></tr>
+                        <tr><td data-label="Concept" class="nw">Port</td><td data-label="Python"><code>typing.Protocol</code> (by shape) or <code>abc.ABC</code> (by inheritance)</td><td data-label="Rust"><code>trait</code></td><td data-label="TypeScript"><code>interface</code> (by shape)</td></tr>
+                        <tr><td data-label="Concept" class="nw">How an adapter qualifies</td><td data-label="Python">Matches the shape, or subclasses the ABC</td><td data-label="Rust"><code>impl Trait for Type</code>, always explicit</td><td data-label="TypeScript">Matches the shape; <code>implements</code> is optional</td></tr>
+                        <tr><td data-label="Concept" class="nw">Where a missing method is reported</td><td data-label="Python">Where the adapter is passed in (mypy)</td><td data-label="Rust">At the <code>impl</code> (rustc E0046)</td><td data-label="TypeScript">Where the adapter is passed in (tsc TS2345)</td></tr>
+                        <tr><td data-label="Concept" class="nw">Business errors</td><td data-label="Python">An exception hierarchy</td><td data-label="Rust">An <code>enum</code> inside <code>Result&lt;T, E&gt;</code></td><td data-label="TypeScript">A discriminated union returned as a value</td></tr>
+                        <tr><td data-label="Concept" class="nw">Injection</td><td data-label="Python">Constructor arguments, wired in one bootstrap module</td><td data-label="Rust">Generic parameters (static dispatch) or <code>Box&lt;dyn Trait&gt;</code></td><td data-label="TypeScript">Constructor or factory arguments</td></tr>
+                        <tr><td data-label="Concept" class="nw">Boundary check</td><td data-label="Python"><code>import-linter</code> in CI</td><td data-label="Rust">The crate graph: rustc and Cargo, on every build</td><td data-label="TypeScript"><code>dependency-cruiser</code> or an ESLint plugin, in CI</td></tr>
+                        <tr><td data-label="Concept" class="nw">Hiding details</td><td data-label="Python">Convention (<code>_name</code>) and contracts</td><td data-label="Rust">Private by default, <code>pub(crate)</code></td><td data-label="TypeScript">Unexported names, <code>#private</code> fields</td></tr>
                     </tbody>
                 </table></div>
                 <p>In Python, the choice between <code>Protocol</code> and <code>abc.ABC</code> is a real one. PEP 544 defines protocols as structural: "subtyping with respect to a protocol is always structural." Adapters need no import of the port and fakes are trivial. Abstract base classes are nominal: an adapter must inherit from the port, which documents the relationship in code, and Python refuses to instantiate a subclass that misses an abstract method. The platform I mentioned used abstract base classes throughout, wired by hand in a small factory per bounded context, with no injection framework. Percival and Gregory make the same choice of "manual DI": "a pattern called Composition Root (a bootstrap script to you and me)".</p>
 
                 <h2 id="how-much-structure-do-you-need">How much structure do you need?</h2>
                 <p>For most small services, less than the templates suggest; for code with real business rules, usually more than it has. Jeffrey Palermo was explicit about his own pattern: "This architecture is not appropriate for small websites. It is appropriate for long-lived business applications as well as applications with complex behavior." My rule of thumb is to scale the structure with two things: how long the code will live, and how much it costs when a rule is wrong.</p>
-                                <div class="post-table wide"><table>
-                    <thead><tr><th class="w12">Situation</th><th>What I would use</th><th>Why</th></tr></thead>
+                                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="w12 nw">Situation</th><th class="nw">What I would use</th><th class="nw">Why</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Situation">A script or a notebook that lives for days</td><td data-label="What I would use">One module</td><td data-label="Why">Nothing to protect yet.</td></tr>
                         <tr><td data-label="Situation">A thin CRUD service over a database</td><td data-label="What I would use">The framework's defaults; separate files for routes and queries</td><td data-label="Why">Percival and Gregory: "you don't need a domain model or a repository". Fowler: "A small program may just put separate functions for the layers into different files."</td></tr>
@@ -1331,8 +1331,8 @@ exit 1</code></pre>
                 </ul>
 
                 <h2 id="mistakes-to-look-for-in-review">Mistakes to look for in review</h2>
-                                <div class="post-table"><table>
-                    <thead><tr><th class="w12">Mistake</th><th>Symptom</th><th>Fix</th></tr></thead>
+                                <div class="post-table wide"><table>
+                    <thead><tr><th class="w12 nw">Mistake</th><th class="nw">Symptom</th><th class="nw">Fix</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Mistake">The composition root imports a framework</td><td data-label="Symptom">A CLI or worker loads the web stack</td><td data-label="Fix">Keep wiring framework-free; add a forbidden contract</td></tr>
                         <tr><td data-label="Mistake">Rules live in use cases; entities are bags of fields</td><td data-label="Symptom">Use cases full of <code>if</code> statements about the business</td><td data-label="Fix">Move each rule onto the entity it protects</td></tr>

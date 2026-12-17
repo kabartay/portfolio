@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -321,12 +321,12 @@ prob_b.py      4      0      4      2    75%   2->exit, 3->exit</code></pre>
 <h2 id="mutation">The same coverage, three different suites</h2>
 <p>Mutation testing changes the code and asks whether the tests notice. The lab has a module of four small functions: probability validation, a threshold decision, an alert rule and a normaliser. A hand-written tester makes 18 mutants with four operators. It flips comparisons (<code>&lt;</code> to <code>&lt;=</code>), swaps arithmetic, changes a constant (<code>c</code> to <code>c + 1</code>), and replaces a returned value with <code>None</code>. A mutant is killed when the suite fails on it.</p>
 <p>Three suites run against it. The weak suite calls everything and asserts almost nothing. The typical suite checks exact answers on ordinary inputs. The strong suite adds boundaries, messages and invariants.</p>
-<div class="post-table"><table>
-    <thead><tr><th>Suite</th><th>What it asserts</th><th>Tests</th><th>Line</th><th>Branch</th><th>Mutants killed</th></tr></thead>
+<div class="post-table snug tight"><table>
+    <thead><tr><th class="nw">Suite</th><th class="nw">What it asserts</th><th class="nw">Tests</th><th class="nw">Line</th><th class="nw">Branch</th><th class="nw">Mutants killed</th></tr></thead>
     <tbody>
-        <tr><td data-label="Suite">weak</td><td data-label="What it asserts">calls all, asserts little</td><td class="nw" data-label="Tests">1</td><td class="nw" data-label="Line">100 %</td><td class="nw" data-label="Branch">100 %</td><td class="nw" data-label="Mutants killed">8 of 18 (44.4 %)</td></tr>
-        <tr><td data-label="Suite">typical</td><td data-label="What it asserts">exact answers, ordinary inputs</td><td class="nw" data-label="Tests">4</td><td class="nw" data-label="Line">100 %</td><td class="nw" data-label="Branch">100 %</td><td class="nw" data-label="Mutants killed">13 of 18 (72.2 %)</td></tr>
-        <tr><td data-label="Suite">strong</td><td data-label="What it asserts">boundaries, messages, invariants</td><td class="nw" data-label="Tests">9</td><td class="nw" data-label="Line">100 %</td><td class="nw" data-label="Branch">100 %</td><td class="nw" data-label="Mutants killed">18 of 18 (100.0 %)</td></tr>
+        <tr><td data-label="Suite" class="nw">weak</td><td data-label="What it asserts" class="nw">calls all, asserts little</td><td class="nw" data-label="Tests">1</td><td class="nw" data-label="Line">100 %</td><td class="nw" data-label="Branch">100 %</td><td class="nw" data-label="Mutants killed">8 of 18 (44.4 %)</td></tr>
+        <tr><td data-label="Suite" class="nw">typical</td><td data-label="What it asserts" class="nw">exact answers, ordinary inputs</td><td class="nw" data-label="Tests">4</td><td class="nw" data-label="Line">100 %</td><td class="nw" data-label="Branch">100 %</td><td class="nw" data-label="Mutants killed">13 of 18 (72.2 %)</td></tr>
+        <tr><td data-label="Suite" class="nw">strong</td><td data-label="What it asserts" class="nw">boundaries, messages, invariants</td><td class="nw" data-label="Tests">9</td><td class="nw" data-label="Line">100 %</td><td class="nw" data-label="Branch">100 %</td><td class="nw" data-label="Mutants killed">18 of 18 (100.0 %)</td></tr>
     </tbody>
 </table></div>
 <p class="post-table-note">Table 1. Lab results for one module (<code>risk.py</code>, 18 mutants: 6 constant, 5 comparison, 5 return, 2 arithmetic). Test functions are <code>def test_</code> counts; parametrisation expands the strong suite further.</p>
@@ -482,15 +482,15 @@ prob_b.py      4      0      4      2    75%   2->exit, 3->exit</code></pre>
 </figure>
 <p>Line coverage sits at 90 to 98 per cent for every module and tells you little about the kill rate. <code>labels</code> has 91.3 per cent line coverage and kills 2 of 7 mutants. <code>features</code> has 97.7 per cent, the best of the seven, and kills 44.7 per cent of 347. The two highest kill rates, <code>alignment</code> (83.3) and <code>decision</code> (81.8), are not the best-covered modules. Seven points support no correlation claim in either direction.</p>
 <p>Coverage does flag the survivors that no suite could kill without a new test: only 12 of the 248 survivors (4.8 per cent) are on lines no test runs. The other 236 sit on lines the suite executes and checks too loosely to notice, and no coverage report can point at them. Table 3 groups all 248 by the shape of the mutated line.</p>
-<div class="post-table"><table>
+<div class="post-table snug"><table>
     <thead><tr><th>Surviving mutants on</th><th>Count</th><th>Example from the repository</th></tr></thead>
     <tbody>
-        <tr><td data-label="Surviving mutants on">a line no test runs</td><td class="nw" data-label="Count">12</td><td data-label="Example from the repository">the <code>argmax</code> decision rule in <code>decision</code></td></tr>
-        <tr><td data-label="Surviving mutants on">module-level tables and constants</td><td class="nw" data-label="Count">35</td><td data-label="Example from the repository">frequency band edges in <code>features</code></td></tr>
-        <tr><td data-label="Surviving mutants on">default parameter values</td><td class="nw" data-label="Count">6</td><td data-label="Example from the repository"><code>n_resamples=2000</code>, <code>seed=0</code></td></tr>
-        <tr><td data-label="Surviving mutants on">a <code>+ _EPS</code> guard flipped to <code>- _EPS</code></td><td class="nw" data-label="Count">29</td><td data-label="Example from the repository">a 1e-6 term, probably below any test tolerance</td></tr>
-        <tr><td data-label="Surviving mutants on">a comparison moved by one step</td><td class="nw" data-label="Count">42</td><td data-label="Example from the repository"><code>n_resamples &lt; 1</code> to <code>&lt;= 1</code></td></tr>
-        <tr><td data-label="Surviving mutants on">other arithmetic or constants in an executed expression</td><td class="nw" data-label="Count">124</td><td data-label="Example from the repository">covariance shrinkage, spectral shares</td></tr>
+        <tr><td data-label="Surviving mutants on" class="nw">a line no test runs</td><td class="nw" data-label="Count">12</td><td data-label="Example from the repository" class="nw">the <code>argmax</code> decision rule in <code>decision</code></td></tr>
+        <tr><td data-label="Surviving mutants on" class="nw">module-level tables and constants</td><td class="nw" data-label="Count">35</td><td data-label="Example from the repository" class="nw">frequency band edges in <code>features</code></td></tr>
+        <tr><td data-label="Surviving mutants on" class="nw">default parameter values</td><td class="nw" data-label="Count">6</td><td data-label="Example from the repository" class="nw"><code>n_resamples=2000</code>, <code>seed=0</code></td></tr>
+        <tr><td data-label="Surviving mutants on" class="nw">a <code>+ _EPS</code> guard flipped to <code>- _EPS</code></td><td class="nw" data-label="Count">29</td><td data-label="Example from the repository" class="nw">a 1e-6 term, probably below any test tolerance</td></tr>
+        <tr><td data-label="Surviving mutants on" class="nw">a comparison moved by one step</td><td class="nw" data-label="Count">42</td><td data-label="Example from the repository" class="nw"><code>n_resamples &lt; 1</code> to <code>&lt;= 1</code></td></tr>
+        <tr><td data-label="Surviving mutants on" class="nw">other arithmetic or constants in an executed expression</td><td class="nw" data-label="Count">124</td><td data-label="Example from the repository" class="nw">covariance shrinkage, spectral shares</td></tr>
     </tbody>
 </table></div>
 <p class="post-table-note">Table 3. The 248 survivors, grouped by rule from the shape of their source line (<code>tlab/classify.py</code>). The groups are not a judgement of which mutants are equivalent.</p>
@@ -549,13 +549,13 @@ prob_b.py      4      0      4      2    75%   2->exit, 3->exit</code></pre>
 <h2 id="codecov">Codecov: patch, project and enforcement</h2>
 <p>Codecov adds a base commit to compare with, a view of the diff, and a place on the pull request for the result. Table 4 lists what matters.</p>
 <div class="post-table wide"><table>
-    <thead><tr><th>Feature</th><th>What it does</th><th>Caveat</th></tr></thead>
+    <thead><tr><th class="nw">Feature</th><th class="nw">What it does</th><th class="nw">Caveat</th></tr></thead>
     <tbody>
-        <tr><td data-label="Feature"><code>codecov/project</code></td><td data-label="What it does">Overall coverage against the base</td><td data-label="Caveat">Default <code>target: auto</code> means &ldquo;do not drop&rdquo;; <code>threshold</code> allows some drop (<a href="https://docs.codecov.com/docs/commit-status" target="_blank" rel="noopener noreferrer">commit status</a>)</td></tr>
-        <tr><td data-label="Feature"><code>codecov/patch</code></td><td data-label="What it does">Coverage of the lines the PR changed</td><td data-label="Caveat"><code>informational: true</code> makes either status pass</td></tr>
-        <tr><td data-label="Feature">Flags, carryforward</td><td data-label="What it does">Per-group coverage; carryforward reuses the last one</td><td data-label="Caveat">Without it, a flag that did not run shows 0 per cent (<a href="https://docs.codecov.com/docs/flags" target="_blank" rel="noopener noreferrer">flags</a>, <a href="https://docs.codecov.com/docs/carryforward-flags" target="_blank" rel="noopener noreferrer">carryforward</a>)</td></tr>
-        <tr><td data-label="Feature">Components</td><td data-label="What it does">Per-area coverage from path filters</td><td data-label="Caveat">Not tied to uploads, so not interchangeable with flags (<a href="https://docs.codecov.com/docs/components" target="_blank" rel="noopener noreferrer">components</a>)</td></tr>
-        <tr><td data-label="Feature">Hit, partial, missed</td><td data-label="What it does">Per-line state in the file view</td><td data-label="Caveat">The docs do not say how partial lines count (<a href="https://docs.codecov.com/docs/viewing-source-code" target="_blank" rel="noopener noreferrer">source view</a>)</td></tr>
+        <tr><td data-label="Feature" class="nw"><code>codecov/project</code></td><td data-label="What it does">Overall coverage against the base</td><td data-label="Caveat">Default <code>target: auto</code> means &ldquo;do not drop&rdquo;; <code>threshold</code> allows some drop (<a href="https://docs.codecov.com/docs/commit-status" target="_blank" rel="noopener noreferrer">commit status</a>)</td></tr>
+        <tr><td data-label="Feature" class="nw"><code>codecov/patch</code></td><td data-label="What it does">Coverage of the lines the PR changed</td><td data-label="Caveat"><code>informational: true</code> makes either status pass</td></tr>
+        <tr><td data-label="Feature" class="nw">Flags, carryforward</td><td data-label="What it does">Per-group coverage; carryforward reuses the last one</td><td data-label="Caveat">Without it, a flag that did not run shows 0 per cent (<a href="https://docs.codecov.com/docs/flags" target="_blank" rel="noopener noreferrer">flags</a>, <a href="https://docs.codecov.com/docs/carryforward-flags" target="_blank" rel="noopener noreferrer">carryforward</a>)</td></tr>
+        <tr><td data-label="Feature" class="nw">Components</td><td data-label="What it does">Per-area coverage from path filters</td><td data-label="Caveat">Not tied to uploads, so not interchangeable with flags (<a href="https://docs.codecov.com/docs/components" target="_blank" rel="noopener noreferrer">components</a>)</td></tr>
+        <tr><td data-label="Feature" class="nw">Hit, partial, missed</td><td data-label="What it does">Per-line state in the file view</td><td data-label="Caveat">The docs do not say how partial lines count (<a href="https://docs.codecov.com/docs/viewing-source-code" target="_blank" rel="noopener noreferrer">source view</a>)</td></tr>
     </tbody>
 </table></div>
 <p class="post-table-note">Table 4. Codecov features and caveats, from Codecov's documentation.</p>

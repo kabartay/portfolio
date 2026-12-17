@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -377,7 +377,7 @@ stored keys: ['doc-1:s1', 'doc-1:s2', 'doc-1:s3', 'doc-2:s1', 'doc-2:s2', 'doc-2
                 <h2 id="rate-limits-and-fan-out">Rate limits and fan-out</h2>
                 <p>Three settings limit parallelism, all in the SDK's <code>Worker</code> signature. <code>max_concurrent_activities</code> bounds how many activities one worker runs at once. <code>max_activities_per_second</code> is a worker-side rate limit. <code>max_task_queue_activities_per_second</code> is the server-side limit for the whole task queue, described in the <a href="https://docs.temporal.io/develop/worker-performance/task-queues" target="_blank" rel="noopener noreferrer">task queue tuning docs</a>. Put model calls on their own task queue so the limit does not throttle other steps.</p>
                 <p>To compare them, 200 sections each called a fake model that admits 20 requests in each one-second window and answers 429 beyond that, after 50 milliseconds. The activity retries 429s with a 0.2 second initial interval, coefficient 1.5 and a 2 second cap. Five runs per setting on the dev server (<code>exp_ratelimit.py</code>); the limiter is a simple fixed window, so real providers that budget tokens or send <code>Retry-After</code> will differ.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline tight"><table>
                     <thead><tr><th>Setting</th><th>Calls to the model</th><th>Rejected with 429</th><th>Wall time, s</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Setting">unbounded (100 concurrent)</td><td data-label="Calls to the model">1,088 (1,071 to 1,099)</td><td data-label="Rejected with 429">888 (871 to 899)</td><td data-label="Wall time, s">13.1 (13.0 to 13.1)</td></tr>
@@ -491,16 +491,16 @@ class DocumentBatch:
                 <div class="post-table"><table>
                     <thead><tr><th>Mode</th><th>Runs of the workflow ID</th><th>Events per run</th><th>Wall time, s</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Mode">chunks of 100, continue-as-new</td><td data-label="Runs of the workflow ID">5</td><td data-label="Events per run">323 to 368</td><td data-label="Wall time, s">14.8, 16.4, 16.4</td></tr>
-                        <tr><td data-label="Mode">one parent, 500 children</td><td data-label="Runs of the workflow ID">1</td><td data-label="Events per run">1,601 to 1,823</td><td data-label="Wall time, s">14.2, 8.8, 8.0</td></tr>
+                        <tr><td data-label="Mode" class="nw">chunks of 100, continue-as-new</td><td data-label="Runs of the workflow ID" class="nw">5</td><td data-label="Events per run" class="nw">323 to 368</td><td data-label="Wall time, s" class="nw">14.8, 16.4, 16.4</td></tr>
+                        <tr><td data-label="Mode" class="nw">one parent, 500 children</td><td data-label="Runs of the workflow ID" class="nw">1</td><td data-label="Events per run" class="nw">1,601 to 1,823</td><td data-label="Wall time, s" class="nw">14.2, 8.8, 8.0</td></tr>
                     </tbody>
                 </table></div>
                 <p>All 500 documents finished in all six runs, and a test with 30 documents confirms that each child ran once and none was started twice. Chunking bounded the history at about 340 events per 100 documents however many documents followed. It cost wall time here, 14.8 to 16.4 seconds against 8.0 to 14.2, because each chunk waits for its slowest child before the next starts; the control&rsquo;s spread shows how noisy this loaded machine was. At 500 documents the single parent is nowhere near a limit (1,823 events at most), so the table shows the mechanism, not a need.</p>
 
                 <h2 id="from-a-real-worker">From a real worker</h2>
                 <p>The lab above uses a fake model on a laptop. I also ran a load test on a document-conversion worker: one Temporal Python worker on one container instance with 4 vCPU, an 8 GiB memory limit, the instance count capped at 1 and <code>max_concurrent_activities = 4</code>. Batches of 10 files were launched at once, small files having at most 10 pages and big ones more than 10 (up to 78), with three isolated runs per bucket. The slot and memory results are in <a href="/blog/concurrency-limits-ai-workers">Concurrency Limits for AI Workers</a> and <a href="/blog/memory-guards-python-workers">Memory Guards in Python Workers</a>. This section is a single test on a single instance, not a controlled experiment, so its numbers are rounded and I draw no performance conclusions from them. Three readings of its Temporal histories needed correcting or checking. Each is reproduced on the dev server (<code>exp_status.py</code>), and the first two are checked against Temporal&rsquo;s public sources, read on 9 December 2026.</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>What the run showed</th><th>First reading</th><th>What to read instead</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">What the run showed</th><th class="nw">First reading</th><th class="nw">What to read instead</th></tr></thead>
                     <tbody>
                         <tr><td data-label="What the run showed">Raw status code 3</td><td data-label="First reading">Timed out</td><td data-label="What to read instead">FAILED; TIMED_OUT is 7. Read the history for the cause</td></tr>
                         <tr><td data-label="What the run showed">Scheduled to started of 27, 35 and 34 min for one file</td><td data-label="First reading">Queue wait for a slot</td><td data-label="What to read instead">Possibly earlier attempts; read <code>attempt</code> on ActivityTaskStarted</td></tr>

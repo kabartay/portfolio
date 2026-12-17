@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -251,14 +251,14 @@
                     <li><strong>A fit-free average</strong> of two stacks with equal weights, on ranks mapped to a logit scale, then zones: CV 0.95263. One was own models plus a public wide stack (a published nested stack of about 200 public members), the other that wide stack alone.</li>
                     <li><strong>A mean of four nested stacks</strong>, one built here (which itself contains the public wide stack) and three published by other entrants, with equal weights, then zones: CV 0.95273, up on all five folds. The four agree at rank correlation 0.996 to 0.998 out of fold but 0.991 to 0.999 on test, so averaging them probably cuts variance that any one of them carries.</li>
                 </ul>
-                <div class="post-table"><table>
-                    <thead><tr><th>File</th><th>CV (nested)</th><th>Public</th><th>Private</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">File</th><th class="nw">CV (nested)</th><th class="nw">Public</th><th class="nw">Private</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="File">Mean of four stacks + zones (final pick)</td><td data-label="CV (nested)">0.95273</td><td data-label="Public">0.95325</td><td data-label="Private">0.94927</td></tr>
-                        <tr><td data-label="File">Average with one wide stack + zones (final pick)</td><td data-label="CV (nested)">0.95263</td><td data-label="Public">0.95293</td><td data-label="Private">0.94847</td></tr>
-                        <tr><td data-label="File">Own 21 + 152 public members, no zones (not picked)</td><td data-label="CV (nested)">0.95225</td><td data-label="Public">0.95219</td><td data-label="Private">0.94931</td></tr>
-                        <tr><td data-label="File">Own models only + zones</td><td data-label="CV (nested)">0.95143</td><td data-label="Public">0.95164</td><td data-label="Private">0.94835</td></tr>
-                        <tr><td data-label="File">Best single model (3 seeds)</td><td data-label="CV (nested)">0.95098</td><td data-label="Public">not submitted</td><td data-label="Private">not submitted</td></tr>
+                        <tr><td data-label="File" class="nw">Mean of four stacks + zones (final pick)</td><td data-label="CV (nested)" class="nw">0.95273</td><td data-label="Public" class="nw">0.95325</td><td data-label="Private" class="nw">0.94927</td></tr>
+                        <tr><td data-label="File" class="nw">Average with one wide stack + zones (final pick)</td><td data-label="CV (nested)" class="nw">0.95263</td><td data-label="Public" class="nw">0.95293</td><td data-label="Private" class="nw">0.94847</td></tr>
+                        <tr><td data-label="File" class="nw">Own 21 + 152 public members, no zones (not picked)</td><td data-label="CV (nested)" class="nw">0.95225</td><td data-label="Public" class="nw">0.95219</td><td data-label="Private" class="nw">0.94931</td></tr>
+                        <tr><td data-label="File" class="nw">Own models only + zones</td><td data-label="CV (nested)" class="nw">0.95143</td><td data-label="Public" class="nw">0.95164</td><td data-label="Private" class="nw">0.94835</td></tr>
+                        <tr><td data-label="File" class="nw">Best single model (3 seeds)</td><td data-label="CV (nested)" class="nw">0.95098</td><td data-label="Public" class="nw">not submitted</td><td data-label="Private" class="nw">not submitted</td></tr>
                     </tbody>
                 </table></div>
                 <p>The final pick leans on other entrants' published work: three of its four stacks were built by them. The own-models-only stack, with no public files at all, scored 0.94835 private, 0.0009 below the final pick. That is roughly what the public members were worth.</p>
@@ -299,14 +299,14 @@
 
                 <h2 id="fintfm-on-a-task-it-was-not-built-for">FinTFM on a task it was not built for</h2>
                 <p><a href="/blog/fintfm">FinTFM</a> is my tabular foundation model for credit risk, pretrained only on synthetic data. Fraud is a different task, so this was a test of how far it transfers, not an attempt to win with it.</p>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <thead><tr><th>FinTFM setting</th><th>Validation</th><th>Public</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="FinTFM setting">Zero-shot, published checkpoint, 2,000 context rows</td><td data-label="Validation">0.8759 (20% holdout)</td><td data-label="Public">0.88790</td></tr>
-                        <tr><td data-label="FinTFM setting">In-context, partitioned and balanced context</td><td data-label="Validation">not recorded</td><td data-label="Public">0.91516</td></tr>
-                        <tr><td data-label="FinTFM setting">Linear readout fitted on the training rows</td><td data-label="Validation">0.9296 (20,000-row holdout)</td><td data-label="Public">0.94105</td></tr>
-                        <tr><td data-label="FinTFM setting">For scale: default LightGBM, 500 rounds</td><td data-label="Validation">0.9427 (20% holdout)</td><td data-label="Public">0.94578</td></tr>
-                        <tr><td data-label="FinTFM setting">Readout as a stack member</td><td data-label="Validation">0.94054 (5-fold CV alone); not adopted</td><td data-label="Public">&nbsp;</td></tr>
+                        <tr><td data-label="FinTFM setting" class="nw">Zero-shot, published checkpoint, 2,000 context rows</td><td data-label="Validation" class="nw">0.8759 (20% holdout)</td><td data-label="Public" class="nw">0.88790</td></tr>
+                        <tr><td data-label="FinTFM setting" class="nw">In-context, partitioned and balanced context</td><td data-label="Validation" class="nw">not recorded</td><td data-label="Public" class="nw">0.91516</td></tr>
+                        <tr><td data-label="FinTFM setting" class="nw">Linear readout fitted on the training rows</td><td data-label="Validation" class="nw">0.9296 (20,000-row holdout)</td><td data-label="Public" class="nw">0.94105</td></tr>
+                        <tr><td data-label="FinTFM setting" class="nw">For scale: default LightGBM, 500 rounds</td><td data-label="Validation" class="nw">0.9427 (20% holdout)</td><td data-label="Public" class="nw">0.94578</td></tr>
+                        <tr><td data-label="FinTFM setting" class="nw">Readout as a stack member</td><td data-label="Validation" class="nw">0.94054 (5-fold CV alone); not adopted</td><td data-label="Public" class="nw">&nbsp;</td></tr>
                     </tbody>
                 </table></div>
                 <p>The validation figures come from different holdouts and are not comparable across rows; the public column is one board for all. Fitting a linear readout on the model's representations helped most, and the readout came within about 0.005 of a default LightGBM on the public board. In the stack it took a small negative weight, so the stack found nothing in it that the trees and regressions did not already carry. The <a href="https://www.kaggle.com/code/muhakabartay/fintfm-starter-playground-series-s6e11" target="_blank" rel="noopener noreferrer">FinTFM starter notebook</a> is public as a starting point, not a competitive entry.</p>

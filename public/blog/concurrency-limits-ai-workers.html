@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -200,30 +200,30 @@
                 <p>Real systems are not M/M/1, but the shape carries over. A worker pool, a database or an LLM provider run near 100 per cent utilisation is a queue that has stopped draining. Concurrency limits keep each resource on the flat part of the curve. Backpressure decides what happens to the work that does not fit.</p>
 
                 <h2 id="what-limits-a-worker">What limits a worker</h2>
-                <div class="post-table"><table>
-                    <thead><tr><th>Constraint</th><th>What happens past it</th><th>Typical work it binds</th><th>How to size for it</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Constraint</th><th class="nw">What happens past it</th><th class="nw">Typical work it binds</th><th class="nw">How to size for it</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Constraint">CPU</td><td data-label="What happens past it">Throttling: everything gets slower</td><td data-label="Typical work it binds">Parsing, rendering, local models</td><td data-label="How to size for it">Processes up to the cgroup's CPU allowance</td></tr>
-                        <tr><td data-label="Constraint">Memory</td><td data-label="What happens past it">The kernel kills a process</td><td data-label="Typical work it binds">PDF and spreadsheet conversion, OCR, large documents</td><td data-label="How to size for it">Container limit divided by peak memory per task</td></tr>
-                        <tr><td data-label="Constraint">Provider rate limit</td><td data-label="What happens past it">429 responses and retries</td><td data-label="Typical work it binds">LLM and embedding calls</td><td data-label="How to size for it">Rate times latency, adjusted live</td></tr>
-                        <tr><td data-label="Constraint">Downstream services</td><td data-label="What happens past it">Their latency rises, then they fail</td><td data-label="Typical work it binds">Databases, storage, internal APIs</td><td data-label="How to size for it">A budget per dependency, not per caller</td></tr>
-                        <tr><td data-label="Constraint">Fairness</td><td data-label="What happens past it">Short jobs wait behind long ones</td><td data-label="Typical work it binds">Mixed light and heavy work in one pool</td><td data-label="How to size for it">Separate pools, or priorities</td></tr>
+                        <tr><td data-label="Constraint" class="nw">CPU</td><td data-label="What happens past it">Throttling: everything gets slower</td><td data-label="Typical work it binds">Parsing, rendering, local models</td><td data-label="How to size for it">Processes up to the cgroup's CPU allowance</td></tr>
+                        <tr><td data-label="Constraint" class="nw">Memory</td><td data-label="What happens past it">The kernel kills a process</td><td data-label="Typical work it binds">PDF and spreadsheet conversion, OCR, large documents</td><td data-label="How to size for it">Container limit divided by peak memory per task</td></tr>
+                        <tr><td data-label="Constraint" class="nw">Provider rate limit</td><td data-label="What happens past it">429 responses and retries</td><td data-label="Typical work it binds">LLM and embedding calls</td><td data-label="How to size for it">Rate times latency, adjusted live</td></tr>
+                        <tr><td data-label="Constraint" class="nw">Downstream services</td><td data-label="What happens past it">Their latency rises, then they fail</td><td data-label="Typical work it binds">Databases, storage, internal APIs</td><td data-label="How to size for it">A budget per dependency, not per caller</td></tr>
+                        <tr><td data-label="Constraint" class="nw">Fairness</td><td data-label="What happens past it">Short jobs wait behind long ones</td><td data-label="Typical work it binds">Mixed light and heavy work in one pool</td><td data-label="How to size for it">Separate pools, or priorities</td></tr>
                     </tbody>
                 </table></div>
                 <p>Kubernetes documents the first two rows: "cpu limits are enforced by CPU throttling", while "memory limits are enforced by the kernel with out of memory (OOM) kills". Exceeding the first costs time. Exceeding the second costs the process.</p>
 
                 <h2 id="know-your-defaults">Know your defaults</h2>
                 <p>Before tuning anything, find out what each layer does when you set nothing. These are the defaults in the current documentation of each tool, as of December 2026:</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>Tool</th><th>Default concurrency</th><th>Note</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">Tool</th><th class="nw">Default concurrency</th><th class="nw">Note</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Tool">Temporal Python worker</td><td data-label="Default concurrency">Fixed-size 100 slots for each slot kind</td><td data-label="Note">Applies when no <code>max_concurrent_*</code> argument and no tuner is given</td></tr>
-                        <tr><td data-label="Tool">Celery, prefork pool</td><td data-label="Default concurrency">The number of CPUs on the machine</td><td data-label="Note">In a container with a CPU limit the host count overstates what the worker may use</td></tr>
-                        <tr><td data-label="Tool">Gunicorn</td><td data-label="Default concurrency">1 worker, 1 thread</td><td data-label="Note">The <code>WEB_CONCURRENCY</code> environment variable overrides the worker count</td></tr>
-                        <tr><td data-label="Tool">Uvicorn</td><td data-label="Default concurrency">1 worker process</td><td data-label="Note"><code>--limit-concurrency</code> has no documented default; once set, excess requests get a 503 and are not queued</td></tr>
-                        <tr><td data-label="Tool"><code>ThreadPoolExecutor</code></td><td data-label="Default concurrency"><code class="wrap">min(32, (os.process_cpu_count() or 1) + 4)</code></td><td data-label="Note">From Python 3.13; 3.8 to 3.12 use <code>os.cpu_count()</code></td></tr>
-                        <tr><td data-label="Tool"><code>ProcessPoolExecutor</code></td><td data-label="Default concurrency"><code>os.process_cpu_count()</code></td><td data-label="Note">From Python 3.13; earlier versions use <code>os.cpu_count()</code></td></tr>
-                        <tr><td data-label="Tool"><code>asyncio.Semaphore</code></td><td data-label="Default concurrency">1</td><td data-label="Note">The initial value is "1 by default"; <code>asyncio.gather</code> has no limit parameter at all</td></tr>
+                        <tr><td data-label="Tool" class="nw">Temporal Python worker</td><td data-label="Default concurrency">Fixed-size 100 slots for each slot kind</td><td data-label="Note">Applies when no <code>max_concurrent_*</code> argument and no tuner is given</td></tr>
+                        <tr><td data-label="Tool" class="nw">Celery, prefork pool</td><td data-label="Default concurrency">The number of CPUs on the machine</td><td data-label="Note">In a container with a CPU limit the host count overstates what the worker may use</td></tr>
+                        <tr><td data-label="Tool" class="nw">Gunicorn</td><td data-label="Default concurrency">1 worker, 1 thread</td><td data-label="Note">The <code>WEB_CONCURRENCY</code> environment variable overrides the worker count</td></tr>
+                        <tr><td data-label="Tool" class="nw">Uvicorn</td><td data-label="Default concurrency">1 worker process</td><td data-label="Note"><code>--limit-concurrency</code> has no documented default; once set, excess requests get a 503 and are not queued</td></tr>
+                        <tr><td data-label="Tool" class="nw"><code>ThreadPoolExecutor</code></td><td data-label="Default concurrency"><code class="wrap">min(32, (os.process_cpu_count() or 1) + 4)</code></td><td data-label="Note">From Python 3.13; 3.8 to 3.12 use <code>os.cpu_count()</code></td></tr>
+                        <tr><td data-label="Tool" class="nw"><code>ProcessPoolExecutor</code></td><td data-label="Default concurrency"><code>os.process_cpu_count()</code></td><td data-label="Note">From Python 3.13; earlier versions use <code>os.cpu_count()</code></td></tr>
+                        <tr><td data-label="Tool" class="nw"><code>asyncio.Semaphore</code></td><td data-label="Default concurrency">1</td><td data-label="Note">The initial value is "1 by default"; <code>asyncio.gather</code> has no limit parameter at all</td></tr>
                     </tbody>
                 </table></div>
                 <p>Two patterns stand out. Several defaults come from the CPU count, which is the wrong input for memory-bound or rate-limited work, and, as the next section shows, can itself be wrong inside a container. The others are fixed numbers that ignore your hardware. Also multiply by the number of workers: a Temporal worker with 100 activity slots, run as ten replicas, allows 1,000 activities at once.</p>
@@ -671,7 +671,7 @@ class TokenBucket:
                     <figcaption>Figure 9. Slot arithmetic predicts 1.5 times as long for twice the files. The load test showed about 6 times.</figcaption>
                 </figure>
                 <p>The big batch of 5 files took 13 minutes, and 4 of the 5 completed. The batch of 10 big files took 72, 83 and 89 minutes in three isolated runs, and 19 of the 30 file-runs completed. That is 5.5 to 6.8 times as long for twice the files, far above 1.5. Queueing for slots explains the 1.5: from the 13-minute run it predicts about 20 minutes, against 72 to 89 observed. It does not explain the rest.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline tight"><table>
                     <thead><tr><th>Batch</th><th>Files per slot</th><th>Wall-clock time</th><th>Completed</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Batch">5 big files, isolated</td><td data-label="Files per slot">1.25</td><td data-label="Wall-clock time">13 min</td><td data-label="Completed">4 of 5</td></tr>

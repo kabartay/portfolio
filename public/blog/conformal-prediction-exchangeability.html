@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -174,12 +174,12 @@
 <!-- /POST-TOC -->
 <h2 id="the-problem">The problem: a set with a guarantee</h2>
 <p>Let (<i>X</i><sub>1</sub>, <i>Y</i><sub>1</sub>), &hellip;, (<i>X</i><sub>n</sub>, <i>Y</i><sub>n</sub>) be labelled examples and (<i>X</i><sub>n+1</sub>, <i>Y</i><sub>n+1</sub>) a new one whose label is hidden. A prediction set is a map <i>C</i> from inputs to subsets of the label space, built from the first <i>n</i> examples and <i>X</i><sub>n+1</sub>. The wish is a finite-sample guarantee that holds for every distribution and every model. Three different probabilities all get called &ldquo;coverage&rdquo;, and keeping them apart removes much of the confusion in this field.</p>
-<div class="post-table"><table>
-    <thead><tr><th>Name</th><th>Statement, and what the probability is over</th><th>Available without assumptions?</th></tr></thead>
+<div class="post-table snug"><table>
+    <thead><tr><th class="nw">Name</th><th class="nw">Statement, and what the probability is over</th><th class="nw">Available without assumptions?</th></tr></thead>
     <tbody>
-        <tr><td data-label="Name">Marginal</td><td data-label="Statement">P(<i>Y</i><sub>n+1</sub> &isin; <i>C</i>(<i>X</i><sub>n+1</sub>)) &ge; 1 &minus; &alpha;, over the calibration data and the test point together</td><td data-label="Available without assumptions?">Yes, under exchangeability (next section)</td></tr>
-        <tr><td data-label="Name">Calibration-conditional</td><td data-label="Statement">P(<i>Y</i><sub>n+1</sub> &isin; <i>C</i>(<i>X</i><sub>n+1</sub>) | calibration set) &ge; 1 &minus; &alpha; &minus; &epsilon;, itself holding with probability 1 &minus; &delta; over calibration sets</td><td data-label="Available without assumptions?">Yes, as a PAC-type statement from the Beta law</td></tr>
-        <tr><td data-label="Name">Input-conditional</td><td data-label="Statement">P(<i>Y</i><sub>n+1</sub> &isin; <i>C</i>(<i>X</i><sub>n+1</sub>) | <i>X</i><sub>n+1</sub> = <i>x</i>) &ge; 1 &minus; &alpha; for every <i>x</i></td><td data-label="Available without assumptions?">No, not in any useful form (conditional coverage section)</td></tr>
+        <tr><td data-label="Name" class="nw">Marginal</td><td data-label="Statement">P(<i>Y</i><sub>n+1</sub> &isin; <i>C</i>(<i>X</i><sub>n+1</sub>)) &ge; 1 &minus; &alpha;, over the calibration data and the test point together</td><td data-label="Available without assumptions?">Yes, under exchangeability (next section)</td></tr>
+        <tr><td data-label="Name" class="nw">Calibration-conditional</td><td data-label="Statement">P(<i>Y</i><sub>n+1</sub> &isin; <i>C</i>(<i>X</i><sub>n+1</sub>) | calibration set) &ge; 1 &minus; &alpha; &minus; &epsilon;, itself holding with probability 1 &minus; &delta; over calibration sets</td><td data-label="Available without assumptions?">Yes, as a PAC-type statement from the Beta law</td></tr>
+        <tr><td data-label="Name" class="nw">Input-conditional</td><td data-label="Statement">P(<i>Y</i><sub>n+1</sub> &isin; <i>C</i>(<i>X</i><sub>n+1</sub>) | <i>X</i><sub>n+1</sub> = <i>x</i>) &ge; 1 &minus; &alpha; for every <i>x</i></td><td data-label="Available without assumptions?">No, not in any useful form (conditional coverage section)</td></tr>
     </tbody>
 </table></div>
 <p>The guarantee concerns a procedure repeated over many calibration draws. The interval for one input can be badly wrong while the marginal statement holds. The whole label space is a valid set, so validity alone is cheap; the objective is efficiency, the smallest sets that keep the guarantee, measured as mean width or mean set size.</p>
@@ -279,7 +279,7 @@
 </figure>
 <p><b>Worked example.</b> Take <i>n</i> = 19, &alpha; = 0.1 and the sorted calibration scores 0.12, 0.18, 0.25, 0.31, 0.37, 0.42, 0.48, 0.53, 0.59, 0.66, 0.72, 0.79, 0.88, 0.97, 1.08, 1.21, 1.37, 1.62, 2.05. Then <i>k</i> = &lceil;20 &times; 0.9&rceil; = 18, so <i>q&#770;</i> is the 18th value, 1.62. If the model predicts 15.3 for a new input the interval is [15.3 &minus; 1.62, 15.3 + 1.62] = [13.68, 16.92]. At &alpha; = 0.05 the index is <i>k</i> = 19 and <i>q&#770;</i> = 2.05, the largest score. With <i>n</i> = 9 and &alpha; = 0.05 the index is 10, larger than <i>n</i>, so <i>q&#770;</i> = +&infin; and the set is the whole line: a finite interval at level 1 &minus; &alpha; needs <i>n</i> &ge; 1/&alpha; &minus; 1 calibration points.</p>
 
-<div class="post-table"><table>
+<div class="post-table oneline"><table>
     <thead><tr><th>n</th><th>&alpha;</th><th>k</th><th>Exact marginal coverage k/(n+1)</th><th>Range 1 &minus; &alpha; to 1 &minus; &alpha; + 1/(n+1)</th></tr></thead>
     <tbody>
         <tr><td class="nw" data-label="n">9</td><td class="nw" data-label="&alpha;">0.10</td><td class="nw" data-label="k">9</td><td class="nw" data-label="Exact marginal coverage">0.900</td><td class="nw" data-label="Range">0.900 to 1.000</td></tr>
@@ -485,12 +485,12 @@
 <figcaption>Figure 3. Coverage given the calibration set, over 20,000 calibration sets, for n = 20, 100 and 1000 at &alpha; = 0.1. Bars are simulated, the line is the Beta(<i>n</i> + 1 &minus; <i>l</i>, <i>l</i>) density. Exponential scores; lab experiment (a).</figcaption>
 </figure>
 <p>Figure 3 compares the law with 20,000 simulated calibration sets at &alpha; = 0.1, using exponential scores; the score distribution is irrelevant to the law, which is what &ldquo;distribution-free&rdquo; means here.</p>
-<div class="post-table"><table>
-    <thead><tr><th>n</th><th>Law</th><th>Mean, theory / simulated</th><th>SD, theory / simulated</th><th>5th percentile, theory / simulated</th><th>95th percentile, theory / simulated</th></tr></thead>
+<div class="post-table snug"><table>
+    <thead><tr><th>n</th><th>Law</th><th>Mean, theory / simulated</th><th>SD, theory / simulated</th><th class="h10">5th percentile, theory / simulated</th><th class="h10">95th percentile, theory / simulated</th></tr></thead>
     <tbody>
-        <tr><td data-label="n">20</td><td data-label="Law">Beta(19, 2)</td><td data-label="Mean">0.9048 / 0.9045</td><td data-label="SD">0.0626 / 0.0629</td><td data-label="5th percentile">0.7839 / 0.7820</td><td data-label="95th percentile">0.9819 / 0.9823</td></tr>
-        <tr><td data-label="n">100</td><td data-label="Law">Beta(91, 10)</td><td data-label="Mean">0.9010 / 0.9011</td><td data-label="SD">0.0296 / 0.0295</td><td data-label="5th percentile">0.8482 / 0.8489</td><td data-label="95th percentile">0.9447 / 0.9449</td></tr>
-        <tr><td data-label="n">1000</td><td data-label="Law">Beta(901, 100)</td><td data-label="Mean">0.9001 / 0.9001</td><td data-label="SD">0.0095 / 0.0095</td><td data-label="5th percentile">0.8841 / 0.8838</td><td data-label="95th percentile">0.9152 / 0.9150</td></tr>
+        <tr><td data-label="n" class="nw">20</td><td data-label="Law" class="nw">Beta(19, 2)</td><td data-label="Mean" class="nw">0.9048 / 0.9045</td><td data-label="SD" class="nw">0.0626 / 0.0629</td><td data-label="5th percentile" class="nw">0.7839 / 0.7820</td><td data-label="95th percentile" class="nw">0.9819 / 0.9823</td></tr>
+        <tr><td data-label="n" class="nw">100</td><td data-label="Law" class="nw">Beta(91, 10)</td><td data-label="Mean" class="nw">0.9010 / 0.9011</td><td data-label="SD" class="nw">0.0296 / 0.0295</td><td data-label="5th percentile" class="nw">0.8482 / 0.8489</td><td data-label="95th percentile" class="nw">0.9447 / 0.9449</td></tr>
+        <tr><td data-label="n" class="nw">1000</td><td data-label="Law" class="nw">Beta(901, 100)</td><td data-label="Mean" class="nw">0.9001 / 0.9001</td><td data-label="SD" class="nw">0.0095 / 0.0095</td><td data-label="5th percentile" class="nw">0.8841 / 0.8838</td><td data-label="95th percentile" class="nw">0.9152 / 0.9150</td></tr>
     </tbody>
 </table></div>
 <p>The largest Kolmogorov distance between the simulated and exact distribution functions was 0.0055.</p>
@@ -797,7 +797,7 @@
 </svg>
 <figcaption>Figure 6. Eight-class synthetic problem, mean over 20 seeds. Left: distribution of prediction-set sizes. Right: coverage given the true class, classes ordered from easiest (1) to hardest (8). Target 0.9.</figcaption>
 </figure>
-<div class="post-table"><table>
+<div class="post-table snug"><table>
     <thead><tr><th>Method</th><th>Mean set size</th><th>Marginal coverage</th><th>Coverage of the worst class</th><th>Empty sets</th></tr></thead>
     <tbody>
         <tr><td class="nw" data-label="Method">LAC</td><td class="nw" data-label="Mean set size">1.285 &plusmn; 0.159</td><td class="nw" data-label="Marginal coverage">0.899 &plusmn; 0.006</td><td class="nw" data-label="Worst class">0.744 &plusmn; 0.045</td><td class="nw" data-label="Empty sets">0.2%</td></tr>

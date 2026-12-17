@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -209,7 +209,7 @@
                 <h2 id="svelte-5-and-runes">Svelte 5 and runes</h2>
                 <p>Svelte 5 became stable on 22 October 2024 and is "almost completely backwards-compatible with Svelte 4". The runes post of 20 September 2023 lists the problems they fix. Svelte 4 reactivity worked only for top-level <code>let</code> declarations. Code behaved one way in <code>.svelte</code> files and another in <code>.js</code>. A <code>$:</code> statement could only "see" the variables named in it. The store API "can get rather unwieldy when you start doing more complex things".</p>
                 <p>The migration guide maps old forms to new ones, shown below. Old and new components can be mixed, and handlers become ordinary properties (<code>onclick</code>). Stores have no one-to-one rune; the runes post calls the store API "unwieldy" for complex cases. The migration script (<code>npx sv migrate svelte-5</code>) does not convert <code>createEventDispatcher</code> or <code>beforeUpdate</code> and <code>afterUpdate</code>.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <colgroup><col style="width:45%"><col style="width:55%"></colgroup>
                     <thead><tr><th class="nw">Svelte 4</th><th class="nw">Svelte 5</th></tr></thead>
                     <tbody>
@@ -363,14 +363,14 @@ export default function Counter() {
                                 <h2 id="one-page-built-twice">One page built twice</h2>
                 <p>A counter says little about a real application, so I built one page in both frameworks. "Stations" has a table of 1,000 synthetic rows with five columns, sorted by clicking a header and narrowed by a text filter, and a second view with two hand-drawn SVG charts: a line of the first 200 rows shown and bars of mean level by region. Sorting, filtering and chart geometry are plain functions that both versions import. Each framework supplies only its components and state: 78 lines in 4 Svelte files and 82 lines in 4 React files, beside 85 shared lines of data, logic and CSS. I wrote both. Neither uses virtual scrolling or React Compiler. The React page memoises the sorted list (<code>useMemo</code>). Because the first version did not memoise the rows, I added a tuned third build, <code>react-memo</code>, where each row is a <code>React.memo</code> component (88 lines).</p>
                 <p>All three are built with Vite 8.4.1 at its default production settings (Svelte 5.56.10 with plugin-svelte 7.3.3; React 19.3.1 with plugin-react 6.3.1). The lab checks that they give the same row count, the same first row after a sort and the same chart points.</p>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
                     <thead><tr><th class="nw">The same page, Vite 8.4.1</th><th class="nw">Svelte</th><th class="nw">React</th><th class="nw">React, memoised rows</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="The same page, Vite 8.4.1">JavaScript, raw</td><td data-label="Svelte">39,585 B</td><td data-label="React">222,512 B</td><td data-label="React, memoised rows">222,570 B</td></tr>
-                        <tr><td data-label="The same page, Vite 8.4.1">JavaScript, gzip level 9</td><td data-label="Svelte">15,456 B</td><td data-label="React">68,939 B</td><td data-label="React, memoised rows">68,949 B</td></tr>
-                        <tr><td data-label="The same page, Vite 8.4.1">Whole page, gzip (JS, CSS, HTML)</td><td data-label="Svelte">16,027 B</td><td data-label="React">69,514 B</td><td data-label="React, memoised rows">69,521 B</td></tr>
-                        <tr><td data-label="The same page, Vite 8.4.1">vite build, ms, median (min to max) of 15</td><td data-label="Svelte">1,314 (903 to 2,009)</td><td data-label="React">690 (603 to 1,066)</td><td data-label="React, memoised rows">726 (529 to 1,884)</td></tr>
+                        <tr><td data-label="The same page, Vite 8.4.1" class="nw">JavaScript, raw</td><td data-label="Svelte" class="nw">39,585 B</td><td data-label="React" class="nw">222,512 B</td><td data-label="React, memoised rows" class="nw">222,570 B</td></tr>
+                        <tr><td data-label="The same page, Vite 8.4.1" class="nw">JavaScript, gzip level 9</td><td data-label="Svelte" class="nw">15,456 B</td><td data-label="React" class="nw">68,939 B</td><td data-label="React, memoised rows" class="nw">68,949 B</td></tr>
+                        <tr><td data-label="The same page, Vite 8.4.1" class="nw">Whole page, gzip (JS, CSS, HTML)</td><td data-label="Svelte" class="nw">16,027 B</td><td data-label="React" class="nw">69,514 B</td><td data-label="React, memoised rows" class="nw">69,521 B</td></tr>
+                        <tr><td data-label="The same page, Vite 8.4.1" class="nw">vite build, ms, median (min to max) of 15</td><td data-label="Svelte" class="nw">1,314 (903 to 2,009)</td><td data-label="React" class="nw">690 (603 to 1,066)</td><td data-label="React, memoised rows" class="nw">726 (529 to 1,884)</td></tr>
                     </tbody>
                 </table></div>
                 <p>Svelte ships 16.0 kB gzip and React 69.5 kB, a gap of 53.5 kB (4.3 times). Memoising the rows adds 7 bytes to the whole page, gzipped. Build time goes the other way: Svelte's build is slower, with a median of 1,314 ms against 690 ms. An earlier run on the same machine gave 807 ms against 463 ms (15 runs each); the ratio was 1.7 then and is 1.9 now, and the ranges overlap in both. The machine is a shared laptop running other jobs, which is why absolute build times differ between runs by more than the gap.</p>
@@ -444,26 +444,26 @@ export default function Counter() {
 
                 <h2 id="three-frontends-measured">Three frontends, measured</h2>
                 <p>The three projects are a genealogy project's website, a Y-DNA tree viewer whose code is closed, and a private research cockpit. The first uses SvelteKit with adapter-static. The second uses Vite with the Svelte plugin and no SvelteKit. The third is SvelteKit built as a static shell that renders in the browser. Counts are lines of the tracked <code>.svelte</code> files. Sizes come from production builds already on disk; gzip sizes are approximate (each build's JavaScript concatenated and compressed at the default level).</p>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:26%"><col style="width:24%"><col style="width:24%"><col style="width:26%"></colgroup>
                     <thead><tr><th class="nw"></th><th class="nw">Genealogy site</th><th class="nw">Tree viewer</th><th class="nw">Research cockpit</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="">Tooling</td><td data-label="Genealogy site">SvelteKit, adapter-static</td><td data-label="Tree viewer">Vite + Svelte plugin</td><td data-label="Research cockpit">SvelteKit, adapter-static, browser-rendered</td></tr>
-                        <tr><td data-label="">Svelte</td><td data-label="Genealogy site">5.56.10</td><td data-label="Tree viewer">5.56.8</td><td data-label="Research cockpit">5.57.3</td></tr>
-                        <tr><td data-label="">SvelteKit / Vite</td><td data-label="Genealogy site">2.70.3 / 8.2.2</td><td data-label="Tree viewer">none / 8.1.5</td><td data-label="Research cockpit">3.1.1 / 8.3.6</td></tr>
-                        <tr><td data-label="">TypeScript</td><td data-label="Genealogy site">6.0.3</td><td data-label="Tree viewer">6.0.3</td><td data-label="Research cockpit">6.0.3</td></tr>
-                        <tr><td data-label="">Svelte adopted</td><td data-label="Genealogy site">2026 (November)</td><td data-label="Tree viewer">2026 (July)</td><td data-label="Research cockpit">2026 (November)</td></tr>
-                        <tr><td data-label="">Runes from first commit</td><td data-label="Genealogy site">yes</td><td data-label="Tree viewer">yes</td><td data-label="Research cockpit">yes</td></tr>
-                        <tr><td data-label="">Components (.svelte files)</td><td data-label="Genealogy site">58</td><td data-label="Tree viewer">68</td><td data-label="Research cockpit">39</td></tr>
-                        <tr><td data-label="">Lines in those files</td><td data-label="Genealogy site">5,076</td><td data-label="Tree viewer">25,632</td><td data-label="Research cockpit">5,095</td></tr>
-                        <tr><td data-label="">Lines of TypeScript (tests included)</td><td data-label="Genealogy site">1,624</td><td data-label="Tree viewer">39,464</td><td data-label="Research cockpit">8,518</td></tr>
-                        <tr><td data-label="">Svelte 4 store API</td><td data-label="Genealogy site">not used</td><td data-label="Tree viewer">not used</td><td data-label="Research cockpit">not used</td></tr>
-                        <tr><td data-label="">Shared state</td><td data-label="Genealogy site">components, two module objects</td><td data-label="Tree viewer">rune modules</td><td data-label="Research cockpit">class passed by context</td></tr>
-                        <tr><td data-label="">Backend</td><td data-label="Genealogy site">static JSON at build time</td><td data-label="Tree viewer">fetch, same origin</td><td data-label="Research cockpit">typed fetch, event stream</td></tr>
+                        <tr><td data-label="" class="nw">Tooling</td><td data-label="Genealogy site" class="nw">SvelteKit, adapter-static</td><td data-label="Tree viewer" class="nw">Vite + Svelte plugin</td><td data-label="Research cockpit" class="nw">SvelteKit, adapter-static, browser-rendered</td></tr>
+                        <tr><td data-label="" class="nw">Svelte</td><td data-label="Genealogy site" class="nw">5.56.10</td><td data-label="Tree viewer" class="nw">5.56.8</td><td data-label="Research cockpit" class="nw">5.57.3</td></tr>
+                        <tr><td data-label="" class="nw">SvelteKit / Vite</td><td data-label="Genealogy site" class="nw">2.70.3 / 8.2.2</td><td data-label="Tree viewer" class="nw">none / 8.1.5</td><td data-label="Research cockpit" class="nw">3.1.1 / 8.3.6</td></tr>
+                        <tr><td data-label="" class="nw">TypeScript</td><td data-label="Genealogy site" class="nw">6.0.3</td><td data-label="Tree viewer" class="nw">6.0.3</td><td data-label="Research cockpit" class="nw">6.0.3</td></tr>
+                        <tr><td data-label="" class="nw">Svelte adopted</td><td data-label="Genealogy site" class="nw">2026 (November)</td><td data-label="Tree viewer" class="nw">2026 (July)</td><td data-label="Research cockpit" class="nw">2026 (November)</td></tr>
+                        <tr><td data-label="" class="nw">Runes from first commit</td><td data-label="Genealogy site" class="nw">yes</td><td data-label="Tree viewer" class="nw">yes</td><td data-label="Research cockpit" class="nw">yes</td></tr>
+                        <tr><td data-label="" class="nw">Components (.svelte files)</td><td data-label="Genealogy site" class="nw">58</td><td data-label="Tree viewer" class="nw">68</td><td data-label="Research cockpit" class="nw">39</td></tr>
+                        <tr><td data-label="" class="nw">Lines in those files</td><td data-label="Genealogy site" class="nw">5,076</td><td data-label="Tree viewer" class="nw">25,632</td><td data-label="Research cockpit" class="nw">5,095</td></tr>
+                        <tr><td data-label="" class="nw">Lines of TypeScript (tests included)</td><td data-label="Genealogy site" class="nw">1,624</td><td data-label="Tree viewer" class="nw">39,464</td><td data-label="Research cockpit" class="nw">8,518</td></tr>
+                        <tr><td data-label="" class="nw">Svelte 4 store API</td><td data-label="Genealogy site" class="nw">not used</td><td data-label="Tree viewer" class="nw">not used</td><td data-label="Research cockpit" class="nw">not used</td></tr>
+                        <tr><td data-label="" class="nw">Shared state</td><td data-label="Genealogy site" class="nw">components, two module objects</td><td data-label="Tree viewer" class="nw">rune modules</td><td data-label="Research cockpit" class="nw">class passed by context</td></tr>
+                        <tr><td data-label="" class="nw">Backend</td><td data-label="Genealogy site" class="nw">static JSON at build time</td><td data-label="Tree viewer" class="nw">fetch, same origin</td><td data-label="Research cockpit" class="nw">typed fetch, event stream</td></tr>
                     </tbody>
                 </table></div>
                 <p>I searched each history for <code>export let</code> and found nothing. <code>$state</code> appears in each project's first Svelte commit. So there is no runes migration in any of them, and I cannot report its cost. All three are from 2026, so they say little about how Svelte ages.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline tight"><table>
                     <colgroup><col style="width:32%"><col style="width:14%"><col style="width:18%"><col style="width:20%"><col style="width:16%"></colgroup>
                     <thead><tr><th class="nw">Production build on disk</th><th class="nw">Script files</th><th class="nw">JavaScript</th><th class="nw">JavaScript, gzip</th><th class="nw">CSS</th></tr></thead>
                     <tbody>
@@ -517,7 +517,7 @@ export class Resource {
                 <h2 id="why-i-chose-it">Why I chose it</h2>
                 <!-- OWNER: why Svelte -->
                 <p>I tried React before and disliked it. For what I build it felt heavier than the work needed. Three reasons sit behind that. The table says how much of each the evidence in this post can carry.</p>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:26%"><col style="width:22%"><col style="width:52%"></colgroup>
                     <thead><tr><th class="nw">Reason</th><th class="nw">Kind</th><th class="nw">What this post can show</th></tr></thead>
                     <tbody>

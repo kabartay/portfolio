@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -289,15 +289,15 @@ FOR city IN 2..2 OUTBOUND @start works_at, headquartered_in RETURN city.name</co
 <p><strong>Schema flexibility.</strong> New relation and entity types need no migration, and sources with different structures can be merged through shared identifiers. Hogan et al. give this as the reason KGs are usually built incrementally from an initial core.</p>
 <p><strong>Provenance and time.</strong> Facts differ in reliability and age. Hogan et al. list ways to attach context to an edge: reification, higher-arity representations and annotations. Zep, discussed below, keeps historical relationships in a temporal graph.</p>
 <p><strong>What a table or a vector index loses.</strong> A vector index returns passages that resemble the question. It has no notion of a relation, so a chain of facts across passages, or a count over all entities of a type, is not what it is built for. A table keeps relations implicit in foreign keys. Table 1 sets out my reading.</p>
-<div class="post-table wide"><table>
+<div class="post-table wide snug"><table>
     <thead><tr><th>Question or need</th><th>Relational tables</th><th>Vector index over chunks</th><th>Knowledge graph</th></tr></thead>
     <tbody>
-        <tr><td data-label="Question or need">Fixed-hop lookup</td><td data-label="Relational tables">One join per hop</td><td data-label="Vector index over chunks">Works if one chunk holds the answer</td><td data-label="Knowledge graph">One graph pattern</td></tr>
-        <tr><td data-label="Question or need">Chain of unknown length</td><td data-label="Relational tables">Recursive query</td><td data-label="Vector index over chunks">No mechanism</td><td data-label="Knowledge graph">Property path or depth range</td></tr>
-        <tr><td data-label="Question or need">Count, exact negation</td><td data-label="Relational tables">Strong</td><td data-label="Vector index over chunks">Weak: returns similar text, does not count</td><td data-label="Knowledge graph">Strong if complete; absence is not falsity under the open-world reading</td></tr>
-        <tr><td data-label="Question or need">Provenance, time</td><td data-label="Relational tables">Extra columns</td><td data-label="Vector index over chunks">Chunk metadata</td><td data-label="Knowledge graph">Annotations on the edge</td></tr>
-        <tr><td data-label="Question or need">New relation type</td><td data-label="Relational tables">Migration</td><td data-label="Vector index over chunks">Nothing to change</td><td data-label="Knowledge graph">Add edges</td></tr>
-        <tr><td data-label="Question or need">Cost to build</td><td data-label="Relational tables">Low if the data exists</td><td data-label="Vector index over chunks">Low: chunk and embed</td><td data-label="Knowledge graph">Highest: modelling, resolution, upkeep</td></tr>
+        <tr><td data-label="Question or need" class="nw">Fixed-hop lookup</td><td data-label="Relational tables" class="nw">One join per hop</td><td data-label="Vector index over chunks">Works if one chunk holds the answer</td><td data-label="Knowledge graph">One graph pattern</td></tr>
+        <tr><td data-label="Question or need" class="nw">Chain of unknown length</td><td data-label="Relational tables" class="nw">Recursive query</td><td data-label="Vector index over chunks">No mechanism</td><td data-label="Knowledge graph">Property path or depth range</td></tr>
+        <tr><td data-label="Question or need" class="nw">Count, exact negation</td><td data-label="Relational tables" class="nw">Strong</td><td data-label="Vector index over chunks">Weak: returns similar text, does not count</td><td data-label="Knowledge graph">Strong if complete; absence is not falsity under the open-world reading</td></tr>
+        <tr><td data-label="Question or need" class="nw">Provenance, time</td><td data-label="Relational tables" class="nw">Extra columns</td><td data-label="Vector index over chunks">Chunk metadata</td><td data-label="Knowledge graph">Annotations on the edge</td></tr>
+        <tr><td data-label="Question or need" class="nw">New relation type</td><td data-label="Relational tables" class="nw">Migration</td><td data-label="Vector index over chunks">Nothing to change</td><td data-label="Knowledge graph">Add edges</td></tr>
+        <tr><td data-label="Question or need" class="nw">Cost to build</td><td data-label="Relational tables" class="nw">Low if the data exists</td><td data-label="Vector index over chunks">Low: chunk and embed</td><td data-label="Knowledge graph">Highest: modelling, resolution, upkeep</td></tr>
     </tbody>
 </table></div>
 <p class="post-table-note">Table 1. A qualitative comparison: my reading, not a measurement. The graph column assumes a complete and correct graph.</p>
@@ -646,7 +646,7 @@ FOR city IN 2..2 OUTBOUND @start works_at, headquartered_in RETURN city.name</co
 <h3>On real data: WordNet</h3>
 <p>The same effect can be measured on the real benchmarks. WN18 (18 relations, 141,442 training triples) and WN18RR (11 relations, 86,835) share 40,943 WordNet 3.0 synsets. The data is not in the lab zip: a script fetches it from a pinned commit of the RotatE repository (MIT licence) and checks its SHA-256.</p>
 <p>The inverse-lookup rule detects inverse relation pairs in the training set by the criterion of Dettmers et al.: the reversed pairs of one relation must make up at least 0.99 minus the share of validation and test triples (0.924) of the other. A candidate scores 1 if its inverse triple is in training or validation. On WN18, 17 of 18 relations have a detected inverse and 96.4 per cent of test triples have their inverse in training or validation. The rule scores a filtered MRR of 0.963 and Hits@10 of 0.964 with no learning. On WN18RR only 3 relations qualify (derivationally_related_form, similar_to, verb_group). They are symmetric, so each is its own inverse, and removing inverse pairs does not remove them. The rule still covers 34.8 per cent of test triples and scores 0.348 on both metrics. Dettmers et al. report the same (Tables 3 and 4 of their paper, repeated in Table 3) and attribute the WN18RR score to symmetric relations such as similar_to. My tie handling and use of validation triples may differ from theirs, so read this as consistent, not identical.</p>
-<div class="post-table wide"><table>
+<div class="post-table wide oneline"><table>
     <thead><tr><th>Model</th><th>WN18 MRR</th><th>WN18 Hits@10</th><th>WN18RR MRR</th><th>WN18RR Hits@10</th></tr></thead>
     <tbody>
         <tr><td data-label="Model">Random scores (exact expectation)</td><td class="nw" data-label="WN18 MRR">0.0003</td><td class="nw" data-label="WN18 Hits@10">0.0002</td><td class="nw" data-label="WN18RR MRR">0.0003</td><td class="nw" data-label="WN18RR Hits@10">0.0002</td></tr>
@@ -797,7 +797,7 @@ FOR city IN 2..2 OUTBOUND @start works_at, headquartered_in RETURN city.name</co
 </figure>
 <p>Table 4 gives each benchmark, comparison and result. The authors ran all four evaluations, and Zep is a company&rsquo;s own product. None is an independent replication. I keep the unfavourable rows.</p>
 <div class="post-table wide"><table>
-    <thead><tr><th>System</th><th>Benchmark and comparison</th><th class="w15">Reported result (self-reported)</th></tr></thead>
+    <thead><tr><th class="nw">System</th><th class="nw">Benchmark and comparison</th><th class="w15 nw">Reported result (self-reported)</th></tr></thead>
     <tbody>
         <tr><td data-label="System">GraphRAG, Edge et al. 2024</td><td data-label="Benchmark and comparison">Global questions, two corpora of 1 to 1.7 million tokens, 125 questions each; LLM judge against vector RAG</td><td data-label="Reported result (self-reported)">Global variants win 72 to 83% (podcasts) and 72 to 80% (news) on comprehensiveness, 75 to 82% and 62 to 71% on diversity. Vector RAG is more direct</td></tr>
         <tr><td data-label="System">Think-on-Graph, Sun et al., ICLR 2024</td><td data-label="Benchmark and comparison">KBQA Hits@1, WebQSP and CWQ, against the best prior fine-tuned and prompting methods</td><td data-label="Reported result (self-reported)">GPT-4: WebQSP 82.6 against 82.1 (fine-tuned best). ChatGPT: 76.2 against 74.4 (prompting best). CWQ: below the fine-tuned best, 70.4</td></tr>

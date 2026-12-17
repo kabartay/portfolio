@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -891,7 +891,7 @@ estimate = mean(outer_scores)</code></pre>
                 <p class="post-equation">unseen regime ≈ gap(rolling, buffer), &nbsp; fold layout ≈ gap(blocked K-fold) − gap(rolling, buffer)</p>
                 <p class="post-equation">leakage ≈ gap(scheme) − gap(purged), &nbsp; selection ≈ gap(tuned) − gap(nested)</p>
                 <p>For a random K-fold with the variant tuned on its own folds: −0.086 + (−0.313 − (−0.086)) + (−0.390 − (−0.311)) + (−0.400 − (−0.396)) = −0.086 − 0.227 − 0.079 − 0.004 = −0.396, against an observed −0.400 (tuned on its folds, as in the Observed column). A rolling origin with a buffer trains only on the past and has no leakage, so its gap is what the regime change costs a split that cannot see it coming; it is also the noisiest estimate (± 0.123 over seeds), so the −0.086 is rough. The blocked gap adds what the K-fold layout costs on top: training on regime 2 and testing mostly on regime 1. The terms come from different fits, so the sum is off by up to 0.02, as the table shows.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <thead><tr><th>Scheme</th><th class="nw">Regime</th><th class="nw">Layout</th><th class="nw">Leakage</th><th class="nw">Selection</th><th class="nw">Sum</th><th class="nw">Observed</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Scheme">Random K-fold</td><td class="nw" data-label="Regime">-0.086</td><td class="nw" data-label="Layout">-0.227</td><td class="nw" data-label="Leakage">-0.079</td><td class="nw" data-label="Selection">-0.004</td><td class="nw" data-label="Sum">-0.396</td><td class="nw" data-label="Observed">-0.400</td></tr>

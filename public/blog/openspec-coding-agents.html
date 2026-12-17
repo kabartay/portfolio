@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -262,15 +262,15 @@
 
                 <h2 id="proposals-that-can-be-proved-wrong">Proposals that can be proved wrong</h2>
                 <p>OpenSpec's default proposal has four sections: Why, What Changes, Capabilities and Impact. I keep the first two and add four of my own, each forcing a decision before the agent starts typing:</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>Section</th><th>From</th><th>The question it answers</th><th>What it prevents</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">Section</th><th class="nw">From</th><th class="nw">The question it answers</th><th class="nw">What it prevents</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Section">Why</td><td data-label="From">OpenSpec</td><td data-label="The question it answers">What problem, with what evidence?</td><td data-label="What it prevents">Work started on impulse</td></tr>
-                        <tr><td data-label="Section">What Changes</td><td data-label="From">OpenSpec</td><td data-label="The question it answers">Which files, behaviours and outputs move?</td><td data-label="What it prevents">An agent's broad reading of a short request</td></tr>
-                        <tr><td data-label="Section">Non-goals</td><td data-label="From">Mine</td><td data-label="The question it answers">What is deliberately left out?</td><td data-label="What it prevents">Scope creep, the agent's favourite failure</td></tr>
-                        <tr><td data-label="Section">Falsified by</td><td data-label="From">Mine</td><td data-label="The question it answers">What result would show this was wrong?</td><td data-label="What it prevents">Changes that can only succeed</td></tr>
-                        <tr><td data-label="Section">Blocked by / blocks</td><td data-label="From">Mine</td><td data-label="The question it answers">What must come first, and what waits on this?</td><td data-label="What it prevents">Claims made before the work that supports them</td></tr>
-                        <tr><td data-label="Section">Cost</td><td data-label="From">Mine</td><td data-label="The question it answers">Time, compute, money; moves a published number?</td><td data-label="What it prevents">A cheap change that reruns a week of work</td></tr>
+                        <tr><td data-label="Section" class="nw">Why</td><td data-label="From" class="nw">OpenSpec</td><td data-label="The question it answers" class="nw">What problem, with what evidence?</td><td data-label="What it prevents" class="nw">Work started on impulse</td></tr>
+                        <tr><td data-label="Section" class="nw">What Changes</td><td data-label="From" class="nw">OpenSpec</td><td data-label="The question it answers" class="nw">Which files, behaviours and outputs move?</td><td data-label="What it prevents" class="nw">An agent's broad reading of a short request</td></tr>
+                        <tr><td data-label="Section" class="nw">Non-goals</td><td data-label="From" class="nw">Mine</td><td data-label="The question it answers" class="nw">What is deliberately left out?</td><td data-label="What it prevents" class="nw">Scope creep, the agent's favourite failure</td></tr>
+                        <tr><td data-label="Section" class="nw">Falsified by</td><td data-label="From" class="nw">Mine</td><td data-label="The question it answers" class="nw">What result would show this was wrong?</td><td data-label="What it prevents" class="nw">Changes that can only succeed</td></tr>
+                        <tr><td data-label="Section" class="nw">Blocked by / blocks</td><td data-label="From" class="nw">Mine</td><td data-label="The question it answers" class="nw">What must come first, and what waits on this?</td><td data-label="What it prevents" class="nw">Claims made before the work that supports them</td></tr>
+                        <tr><td data-label="Section" class="nw">Cost</td><td data-label="From" class="nw">Mine</td><td data-label="The question it answers" class="nw">Time, compute, money; moves a published number?</td><td data-label="What it prevents" class="nw">A cheap change that reruns a week of work</td></tr>
                     </tbody>
                 </table></div>
                 <p><strong>Falsified by</strong> is the section I would keep if I could keep only one. In fintfm, a proposal to measure whether the model improves with more pretraining says: "A flat or saturating curve. That is a publishable negative result and it redirects the roadmap rather than ending it." A proposal can also say honestly that there is nothing to falsify. The change that moved fintfm's evaluation from random to time-based splits reads "Nothing to falsify", then: "this is a correctness fix, not a hypothesis." Writing that sentence is still useful, because it separates fixes from bets.</p>
@@ -288,29 +288,29 @@
                 <h2 id="where-the-record-caught-something">Two cases where the record mattered</h2>
                 <p>Two entries from fintfm's task files. Neither is a code bug; both are research decisions. fintfm is public (<a href="https://github.com/kabartay/fintfm/tree/main/openspec" target="_blank" rel="noopener noreferrer">its <code>openspec/</code> folder</a>, Apache-2.0), and I checked every quotation below against commit <code>d0f1f62</code>: the first is task 48.24 in <code>changes/learn-from-peers/tasks.md</code>, the second sits in that file's earlier prior-scoring task. Text in quotation marks is exact; the rest is my summary of the entry. Two cases say nothing about how often this helps, and the second correction might have happened without the record.</p>
                 <h3 id="a-rule-written-before-the-run">A rule written before the run</h3>
-                <div class="post-table"><table>
-                    <thead><tr><th>Step</th><th>What the task file records</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">Step</th><th class="nw">What the task file records</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Step">Filed</td><td data-label="What the task file records">5 November 2026</td></tr>
-                        <tr><td data-label="Step">Idea</td><td data-label="What the task file records">For the model's prediction step, show it every rare-class example and only a sample of the common class.</td></tr>
-                        <tr><td data-label="Step">Rule, before any run</td><td data-label="What the task file records">Adopt only if average precision (AP, higher is better) rises by more than 0.0117, the noise measured earlier, on at least 4 of 5 folds.</td></tr>
-                        <tr><td data-label="Step">Second condition</td><td data-label="What the task file records">No worse than the best existing variant. "Falsified otherwise."</td></tr>
-                        <tr><td data-label="Step">Run finished</td><td data-label="What the task file records">15 November 2026</td></tr>
-                        <tr><td data-label="Step">Result</td><td data-label="What the task file records">Mean AP up 0.0041. The gain passed the 0.0117 margin on 2 of the 5 folds (the rule asked for 4), with significant moves in both directions.</td></tr>
-                        <tr><td data-label="Step">Verdict</td><td data-label="What the task file records">Closed as falsified; no default changed.</td></tr>
-                        <tr><td data-label="Step">Recorded limit</td><td data-label="What the task file records">The control that would match the sample size was never produced, so sample size is confounded; the verdict does not depend on it.</td></tr>
+                        <tr><td data-label="Step" class="nw">Filed</td><td data-label="What the task file records">5 November 2026</td></tr>
+                        <tr><td data-label="Step" class="nw">Idea</td><td data-label="What the task file records">For the model's prediction step, show it every rare-class example and only a sample of the common class.</td></tr>
+                        <tr><td data-label="Step" class="nw">Rule, before any run</td><td data-label="What the task file records">Adopt only if average precision (AP, higher is better) rises by more than 0.0117, the noise measured earlier, on at least 4 of 5 folds.</td></tr>
+                        <tr><td data-label="Step" class="nw">Second condition</td><td data-label="What the task file records">No worse than the best existing variant. "Falsified otherwise."</td></tr>
+                        <tr><td data-label="Step" class="nw">Run finished</td><td data-label="What the task file records">15 November 2026</td></tr>
+                        <tr><td data-label="Step" class="nw">Result</td><td data-label="What the task file records">Mean AP up 0.0041. The gain passed the 0.0117 margin on 2 of the 5 folds (the rule asked for 4), with significant moves in both directions.</td></tr>
+                        <tr><td data-label="Step" class="nw">Verdict</td><td data-label="What the task file records">Closed as falsified; no default changed.</td></tr>
+                        <tr><td data-label="Step" class="nw">Recorded limit</td><td data-label="What the task file records">The control that would match the sample size was never produced, so sample size is confounded; the verdict does not depend on it.</td></tr>
                     </tbody>
                 </table></div>
                 <p>The check takes seconds: 0.0041 is below 0.0117, and 2 folds is below 4. The mean alone was positive, so a change that "improved the score" would have been easy to argue for. With the rule written first, nobody had to decide whether +0.0041 was enough.</p>
                 <h3 id="a-measuring-tool-that-was-wrong">A measuring tool that was wrong</h3>
                 <div class="post-table"><table>
-                    <thead><tr><th>Step</th><th>What the task file records</th></tr></thead>
+                    <thead><tr><th class="nw">Step</th><th class="nw">What the task file records</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Step">Task</td><td data-label="What the task file records">A statistic that compares sources of synthetic training data by how much a tree model beats a linear model on each.</td></tr>
-                        <tr><td data-label="Step">First version</td><td data-label="What the task file records">The linear model got raw heavy-tailed inputs, which inflated the gap and ranked the financial source most tree-favourable.</td></tr>
-                        <tr><td data-label="Step">Cost if left</td><td data-label="What the task file records">The task note says the ranking would have argued against building the tree-based source at all.</td></tr>
-                        <tr><td data-label="Step">Correction</td><td data-label="What the task file records">The next entry records the fix and the rule: a baseline used as a measuring tool gets the model's preprocessing.</td></tr>
-                        <tr><td data-label="Step">Status</td><td data-label="What the task file records">The wrong ranking stays in the history as a corrected error, not as a finding.</td></tr>
+                        <tr><td data-label="Step" class="nw">Task</td><td data-label="What the task file records">A statistic that compares sources of synthetic training data by how much a tree model beats a linear model on each.</td></tr>
+                        <tr><td data-label="Step" class="nw">First version</td><td data-label="What the task file records">The linear model got raw heavy-tailed inputs, which inflated the gap and ranked the financial source most tree-favourable.</td></tr>
+                        <tr><td data-label="Step" class="nw">Cost if left</td><td data-label="What the task file records">The task note says the ranking would have argued against building the tree-based source at all.</td></tr>
+                        <tr><td data-label="Step" class="nw">Correction</td><td data-label="What the task file records">The next entry records the fix and the rule: a baseline used as a measuring tool gets the model's preprocessing.</td></tr>
+                        <tr><td data-label="Step" class="nw">Status</td><td data-label="What the task file records">The wrong ranking stays in the history as a corrected error, not as a finding.</td></tr>
                     </tbody>
                 </table></div>
                 <p>This one has no threshold to check; what the record preserves is the reason the baseline rule exists.</p>
@@ -417,10 +417,10 @@ exit 1</code></pre>
                 <div class="post-table"><table>
                     <thead><tr><th>Problem</th><th>What it looks like</th><th>What I do</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Problem">Archive backlog</td><td data-label="What it looks like">Finished changes left in <code>changes/</code> beside live ones</td><td data-label="What I do">The validator flags it; archive the same day</td></tr>
-                        <tr><td data-label="Problem">Ticked but not done</td><td data-label="What it looks like"><code>[x]</code> with nothing behind it</td><td data-label="What I do">No tick without a recorded result; the validator enforces it</td></tr>
-                        <tr><td data-label="Problem">Spec as prose</td><td data-label="What it looks like">Requirements nobody can test</td><td data-label="What I do">SHALL plus WHEN/THEN, and a named test where possible</td></tr>
-                        <tr><td data-label="Problem">Tool drift</td><td data-label="What it looks like">Old CLI and skills; mine was a major version behind</td><td data-label="What I do">Upgrade, then <code>openspec update</code> per repository</td></tr>
+                        <tr><td data-label="Problem" class="nw">Archive backlog</td><td data-label="What it looks like">Finished changes left in <code>changes/</code> beside live ones</td><td data-label="What I do">The validator flags it; archive the same day</td></tr>
+                        <tr><td data-label="Problem" class="nw">Ticked but not done</td><td data-label="What it looks like"><code>[x]</code> with nothing behind it</td><td data-label="What I do">No tick without a recorded result; the validator enforces it</td></tr>
+                        <tr><td data-label="Problem" class="nw">Spec as prose</td><td data-label="What it looks like">Requirements nobody can test</td><td data-label="What I do">SHALL plus WHEN/THEN, and a named test where possible</td></tr>
+                        <tr><td data-label="Problem" class="nw">Tool drift</td><td data-label="What it looks like">Old CLI and skills; mine was a major version behind</td><td data-label="What I do">Upgrade, then <code>openspec update</code> per repository</td></tr>
                     </tbody>
                 </table></div>
                 <p>Thoughtworks, which moved OpenSpec from Assess to Trial in its November 2026 Technology Radar, names the cost: "maintaining the persistent spec still requires discipline", because agents generate spec files "prolifically". The value is in the few lines that constrain the next change, not in volume.</p>
@@ -430,7 +430,7 @@ exit 1</code></pre>
 
                 <h2 id="what-the-repositories-show">What eight repositories show, and what they cannot</h2>
                 <p>I counted eight of my repositories on 6 December 2026 with <code>openspec_stats.py</code>. A task is a checkbox line in a <code>tasks.md</code> plus its indented lines, archived changes included. It "names a check or result" when its text contains verify, result, done, passed, failed, measured or evidence. Seven of the eight are private and their counts cannot be rerun. fintfm is public: <code>fintfm_public.py</code> in the <a href="/assets/blog/openspec/openspec-lab.zip">lab</a> downloads its <code>openspec/</code> folder at commit <code>d0f1f62</code>, refuses to continue unless the folder's SHA-256 digest matches the pin, and reproduces the fintfm column below, with all 14 quotations from the cases found. Per-repository counts for all eight are in the lab's counts file.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <thead><tr><th>Count</th><th>All eight</th><th>fintfm (public)</th><th>Other seven (private)</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Count">Changes (open / archived)</td><td data-label="All eight" class="nw">93 (68 / 25)</td><td data-label="fintfm (public)" class="nw">39 (39 / 0)</td><td data-label="Other seven (private)" class="nw">54 (29 / 25)</td></tr>

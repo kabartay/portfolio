@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -161,8 +161,8 @@
                 </nav>
                 <!-- /POST-TOC -->
                 <h2 id="what-can-go-wrong-and-what-to-do-about-it">What can go wrong, and what to do about it</h2>
-                <div class="post-table"><table>
-                    <thead><tr><th>Failure</th><th>Signal</th><th class="w10">Retry?</th><th>How</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Failure</th><th class="nw">Signal</th><th class="w10 nw">Retry?</th><th class="nw">How</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Failure">Rate limited</td><td data-label="Signal">429 <code>rate_limit_error</code>, often with <code>retry-after</code></td><td data-label="Retry?">Yes</td><td data-label="How">Wait at least <code>retry-after</code>; jitter; higher cap</td></tr>
                         <tr><td data-label="Failure">Overloaded</td><td data-label="Signal">529 <code>overloaded_error</code>, 503</td><td data-label="Retry?">Yes</td><td data-label="How">Throttling backoff; reduce concurrency, as in the previous post</td></tr>
@@ -261,14 +261,14 @@
                 <div class="post-table"><table>
                     <thead><tr><th>Strategy</th><th>Burst: calls per client</th><th>Burst: last client done</th><th>Storm: calls per client</th><th>Storm: 95th percentile</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Strategy">Retry at once, no backoff</td><td data-label="Burst: calls per client">716.5</td><td data-label="Burst: last client done">9.0 s</td><td data-label="Storm: calls per client">7,223.2</td><td data-label="Storm: 95th percentile">62.5 s</td></tr>
-                        <tr><td data-label="Strategy">Exponential, no jitter, cap 8 s</td><td data-label="Burst: calls per client">4.2</td><td data-label="Burst: last client done">32.5 s</td><td data-label="Storm: calls per client">8.8</td><td data-label="Storm: 95th percentile">80.5 s</td></tr>
-                        <tr><td data-label="Strategy">SDK default: cap 8 s, minus up to 25%</td><td data-label="Burst: calls per client">4.0</td><td data-label="Burst: last client done">15.6 s</td><td data-label="Storm: calls per client">9.0</td><td data-label="Storm: 95th percentile">64.8 s</td></tr>
-                        <tr><td data-label="Strategy">Full jitter, cap 8 s</td><td data-label="Burst: calls per client">4.3</td><td data-label="Burst: last client done">13.0 s</td><td data-label="Storm: calls per client">12.8</td><td data-label="Storm: 95th percentile">64.7 s</td></tr>
-                        <tr><td data-label="Strategy">Full jitter, cap 30 s</td><td data-label="Burst: calls per client">4.3</td><td data-label="Burst: last client done">18.9 s</td><td data-label="Storm: calls per client">7.9</td><td data-label="Storm: 95th percentile">76.1 s</td></tr>
-                        <tr><td data-label="Strategy">Decorrelated jitter, cap 30 s</td><td data-label="Burst: calls per client">3.2</td><td data-label="Burst: last client done">15.7 s</td><td data-label="Storm: calls per client">8.3</td><td data-label="Storm: 95th percentile">79.3 s</td></tr>
-                        <tr><td data-label="Strategy"><code>retry-after</code> only, +10%</td><td data-label="Burst: calls per client">63.2</td><td data-label="Burst: last client done">9.0 s</td><td data-label="Storm: calls per client">80.5</td><td data-label="Storm: 95th percentile">62.5 s</td></tr>
-                        <tr><td data-label="Strategy"><code>retry-after</code> as a floor, full jitter 30 s</td><td data-label="Burst: calls per client">4.3</td><td data-label="Burst: last client done">24.4 s</td><td data-label="Storm: calls per client">7.9</td><td data-label="Storm: 95th percentile">76.8 s</td></tr>
+                        <tr><td data-label="Strategy" class="nw">Retry at once, no backoff</td><td data-label="Burst: calls per client" class="nw">716.5</td><td data-label="Burst: last client done" class="nw">9.0 s</td><td data-label="Storm: calls per client" class="nw">7,223.2</td><td data-label="Storm: 95th percentile" class="nw">62.5 s</td></tr>
+                        <tr><td data-label="Strategy" class="nw">Exponential, no jitter, cap 8 s</td><td data-label="Burst: calls per client" class="nw">4.2</td><td data-label="Burst: last client done" class="nw">32.5 s</td><td data-label="Storm: calls per client" class="nw">8.8</td><td data-label="Storm: 95th percentile" class="nw">80.5 s</td></tr>
+                        <tr><td data-label="Strategy" class="nw">SDK default: cap 8 s, minus up to 25%</td><td data-label="Burst: calls per client" class="nw">4.0</td><td data-label="Burst: last client done" class="nw">15.6 s</td><td data-label="Storm: calls per client" class="nw">9.0</td><td data-label="Storm: 95th percentile" class="nw">64.8 s</td></tr>
+                        <tr><td data-label="Strategy" class="nw">Full jitter, cap 8 s</td><td data-label="Burst: calls per client" class="nw">4.3</td><td data-label="Burst: last client done" class="nw">13.0 s</td><td data-label="Storm: calls per client" class="nw">12.8</td><td data-label="Storm: 95th percentile" class="nw">64.7 s</td></tr>
+                        <tr><td data-label="Strategy" class="nw">Full jitter, cap 30 s</td><td data-label="Burst: calls per client" class="nw">4.3</td><td data-label="Burst: last client done" class="nw">18.9 s</td><td data-label="Storm: calls per client" class="nw">7.9</td><td data-label="Storm: 95th percentile" class="nw">76.1 s</td></tr>
+                        <tr><td data-label="Strategy" class="nw">Decorrelated jitter, cap 30 s</td><td data-label="Burst: calls per client" class="nw">3.2</td><td data-label="Burst: last client done" class="nw">15.7 s</td><td data-label="Storm: calls per client" class="nw">8.3</td><td data-label="Storm: 95th percentile" class="nw">79.3 s</td></tr>
+                        <tr><td data-label="Strategy" class="nw"><code>retry-after</code> only, +10%</td><td data-label="Burst: calls per client" class="nw">63.2</td><td data-label="Burst: last client done" class="nw">9.0 s</td><td data-label="Storm: calls per client" class="nw">80.5</td><td data-label="Storm: 95th percentile" class="nw">62.5 s</td></tr>
+                        <tr><td data-label="Strategy" class="nw"><code>retry-after</code> as a floor, full jitter 30 s</td><td data-label="Burst: calls per client" class="nw">4.3</td><td data-label="Burst: last client done" class="nw">24.4 s</td><td data-label="Storm: calls per client" class="nw">7.9</td><td data-label="Storm: 95th percentile" class="nw">76.8 s</td></tr>
                     </tbody>
                 </table></div>
                 <p>The results support Brooker and add some detail:</p>
@@ -280,13 +280,13 @@
                     <li><strong>The last client is noisy.</strong> Over the five seeds it finished between 13.1 and 21.0 seconds with full jitter capped at 30 seconds, and between 20.0 and 29.5 with <code>retry-after</code> as a floor; the 95th percentile is steadier.</li>
                 </ul>
                 <p><strong>What a rejection costs.</strong> A real provider spends work on every request it refuses. The lab takes that into account with one parameter: each rejected request removes a fraction of a token from the bucket, so refusals crowd out real work. The burst again, with that fraction at 0, 0.0025, 0.005 and 0.01 of a token:</p>
-                <div class="post-table"><table>
+                <div class="post-table snug tight"><table>
                     <thead><tr><th>Strategy</th><th class="nw">0 (free)</th><th class="nw">0.0025</th><th class="nw">0.005</th><th class="nw">0.01</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Strategy">Retry at once, no backoff</td><td data-label="0 (free)">716.5</td><td data-label="0.0025">21,047&nbsp;(176)</td><td data-label="0.005">21,167&nbsp;(177)</td><td data-label="0.01">21,214&nbsp;(178)</td></tr>
-                        <tr><td data-label="Strategy">Full jitter, cap 8 s</td><td data-label="0 (free)">4.3</td><td data-label="0.0025">4.3</td><td data-label="0.005">4.4</td><td data-label="0.01">4.4</td></tr>
-                        <tr><td data-label="Strategy"><code>retry-after</code> only, +10%</td><td data-label="0 (free)">63.2</td><td data-label="0.0025">84.7</td><td data-label="0.005">138.1</td><td data-label="0.01">1,196&nbsp;(173)</td></tr>
-                        <tr><td data-label="Strategy"><code>retry-after</code> as a floor, full jitter 30 s</td><td data-label="0 (free)">4.3</td><td data-label="0.0025">4.3</td><td data-label="0.005">4.4</td><td data-label="0.01">4.4</td></tr>
+                        <tr><td data-label="Strategy" class="nw">Retry at once, no backoff</td><td data-label="0 (free)" class="nw">716.5</td><td data-label="0.0025" class="nw">21,047&nbsp;(176)</td><td data-label="0.005" class="nw">21,167&nbsp;(177)</td><td data-label="0.01" class="nw">21,214&nbsp;(178)</td></tr>
+                        <tr><td data-label="Strategy" class="nw">Full jitter, cap 8 s</td><td data-label="0 (free)" class="nw">4.3</td><td data-label="0.0025" class="nw">4.3</td><td data-label="0.005" class="nw">4.4</td><td data-label="0.01" class="nw">4.4</td></tr>
+                        <tr><td data-label="Strategy" class="nw"><code>retry-after</code> only, +10%</td><td data-label="0 (free)" class="nw">63.2</td><td data-label="0.0025" class="nw">84.7</td><td data-label="0.005" class="nw">138.1</td><td data-label="0.01" class="nw">1,196&nbsp;(173)</td></tr>
+                        <tr><td data-label="Strategy" class="nw"><code>retry-after</code> as a floor, full jitter 30 s</td><td data-label="0 (free)" class="nw">4.3</td><td data-label="0.0025" class="nw">4.3</td><td data-label="0.005" class="nw">4.4</td><td data-label="0.01" class="nw">4.4</td></tr>
                     </tbody>
                 </table></div>
                 <p>Each cell is calls per client; the number in brackets is how many of the 200 clients had still not succeeded after 120 s. Retrying at once failed as soon as a rejection cost anything, because 200 clients retrying every few milliseconds drew tens of thousands of rejections a second, which took more tokens from the bucket than it refilled, and it never recovered. Honouring only the <code>retry-after</code> hint failed at 0.01: it made 1,196 calls per client and left 173 clients unfinished. The jittered strategies sent the same 4.3 to 4.4 calls per client at every price. The cost per rejection is an invented parameter, so the thresholds, such as 0.01 of a token, are not a measurement of any provider. The point is the shape: calls per client for the hint-only strategy rise at every step of the sweep. The free-rejection provider rewards aggressive retries, and a provider that pays for refusals punishes them.</p>
@@ -505,20 +505,20 @@ def create(client: anthropic.Anthropic, deadline: float, *, idle_timeout: float 
             raise DeadlineExceeded(f&quot;{attempt} attempts made; the next wait of {wait:.1f} s would not fit&quot;)
         time.sleep(wait)</code></pre>
                 <p>I ran it against a local fake of the Messages API that scripts each failure and otherwise streams a valid reply. The fake and the runner (<code>scenarios.py</code>, seed 1) are in the lab; the two deadline rows depend on the random backoff, so their counts and times move with the seed:</p>
-                <div class="post-table"><table>
-                    <thead><tr><th class="w15">Scenario</th><th class="nw">Requests sent</th><th class="nw">Time</th><th>Outcome</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="w15 nw">Scenario</th><th class="nw">Requests sent</th><th class="nw">Time</th><th class="nw">Outcome</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Scenario">429 with <code>retry-after: 1</code>, then success</td><td data-label="Requests sent">2</td><td data-label="Time">1.2&nbsp;s</td><td data-label="Outcome">Correct reply</td></tr>
-                        <tr><td data-label="Scenario">529 twice, then success</td><td data-label="Requests sent">3</td><td data-label="Time">0.9&nbsp;s</td><td data-label="Outcome">Correct reply</td></tr>
-                        <tr><td data-label="Scenario">400 invalid request</td><td data-label="Requests sent">1</td><td data-label="Time">0.0&nbsp;s</td><td data-label="Outcome"><code>BadRequestError</code>, not retried</td></tr>
-                        <tr><td data-label="Scenario">500 with <code>x-should-retry: false</code></td><td data-label="Requests sent">1</td><td data-label="Time">0.0&nbsp;s</td><td data-label="Outcome"><code>InternalServerError</code>, not retried</td></tr>
-                        <tr><td data-label="Scenario">Headers and one event, then 30 s of silence (idle timeout 2 s, deadline 60 s)</td><td data-label="Requests sent">11</td><td data-label="Time">45.6&nbsp;s</td><td data-label="Outcome"><code>DeadlineExceeded</code>: the next 6.7 s wait would not fit</td></tr>
-                        <tr><td data-label="Scenario">529 on every attempt (deadline 20 s)</td><td data-label="Requests sent">5</td><td data-label="Time">3.5&nbsp;s</td><td data-label="Outcome"><code>DeadlineExceeded</code>: the next 4.0 s wait would not fit</td></tr>
-                        <tr><td data-label="Scenario">Stream closed after its first event, then success</td><td data-label="Requests sent">2</td><td data-label="Time">0.2&nbsp;s</td><td data-label="Outcome">Correct reply</td></tr>
-                        <tr><td data-label="Scenario">An <code>overloaded_error</code> event after the stream's 200, then success</td><td data-label="Requests sent">2</td><td data-label="Time">0.2&nbsp;s</td><td data-label="Outcome">Correct reply</td></tr>
-                        <tr><td data-label="Scenario">One small delta a second for 40 s (idle timeout 2 s, deadline 25 s)</td><td data-label="Requests sent">1</td><td data-label="Time">20.1&nbsp;s</td><td data-label="Outcome"><code>DeadlineExceeded</code> while still streaming, at the deadline minus the margin</td></tr>
-                        <tr><td data-label="Scenario">429 for a reached spend cap, on every attempt</td><td data-label="Requests sent">1</td><td data-label="Time">0.0&nbsp;s</td><td data-label="Outcome"><code class="wrap">EnforcedSpendLimit<wbr>ReachedError</code>, not retried</td></tr>
-                        <tr><td data-label="Scenario">The same stall, with the SDK's defaults</td><td data-label="Requests sent">1</td><td data-label="Time">30.0&nbsp;s</td><td data-label="Outcome">An empty message with <code>stop_reason=None</code>, no exception</td></tr>
+                        <tr><td data-label="Scenario">429 with <code>retry-after: 1</code>, then success</td><td data-label="Requests sent" class="nw">2</td><td data-label="Time" class="nw">1.2&nbsp;s</td><td data-label="Outcome">Correct reply</td></tr>
+                        <tr><td data-label="Scenario">529 twice, then success</td><td data-label="Requests sent" class="nw">3</td><td data-label="Time" class="nw">0.9&nbsp;s</td><td data-label="Outcome">Correct reply</td></tr>
+                        <tr><td data-label="Scenario">400 invalid request</td><td data-label="Requests sent" class="nw">1</td><td data-label="Time" class="nw">0.0&nbsp;s</td><td data-label="Outcome"><code>BadRequestError</code>, not retried</td></tr>
+                        <tr><td data-label="Scenario">500 with <code>x-should-retry: false</code></td><td data-label="Requests sent" class="nw">1</td><td data-label="Time" class="nw">0.0&nbsp;s</td><td data-label="Outcome"><code>InternalServerError</code>, not retried</td></tr>
+                        <tr><td data-label="Scenario">Headers and one event, then 30 s of silence (idle timeout 2 s, deadline 60 s)</td><td data-label="Requests sent" class="nw">11</td><td data-label="Time" class="nw">45.6&nbsp;s</td><td data-label="Outcome"><code>DeadlineExceeded</code>: the next 6.7 s wait would not fit</td></tr>
+                        <tr><td data-label="Scenario">529 on every attempt (deadline 20 s)</td><td data-label="Requests sent" class="nw">5</td><td data-label="Time" class="nw">3.5&nbsp;s</td><td data-label="Outcome"><code>DeadlineExceeded</code>: the next 4.0 s wait would not fit</td></tr>
+                        <tr><td data-label="Scenario">Stream closed after its first event, then success</td><td data-label="Requests sent" class="nw">2</td><td data-label="Time" class="nw">0.2&nbsp;s</td><td data-label="Outcome">Correct reply</td></tr>
+                        <tr><td data-label="Scenario">An <code>overloaded_error</code> event after the stream's 200, then success</td><td data-label="Requests sent" class="nw">2</td><td data-label="Time" class="nw">0.2&nbsp;s</td><td data-label="Outcome">Correct reply</td></tr>
+                        <tr><td data-label="Scenario">One small delta a second for 40 s (idle timeout 2 s, deadline 25 s)</td><td data-label="Requests sent" class="nw">1</td><td data-label="Time" class="nw">20.1&nbsp;s</td><td data-label="Outcome"><code>DeadlineExceeded</code> while still streaming, at the deadline minus the margin</td></tr>
+                        <tr><td data-label="Scenario">429 for a reached spend cap, on every attempt</td><td data-label="Requests sent" class="nw">1</td><td data-label="Time" class="nw">0.0&nbsp;s</td><td data-label="Outcome"><code class="wrap">EnforcedSpendLimit<wbr>ReachedError</code>, not retried</td></tr>
+                        <tr><td data-label="Scenario">The same stall, with the SDK's defaults</td><td data-label="Requests sent" class="nw">1</td><td data-label="Time" class="nw">30.0&nbsp;s</td><td data-label="Outcome">An empty message with <code>stop_reason=None</code>, no exception</td></tr>
                     </tbody>
                 </table></div>
                 <p>"Would not fit" applies the rule in the code above: a retry goes ahead only if its wait still leaves the 5 s margin and a 10 s minimum attempt before the deadline.</p>
@@ -532,18 +532,18 @@ def create(client: anthropic.Anthropic, deadline: float, *, idle_timeout: float 
 
                 <h2 id="the-sdk-s-defaults-side-by-side">The SDK's defaults, side by side</h2>
                 <p>The table lists what anthropic 2.16.0 does with its defaults (from <code>_constants.py</code> and <code>_base_client.py</code>) next to the client above. The stream row for the SDK is the "stall, SDK defaults" run: one request, 30 seconds, an empty message.</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>Behaviour</th><th>SDK defaults</th><th>This client</th></tr></thead>
+                <div class="post-table wide"><table>
+                    <thead><tr><th class="nw">Behaviour</th><th class="nw">SDK defaults</th><th class="nw">This client</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Behaviour">Request timeout</td><td data-label="SDK defaults">10 minutes, connect 5 s</td><td data-label="This client">Time left before the deadline, minus a margin; connect 5 s</td></tr>
-                        <tr><td data-label="Behaviour">Stream silence</td><td data-label="SDK defaults">Waits up to the 10-minute timeout</td><td data-label="This client">Idle timeout per read, 60 s by default</td></tr>
-                        <tr><td data-label="Behaviour">Attempts</td><td data-label="SDK defaults">2 retries, then raise</td><td data-label="This client">As many as fit before the deadline</td></tr>
-                        <tr><td data-label="Behaviour">Backoff</td><td data-label="SDK defaults"><code>min(0.5 × 2^n, 8)</code> s, minus up to 25 per cent</td><td data-label="This client">Full jitter; cap 30 s for 429, 503 and 529, 8 s otherwise</td></tr>
-                        <tr><td data-label="Behaviour">Statuses retried</td><td data-label="SDK defaults">408, 409, 429 and every status of 500 or more</td><td data-label="This client">408, 409, 429, 500, 502, 503, 504, 529; never a spend-cap 429</td></tr>
-                        <tr><td data-label="Behaviour"><code>x-should-retry</code></td><td data-label="SDK defaults">Obeyed, true or false</td><td data-label="This client">Obeyed, true or false</td></tr>
-                        <tr><td data-label="Behaviour"><code>retry-after</code></td><td data-label="SDK defaults"><code>retry-after-ms</code>, seconds or HTTP-date; waited exactly, no jitter</td><td data-label="This client">Seconds only; a floor under the backoff, plus up to 10 per cent</td></tr>
-                        <tr><td data-label="Behaviour">Errors once the stream has started</td><td data-label="SDK defaults">Not retried; a cut stream returns an empty message</td><td data-label="This client">Retried: stalls, drops, error events, missing <code>message_stop</code></td></tr>
-                        <tr><td data-label="Behaviour">Caller's deadline</td><td data-label="SDK defaults">None</td><td data-label="This client">Bounds every attempt and every wait</td></tr>
+                        <tr><td data-label="Behaviour" class="nw">Request timeout</td><td data-label="SDK defaults">10 minutes, connect 5 s</td><td data-label="This client">Time left before the deadline, minus a margin; connect 5 s</td></tr>
+                        <tr><td data-label="Behaviour" class="nw">Stream silence</td><td data-label="SDK defaults">Waits up to the 10-minute timeout</td><td data-label="This client">Idle timeout per read, 60 s by default</td></tr>
+                        <tr><td data-label="Behaviour" class="nw">Attempts</td><td data-label="SDK defaults">2 retries, then raise</td><td data-label="This client">As many as fit before the deadline</td></tr>
+                        <tr><td data-label="Behaviour" class="nw">Backoff</td><td data-label="SDK defaults"><code>min(0.5 × 2^n, 8)</code> s, minus up to 25 per cent</td><td data-label="This client">Full jitter; cap 30 s for 429, 503 and 529, 8 s otherwise</td></tr>
+                        <tr><td data-label="Behaviour" class="nw">Statuses retried</td><td data-label="SDK defaults">408, 409, 429 and every status of 500 or more</td><td data-label="This client">408, 409, 429, 500, 502, 503, 504, 529; never a spend-cap 429</td></tr>
+                        <tr><td data-label="Behaviour" class="nw"><code>x-should-retry</code></td><td data-label="SDK defaults">Obeyed, true or false</td><td data-label="This client">Obeyed, true or false</td></tr>
+                        <tr><td data-label="Behaviour" class="nw"><code>retry-after</code></td><td data-label="SDK defaults"><code>retry-after-ms</code>, seconds or HTTP-date; waited exactly, no jitter</td><td data-label="This client">Seconds only; a floor under the backoff, plus up to 10 per cent</td></tr>
+                        <tr><td data-label="Behaviour" class="nw">Errors once the stream has started</td><td data-label="SDK defaults">Not retried; a cut stream returns an empty message</td><td data-label="This client">Retried: stalls, drops, error events, missing <code>message_stop</code></td></tr>
+                        <tr><td data-label="Behaviour" class="nw">Caller's deadline</td><td data-label="SDK defaults">None</td><td data-label="This client">Bounds every attempt and every wait</td></tr>
                     </tbody>
                 </table></div>
                 <p>The SDK is ahead in one place: it reads <code>retry-after-ms</code> and the HTTP-date form, which the client does not. Adding them is a few lines. For scripts and short requests, where two quick retries are enough, the SDK's defaults are fine.</p>

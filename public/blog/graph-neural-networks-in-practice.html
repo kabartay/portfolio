@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -373,11 +373,11 @@
 <div class="post-table wide"><table>
     <thead><tr><th>Model</th><th>Layer, with S = D&#771;<sup>-1/2</sup> (A + I) D&#771;<sup>-1/2</sup> and D&#771; the degree matrix of A + I</th><th>What it adds</th></tr></thead>
     <tbody>
-        <tr><td data-label="Model">GCN, Kipf and Welling 2017 [4]</td><td data-label="Layer">H' = &sigma;(S H W)</td><td data-label="What it adds">Fixed, degree-normalised weights; cost linear in edges</td></tr>
-        <tr><td data-label="Model">GraphSAGE, Hamilton et al. 2017 [8]</td><td data-label="Layer">h<sub>v</sub>' = &sigma;(W [h<sub>v</sub> || AGG({h<sub>u</sub>})])</td><td data-label="What it adds">Sampled neighbours; mean, LSTM or pooling aggregators; inductive on unseen nodes</td></tr>
-        <tr><td data-label="Model">GAT, Veli&#269;kovi&#263; et al. 2018 [9]</td><td data-label="Layer">h<sub>v</sub>' = &sigma;(&Sigma;<sub>u</sub> &alpha;<sub>vu</sub> W h<sub>u</sub>), &alpha;<sub>vu</sub> = softmax<sub>u</sub> LeakyReLU(a<sup>T</sup>[W h<sub>v</sub> || W h<sub>u</sub>])</td><td data-label="What it adds">Learned, feature-dependent weights over the neighbours</td></tr>
-        <tr><td data-label="Model">GIN, Xu et al. [10]</td><td data-label="Layer">h<sub>v</sub>' = MLP((1 + &epsilon;) h<sub>v</sub> + &Sigma;<sub>u</sub> h<sub>u</sub>)</td><td data-label="What it adds">Sum aggregation with an injective update, which reaches the 1-WL bound below</td></tr>
-        <tr><td data-label="Model">SGC, Wu et al. 2019 [11]</td><td data-label="Layer">y = softmax(S<sup>K</sup> X &Theta;)</td><td data-label="What it adds">GCN without nonlinearities and with collapsed weights: a fixed low-pass filter plus a linear classifier</td></tr>
+        <tr><td data-label="Model" class="nw">GCN, Kipf and Welling 2017 [4]</td><td data-label="Layer">H' = &sigma;(S H W)</td><td data-label="What it adds">Fixed, degree-normalised weights; cost linear in edges</td></tr>
+        <tr><td data-label="Model" class="nw">GraphSAGE, Hamilton et al. 2017 [8]</td><td data-label="Layer">h<sub>v</sub>' = &sigma;(W [h<sub>v</sub> || AGG({h<sub>u</sub>})])</td><td data-label="What it adds">Sampled neighbours; mean, LSTM or pooling aggregators; inductive on unseen nodes</td></tr>
+        <tr><td data-label="Model" class="nw">GAT, Veli&#269;kovi&#263; et al. 2018 [9]</td><td data-label="Layer">h<sub>v</sub>' = &sigma;(&Sigma;<sub>u</sub> &alpha;<sub>vu</sub> W h<sub>u</sub>), &alpha;<sub>vu</sub> = softmax<sub>u</sub> LeakyReLU(a<sup>T</sup>[W h<sub>v</sub> || W h<sub>u</sub>])</td><td data-label="What it adds">Learned, feature-dependent weights over the neighbours</td></tr>
+        <tr><td data-label="Model" class="nw">GIN, Xu et al. [10]</td><td data-label="Layer">h<sub>v</sub>' = MLP((1 + &epsilon;) h<sub>v</sub> + &Sigma;<sub>u</sub> h<sub>u</sub>)</td><td data-label="What it adds">Sum aggregation with an injective update, which reaches the 1-WL bound below</td></tr>
+        <tr><td data-label="Model" class="nw">SGC, Wu et al. 2019 [11]</td><td data-label="Layer">y = softmax(S<sup>K</sup> X &Theta;)</td><td data-label="What it adds">GCN without nonlinearities and with collapsed weights: a fixed low-pass filter plus a linear classifier</td></tr>
     </tbody>
 </table></div>
 <p>SGC is a clean baseline: if propagated features plus a linear model do not beat the features alone, the graph is not helping through smoothing [11]. Figure 4 places the models in time.</p>
@@ -893,11 +893,11 @@
 <div class="post-table wide"><table>
     <thead><tr><th>Method</th><th>Lab, test accuracy, mean &plusmn; sd over 20 splits</th><th>Published, as stated (protocols differ)</th></tr></thead>
     <tbody>
-        <tr><td data-label="Method">Logistic regression, features only</td><td class="nw" data-label="Lab">0.563 &plusmn; 0.024</td><td data-label="Published">57.1 &plusmn; 2.3 [19]</td></tr>
-        <tr><td data-label="Method">Label propagation</td><td class="nw" data-label="Lab">0.689 &plusmn; 0.025</td><td data-label="Published">68.0 [4]; 74.4 &plusmn; 2.6 [19]</td></tr>
-        <tr><td data-label="Method">SGC, K = 2</td><td class="nw" data-label="Lab">0.779 &plusmn; 0.019</td><td data-label="Published">not compared</td></tr>
-        <tr><td data-label="Method">GCN, 2 layers</td><td class="nw" data-label="Lab">0.789 &plusmn; 0.018</td><td data-label="Published">81.5 on the Planetoid split; 80.1 &plusmn; 0.5 (standard error, 10 random splits) [4]; 81.5 &plusmn; 1.3 [19]</td></tr>
-        <tr><td data-label="Method">Logistic regression on X, SX, S<sup>2</sup>X</td><td class="nw" data-label="Lab">0.717 &plusmn; 0.028</td><td data-label="Published">not compared</td></tr>
+        <tr><td data-label="Method" class="nw">Logistic regression, features only</td><td class="nw" data-label="Lab">0.563 &plusmn; 0.024</td><td data-label="Published">57.1 &plusmn; 2.3 [19]</td></tr>
+        <tr><td data-label="Method" class="nw">Label propagation</td><td class="nw" data-label="Lab">0.689 &plusmn; 0.025</td><td data-label="Published">68.0 [4]; 74.4 &plusmn; 2.6 [19]</td></tr>
+        <tr><td data-label="Method" class="nw">SGC, K = 2</td><td class="nw" data-label="Lab">0.779 &plusmn; 0.019</td><td data-label="Published">not compared</td></tr>
+        <tr><td data-label="Method" class="nw">GCN, 2 layers</td><td class="nw" data-label="Lab">0.789 &plusmn; 0.018</td><td data-label="Published">81.5 on the Planetoid split; 80.1 &plusmn; 0.5 (standard error, 10 random splits) [4]; 81.5 &plusmn; 1.3 [19]</td></tr>
+        <tr><td data-label="Method" class="nw">Logistic regression on X, SX, S<sup>2</sup>X</td><td class="nw" data-label="Lab">0.717 &plusmn; 0.028</td><td data-label="Published">not compared</td></tr>
     </tbody>
 </table></div>
 <p>Propagation helps, as the sweep predicts at h = 0.81: SGC and the GCN gain about 22 points over logistic regression. The concatenated model falls below SGC (0.717 against 0.779). It has 4,299 inputs for 140 labels and probably overfits, which the 8-feature sweep could not show. Label propagation, which ignores the features, reaches 0.689. The published numbers use other protocols: Kipf and Welling use the fixed Planetoid split and tune dropout, and Shchur et al. use 30 validation nodes per class and the largest connected component of Cora. The lab's GCN has no dropout, so it sits 1 to 3 points below the published GCN figures, a sanity check and not a replication.</p>
@@ -921,14 +921,14 @@
 
 <h2 id="in-practice">Where GNNs have worked</h2>
 <p>The table gives each paper's claim in the authors' terms. These are the papers' own results, not replications.</p>
-<div class="post-table wide"><table>
-    <thead><tr><th>System</th><th>Graph and task</th><th>Claim as the authors state it</th><th>What it does not show</th></tr></thead>
+<div class="post-table wide snug"><table>
+    <thead><tr><th class="nw">System</th><th class="nw">Graph and task</th><th class="nw">Claim as the authors state it</th><th class="nw">What it does not show</th></tr></thead>
     <tbody>
-        <tr><td data-label="System">Google Maps ETA [23]</td><td data-label="Graph and task">Road network; estimated time of arrival</td><td data-label="Claim">A deployed GNN reduced negative ETA outcomes against the previous production baseline, by over 40 per cent in cities such as Sydney</td><td data-label="Caveat">Relative to Google's own earlier system, by region</td></tr>
-        <tr><td data-label="System">PinSage, Pinterest [24]</td><td data-label="Graph and task">3 billion nodes, 18 billion edges; item recommendation</td><td data-label="Claim">Trained on 7.5 billion examples; offline metrics, user studies and A/B tests showed higher-quality recommendations than comparable alternatives</td><td data-label="Caveat">Alternatives chosen by the authors; no gain over a tuned non-graph system is stated in the abstract</td></tr>
-        <tr><td data-label="System">GraphCast [25]</td><td data-label="Graph and task">Multi-mesh graph over the globe; weather forecasting</td><td data-label="Claim">Ten-day forecasts at 0.25 degrees in under one minute; better than the most accurate operational deterministic system on 90 per cent of 1,380 targets</td><td data-label="Caveat">Trained on reanalysis data; compared with one operational system, with its own verification caveats</td></tr>
-        <tr><td data-label="System">Antibiotic screen [26]</td><td data-label="Graph and task">Molecules as graphs; antibacterial activity</td><td data-label="Claim">A deep neural network found halicin; of 23 tested predictions from over 107 million molecules, eight were antibacterial</td><td data-label="Caveat">The abstract says &ldquo;deep neural network&rdquo;; Chemprop lists the work among its uses [27]. A hit rate, not clinical use</td></tr>
-        <tr><td data-label="System">RouteNet [28]</td><td data-label="Graph and task">Links and paths of a network; delay and jitter</td><td data-label="Claim">Worst-case R<sup>2</sup> = 0.86 on topologies, routing and traffic not seen in training</td><td data-label="Caveat">Simulated networks; worst case across the paper's test conditions</td></tr>
+        <tr><td data-label="System" class="nw">Google Maps ETA [23]</td><td data-label="Graph and task">Road network; estimated time of arrival</td><td data-label="Claim">A deployed GNN reduced negative ETA outcomes against the previous production baseline, by over 40 per cent in cities such as Sydney</td><td data-label="Caveat">Relative to Google's own earlier system, by region</td></tr>
+        <tr><td data-label="System" class="nw">PinSage, Pinterest [24]</td><td data-label="Graph and task">3 billion nodes, 18 billion edges; item recommendation</td><td data-label="Claim">Trained on 7.5 billion examples; offline metrics, user studies and A/B tests showed higher-quality recommendations than comparable alternatives</td><td data-label="Caveat">Alternatives chosen by the authors; no gain over a tuned non-graph system is stated in the abstract</td></tr>
+        <tr><td data-label="System" class="nw">GraphCast [25]</td><td data-label="Graph and task">Multi-mesh graph over the globe; weather forecasting</td><td data-label="Claim">Ten-day forecasts at 0.25 degrees in under one minute; better than the most accurate operational deterministic system on 90 per cent of 1,380 targets</td><td data-label="Caveat">Trained on reanalysis data; compared with one operational system, with its own verification caveats</td></tr>
+        <tr><td data-label="System" class="nw">Antibiotic screen [26]</td><td data-label="Graph and task">Molecules as graphs; antibacterial activity</td><td data-label="Claim">A deep neural network found halicin; of 23 tested predictions from over 107 million molecules, eight were antibacterial</td><td data-label="Caveat">The abstract says &ldquo;deep neural network&rdquo;; Chemprop lists the work among its uses [27]. A hit rate, not clinical use</td></tr>
+        <tr><td data-label="System" class="nw">RouteNet [28]</td><td data-label="Graph and task">Links and paths of a network; delay and jitter</td><td data-label="Claim">Worst-case R<sup>2</sup> = 0.86 on topologies, routing and traffic not seen in training</td><td data-label="Caveat">Simulated networks; worst case across the paper's test conditions</td></tr>
     </tbody>
 </table></div>
 <p>Two patterns recur. The task depends directly on a physical or logical structure: roads, bonds, atmospheric grid cells, links shared between flows. And in several cases the GNN approximates something slower, such as a simulator, a numerical weather model or a laboratory screen. The second pattern matters for agents.</p>
