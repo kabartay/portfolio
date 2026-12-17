@@ -8,11 +8,11 @@
     <language>en</language>
     <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Humanity’s First Exam: Writing Questions That Models Fail</title>
+      <title>Google DeepMind’s Humanity’s First Exam on Kaggle</title>
       <link>https://www.organokov.com/blog/humanitys-first-exam-tasks</link>
       <guid isPermaLink="true">https://www.organokov.com/blog/humanitys-first-exam-tasks</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A Kaggle competition where you write the questions: how HFE scores models, and why stacked forks beat every drawing.</description>
+      <description>A competition where you write the questions: how HFE scores models, and why stacked forks beat every drawing.</description>
       <category>Kaggle</category>
       <category>Evaluation</category>
       <category>LLM</category>
