@@ -2810,6 +2810,8 @@ main[tabindex="-1"]:focus { outline: none; }
 .start-here li p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
 @media (max-width: 900px) { .start-here ul { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .start-here li p { display: none; } .start-here ul { gap: 0.75rem; } }
+/* The home page loads blog.html into one long page, where every section is a full-height flex box; keep this box a plain block there. */
+.smooth-scroll-page section.start-here { display: block; min-height: 0; width: auto; margin: 1.5rem 0 2rem; padding: 1.5rem; }
 
 .post-toc {
     margin: 0 0 2rem;
