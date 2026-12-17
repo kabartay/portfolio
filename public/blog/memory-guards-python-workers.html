@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -166,14 +166,14 @@
                 <!-- /POST-TOC -->
                 <h2 id="how-a-container-runs-out-of-memory">How a container runs out of memory</h2>
                 <p>On Linux, container memory is enforced by the cgroup v2 memory controller. The files that matter are in the container's cgroup directory, usually <code>/sys/fs/cgroup</code> from the inside:</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>File</th><th>What the kernel documentation says</th><th>What it means for a worker</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">File</th><th class="nw">What the kernel documentation says</th><th class="nw">What it means for a worker</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="File"><code>memory.max</code></td><td data-label="What the kernel documentation says">"If a cgroup's memory usage reaches this limit and can't be reduced, the OOM killer is invoked in the cgroup."</td><td data-label="What it means for a worker">The hard wall. Crossing it means SIGKILL.</td></tr>
-                        <tr><td data-label="File"><code>memory.high</code></td><td data-label="What the kernel documentation says">"... throttled and put under heavy reclaim pressure. Going over the high limit never invokes the OOM killer."</td><td data-label="What it means for a worker">A soft limit that slows the worker down instead of killing it.</td></tr>
-                        <tr><td data-label="File"><code>memory.current</code></td><td data-label="What the kernel documentation says">Memory charged to the cgroup, including "page cache and anonymous memory"</td><td data-label="What it means for a worker">Compared with the limit, but includes reclaimable cache: subtract <code>inactive_file</code>.</td></tr>
-                        <tr><td data-label="File"><code>memory.events</code></td><td data-label="What the kernel documentation says">Counters, including <code>oom_kill</code>: "the number of processes belonging to this cgroup killed by any kind of OOM killer"</td><td data-label="What it means for a worker">Evidence after the fact, worth exporting as metrics.</td></tr>
-                        <tr><td data-label="File"><code>memory.pressure</code></td><td data-label="What the kernel documentation says">"The share of time in which at least some tasks are stalled"</td><td data-label="What it means for a worker">The earliest signal that memory is hurting performance.</td></tr>
+                        <tr><td data-label="File" class="nw"><code>memory.max</code></td><td data-label="What the kernel documentation says">"If a cgroup's memory usage reaches this limit and can't be reduced, the OOM killer is invoked in the cgroup."</td><td data-label="What it means for a worker">The hard wall. Crossing it means SIGKILL.</td></tr>
+                        <tr><td data-label="File" class="nw"><code>memory.high</code></td><td data-label="What the kernel documentation says">"... throttled and put under heavy reclaim pressure. Going over the high limit never invokes the OOM killer."</td><td data-label="What it means for a worker">A soft limit that slows the worker down instead of killing it.</td></tr>
+                        <tr><td data-label="File" class="nw"><code>memory.current</code></td><td data-label="What the kernel documentation says">Memory charged to the cgroup, including "page cache and anonymous memory"</td><td data-label="What it means for a worker">Compared with the limit, but includes reclaimable cache: subtract <code>inactive_file</code>.</td></tr>
+                        <tr><td data-label="File" class="nw"><code>memory.events</code></td><td data-label="What the kernel documentation says">Counters, including <code>oom_kill</code>: "the number of processes belonging to this cgroup killed by any kind of OOM killer"</td><td data-label="What it means for a worker">Evidence after the fact, worth exporting as metrics.</td></tr>
+                        <tr><td data-label="File" class="nw"><code>memory.pressure</code></td><td data-label="What the kernel documentation says">"The share of time in which at least some tasks are stalled"</td><td data-label="What it means for a worker">The earliest signal that memory is hurting performance.</td></tr>
                     </tbody>
                 </table></div>
                 <figure class="post-figure">
@@ -205,24 +205,24 @@
                 <h2 id="the-lab">The lab</h2>
                 <p>Every experiment runs in a <code>python:3.13-slim</code> container started with <code>--memory=512m --memory-swap=512m --cpus=2</code>, so there is no swap. The environment was Docker 29.1.2 on an Apple-silicon Mac, a Linux VM with kernel 6.12.54-linuxkit and cgroup v2. The workloads are invented: byte arrays touched page by page, many small objects, hand-built spreadsheets. Each run records the exit code and Docker's <code>OOMKilled</code> flag. Run counts are small (one to five per experiment, stated where they matter) and come from one machine, so read them as demonstrations of mechanisms, not benchmarks. The <a href="/assets/blog/memory-guards/memory-guards-lab.zip">lab zip</a> holds the three listings below, the experiments, the Dockerfile and a README with every measured value; <code>python3 -m pytest -q</code> runs its unit tests without Docker, against a fake cgroup folder (17 pass with the optional openpyxl installed, 15 without).</p>
                 <p>Five results first came from runs outside the zip. Their scripts are now in it, but I could not rerun the Docker ones for this post, so the table says what each is:</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>Result in the post</th><th>Where it first ran</th><th>Script in the zip and status</th></tr></thead>
+                <div class="post-table wide"><table>
+                    <thead><tr><th class="nw">Result in the post</th><th class="nw">Where it first ran</th><th class="nw">Script in the zip and status</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Result in the post">glibc arenas, two workloads</td><td data-label="Where it first ran">Earlier Docker runs, one each; sizes not kept</td><td data-label="Script in the zip and status"><code>arenas.py</code>, rebuilt from the design. Not rerun</td></tr>
-                        <tr><td data-label="Result in the post"><code>OOMKilled: true</code> after a normal exit</td><td data-label="Where it first ran">An earlier Docker run</td><td data-label="Script in the zip and status"><code>run_lab.sh child-oom</code>. Not rerun</td></tr>
-                        <tr><td data-label="Result in the post">openpyxl load, cell walk, read-only mode</td><td data-label="Where it first ran">Earlier runs in a 512 MiB Docker container</td><td data-label="Script in the zip and status"><code>xlsx_openpyxl.py</code>. Load, read-only and part of the walk rerun on macOS</td></tr>
-                        <tr><td data-label="Result in the post">The 88 s <code>memory.high</code> stall, no cap</td><td data-label="Where it first ran">An earlier Docker run</td><td data-label="Script in the zip and status"><code>CAP_S=120 run_lab.sh high-stall</code>. Not rerun</td></tr>
-                        <tr><td data-label="Result in the post"><code>ru_maxrss</code> in bytes on a Mac</td><td data-label="Where it first ran">An earlier run on macOS</td><td data-label="Script in the zip and status"><code>maxrss_units.py</code>. Rerun on macOS, three runs</td></tr>
+                        <tr><td data-label="Result in the post" class="nw">glibc arenas, two workloads</td><td data-label="Where it first ran">Earlier Docker runs, one each; sizes not kept</td><td data-label="Script in the zip and status"><code>arenas.py</code>, rebuilt from the design. Not rerun</td></tr>
+                        <tr><td data-label="Result in the post" class="nw"><code>OOMKilled: true</code> after a normal exit</td><td data-label="Where it first ran">An earlier Docker run</td><td data-label="Script in the zip and status"><code>run_lab.sh child-oom</code>. Not rerun</td></tr>
+                        <tr><td data-label="Result in the post" class="nw">openpyxl load, cell walk, read-only mode</td><td data-label="Where it first ran">Earlier runs in a 512 MiB Docker container</td><td data-label="Script in the zip and status"><code>xlsx_openpyxl.py</code>. Load, read-only and part of the walk rerun on macOS</td></tr>
+                        <tr><td data-label="Result in the post" class="nw">The 88 s <code>memory.high</code> stall, no cap</td><td data-label="Where it first ran">An earlier Docker run</td><td data-label="Script in the zip and status"><code>CAP_S=120 run_lab.sh high-stall</code>. Not rerun</td></tr>
+                        <tr><td data-label="Result in the post" class="nw"><code>ru_maxrss</code> in bytes on a Mac</td><td data-label="Where it first ran">An earlier run on macOS</td><td data-label="Script in the zip and status"><code>maxrss_units.py</code>. Rerun on macOS, three runs</td></tr>
                     </tbody>
                 </table></div>
 
                 <h2 id="trap-one-the-limit-you-read-is-not-your-limit">Trap one: the limit you read is not your limit</h2>
                 <p>A guard first needs the limit, and the familiar APIs give the wrong answer inside a container:</p>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <thead><tr><th class="w10">Question</th><th>Familiar API and its answer in the lab</th><th>The truth</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Question">How much memory may I use?</td><td data-label="Familiar API and its answer in the lab"><code>psutil.virtual_memory().total</code>: 16.7&nbsp;GB, the Docker VM's RAM</td><td data-label="The truth"><code>memory.max</code>: 512&nbsp;MiB</td></tr>
-                        <tr><td data-label="Question">How many CPUs may I use?</td><td data-label="Familiar API and its answer in the lab"><code>os.cpu_count()</code>: 8</td><td data-label="The truth"><code>cpu.max</code>: <code>200000 100000</code>, two CPUs</td></tr>
+                        <tr><td data-label="Question" class="nw">How much memory may I use?</td><td data-label="Familiar API and its answer in the lab"><code>psutil.virtual_memory().total</code>: 16.7&nbsp;GB, the Docker VM's RAM</td><td data-label="The truth"><code>memory.max</code>: 512&nbsp;MiB</td></tr>
+                        <tr><td data-label="Question" class="nw">How many CPUs may I use?</td><td data-label="Familiar API and its answer in the lab"><code>os.cpu_count()</code>: 8</td><td data-label="The truth"><code>cpu.max</code>: <code>200000 100000</code>, two CPUs</td></tr>
                     </tbody>
                 </table></div>
                 <p>A worker that sizes itself from the familiar API plans for about 31 times the memory it has. One of our early guards took its threshold from a ceiling in configuration, far above the container's real limit, so the kernel won every race. Read the cgroup first and fall back to configuration only where no cgroup exists. The same applies to concurrency: Celery's worker guide warns that inside a container with a CPU limit, "the host CPU count overstates what the worker may use".</p>
@@ -549,19 +549,19 @@ def admit(path: str) -&gt; list[str]:
                 <p>A worked example with the lab's numbers. A guard at 85% of 8,192 MiB sits at 6,963 MiB, which is 1,277 to 1,335 MiB below the readings at the kills. If all four slots peak together, each has 8,192 / 4 = 2,048 MiB. I did not measure memory per activity: the metric is per instance and sampled once a minute, so I cannot say which file or step took the last gigabyte, or how fast it grew. So I cannot say whether a polling guard would have fired in time on this worker. That gap is the case for a guard that names the running task, and for measuring peak memory per file, by page count, before choosing the number of slots.</p>
                 <h2 id="so-is-a-memory-guard-a-smell">So, is a memory guard a smell?</h2>
                 <p>First, what each control catches and what it costs:</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>Control</th><th>Catches</th><th>Misses</th><th>Cost</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Control</th><th class="nw">Catches</th><th class="nw">Misses</th><th class="nw">Cost</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Control">Kernel OOM kill (<code>memory.max</code>)</td><td data-label="Catches">Everything, in the end</td><td data-label="Misses">Nothing, but it names no cause and kills every task in the process</td><td data-label="Cost">None to set up, a lot to diagnose</td></tr>
-                        <tr><td data-label="Control"><code>memory.high</code></td><td data-label="Catches">Slow growth, by throttling</td><td data-label="Misses">Does not end a task that will never fit</td><td data-label="Cost">Stalls that look like hangs: 25 s or more per step in the lab</td></tr>
-                        <tr><td data-label="Control">In-process guard</td><td data-label="Catches">Gradual growth, with a named failure</td><td data-label="Misses">One large allocation between polls, native aborts, memory held by threads</td><td data-label="Cost">Polling overhead and headroom below the limit</td></tr>
-                        <tr><td data-label="Control">Child process</td><td data-label="Catches">Native crashes and runaway allocations in one step</td><td data-label="Misses">Pressure from the parent itself</td><td data-label="Cost">Process start-up and copying data across the boundary</td></tr>
-                        <tr><td data-label="Control">Recycling</td><td data-label="Catches">Slow leaks and fragmentation</td><td data-label="Misses">A single task that is too big</td><td data-label="Cost">Restarts and cold caches</td></tr>
+                        <tr><td data-label="Control" class="nw">Kernel OOM kill (<code>memory.max</code>)</td><td data-label="Catches">Everything, in the end</td><td data-label="Misses">Nothing, but it names no cause and kills every task in the process</td><td data-label="Cost">None to set up, a lot to diagnose</td></tr>
+                        <tr><td data-label="Control" class="nw"><code>memory.high</code></td><td data-label="Catches">Slow growth, by throttling</td><td data-label="Misses">Does not end a task that will never fit</td><td data-label="Cost">Stalls that look like hangs: 25 s or more per step in the lab</td></tr>
+                        <tr><td data-label="Control" class="nw">In-process guard</td><td data-label="Catches">Gradual growth, with a named failure</td><td data-label="Misses">One large allocation between polls, native aborts, memory held by threads</td><td data-label="Cost">Polling overhead and headroom below the limit</td></tr>
+                        <tr><td data-label="Control" class="nw">Child process</td><td data-label="Catches">Native crashes and runaway allocations in one step</td><td data-label="Misses">Pressure from the parent itself</td><td data-label="Cost">Process start-up and copying data across the boundary</td></tr>
+                        <tr><td data-label="Control" class="nw">Recycling</td><td data-label="Catches">Slow leaks and fragmentation</td><td data-label="Misses">A single task that is too big</td><td data-label="Cost">Restarts and cold caches</td></tr>
                     </tbody>
                 </table></div>
                 <p>Then the arguments on each side:</p>
                 <div class="post-table"><table>
-                    <thead><tr><th>A guard is a smell when</th><th>A guard is good engineering when</th></tr></thead>
+                    <thead><tr><th class="nw">A guard is a smell when</th><th class="nw">A guard is good engineering when</th></tr></thead>
                     <tbody>
                         <tr><td data-label="A guard is a smell when">It is the only control, compensating for unbounded inputs or unbounded concurrency</td><td data-label="A guard is good engineering when">It is a late layer among several, catching what prevention missed</td></tr>
                         <tr><td data-label="A guard is a smell when">It fires routinely, so failures become normal and nobody fixes the cause</td><td data-label="A guard is good engineering when">It fires rarely, and each firing is investigated like an incident</td></tr>

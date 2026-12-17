@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -193,14 +193,14 @@
 
                 <h2 id="how-the-winning-solution-differed">How the winning solution differed from ours</h2>
                 <p>The winners published a short paper (<a href="https://arxiv.org/abs/2010.05351" target="_blank" rel="noopener noreferrer">Ha, Liu and Liu, 2020</a>). Set beside our notebook, the two ensembles look like this:</p>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
-                    <thead><tr><th>Aspect</th><th>Our team</th><th>Winning solution</th></tr></thead>
+                    <thead><tr><th class="nw">Aspect</th><th class="nw">Our team</th><th class="nw">Winning solution</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Aspect">Models blended</td><td data-label="Our team">14 submissions</td><td data-label="Winning solution">18 models</td></tr>
-                        <tr><td data-label="Aspect">Combination</td><td data-label="Our team">rank average of two groups of 7, weights 0.55 and 0.45</td><td data-label="Winning solution">simple average of probability ranks</td></tr>
-                        <tr><td data-label="Aspect">Main ingredient</td><td data-label="Our team">pseudo-labelling on test images</td><td data-label="Winning solution">diversity: 9-class diagnosis target, 2018 and 2019 data added, seven input sizes</td></tr>
-                        <tr><td data-label="Aspect">Private AUC</td><td data-label="Our team">0.9445</td><td data-label="Winning solution">0.9490</td></tr>
+                        <tr><td data-label="Aspect" class="nw">Models blended</td><td data-label="Our team">14 submissions</td><td data-label="Winning solution">18 models</td></tr>
+                        <tr><td data-label="Aspect" class="nw">Combination</td><td data-label="Our team">rank average of two groups of 7, weights 0.55 and 0.45</td><td data-label="Winning solution">simple average of probability ranks</td></tr>
+                        <tr><td data-label="Aspect" class="nw">Main ingredient</td><td data-label="Our team">pseudo-labelling on test images</td><td data-label="Winning solution">diversity: 9-class diagnosis target, 2018 and 2019 data added, seven input sizes</td></tr>
+                        <tr><td data-label="Aspect" class="nw">Private AUC</td><td data-label="Our team">0.9445</td><td data-label="Winning solution">0.9490</td></tr>
                     </tbody>
                 </table></div>
                 <p>The paper names four keys: a stable validation scheme, a good choice of model target, a carefully tuned pipeline and "ensembling with very diverse models". The diversity was concrete: EfficientNet B3 to B7, SE-ResNeXt-101 and ResNeSt-101 backbones, input sizes from 384 to 896 pixels, and metadata (age, sex, the number of images of that patient) in 4 of the 18 models. Seventeen predicted nine diagnosis classes and read off the melanoma probability; one predicted four.</p>
@@ -211,11 +211,11 @@
                 <p>The example notebook I shared with my mentee works as a review exercise. The nine-class set has 2,357 images, 118 of them in its test folder, which leaves 2,239 for training (the notebook saves no outputs, so these counts come from its description and its own "118 images, 9 classes" comment). It trains a ResNet50 at 224 by 224 pixels, validates on 30 per cent of the training folder, weights the nine classes by inverse frequency, flips, rotates and zooms the training images, and stops after 10 epochs without a better validation loss. The set has no patient identifiers, so a split by image was the only option. Read as a reviewer, it has three silent problems:</p>
                 <div class="post-table wide"><table>
                     <colgroup><col style="width:14%"><col style="width:50%"><col style="width:36%"></colgroup>
-                    <thead><tr><th>Problem</th><th>What the code does</th><th>Consequence</th></tr></thead>
+                    <thead><tr><th class="nw">Problem</th><th class="nw">What the code does</th><th class="nw">Consequence</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Problem">Loss mismatch</td><td data-label="What the code does">Nine-way softmax output, compiled with binary cross-entropy.</td><td data-label="Consequence">Each of the nine outputs is scored as a separate yes or no. The usual loss for one label out of nine is categorical cross-entropy.</td></tr>
-                        <tr><td data-label="Problem">Wrong column</td><td data-label="What the code does">Reads column 4 (zero-based) as the melanoma score. Keras orders class folders alphabetically, so melanoma is index 3 and index 4 is nevus.</td><td data-label="Consequence">The scores are for nevus. The 118-image table is never merged into <code>submission.csv</code>: those cells are commented out.</td></tr>
-                        <tr><td data-label="Problem">Unscaled test images</td><td data-label="What the code does">Training and validation rescale pixels by 1/255. Predictions come from a separate <code>image_dataset_from_directory</code> that yields 0 to 255, and the model has no rescaling layer. A rescaled test generator exists but is unused.</td><td data-label="Consequence">Test values are up to 255 times those it trained on. I did not run the notebook; the stand-in below shows the direction.</td></tr>
+                        <tr><td data-label="Problem" class="nw">Loss mismatch</td><td data-label="What the code does">Nine-way softmax output, compiled with binary cross-entropy.</td><td data-label="Consequence">Each of the nine outputs is scored as a separate yes or no. The usual loss for one label out of nine is categorical cross-entropy.</td></tr>
+                        <tr><td data-label="Problem" class="nw">Wrong column</td><td data-label="What the code does">Reads column 4 (zero-based) as the melanoma score. Keras orders class folders alphabetically, so melanoma is index 3 and index 4 is nevus.</td><td data-label="Consequence">The scores are for nevus. The 118-image table is never merged into <code>submission.csv</code>: those cells are commented out.</td></tr>
+                        <tr><td data-label="Problem" class="nw">Unscaled test images</td><td data-label="What the code does">Training and validation rescale pixels by 1/255. Predictions come from a separate <code>image_dataset_from_directory</code> that yields 0 to 255, and the model has no rescaling layer. A rescaled test generator exists but is unused.</td><td data-label="Consequence">Test values are up to 255 times those it trained on. I did not run the notebook; the stand-in below shows the direction.</td></tr>
                     </tbody>
                 </table></div>
                 <p>None of these stops the notebook from running, and each produces plausible numbers, which is why they survive. The column bug left traces: the notebook's own note, "Issue with predictions to be fixed", sits right above the cell, a commented-out earlier line used column 1, and a hand-typed class list puts melanoma at index 1, though Keras puts it at 3. Three indices for one class is the signal a reviewer should act on.</p>
@@ -223,11 +223,11 @@
                 <p>The three bugs above can be shown without the notebook, Kaggle or a GPU. <code>review_bugs.py</code> in the lab builds a synthetic nine-class set (460 training and 228 test points, nine Gaussian clusters scaled like 0 to 255 pixels, classes named as in the nine-class ISIC set and sorted, nevus the largest with 220 training points, melanoma 40) and trains softmax regression on it, once with categorical and once with binary cross-entropy. A linear model is not a ResNet50, so the table shows the mechanism and its direction, not the size of the effect in the real notebook.</p>
                 <div class="post-table"><table>
                     <colgroup><col style="width:16%"><col style="width:46%"><col style="width:38%"></colgroup>
-                    <thead><tr><th>Bug</th><th>Measured on the stand-in</th><th>Reading</th></tr></thead>
+                    <thead><tr><th class="nw">Bug</th><th class="nw">Measured on the stand-in</th><th class="nw">Reading</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Bug">Loss mismatch</td><td data-label="Measured on the stand-in">Test accuracy 0.961 with categorical and 0.934 with binary cross-entropy; melanoma AUC 1.000 for both.</td><td data-label="Reading">It still learns, so nothing flags it. Binary cross-entropy also scores the eight outputs that should be zero.</td></tr>
-                        <tr><td data-label="Bug">Wrong column</td><td data-label="Measured on the stand-in">Melanoma AUC 1.000 from column 3, 0.284 from column 4, the nevus column (0.291 with binary loss).</td><td data-label="Reading">An AUC below 0.5 means an inverted ranking or the wrong column. Printing it once shows this.</td></tr>
-                        <tr><td data-label="Bug">Unscaled test inputs</td><td data-label="Measured on the stand-in">Raw 0 to 255 test inputs: accuracy 0.961 to 0.746, mean top probability 0.899 to 0.999, melanoma AUC 1.000 to 0.988 (categorical).</td><td data-label="Reading">Ranking nearly survives, so AUC barely moves; accuracy falls and probabilities saturate. A ReLU network may differ.</td></tr>
+                        <tr><td data-label="Bug" class="nw">Loss mismatch</td><td data-label="Measured on the stand-in">Test accuracy 0.961 with categorical and 0.934 with binary cross-entropy; melanoma AUC 1.000 for both.</td><td data-label="Reading">It still learns, so nothing flags it. Binary cross-entropy also scores the eight outputs that should be zero.</td></tr>
+                        <tr><td data-label="Bug" class="nw">Wrong column</td><td data-label="Measured on the stand-in">Melanoma AUC 1.000 from column 3, 0.284 from column 4, the nevus column (0.291 with binary loss).</td><td data-label="Reading">An AUC below 0.5 means an inverted ranking or the wrong column. Printing it once shows this.</td></tr>
+                        <tr><td data-label="Bug" class="nw">Unscaled test inputs</td><td data-label="Measured on the stand-in">Raw 0 to 255 test inputs: accuracy 0.961 to 0.746, mean top probability 0.899 to 0.999, melanoma AUC 1.000 to 0.988 (categorical).</td><td data-label="Reading">Ranking nearly survives, so AUC barely moves; accuracy falls and probabilities saturate. A ReLU network may differ.</td></tr>
                     </tbody>
                 </table></div>
                 <p>The callback, learning-rate and batch-size findings below need Keras and a TPU-style pipeline, so they stay read from the code. The batch-size one is arithmetic: 256 against 8 per replica is 32 times fewer optimiser steps per epoch.</p>
@@ -237,15 +237,15 @@
                     <li><strong>The validation split is a slice, not a random sample.</strong> With <code>validation_split=0.3</code>, <code>flow_from_directory</code> takes the first 30 per cent of each class folder in sorted file-name order. The set has no patient identifiers, so I cannot say what that block contains.</li>
                 </ul>
                 <p>The same review of my EfficientNet notebook, as published and not re-run, finds more. The notebook saves no outputs, so I quote no fold scores and cannot say what any row cost in AUC. It closely follows <a href="https://www.kaggle.com/code/cdeotte/triple-stratified-kfold-with-tfrecords" target="_blank" rel="noopener noreferrer">Chris Deotte's public starter</a> for five-fold training on TFRecords, and the first three differences from that starter are the first three findings below: the starter passes validation data, loads each fold's best weights and applies its learning-rate schedule.</p>
-                <div class="post-table wide"><table>
+                <div class="post-table wide snug"><table>
                     <colgroup><col style="width:15%"><col style="width:42%"><col style="width:43%"></colgroup>
-                    <thead><tr><th>Check</th><th>What the code does</th><th>Consequence</th></tr></thead>
+                    <thead><tr><th class="nw">Check</th><th class="nw">What the code does</th><th class="nw">Consequence</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Check">Callbacks</td><td data-label="What the code does"><code>fit</code> gets no validation data, but <code>ModelCheckpoint</code> and <code>ReduceLROnPlateau</code> both monitor <code>val_loss</code>.</td><td data-label="Consequence">In Keras 2.15 each callback warns and does nothing: no checkpoint is saved, and the rate is never reduced.</td></tr>
-                        <tr><td data-label="Check">Weights for prediction</td><td data-label="What the code does"><code>load_weights</code> is commented out.</td><td data-label="Consequence">Each fold predicts with its last-epoch weights. Uncommenting the line alone would fail, as the file was never written.</td></tr>
-                        <tr><td data-label="Check">Learning rate</td><td data-label="What the code does">The ramp function is built, but <code>get_lr_callback</code> returns <code>ReduceLROnPlateau</code> and the <code>LearningRateScheduler</code> line is commented out.</td><td data-label="Consequence">Adam trains at its default 0.001 throughout, against a configured peak of 0.00001 times the replica count (0.00008 with 8 replicas).</td></tr>
-                        <tr><td data-label="Check">Config changed in the loop</td><td data-label="What the code does"><code>CFG['batch_size'] = 256</code> is set after fold 0's training, ahead of prediction. The next fold's <code>get_dataset</code> and step count read it.</td><td data-label="Consequence">Folds 1 to 4 train with a batch of 256 per replica instead of 8, so each epoch has 32 times fewer optimiser steps. The five folds are not trained alike.</td></tr>
-                        <tr><td data-label="Check">Unit of the folds</td><td data-label="What the code does"><code>KFold(n_splits=5, shuffle=True, random_state=42)</code> splits the list of TFRecord files, not images, as the starter does.</td><td data-label="Consequence">Patients stay together only if the files keep them together; that depends on the TFRecords.</td></tr>
+                        <tr><td data-label="Check" class="nw">Callbacks</td><td data-label="What the code does"><code>fit</code> gets no validation data, but <code>ModelCheckpoint</code> and <code>ReduceLROnPlateau</code> both monitor <code>val_loss</code>.</td><td data-label="Consequence">In Keras 2.15 each callback warns and does nothing: no checkpoint is saved, and the rate is never reduced.</td></tr>
+                        <tr><td data-label="Check" class="nw">Weights for prediction</td><td data-label="What the code does"><code>load_weights</code> is commented out.</td><td data-label="Consequence">Each fold predicts with its last-epoch weights. Uncommenting the line alone would fail, as the file was never written.</td></tr>
+                        <tr><td data-label="Check" class="nw">Learning rate</td><td data-label="What the code does">The ramp function is built, but <code>get_lr_callback</code> returns <code>ReduceLROnPlateau</code> and the <code>LearningRateScheduler</code> line is commented out.</td><td data-label="Consequence">Adam trains at its default 0.001 throughout, against a configured peak of 0.00001 times the replica count (0.00008 with 8 replicas).</td></tr>
+                        <tr><td data-label="Check" class="nw">Config changed in the loop</td><td data-label="What the code does"><code>CFG['batch_size'] = 256</code> is set after fold 0's training, ahead of prediction. The next fold's <code>get_dataset</code> and step count read it.</td><td data-label="Consequence">Folds 1 to 4 train with a batch of 256 per replica instead of 8, so each epoch has 32 times fewer optimiser steps. The five folds are not trained alike.</td></tr>
+                        <tr><td data-label="Check" class="nw">Unit of the folds</td><td data-label="What the code does"><code>KFold(n_splits=5, shuffle=True, random_state=42)</code> splits the list of TFRecord files, not images, as the starter does.</td><td data-label="Consequence">Patients stay together only if the files keep them together; that depends on the TFRecords.</td></tr>
                     </tbody>
                 </table></div>
                 <figure class="post-figure">
@@ -421,9 +421,9 @@
 
                 <h2 id="notes-for-other-mentors">A review checklist for mentors</h2>
                 <p>Each check comes from a problem found above. "How to detect" is what I would run or search for; the checks are quick on a notebook that already runs.</p>
-                <div class="post-table wide"><table>
+                <div class="post-table wide snug"><table>
                     <colgroup><col style="width:27%"><col style="width:45%"><col style="width:28%"></colgroup>
-                    <thead><tr><th>Check</th><th>How to detect it</th><th>Found here</th></tr></thead>
+                    <thead><tr><th class="nw">Check</th><th class="nw">How to detect it</th><th class="nw">Found here</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Check">Output layer and loss agree.</td><td data-label="How to detect it">Print the output activation and the loss side by side: softmax pairs with categorical, sigmoid with binary.</td><td data-label="Found here">Softmax with binary cross-entropy</td></tr>
                         <tr><td data-label="Check">The score column is the class you think it is.</td><td data-label="How to detect it">Print the class names next to the index used, and assert on it.</td><td data-label="Found here">Column 4 is nevus, melanoma is 3</td></tr>

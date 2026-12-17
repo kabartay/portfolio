@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -306,7 +306,7 @@
                     </svg>
                     <figcaption>Figure 2. Response times of my two free web services, rounds 1 to 6. Filled circles are cold first requests.</figcaption>
                 </figure>
-                <div class="post-table"><table>
+                <div class="post-table oneline tight"><table>
                     <colgroup><col style="width:27%"><col style="width:18%"><col style="width:37%"><col style="width:18%"></colgroup>
                     <thead><tr><th>Service</th><th>Cold first requests</th><th>Each cold first request (s)</th><th>Warm median (s)</th></tr></thead>
                     <tbody>
@@ -417,7 +417,7 @@
 
                 <h3>What the usage page would test</h3>
                 <p>The usage page for a full calendar month would give each service's hours. A reading outside that service's range would show the evening was not typical of the month, and a total above 750 h would mean Render suspended the free web services that month. A reading inside the range is a weak pass, because the ranges are wide. Tightening them takes more rounds, and probing has a cost: each cold probe wakes the service for up to 15 minutes, so one probe an hour for a month would add up to 186 h to each service. A second unknown is what the page counts as an hour, for example whether start-up time counts. For reading it, the table inverts the steady formula for example readings (not mine):</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
                     <thead><tr><th>Example reading (h a month)</th><th>Asleep at a random moment</th><th>Steady requests an hour</th></tr></thead>
                     <tbody>
@@ -444,7 +444,7 @@
                     </tbody>
                 </table></div>
                 <p>The simulated means sit within 2 h of the formula, which is within the noise of 20 months: the lowest-to-highest range is 24 h wide at 1 request an hour and 8 h at 10. The second run keeps each day's total fixed but puts 87.5% of the requests into 12 busy hours, an arbitrary shape chosen to show the direction:</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <colgroup><col style="width:30%"><col style="width:30%"><col style="width:40%"></colgroup>
                     <thead><tr><th>Daily average, requests an hour</th><th>Steady (h)</th><th>Bursty, mean (min to max) (h)</th></tr></thead>
                     <tbody>
@@ -510,15 +510,15 @@
                     </svg>
                     <figcaption>Figure 5. Deploy start to result for the 12 take-home Docker deploys whose GitHub record kept its timing. Outlined bars succeeded; filled bars failed.</figcaption>
                 </figure>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:26%"><col style="width:8%"><col style="width:24%"><col style="width:42%"></colgroup>
-                    <thead><tr><th>Deploy</th><th class="nw">Count</th><th>Time</th><th>Notes</th></tr></thead>
+                    <thead><tr><th class="nw">Deploy</th><th class="nw">Count</th><th class="nw">Time</th><th class="nw">Notes</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Deploy">This site, static</td><td class="nw" data-label="Count">1</td><td class="nw" data-label="Time">13 s</td><td data-label="Notes">Merge to live; no build step</td></tr>
-                        <tr><td data-label="Deploy">CMS site, static</td><td class="nw" data-label="Count">1</td><td class="nw" data-label="Time">35 s</td><td data-label="Notes">Commit to live: 19 s for GitHub Actions to start, 16 s for Render</td></tr>
-                        <tr><td data-label="Deploy">Docker, success</td><td class="nw" data-label="Count">5</td><td data-label="Time">median 127 s (85 to 331)</td><td data-label="Notes">Five services, one commit that changed only a funding file</td></tr>
-                        <tr><td data-label="Deploy">Docker, build error</td><td class="nw" data-label="Count">5</td><td class="nw" data-label="Time">25 to 30 s</td><td data-label="Notes">One commit; Dockerfile copied a file <code>.dockerignore</code> excluded</td></tr>
-                        <tr><td data-label="Deploy">Docker, never ready</td><td class="nw" data-label="Count">2</td><td class="nw" data-label="Time">968 and 974 s</td><td data-label="Notes">Built, never passed the start check; cause not recorded</td></tr>
+                        <tr><td data-label="Deploy" class="nw">This site, static</td><td class="nw" data-label="Count">1</td><td class="nw" data-label="Time">13 s</td><td data-label="Notes" class="nw">Merge to live; no build step</td></tr>
+                        <tr><td data-label="Deploy" class="nw">CMS site, static</td><td class="nw" data-label="Count">1</td><td class="nw" data-label="Time">35 s</td><td data-label="Notes" class="nw">Commit to live: 19 s for GitHub Actions to start, 16 s for Render</td></tr>
+                        <tr><td data-label="Deploy" class="nw">Docker, success</td><td class="nw" data-label="Count">5</td><td data-label="Time" class="nw">median 127 s (85 to 331)</td><td data-label="Notes" class="nw">Five services, one commit that changed only a funding file</td></tr>
+                        <tr><td data-label="Deploy" class="nw">Docker, build error</td><td class="nw" data-label="Count">5</td><td class="nw" data-label="Time">25 to 30 s</td><td data-label="Notes" class="nw">One commit; Dockerfile copied a file <code>.dockerignore</code> excluded</td></tr>
+                        <tr><td data-label="Deploy" class="nw">Docker, never ready</td><td class="nw" data-label="Count">2</td><td class="nw" data-label="Time">968 and 974 s</td><td data-label="Notes" class="nw">Built, never passed the start check; cause not recorded</td></tr>
                     </tbody>
                 </table></div>
                 <p>A build error ended the deploy in half a minute, with the error in the build log. All five came from one commit whose Dockerfile copied a README that <code>.dockerignore</code> excluded, and the next commit fixed it. A service that builds but never becomes ready holds the deploy open until a timeout: the deploy docs give the start command 15 minutes, and these two failed about 16 minutes in, which fits roughly a minute of build plus that limit. They came from a commit that gave each service its own port, and the records do not say why those two never started. Whatever the cause, a start failure costs 16 minutes an attempt on Render and seconds on a laptop, so starting the image locally with <code>PORT</code> set before the first push is cheap.</p>
@@ -531,7 +531,7 @@
 
                 <h2 id="what-the-paid-plans-cost">What the paid plans cost</h2>
                 <p>Render's figures, read on 6 December 2026. Static sites have no compute plan; their builds and traffic count against the workspace's included build minutes and bandwidth (5 GB on the free Hobby workspace).</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <colgroup><col style="width:18%"><col style="width:42%"><col style="width:40%"></colgroup>
                     <thead><tr><th class="nw">Product</th><th>Free</th><th>First paid step</th></tr></thead>
                     <tbody>
@@ -542,7 +542,7 @@
                 </table></div>
 
                 <h2 id="when-render-fits">When Render fits and when it does not</h2>
-                <div class="post-table"><table>
+                <div class="post-table oneline tight"><table>
                     <colgroup><col style="width:36%"><col style="width:17%"><col style="width:47%"></colgroup>
                     <thead><tr><th>Situation</th><th class="nw">Plan</th><th>Why</th></tr></thead>
                     <tbody>
@@ -571,15 +571,15 @@
                 <p><a href="/assets/blog/render/render-lab.zip">Download the lab (zip)</a>: six standard-library Python scripts, the data behind Figures 2 to 5 and 26 tests (<code>python3 -m pytest -q</code>). <code>coldstart.py</code> probes a list of URLs with curl, and <code>summarise.py</code> turns its output into the cold-start table and Figure 2 (<code>--from-round 1</code> drops a warm-up round). <code>deploys.py</code> reads a repository's GitHub deployment records into durations, without timestamps, and draws Figure 5. <code>hours.py</code> is the model behind Figure 3: <code>python3 hours.py 3 1</code> prints the cold share and hours for services at 3 and 1 requests an hour and checks the total against the allowance. <code>simulate.py</code> runs the seeded check above (<code>--bursty</code> for the second table, <code>--probe</code> for the probe check). <code>usage_check.py</code> makes Figure 4 and the table above. Probe only services you own.</p>
 
                 <h2 id="what-i-ran-on-render">What I ran on Render</h2>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup>
-                    <thead><tr><th>Project</th><th>On Render</th><th>Status on 6 December 2026</th></tr></thead>
+                    <thead><tr><th class="nw">Project</th><th class="nw">On Render</th><th class="nw">Status on 6 December 2026</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Project">This site</td><td data-label="On Render">Static service, 62 rewrites</td><td data-label="Status on 6 December 2026">Running, free; deployed since 27 August 2025</td></tr>
-                        <tr><td data-label="Project">Personal site with a CMS</td><td data-label="On Render">Static site plus a Node sign-in service</td><td data-label="Status on 6 December 2026">Running, free</td></tr>
-                        <tr><td data-label="Project">Circassian DNA chatbot</td><td data-label="On Render">One Docker web service</td><td data-label="Status on 6 December 2026">Running, free; since August 2025; to be retired and reworked</td></tr>
-                        <tr><td data-label="Project">Interview take-home</td><td data-label="On Render">Blueprint: five Docker services, one Key Value</td><td data-label="Status on 6 December 2026">Deleted</td></tr>
-                        <tr><td data-label="Project">Jile</td><td data-label="On Render">Static front end, Docker API, free Postgres</td><td data-label="Status on 6 December 2026">Deleted; moved to Cloud Run on 5 August 2026</td></tr>
+                        <tr><td data-label="Project" class="nw">This site</td><td data-label="On Render">Static service, 62 rewrites</td><td data-label="Status on 6 December 2026">Running, free; deployed since 27 August 2025</td></tr>
+                        <tr><td data-label="Project" class="nw">Personal site with a CMS</td><td data-label="On Render">Static site plus a Node sign-in service</td><td data-label="Status on 6 December 2026">Running, free</td></tr>
+                        <tr><td data-label="Project" class="nw">Circassian DNA chatbot</td><td data-label="On Render">One Docker web service</td><td data-label="Status on 6 December 2026">Running, free; since August 2025; to be retired and reworked</td></tr>
+                        <tr><td data-label="Project" class="nw">Interview take-home</td><td data-label="On Render">Blueprint: five Docker services, one Key Value</td><td data-label="Status on 6 December 2026">Deleted</td></tr>
+                        <tr><td data-label="Project" class="nw">Jile</td><td data-label="On Render">Static front end, Docker API, free Postgres</td><td data-label="Status on 6 December 2026">Deleted; moved to Cloud Run on 5 August 2026</td></tr>
                     </tbody>
                 </table></div>
                 <details class="post-details">

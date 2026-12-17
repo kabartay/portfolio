@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -233,15 +233,15 @@
 
                 <p>Zero-shot FinTFM beats untuned logistic regression and trails CatBoost by about 0.20 mean AP. V4FinBench (<a href="https://arxiv.org/abs/2605.10896" target="_blank" rel="noopener noreferrer">Kostrzewa et al.</a>) is a corporate bankruptcy benchmark. I reimplemented its published five-fold protocol, using the released fold indices. The full horizon-0 panel has 1,000,087 rows, 130 features and 3,587 positives. Boosters are untuned except where the table says otherwise, and AP is the metric because its chance level is the prevalence, while that of the area under the ROC curve (ROC-AUC) is 0.5 at any prevalence. Mean of five per-fold APs:</p>
 
-                <div class="post-table"><table><thead><tr><th>Method</th><th>Mean AP, 5 folds</th><th>Conditions</th></tr></thead><tbody>
-                    <tr><td data-label="Method">CatBoost</td><td data-label="Mean AP, 5 folds">0.4005</td><td data-label="Conditions">library defaults, 1,000 iterations</td></tr>
-                    <tr><td data-label="Method">LightGBM</td><td data-label="Mean AP, 5 folds">0.3908</td><td data-label="Conditions">1,000 trees, learning rate 0.05</td></tr>
-                    <tr><td data-label="Method">LightGBM</td><td data-label="Mean AP, 5 folds">0.2666</td><td data-label="Conditions">defaults, 100 trees (under-trained)</td></tr>
-                    <tr><td data-label="Method">FinTFM, partitioned contexts</td><td data-label="Mean AP, 5 folds">0.2362</td><td data-label="Conditions">zero-shot, depth-2 tree, 2,000-row context per leaf</td></tr>
-                    <tr><td data-label="Method">XGBoost</td><td data-label="Mean AP, 5 folds">0.2229</td><td data-label="Conditions">defaults, 100 trees (under-trained)</td></tr>
-                    <tr><td data-label="Method">FinTFM, fine-tuned</td><td data-label="Mean AP, 5 folds">0.2062</td><td data-label="Conditions">200 AdamW steps per fold, opt-in</td></tr>
-                    <tr><td data-label="Method">FinTFM, zero-shot</td><td data-label="Mean AP, 5 folds">0.1986</td><td data-label="Conditions">published checkpoint, default settings</td></tr>
-                    <tr><td data-label="Method">Logistic regression</td><td data-label="Mean AP, 5 folds">0.1614</td><td data-label="Conditions">untuned</td></tr>
+                <div class="post-table snug"><table><thead><tr><th class="nw">Method</th><th class="nw">Mean AP, 5 folds</th><th class="nw">Conditions</th></tr></thead><tbody>
+                    <tr><td data-label="Method" class="nw">CatBoost</td><td data-label="Mean AP, 5 folds" class="nw">0.4005</td><td data-label="Conditions" class="nw">library defaults, 1,000 iterations</td></tr>
+                    <tr><td data-label="Method" class="nw">LightGBM</td><td data-label="Mean AP, 5 folds" class="nw">0.3908</td><td data-label="Conditions" class="nw">1,000 trees, learning rate 0.05</td></tr>
+                    <tr><td data-label="Method" class="nw">LightGBM</td><td data-label="Mean AP, 5 folds" class="nw">0.2666</td><td data-label="Conditions" class="nw">defaults, 100 trees (under-trained)</td></tr>
+                    <tr><td data-label="Method" class="nw">FinTFM, partitioned contexts</td><td data-label="Mean AP, 5 folds" class="nw">0.2362</td><td data-label="Conditions" class="nw">zero-shot, depth-2 tree, 2,000-row context per leaf</td></tr>
+                    <tr><td data-label="Method" class="nw">XGBoost</td><td data-label="Mean AP, 5 folds" class="nw">0.2229</td><td data-label="Conditions" class="nw">defaults, 100 trees (under-trained)</td></tr>
+                    <tr><td data-label="Method" class="nw">FinTFM, fine-tuned</td><td data-label="Mean AP, 5 folds" class="nw">0.2062</td><td data-label="Conditions" class="nw">200 AdamW steps per fold, opt-in</td></tr>
+                    <tr><td data-label="Method" class="nw">FinTFM, zero-shot</td><td data-label="Mean AP, 5 folds" class="nw">0.1986</td><td data-label="Conditions" class="nw">published checkpoint, default settings</td></tr>
+                    <tr><td data-label="Method" class="nw">Logistic regression</td><td data-label="Mean AP, 5 folds" class="nw">0.1614</td><td data-label="Conditions" class="nw">untuned</td></tr>
                 </tbody></table></div>
 
                 <p>The zero-shot model is ahead of untuned logistic regression on every fold, and about 0.20 mean AP behind CatBoost. LightGBM at 1,000 trees comes within 0.0097 of CatBoost, so the lead comes from boosting rounds, not from one library. One caveat applies to every booster number: the benchmark keeps a column, <code>operational_status</code>, worth 0.0343 mean AP to CatBoost (0.3662 without it). I have not measured FinTFM's sensitivity to it.</p>
@@ -342,20 +342,20 @@
                 <p>FinTFM is below untuned logistic regression on mean AP on all four further credit datasets. This second suite was used for evaluation only, with three fixed splits per dataset, one seed and no paired test.</p>
 
                 <div class="post-table"><table><thead><tr><th>Dataset</th><th>FinTFM</th><th>Logistic regression</th><th>LightGBM, 1,000 trees</th><th>Test positive rate</th></tr></thead><tbody>
-                    <tr><td data-label="Dataset">ULB card fraud</td><td data-label="FinTFM">0.6830</td><td data-label="Logistic regression">0.7489</td><td data-label="LightGBM, 1,000 trees">0.6751</td><td data-label="Test positive rate">0.173%</td></tr>
-                    <tr><td data-label="Dataset">SBA 7(a)</td><td data-label="FinTFM">0.1095</td><td data-label="Logistic regression">0.1295</td><td data-label="LightGBM, 1,000 trees">0.3861</td><td data-label="Test positive rate">3.9% to 4.4%</td></tr>
-                    <tr><td data-label="Dataset">FDIC bank failures</td><td data-label="FinTFM">0.1688</td><td data-label="Logistic regression">0.1906</td><td data-label="LightGBM, 1,000 trees">0.1783</td><td data-label="Test positive rate">0.052% to 0.735%</td></tr>
-                    <tr><td data-label="Dataset">Estonia</td><td data-label="FinTFM">0.0028</td><td data-label="Logistic regression">0.0056</td><td data-label="LightGBM, 1,000 trees">0.0028</td><td data-label="Test positive rate">0.027% to 0.035%</td></tr>
+                    <tr><td data-label="Dataset" class="nw">ULB card fraud</td><td data-label="FinTFM" class="nw">0.6830</td><td data-label="Logistic regression" class="nw">0.7489</td><td data-label="LightGBM, 1,000 trees" class="nw">0.6751</td><td data-label="Test positive rate" class="nw">0.173%</td></tr>
+                    <tr><td data-label="Dataset" class="nw">SBA 7(a)</td><td data-label="FinTFM" class="nw">0.1095</td><td data-label="Logistic regression" class="nw">0.1295</td><td data-label="LightGBM, 1,000 trees" class="nw">0.3861</td><td data-label="Test positive rate" class="nw">3.9% to 4.4%</td></tr>
+                    <tr><td data-label="Dataset" class="nw">FDIC bank failures</td><td data-label="FinTFM" class="nw">0.1688</td><td data-label="Logistic regression" class="nw">0.1906</td><td data-label="LightGBM, 1,000 trees" class="nw">0.1783</td><td data-label="Test positive rate" class="nw">0.052% to 0.735%</td></tr>
+                    <tr><td data-label="Dataset" class="nw">Estonia</td><td data-label="FinTFM" class="nw">0.0028</td><td data-label="Logistic regression" class="nw">0.0056</td><td data-label="LightGBM, 1,000 trees" class="nw">0.0028</td><td data-label="Test positive rate" class="nw">0.027% to 0.035%</td></tr>
                 </tbody></table></div>
 
                 <p>Values are mean AP over the three splits. The splits are out of time except for ULB, whose two-day capture allows only stratified splits. On FDIC the three splits disagree on the ranking, so those means are not distinguishable. The Estonia label is survivor-conditioned, so it does not measure bankruptcy skill. On ULB the model over-predicts the fraud rate 1.2 to 1.7 times.</p>
 
                 <p>On out-of-time splits of V4FinBench that I designed (training years to 2016, test from 2017), per-horizon logistic regression leads FinTFM on discrimination in both runs below, and on calibration in the first. Both runs predate the cell-attention architecture, so they show a direction, not a final figure.</p>
 
-                <div class="post-table"><table><thead><tr><th>Split</th><th>Metric</th><th>Logistic regression</th><th>FinTFM</th></tr></thead><tbody>
-                    <tr><td data-label="Split">Firms on both sides (5,714), 72,622 training rows, three seeds, prototype context</td><td data-label="Metric">Mean AUC</td><td data-label="Logistic regression">0.8616</td><td data-label="FinTFM">0.8143</td></tr>
-                    <tr><td data-label="Split">Same split</td><td data-label="Metric">Expected calibration error</td><td data-label="Logistic regression">0.0015</td><td data-label="FinTFM">0.0072</td></tr>
-                    <tr><td data-label="Split">Firms separated, six-year label embargo, 20,351 training rows</td><td data-label="Metric">Mean AUC</td><td data-label="Logistic regression">0.817</td><td data-label="FinTFM">0.791 (hazard-head model)</td></tr>
+                <div class="post-table snug"><table><thead><tr><th>Split</th><th>Metric</th><th>Logistic regression</th><th>FinTFM</th></tr></thead><tbody>
+                    <tr><td data-label="Split">Firms on both sides (5,714), 72,622 training rows, three seeds, prototype context</td><td data-label="Metric">Mean AUC</td><td data-label="Logistic regression" class="nw">0.8616</td><td data-label="FinTFM">0.8143</td></tr>
+                    <tr><td data-label="Split">Same split</td><td data-label="Metric">Expected calibration error</td><td data-label="Logistic regression" class="nw">0.0015</td><td data-label="FinTFM">0.0072</td></tr>
+                    <tr><td data-label="Split">Firms separated, six-year label embargo, 20,351 training rows</td><td data-label="Metric">Mean AUC</td><td data-label="Logistic regression" class="nw">0.817</td><td data-label="FinTFM">0.791 (hazard-head model)</td></tr>
                 </tbody></table></div>
 
                 <p>The shared firms inflated out-of-time AUC by 0.01 to 0.04, which is why the second split separates them. On four earlier panels (Polish at three horizons, Taiwan) the pre-cell-attention model had best or near-best expected calibration error, but on one 70/30 split per panel; I do not claim it for the published checkpoint.</p>
@@ -481,7 +481,7 @@ pd_estimates = clf.predict_proba(X_test)[:, 1]</code></pre>
 
                 <p>Entry numbers are sections of <a href="https://github.com/kabartay/fintfm/blob/main/docs/results/FINDINGS.md" target="_blank" rel="noopener noreferrer">FINDINGS.md</a>. The null results are the changes that did not beat the seed-noise yardstick of 0.0117 mean AP; Figure 3 plots those measured on V4FinBench mean AP.</p>
 
-                <div class="post-table"><table><thead><tr><th>Section</th><th>FINDINGS.md entries</th></tr></thead><tbody>
+                <div class="post-table wide snug"><table><thead><tr><th class="nw">Section</th><th class="nw">FINDINGS.md entries</th></tr></thead><tbody>
                     <tr><td data-label="Section">Lessons that transfer</td><td data-label="FINDINGS.md entries">§38 (seeds), §167 (booster settings); the other checks are from <code>docs/results/POSTMORTEM.md</code></td></tr>
                     <tr><td data-label="Section">Model and training setup</td><td data-label="FINDINGS.md entries">§101 (encoding), §228 (hazard head)</td></tr>
                     <tr><td data-label="Section">V4FinBench table, fine-tuning, partitioned contexts, cell attention</td><td data-label="FINDINGS.md entries">§163 (fine-tuning), §167 (boosters), §169 (partitioned contexts), §172 (cell attention)</td></tr>
@@ -493,14 +493,14 @@ pd_estimates = clf.predict_proba(X_test)[:, 1]</code></pre>
 
                 <p><strong>Minor results.</strong></p>
 
-                <div class="post-table"><table><thead><tr><th>Change</th><th>Result</th></tr></thead><tbody>
-                    <tr><td data-label="Change">Parameter scale</td><td data-label="Result">-0.0049 mean ROC-AUC on 27 TabArena binary datasets at 5.7 times the parameters on matched task volume, null</td></tr>
-                    <tr><td data-label="Change">Training volume</td><td data-label="Result">-0.0106 mean AP at 10 times the tasks, over two seeds, 9 of 10 folds negative, inside the 0.0117 noise yardstick</td></tr>
-                    <tr><td data-label="Change">Muon optimiser</td><td data-label="Result">-0.0125 mean AP at 48,000 tasks, 0 of 5 folds positive</td></tr>
-                    <tr><td data-label="Change">Depth, 16 layers against 4</td><td data-label="Result">+0.0019 and +0.0000 mean AP on V4FinBench at two learning rates, batch size 2, null</td></tr>
-                    <tr><td data-label="Change">Tree prior</td><td data-label="Result">+0.0094 mean ROC-AUC on general tabular data, -0.0221 AP on credit; ships off. A later matched-share comparison gave +0.0119 AP at one seed</td></tr>
-                    <tr><td data-label="Change">Real-data pretraining (FinTFM-R)</td><td data-label="Result">null on V4FinBench mean AP at a 30% real share: EDGAR -0.0019 and -0.0029 at two seeds, SBA -0.0355 and +0.0024; no checkpoint published</td></tr>
-                    <tr><td data-label="Change">Lagged deltas for LightGBM</td><td data-label="Result">AP lower on 3 of 3 folds of a 200,000-row V4FinBench sample, so the case for a temporal prior fell as measured</td></tr>
+                <div class="post-table wide snug"><table><thead><tr><th class="nw">Change</th><th class="nw">Result</th></tr></thead><tbody>
+                    <tr><td data-label="Change" class="nw">Parameter scale</td><td data-label="Result">-0.0049 mean ROC-AUC on 27 TabArena binary datasets at 5.7 times the parameters on matched task volume, null</td></tr>
+                    <tr><td data-label="Change" class="nw">Training volume</td><td data-label="Result">-0.0106 mean AP at 10 times the tasks, over two seeds, 9 of 10 folds negative, inside the 0.0117 noise yardstick</td></tr>
+                    <tr><td data-label="Change" class="nw">Muon optimiser</td><td data-label="Result">-0.0125 mean AP at 48,000 tasks, 0 of 5 folds positive</td></tr>
+                    <tr><td data-label="Change" class="nw">Depth, 16 layers against 4</td><td data-label="Result">+0.0019 and +0.0000 mean AP on V4FinBench at two learning rates, batch size 2, null</td></tr>
+                    <tr><td data-label="Change" class="nw">Tree prior</td><td data-label="Result">+0.0094 mean ROC-AUC on general tabular data, -0.0221 AP on credit; ships off. A later matched-share comparison gave +0.0119 AP at one seed</td></tr>
+                    <tr><td data-label="Change" class="nw">Real-data pretraining (FinTFM-R)</td><td data-label="Result">null on V4FinBench mean AP at a 30% real share: EDGAR -0.0019 and -0.0029 at two seeds, SBA -0.0355 and +0.0024; no checkpoint published</td></tr>
+                    <tr><td data-label="Change" class="nw">Lagged deltas for LightGBM</td><td data-label="Result">AP lower on 3 of 3 folds of a 200,000-row V4FinBench sample, so the case for a temporal prior fell as measured</td></tr>
                 </tbody></table></div>
 
                 <h2 id="sources">Sources</h2>

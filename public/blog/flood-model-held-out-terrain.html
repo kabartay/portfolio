@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -1382,12 +1382,12 @@
                     </svg>
                     <figcaption>Figure 4. The same corpus, split three ways.</figcaption>
                 </figure>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <thead><tr><th class="nw">Held out</th><th class="nw">What still leaks into training</th><th class="nw">What the score estimates</th></tr></thead>
                     <tbody>
-                        <tr><td class="nw" data-label="Held out">Random cells</td><td data-label="What still leaks into training">Neighbouring cells of the same run</td><td data-label="What the score estimates">Filling gaps inside runs already simulated</td></tr>
-                        <tr><td class="nw" data-label="Held out">Whole storms</td><td data-label="What still leaks into training">The same terrain under other storms</td><td data-label="What the score estimates">New storms on terrain already in the corpus</td></tr>
-                        <tr><td class="nw" data-label="Held out">Whole tiles</td><td data-label="What still leaks into training">Nothing from those tiles</td><td data-label="What the score estimates">New terrain under storms like those in the corpus</td></tr>
+                        <tr><td class="nw" data-label="Held out">Random cells</td><td data-label="What still leaks into training" class="nw">Neighbouring cells of the same run</td><td data-label="What the score estimates" class="nw">Filling gaps inside runs already simulated</td></tr>
+                        <tr><td class="nw" data-label="Held out">Whole storms</td><td data-label="What still leaks into training" class="nw">The same terrain under other storms</td><td data-label="What the score estimates" class="nw">New storms on terrain already in the corpus</td></tr>
+                        <tr><td class="nw" data-label="Held out">Whole tiles</td><td data-label="What still leaks into training" class="nw">Nothing from those tiles</td><td data-label="What the score estimates" class="nw">New terrain under storms like those in the corpus</td></tr>
                     </tbody>
                 </table></div>
                 <p>In the lab, two models are trained and scored on the same synthetic corpus, split each of the three ways: a k-nearest-neighbour model, which predicts from the most similar training cells, and gradient-boosted trees, a standard choice for tabular data. Each split is repeated over ten seeds, with new terrain every time:</p>
@@ -1439,7 +1439,7 @@
                     <figcaption>Figure 5. Only the tile bars say how a model does on terrain it has never seen; the storm bars swing with which storm was drawn.</figcaption>
                 </figure>
                 <p>The same results as numbers, with accuracy for comparison, which falls less because it also counts dry cells:</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <colgroup><col style="width:18%"><col style="width:24%"><col style="width:30%"><col style="width:15%"><col style="width:13%"></colgroup>
                     <thead><tr><th class="nw">Held out</th><th class="nw">Model</th><th class="nw">CSI: mean (range)</th><th class="nw">Depth error</th><th class="nw">Accuracy</th></tr></thead>
                     <tbody>
@@ -1515,7 +1515,7 @@
 
                 <h2 id="choosing-the-split">Choosing the split</h2>
                 <p>The right split follows from the claim:</p>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:36%"><col style="width:34%"><col style="width:30%"></colgroup>
                     <thead><tr><th class="nw">If the claim is</th><th class="nw">Hold out</th><th class="nw">Report beside the score</th></tr></thead>
                     <tbody>
@@ -2077,12 +2077,12 @@
                 </figure>
                 <p>Depth error falls in the same way, from 0.44 m to 0.31 m, because a dry cell predicted dry has no error at all. A metric that improves when the corpus gets easier is measuring the corpus, not the model.</p>
                 <p>Two checks catch most of this before any training, at almost no cost:</p>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:28%"><col style="width:48%"><col style="width:24%"></colgroup>
                     <thead><tr><th class="nw">Check</th><th class="nw">Rule</th><th class="nw">Flagged in the lab</th></tr></thead>
                     <tbody>
-                        <tr><td class="nw" data-label="Check">Nearly dry or nearly full runs</td><td data-label="Rule">Wet share below 5% or above 95%</td><td data-label="Flagged in the lab">20 of 70 runs</td></tr>
-                        <tr><td class="nw" data-label="Check">Near-duplicate runs</td><td data-label="Rule">Same terrain, wet areas overlapping by more than 95%</td><td data-label="Flagged in the lab">9 pairs, storms of 60 and 62 units</td></tr>
+                        <tr><td class="nw" data-label="Check">Nearly dry or nearly full runs</td><td data-label="Rule" class="nw">Wet share below 5% or above 95%</td><td data-label="Flagged in the lab" class="nw">20 of 70 runs</td></tr>
+                        <tr><td class="nw" data-label="Check">Near-duplicate runs</td><td data-label="Rule" class="nw">Same terrain, wet areas overlapping by more than 95%</td><td data-label="Flagged in the lab" class="nw">9 pairs, storms of 60 and 62 units</td></tr>
                     </tbody>
                 </table></div>
                 <p>Flagged runs are not always wrong to keep. Dry runs teach a model where water does not go. But they should be there by choice, counted, and kept out of the headline score or reported beside a score that ignores them.</p>

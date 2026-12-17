@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -177,7 +177,7 @@
 
                 <h2 id="measured-on-one-l4">Measured on one L4: KV pool and start-up</h2>
                 <p>On 8 December 2026 I served Qwen2.5-7B-Instruct with vLLM 0.35.0 on one rented NVIDIA L4 (<code>--gpu-memory-utilization 0.90</code>, <code>--max-model-len 4096</code>), outside Kubernetes. Each configuration ran once or twice, so the figures are single runs, not distributions. The arithmetic column comes from the formulas in the <a href="#how-many-replicas">sizing section</a> below.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <thead><tr><th>Quantity</th><th>Arithmetic or assumption</th><th>Measured on the L4</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Quantity">GPU memory</td><td data-label="Arithmetic or assumption">24 GiB assumed</td><td data-label="Measured on the L4">22.49 GiB as the driver reports it</td></tr>
@@ -243,13 +243,13 @@
                 <p>First, grouped-query attention matters: the 7B model has 4 KV heads for 28 query heads, so its cache costs 57,344 B per token instead of the 401,408 B it would need with a KV head per query head, a factor of 7. Second, which limit binds depends on the model. The 0.5B model could hold 1,244 sequences in memory, so the scheduler cap of 128 decides; the 7B model fills memory first. The cap of 128 is the <code>max_num_seqs</code> default in vLLM's scheduler config on the main branch at the read date, and defaults differ between releases.</p>
                 <h3>How the count moves</h3>
                 <p>Each row changes one input of the 7B example and holds the rest at the assumed values (lab script <code>run_sensitivity.py</code>; base case 24 GiB, 2 GiB overhead, 1,300 tokens, 8 s, so N = 80).</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>Input changed</th><th>Values tried</th><th>Cap c per replica</th><th>Replicas</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">Input changed</th><th class="nw">Values tried</th><th class="nw">Cap c per replica</th><th class="nw">Replicas</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Input changed">Overhead O (GiB)</td><td data-label="Values tried">1, 2, 3, 4</td><td data-label="Cap c per replica">91, 77, 63<sup>*</sup>, 48</td><td data-label="Replicas">2, 2, 2, 3</td></tr>
-                        <tr><td data-label="Input changed">Time per request T (s), so N = 40, 80, 120, 160</td><td data-label="Values tried">4, 8, 12, 16</td><td data-label="Cap c per replica">77</td><td data-label="Replicas">1, 2, 2, 3</td></tr>
-                        <tr><td data-label="Input changed">Tokens per sequence S</td><td data-label="Values tried">650, 1,300, 2,600</td><td data-label="Cap c per replica">128 (scheduler), 77, 38</td><td data-label="Replicas">1, 2, 3</td></tr>
-                        <tr><td data-label="Input changed">GPU memory G (GiB)</td><td data-label="Values tried">24, 48, 80</td><td data-label="Cap c per replica">77, 128 (scheduler), 128 (scheduler)</td><td data-label="Replicas">2, 1, 1</td></tr>
+                        <tr><td data-label="Input changed" class="nw">Overhead O (GiB)</td><td data-label="Values tried" class="nw">1, 2, 3, 4</td><td data-label="Cap c per replica" class="nw">91, 77, 63<sup>*</sup>, 48</td><td data-label="Replicas" class="nw">2, 2, 2, 3</td></tr>
+                        <tr><td data-label="Input changed" class="nw">Time per request T (s), so N = 40, 80, 120, 160</td><td data-label="Values tried" class="nw">4, 8, 12, 16</td><td data-label="Cap c per replica" class="nw">77</td><td data-label="Replicas" class="nw">1, 2, 2, 3</td></tr>
+                        <tr><td data-label="Input changed" class="nw">Tokens per sequence S</td><td data-label="Values tried" class="nw">650, 1,300, 2,600</td><td data-label="Cap c per replica" class="nw">128 (scheduler), 77, 38</td><td data-label="Replicas" class="nw">1, 2, 3</td></tr>
+                        <tr><td data-label="Input changed" class="nw">GPU memory G (GiB)</td><td data-label="Values tried" class="nw">24, 48, 80</td><td data-label="Cap c per replica" class="nw">77, 128 (scheduler), 128 (scheduler)</td><td data-label="Replicas" class="nw">2, 1, 1</td></tr>
                     </tbody>
                 </table></div>
                 <ul>
@@ -349,10 +349,10 @@
                 <div class="post-table"><table>
                     <thead><tr><th>Property</th><th>Standard Deployment</th><th>Knative</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Property">Built on</td><td data-label="Standard Deployment">Standard Kubernetes resources</td><td data-label="Knative">Knative Serving (Service and Revision)</td></tr>
-                        <tr><td data-label="Property">Ingress</td><td data-label="Standard Deployment">Gateway API (recommended) or Kubernetes Ingress (limited)</td><td data-label="Knative">Istio or Kourier gateway, queue proxy in each pod</td></tr>
-                        <tr><td data-label="Property">Scale to zero</td><td data-label="Standard Deployment">No</td><td data-label="Knative">Yes, through the Knative autoscaler and Activator</td></tr>
-                        <tr><td data-label="Property">KEDA on vLLM metrics</td><td data-label="Standard Deployment">Yes</td><td data-label="Knative">Not available per the autoscaling docs</td></tr>
+                        <tr><td data-label="Property" class="nw">Built on</td><td data-label="Standard Deployment">Standard Kubernetes resources</td><td data-label="Knative">Knative Serving (Service and Revision)</td></tr>
+                        <tr><td data-label="Property" class="nw">Ingress</td><td data-label="Standard Deployment">Gateway API (recommended) or Kubernetes Ingress (limited)</td><td data-label="Knative">Istio or Kourier gateway, queue proxy in each pod</td></tr>
+                        <tr><td data-label="Property" class="nw">Scale to zero</td><td data-label="Standard Deployment">No</td><td data-label="Knative">Yes, through the Knative autoscaler and Activator</td></tr>
+                        <tr><td data-label="Property" class="nw">KEDA on vLLM metrics</td><td data-label="Standard Deployment">Yes</td><td data-label="Knative">Not available per the autoscaling docs</td></tr>
                     </tbody>
                 </table></div>
 
@@ -487,17 +487,17 @@ spec:
 
                 <h2 id="vllm-alone-and-under-kserve">vLLM alone and under KServe</h2>
                 <p>vLLM alone serves an OpenAI-compatible API and Prometheus metrics at <code>/metrics</code> (the <a href="https://docs.vllm.ai/en/latest/design/metrics.html" target="_blank" rel="noopener noreferrer">vLLM metrics docs</a> show <code>curl http://0.0.0.0:8000/metrics</code>). The table separates what KServe adds from what you would build yourself.</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>Concern</th><th>vLLM alone</th><th>vLLM under KServe</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Concern</th><th class="nw">vLLM alone</th><th class="nw">vLLM under KServe</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Concern">OpenAI-style API</td><td data-label="vLLM alone">Provided by vLLM</td><td data-label="vLLM under KServe">Provided by the runtime, under <code>/openai/v1/...</code> (prefix configurable)</td></tr>
-                        <tr><td data-label="Concern">Model download</td><td data-label="vLLM alone">Your entrypoint or init container</td><td data-label="vLLM under KServe">Storage URI in the resource, with optional node-local cache (LocalModelCache)</td></tr>
-                        <tr><td data-label="Concern">Deployment, service, routing</td><td data-label="vLLM alone">You write them</td><td data-label="vLLM under KServe">Created by the controller from one resource</td></tr>
-                        <tr><td data-label="Concern">Autoscaling</td><td data-label="vLLM alone">You configure HPA or KEDA yourself</td><td data-label="vLLM under KServe">Resource fields; KEDA on vLLM metrics in Standard mode</td></tr>
-                        <tr><td data-label="Concern">Canary rollout</td><td data-label="vLLM alone">Two Deployments and a router you configure</td><td data-label="vLLM under KServe"><code>canaryTrafficPercent</code> on the predictor (field exists in the 0.21 CRD)</td></tr>
-                        <tr><td data-label="Concern">Scaling on concurrency</td><td data-label="vLLM alone">You choose and wire the metric yourself</td><td data-label="vLLM under KServe">Knative mode: <code>containerConcurrency</code>, <code>scaleMetric</code>, <code>scaleTarget</code> (fields exist in the CRD)</td></tr>
-                        <tr><td data-label="Concern">Multi-node and disaggregated serving</td><td data-label="vLLM alone">You orchestrate</td><td data-label="vLLM under KServe"><code>LLMInferenceService</code> (v1alpha1) documents these</td></tr>
-                        <tr><td data-label="Concern">Added components</td><td data-label="vLLM alone">None</td><td data-label="vLLM under KServe">KServe controllers, gateway, optionally KEDA and Prometheus</td></tr>
+                        <tr><td data-label="Concern" class="nw">OpenAI-style API</td><td data-label="vLLM alone">Provided by vLLM</td><td data-label="vLLM under KServe">Provided by the runtime, under <code>/openai/v1/...</code> (prefix configurable)</td></tr>
+                        <tr><td data-label="Concern" class="nw">Model download</td><td data-label="vLLM alone">Your entrypoint or init container</td><td data-label="vLLM under KServe">Storage URI in the resource, with optional node-local cache (LocalModelCache)</td></tr>
+                        <tr><td data-label="Concern" class="nw">Deployment, service, routing</td><td data-label="vLLM alone">You write them</td><td data-label="vLLM under KServe">Created by the controller from one resource</td></tr>
+                        <tr><td data-label="Concern" class="nw">Autoscaling</td><td data-label="vLLM alone">You configure HPA or KEDA yourself</td><td data-label="vLLM under KServe">Resource fields; KEDA on vLLM metrics in Standard mode</td></tr>
+                        <tr><td data-label="Concern" class="nw">Canary rollout</td><td data-label="vLLM alone">Two Deployments and a router you configure</td><td data-label="vLLM under KServe"><code>canaryTrafficPercent</code> on the predictor (field exists in the 0.21 CRD)</td></tr>
+                        <tr><td data-label="Concern" class="nw">Scaling on concurrency</td><td data-label="vLLM alone">You choose and wire the metric yourself</td><td data-label="vLLM under KServe">Knative mode: <code>containerConcurrency</code>, <code>scaleMetric</code>, <code>scaleTarget</code> (fields exist in the CRD)</td></tr>
+                        <tr><td data-label="Concern" class="nw">Multi-node and disaggregated serving</td><td data-label="vLLM alone">You orchestrate</td><td data-label="vLLM under KServe"><code>LLMInferenceService</code> (v1alpha1) documents these</td></tr>
+                        <tr><td data-label="Concern" class="nw">Added components</td><td data-label="vLLM alone">None</td><td data-label="vLLM under KServe">KServe controllers, gateway, optionally KEDA and Prometheus</td></tr>
                     </tbody>
                 </table></div>
 

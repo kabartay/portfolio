@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -161,12 +161,12 @@
                 <p><strong>Dice and IoU.</strong> For one pair of masks, or for pixel counts pooled over a test set, the two scores determine each other:</p>
                 <p class="post-equation">Dice = 2 &times; IoU / (1 + IoU), &nbsp;&nbsp; IoU = Dice / (2 &minus; Dice)</p>
                 <p>For a mean over images the pair is only bounded, IoU &le; Dice &le; 2 &times; IoU / (1 + IoU), because Dice is a concave function of IoU. A Dice below its IoU is impossible under any averaging. Only the BGS report prints both scores; the AMRC and SenSat reports contain no Dice scores (SenSat names a Dice loss as future work).</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>BGS report</th><th>Printed IoU</th><th>Printed Dice</th><th>Result</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">BGS report</th><th class="nw">Printed IoU</th><th class="nw">Printed Dice</th><th class="nw">Result</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="BGS report">Table 3, 8 rows (image similarity)</td><td data-label="Printed IoU">0.876 to 0.970</td><td data-label="Printed Dice">0.934 to 0.985</td><td data-label="Result">All 8 fit the formula to three decimals</td></tr>
-                        <tr><td data-label="BGS report">Table 7, 4 segmentation models</td><td data-label="Printed IoU">27.94 to 62.64 per cent</td><td data-label="Printed Dice">43.68 to 77.03 per cent</td><td data-label="Result">All 4 fit to two decimals</td></tr>
-                        <tr><td data-label="BGS report">Table 8, U-Net on crops</td><td data-label="Printed IoU">72.37 per cent</td><td data-label="Printed Dice">58.18 per cent</td><td data-label="Result">Fails: the pooled formula implies Dice 83.97 or IoU 41.02 per cent</td></tr>
+                        <tr><td data-label="BGS report" class="nw">Table 3, 8 rows (image similarity)</td><td data-label="Printed IoU" class="nw">0.876 to 0.970</td><td data-label="Printed Dice" class="nw">0.934 to 0.985</td><td data-label="Result">All 8 fit the formula to three decimals</td></tr>
+                        <tr><td data-label="BGS report" class="nw">Table 7, 4 segmentation models</td><td data-label="Printed IoU" class="nw">27.94 to 62.64 per cent</td><td data-label="Printed Dice" class="nw">43.68 to 77.03 per cent</td><td data-label="Result">All 4 fit to two decimals</td></tr>
+                        <tr><td data-label="BGS report" class="nw">Table 8, U-Net on crops</td><td data-label="Printed IoU" class="nw">72.37 per cent</td><td data-label="Printed Dice" class="nw">58.18 per cent</td><td data-label="Result">Fails: the pooled formula implies Dice 83.97 or IoU 41.02 per cent</td></tr>
                     </tbody>
                 </table></div>
                 <p>That is 8 + 4 + 1 = 13 rows (Table 8 repeats two rows of Table 7), 12 of them consistent; as distinct pairs of values, 10 of 11 fit (Figure 1). The 12 land on the pooled-count formula, so they were probably computed from pooled counts or medians. The cropped row may use a different calculation or contain a typing error. If the IoU is right, Dice lies between 72.37 and 83.97 per cent and the IoU gain over the uncropped U-Net (27.94 per cent) is 44.4 points. If the Dice is right, IoU lies between 41.02 and 58.18 per cent and the gain is 13.1 to 30.2 points. The report does not say which, so the size of the gain is uncertain. Pixel accuracy also fell, from 94.85 to 69.07 per cent, and the report attributes the shift to the crops holding a much larger share of gas pixels, which makes the two rows hard to compare anyway.</p>
@@ -217,12 +217,12 @@
                 </figure>
                 <p><strong>Counts behind the tile rates.</strong> The BGS report splits its 562 tiles (150 with gas, 412 without) 70, 15 and 15 per cent at random, so the test set has about 85 tiles (15 per cent of 562 is 84.3; the report does not give the test size). Every accuracy printed in Tables 5 and 6 is a multiple of 1/85, and the lab confirms it by sweeping: for test sizes from 20 to 200, only 85 (and 170, which 562 tiles cannot supply) reproduces any row. For 17 of the 18 rows, exactly one confusion matrix on 85 tiles reproduces the printed accuracy, sensitivity and specificity. The implied number of gas tiles changes from row to row, from 17 to 26, so the rows were not scored on one fixed set of tiles (the two EfficientNet-B0 rows that both print 80.00 per cent accuracy imply 22 and 24 gas tiles). One row, EfficientNet-B1 with dropout 0.3 (81.18, 71.43 and 84.83 per cent), matches no matrix; the nearest specificity is 84.38 per cent.</p>
                 <p><strong>By hand.</strong> The 70-epoch EfficientNet-B0 row prints accuracy 85.88, sensitivity 57.69 and specificity 98.31 per cent. Take 26 gas and 59 gas-free tiles (26 + 59 = 85): 15 of 26 found is 57.69, 58 of 59 cleared is 98.31, and (15 + 58) / 85 = 73 / 85 is 85.88. No other split of the 85 tiles gives all three. One more gas tile found would add 100 / 26 = 3.8 points to sensitivity; one tile of 85 moves accuracy by 1.18 points.</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>Model (report table)</th><th>Printed acc., sens., spec. (%)</th><th>Implied counts (85 tiles)</th><th>95% interval, sensitivity</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">Model (report table)</th><th class="nw">Printed acc., sens., spec. (%)</th><th class="nw">Implied counts (85 tiles)</th><th class="nw">95% interval, sensitivity</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Model (report table)">EfficientNet-B0 (Table 5)</td><td data-label="Printed acc., sens., spec. (%)">80.00, 63.64, 85.71</td><td data-label="Implied counts (85 tiles)">22 gas: 14 found, 8 missed; 9 false alarms</td><td data-label="95% interval, sensitivity">43.0 to 80.3 per cent</td></tr>
-                        <tr><td data-label="Model (report table)">EfficientNet-B0, 70 epochs (Table 6)</td><td data-label="Printed acc., sens., spec. (%)">85.88, 57.69, 98.31</td><td data-label="Implied counts (85 tiles)">26 gas: 15 found, 11 missed; 1 false alarm</td><td data-label="95% interval, sensitivity">38.9 to 74.5 per cent</td></tr>
-                        <tr><td data-label="Model (report table)">Contrastive B0, threshold 0.47 (Table 6)</td><td data-label="Printed acc., sens., spec. (%)">84.71, 82.35, 85.29</td><td data-label="Implied counts (85 tiles)">17 gas: 14 found, 3 missed; 10 false alarms</td><td data-label="95% interval, sensitivity">59.0 to 93.8 per cent</td></tr>
+                        <tr><td data-label="Model (report table)" class="nw">EfficientNet-B0 (Table 5)</td><td data-label="Printed acc., sens., spec. (%)" class="nw">80.00, 63.64, 85.71</td><td data-label="Implied counts (85 tiles)" class="nw">22 gas: 14 found, 8 missed; 9 false alarms</td><td data-label="95% interval, sensitivity" class="nw">43.0 to 80.3 per cent</td></tr>
+                        <tr><td data-label="Model (report table)" class="nw">EfficientNet-B0, 70 epochs (Table 6)</td><td data-label="Printed acc., sens., spec. (%)" class="nw">85.88, 57.69, 98.31</td><td data-label="Implied counts (85 tiles)" class="nw">26 gas: 15 found, 11 missed; 1 false alarm</td><td data-label="95% interval, sensitivity" class="nw">38.9 to 74.5 per cent</td></tr>
+                        <tr><td data-label="Model (report table)" class="nw">Contrastive B0, threshold 0.47 (Table 6)</td><td data-label="Printed acc., sens., spec. (%)" class="nw">84.71, 82.35, 85.29</td><td data-label="Implied counts (85 tiles)" class="nw">17 gas: 14 found, 3 missed; 10 false alarms</td><td data-label="95% interval, sensitivity" class="nw">59.0 to 93.8 per cent</td></tr>
                     </tbody>
                 </table></div>
                 <figure class="post-figure">
@@ -310,8 +310,8 @@
 
                 <h2 id="six-patterns-and-what-to-do-about-them">Six patterns and what to do about them</h2>
                 <p>Read side by side, the three reports show the same problems, each with a cheap fix in the first days.</p>
-                <div class="post-table wide"><table>
-                    <thead><tr><th>Pattern</th><th>Evidence</th><th>What to do early</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Pattern</th><th class="nw">Evidence</th><th class="nw">What to do early</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Pattern">The data does not match the brief</td><td data-label="Evidence">SenSat asked for instance segmentation without instance labels; AMRC described robot-arm data and supplied milling-machine data.</td><td data-label="What to do early">List what the labels can and cannot answer, and agree the question with the challenge owner on day one.</td></tr>
                         <tr><td data-label="Pattern">Labels set the ceiling</td><td data-label="Evidence">BGS had sixteen labelled seismic images; no AMRC run shows wear developing.</td><td data-label="What to do early">Count labelled examples per class before choosing models, and use unlabelled data where it exists.</td></tr>

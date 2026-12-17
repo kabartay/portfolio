@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -220,14 +220,14 @@
                     <figcaption>Figure 1. Jev's Choice confidence against the probability of the chosen option, for n options. The same probability means very different confidence: 0.6 gives 0.20 with two options and 0.56 with ten. Set a threshold on one of the two, consistently.</figcaption>
                 </figure>
                 <div class="post-table"><table>
-                    <thead><tr><th></th><th>Generative LLM</th><th>Decision model</th></tr></thead>
+                    <thead><tr><th class="nw"></th><th class="nw">Generative LLM</th><th class="nw">Decision model</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="">Output</td><td data-label="Generative LLM">Text, which the application parses</td><td data-label="Decision model">A typed value and a probability for each option</td></tr>
-                        <tr><td data-label="">Answer space</td><td data-label="Generative LLM">Open</td><td data-label="Decision model">Fixed in advance; up to 255 options per question in Jev</td></tr>
-                        <tr><td data-label="">How it answers</td><td data-label="Generative LLM">Token by token</td><td data-label="Decision model">One pass for all questions</td></tr>
-                        <tr><td data-label="">Uncertainty</td><td data-label="Generative LLM">Token probabilities, where the API exposes them</td><td data-label="Decision model">Probabilities trained to be calibrated</td></tr>
-                        <tr><td data-label="">Typical failure</td><td data-label="Generative LLM">A wrong answer, now and then a refusal or a malformed reply</td><td data-label="Decision model">A wrong answer in a perfectly valid format</td></tr>
-                        <tr><td data-label="">Explanation</td><td data-label="Generative LLM">Can write one</td><td data-label="Decision model">None</td></tr>
+                        <tr><td data-label="" class="nw">Output</td><td data-label="Generative LLM">Text, which the application parses</td><td data-label="Decision model">A typed value and a probability for each option</td></tr>
+                        <tr><td data-label="" class="nw">Answer space</td><td data-label="Generative LLM">Open</td><td data-label="Decision model">Fixed in advance; up to 255 options per question in Jev</td></tr>
+                        <tr><td data-label="" class="nw">How it answers</td><td data-label="Generative LLM">Token by token</td><td data-label="Decision model">One pass for all questions</td></tr>
+                        <tr><td data-label="" class="nw">Uncertainty</td><td data-label="Generative LLM">Token probabilities, where the API exposes them</td><td data-label="Decision model">Probabilities trained to be calibrated</td></tr>
+                        <tr><td data-label="" class="nw">Typical failure</td><td data-label="Generative LLM">A wrong answer, now and then a refusal or a malformed reply</td><td data-label="Decision model">A wrong answer in a perfectly valid format</td></tr>
+                        <tr><td data-label="" class="nw">Explanation</td><td data-label="Generative LLM">Can write one</td><td data-label="Decision model">None</td></tr>
                     </tbody>
                 </table></div>
 
@@ -297,15 +297,15 @@ def decide(text):
                 <p>Thoughtworks' Ben O'Mahony, speaking of Laya, an earlier decision model with a similar design, said: "There's no major innovation here." He put Jev's success down to its backers and its positioning rather than new technique. The readout is an old idea. What Jev adds is a typed API, a training method TypeSafe calls RLCD (details unpublished) and a price per input token.</p>
 
                 <h2 id="typesafe-s-claims-against-the-evidence">TypeSafe's claims against the evidence</h2>
-                <div class="post-table"><table>
-                    <thead><tr><th>Claim</th><th>Source</th><th>Evidence</th></tr></thead>
+                <div class="post-table wide"><table>
+                    <thead><tr><th class="nw">Claim</th><th class="nw">Source</th><th class="nw">Evidence</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Claim">"End-to-end response time is 70ms-500ms"</td><td data-label="Source">Launch post</td><td data-label="Evidence">The studies I read report speed against LLMs, not this figure. My median call took about 0.3 s, inside the stated range (one client, one setup, 300 documents).</td></tr>
-                        <tr><td data-label="Claim">$0.042 per million input tokens; "Output tokens are free"</td><td data-label="Source">Model documentation</td><td data-label="Evidence">Far cheaper than real-time LLM calls; one study found no advantage over GPT-6 Luna at batch prices.</td></tr>
-                        <tr><td data-label="Claim">"The model never makes type errors"</td><td data-label="Source">Launch post</td><td data-label="Evidence">True of the format by design; the chosen option can still be wrong.</td></tr>
-                        <tr><td data-label="Claim">Calibrated probabilities</td><td data-label="Source">Documentation</td><td data-label="Evidence">Well calibrated on many benchmarks, overconfident on others. The documentation adds that calibration "does not guarantee that an individual answer is correct."</td></tr>
-                        <tr><td data-label="Claim">64k tokens per request, 32k per question</td><td data-label="Source">Model documentation</td><td data-label="Evidence">A long-context mode raises both to 262k and is, in the documentation's words, "slower and less accurate".</td></tr>
-                        <tr><td data-label="Claim">"Jev is not trained on customer requests or responses"</td><td data-label="Source">Model documentation</td><td data-label="Evidence">Hosted API only; zero data retention is available to enterprise customers.</td></tr>
+                        <tr><td data-label="Claim">"End-to-end response time is 70ms-500ms"</td><td data-label="Source" class="nw">Launch post</td><td data-label="Evidence">The studies I read report speed against LLMs, not this figure. My median call took about 0.3 s, inside the stated range (one client, one setup, 300 documents).</td></tr>
+                        <tr><td data-label="Claim">$0.042 per million input tokens; "Output tokens are free"</td><td data-label="Source" class="nw">Model documentation</td><td data-label="Evidence">Far cheaper than real-time LLM calls; one study found no advantage over GPT-6 Luna at batch prices.</td></tr>
+                        <tr><td data-label="Claim">"The model never makes type errors"</td><td data-label="Source" class="nw">Launch post</td><td data-label="Evidence">True of the format by design; the chosen option can still be wrong.</td></tr>
+                        <tr><td data-label="Claim">Calibrated probabilities</td><td data-label="Source" class="nw">Documentation</td><td data-label="Evidence">Well calibrated on many benchmarks, overconfident on others. The documentation adds that calibration "does not guarantee that an individual answer is correct."</td></tr>
+                        <tr><td data-label="Claim">64k tokens per request, 32k per question</td><td data-label="Source" class="nw">Model documentation</td><td data-label="Evidence">A long-context mode raises both to 262k and is, in the documentation's words, "slower and less accurate".</td></tr>
+                        <tr><td data-label="Claim">"Jev is not trained on customer requests or responses"</td><td data-label="Source" class="nw">Model documentation</td><td data-label="Evidence">Hosted API only; zero data retention is available to enterprise customers.</td></tr>
                     </tbody>
                 </table></div>
                 <p>Only input is billed, so the cost of a decision is the size of the text plus the question. At the list price:</p>
@@ -804,12 +804,12 @@ def classify(text, ask_llm, threshold):
 
                 <h2 id="beyond-jev">Beyond Jev</h2>
                 <p>Jev is closed and hosted. Within weeks, others released decision models, some with open weights:</p>
-                <div class="post-table"><table>
-                    <thead><tr><th>Model</th><th>From</th><th>Access</th><th>Notes</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">Model</th><th class="nw">From</th><th class="nw">Access</th><th class="nw">Notes</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Model">Jev 1.14</td><td data-label="From">TypeSafe AI</td><td data-label="Access">Hosted API</td><td data-label="Notes">Launched in September 2026; version 1.14 from 14 October.</td></tr>
-                        <tr><td data-label="Model">mammoth-1 (27B), elephant-1 (9B)</td><td data-label="From">Baseten (Base Labs)</td><td data-label="Access">Open weights</td><td data-label="Notes">From Qwen3.5, "6.21 million decision-making examples"; mammoth-1 first of 208 on the Jev Decision Index (Baseten).</td></tr>
-                        <tr><td data-label="Model">SII-Decision-4B and 27B</td><td data-label="From">Duan et al.</td><td data-label="Access">Research models</td><td data-label="Notes">The 27B model performs "on par with Jev on JEVal while answering a typical query in about 0.1 s".</td></tr>
+                        <tr><td data-label="Model">Jev 1.14</td><td data-label="From">TypeSafe AI</td><td data-label="Access" class="nw">Hosted API</td><td data-label="Notes">Launched in September 2026; version 1.14 from 14 October.</td></tr>
+                        <tr><td data-label="Model">mammoth-1 (27B), elephant-1 (9B)</td><td data-label="From">Baseten (Base Labs)</td><td data-label="Access" class="nw">Open weights</td><td data-label="Notes">From Qwen3.5, "6.21 million decision-making examples"; mammoth-1 first of 208 on the Jev Decision Index (Baseten).</td></tr>
+                        <tr><td data-label="Model">SII-Decision-4B and 27B</td><td data-label="From">Duan et al.</td><td data-label="Access" class="nw">Research models</td><td data-label="Notes">The 27B model performs "on par with Jev on JEVal while answering a typical query in about 0.1 s".</td></tr>
                         </tbody>
                 </table></div>
                 <p>The <a href="https://huggingface.co/spaces/multimodalart/jev-decision-index" target="_blank" rel="noopener noreferrer">Jev Decision Index</a> on Hugging Face, a community leaderboard "not affiliated with TypeSafe AI", ranks these models on private tests, so its ranking is hard to game and hard to audit.</p>
@@ -864,8 +864,8 @@ def classify(text, ask_llm, threshold):
                     </svg>
                     <figcaption>Figure 10. Three questions decide most cases.</figcaption>
                 </figure>
-                <div class="post-table"><table>
-                    <thead><tr><th>The task</th><th>Better fit</th><th>Why</th></tr></thead>
+                <div class="post-table wide"><table>
+                    <thead><tr><th class="nw">The task</th><th class="nw">Better fit</th><th class="nw">Why</th></tr></thead>
                     <tbody>
                         <tr><td data-label="The task">Route, triage, label or score into a known set of answers</td><td data-label="Better fit">Decision model</td><td data-label="Why">Typed output, probabilities, low latency and cost</td></tr>
                         <tr><td data-label="The task">A long prompt whose only job is to pick a label</td><td data-label="Better fit">Decision model, with an LLM fallback</td><td data-label="Why">Same decision, a fraction of the tokens</td></tr>

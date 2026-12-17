@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -324,7 +324,7 @@
 </svg>
 <figcaption>Figure 2. Left: coverage of unweighted and weighted split conformal prediction as the test mean moves from the calibration mean, mean over 100 seeds. Right: Kish effective size of the 500 calibration weights.</figcaption>
 </figure>
-<div class="post-table"><table>
+<div class="post-table snug"><table>
     <thead><tr><th>Shift &mu;</th><th>Unweighted coverage</th><th>Weighted coverage</th><th>Effective size of the 500 weights</th><th>Test points with an infinite interval</th></tr></thead>
     <tbody>
         <tr><td class="nw" data-label="Shift">0</td><td class="nw" data-label="Unweighted">0.900 &plusmn; 0.014</td><td class="nw" data-label="Weighted">0.900 &plusmn; 0.014</td><td class="nw" data-label="ESS">500.0</td><td class="nw" data-label="Infinite">0%</td></tr>
@@ -437,9 +437,9 @@
 <div class="post-table"><table>
     <thead><tr><th>Procedure</th><th>Coverage, all 12,379 h</th><th>First 500 h</th><th>Last 500 h</th><th>Mean width (log units)</th></tr></thead>
     <tbody>
-        <tr><td data-label="Procedure">Static split</td><td class="nw" data-label="All">0.713</td><td class="nw" data-label="First">0.940</td><td class="nw" data-label="Last">0.516</td><td class="nw" data-label="Width">1.41</td></tr>
-        <tr><td data-label="Procedure">Sliding-window recalibration</td><td class="nw" data-label="All">0.885</td><td class="nw" data-label="First">0.950</td><td class="nw" data-label="Last">0.914</td><td class="nw" data-label="Width">1.73</td></tr>
-        <tr><td data-label="Procedure">ACI, &gamma; = 0.005</td><td class="nw" data-label="All">0.899</td><td class="nw" data-label="First">0.930</td><td class="nw" data-label="Last">0.896</td><td class="nw" data-label="Width">1.71</td></tr>
+        <tr><td data-label="Procedure" class="nw">Static split</td><td class="nw" data-label="All">0.713</td><td class="nw" data-label="First">0.940</td><td class="nw" data-label="Last">0.516</td><td class="nw" data-label="Width">1.41</td></tr>
+        <tr><td data-label="Procedure" class="nw">Sliding-window recalibration</td><td class="nw" data-label="All">0.885</td><td class="nw" data-label="First">0.950</td><td class="nw" data-label="Last">0.914</td><td class="nw" data-label="Width">1.73</td></tr>
+        <tr><td data-label="Procedure" class="nw">ACI, &gamma; = 0.005</td><td class="nw" data-label="All">0.899</td><td class="nw" data-label="First">0.930</td><td class="nw" data-label="Last">0.896</td><td class="nw" data-label="Width">1.71</td></tr>
     </tbody>
 </table></div>
 <p>The data and procedures are deterministic: one run, no seed spread. The static interval starts at 0.94 and loses coverage as demand grows; the mean signed residual is &minus;0.19 on the calibration hours and +0.39 on the test hours, and coverage in the last 500 hours is 0.516. ACI's average miscoverage differs from 0.1 by 0.0015, inside the bound 0.0146 that the formula gives for &gamma; = 0.005 and <i>T</i> = 12,379. To achieve that, &alpha;<sub>t</sub> ranged from &minus;0.0035 to 0.200 (mean 0.071) and 0.67% of the hours got an infinite interval. The static half-width of 0.705 in log units is a factor e<sup>0.705</sup> = 2.0 on the count either way. Sliding-window recalibration also tracks the drift (0.885 overall), with widths about as large as ACI's (ACI's width is the mean over finite intervals).</p>
@@ -713,16 +713,17 @@
 </svg>
 <figcaption>Figure 7. Distribution over 500 calibration draws of the coverage on new runs, with 20 calibration runs. The Beta(19, 2) line is the law when the run is the unit; the curve for pooled cells is narrower than that law and much wider than 640 independent points would give; calibration and test on the same runs looks reliable and is not.</figcaption>
 </figure>
-<div class="post-table"><table>
-    <thead><tr><th>Calibration with 20 runs</th><th>Mean coverage</th><th>SD over draws</th><th>5th percentile</th><th>Draws below 0.85</th></tr></thead>
+<div class="post-table snug"><table>
+    <thead><tr><th>Calibration with 20 runs</th><th>Mean coverage</th><th class="h6">SD over draws</th><th>5th percentile</th><th class="h8">Draws below 0.85</th></tr></thead>
     <tbody>
-        <tr><td data-label="Calibration">All 640 cells pooled</td><td class="nw" data-label="Mean">0.892</td><td class="nw" data-label="SD">0.0403</td><td class="nw" data-label="5th">0.820</td><td class="nw" data-label="Below 0.85">15.8%</td></tr>
-        <tr><td data-label="Calibration">One random cell per run (the run is the unit)</td><td class="nw" data-label="Mean">0.901</td><td class="nw" data-label="SD">0.0636</td><td class="nw" data-label="5th">0.778</td><td class="nw" data-label="Below 0.85">20.6%</td></tr>
-        <tr><td data-label="Calibration">Half the cells of these runs; tested on the other half of the same runs</td><td class="nw" data-label="Mean">0.900</td><td class="nw" data-label="SD">0.0236</td><td class="nw" data-label="5th">0.859</td><td class="nw" data-label="Below 0.85">1.8%</td></tr>
-        <tr><td data-label="Calibration">Theory, run as unit: Beta(19, 2)</td><td class="nw" data-label="Mean">0.905</td><td class="nw" data-label="SD">0.0626</td><td class="nw" data-label="5th">0.784</td><td class="nw" data-label="Below 0.85">17.6%</td></tr>
-        <tr><td data-label="Calibration">Naive theory, 640 independent points</td><td class="nw" data-label="Mean">0.900</td><td class="nw" data-label="SD">0.0118</td><td class="nw" data-label="5th">not computed</td><td class="nw" data-label="Below 0.85">0.008%</td></tr>
+        <tr><td data-label="Calibration" class="nw">All 640 cells pooled</td><td class="nw" data-label="Mean">0.892</td><td class="nw" data-label="SD">0.0403</td><td class="nw" data-label="5th">0.820</td><td class="nw" data-label="Below 0.85">15.8%</td></tr>
+        <tr><td data-label="Calibration" class="nw">One random cell per run (the run is the unit)</td><td class="nw" data-label="Mean">0.901</td><td class="nw" data-label="SD">0.0636</td><td class="nw" data-label="5th">0.778</td><td class="nw" data-label="Below 0.85">20.6%</td></tr>
+        <tr><td data-label="Calibration" class="nw">Half the cells, tested on the other half</td><td class="nw" data-label="Mean">0.900</td><td class="nw" data-label="SD">0.0236</td><td class="nw" data-label="5th">0.859</td><td class="nw" data-label="Below 0.85">1.8%</td></tr>
+        <tr><td data-label="Calibration" class="nw">Theory, run as unit: Beta(19, 2)</td><td class="nw" data-label="Mean">0.905</td><td class="nw" data-label="SD">0.0626</td><td class="nw" data-label="5th">0.784</td><td class="nw" data-label="Below 0.85">17.6%</td></tr>
+        <tr><td data-label="Calibration" class="nw">Naive theory, 640 independent points</td><td class="nw" data-label="Mean">0.900</td><td class="nw" data-label="SD">0.0118</td><td class="nw" data-label="5th">not computed</td><td class="nw" data-label="Below 0.85">0.008%</td></tr>
     </tbody>
 </table></div>
+                <p class="post-table-note">In the third row, both halves come from the same 20 runs.</p>
 <p>In Figure 7 and the table, the pooled calibration has a spread of 0.0403, over three times the 0.0118 of 640 independent points; solving the Beta variance for the sample size gives an effective size of about 53, a design effect of about 12. In 15.8% of draws the coverage on new runs fell below 0.85, where the naive reading allows less than one draw in 10,000. One cell per run follows the Beta law for 20 units within sampling noise (20.6% below 0.85 against 17.6%): wasteful but honest. The trap is calibrating on half the cells of some runs and testing on the other half of the same runs. It gives coverage near 0.9 with a small spread (0.024) and only 1.8% of draws below 0.85, because the test cells share their runs' errors with the calibration cells; the check passes and says little about new runs. A large field with millions of cells has the same structure: a naive per-cell interval is overconfident, and the effective sample size is closer to the number of runs.</p>
 
 

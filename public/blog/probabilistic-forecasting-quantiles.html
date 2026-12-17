@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -588,7 +588,7 @@ Q[u] = max(0, ref + quantile(res, u))                         # one value per qu
                 <h2 id="a-small-lab-you-can-run">A small lab you can run</h2>
                 <p>The lab is synthetic and uses numpy: the hierarchy above, training on 420 days, testing on the next 28, the nine M5 quantiles and five seeds. <a href="/assets/blog/forecasting/forecasting-lab.zip">Download the lab (zip)</a>, then run <code>python run_lab.py</code> (about 70 seconds) and <code>python -m pytest -q</code> (16 tests). Each test checks a claim against the alternative it rejects: the pinball minimiser is the quantile and not the mean; a sum of quantiles is not the quantile of the sum; the booster recovers a known quantile; the learned model has the lower weighted loss and is closer to nominal on the bottom and item levels. Two tests record unfavourable results: the learned model is worse at the total, and the equal-weight average does not beat boosting except at the total. A further test checks the numbers quoted in this post against the saved results.</p>
                 <p>The first table gives the scaled pinball loss, averaged over the nine quantiles and over each level's series, as mean and standard deviation over the five seeds. "Weighted" is the M5-style score: dollar-weighted within each level, averaged over the four levels. Lower is better; the lowest in each column is in bold.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <colgroup><col style="width:30%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"></colgroup>
                     <thead><tr><th class="nw">Method</th><th class="nw">Item-store</th><th class="nw">Item</th><th class="nw">Store</th><th class="nw">Total</th><th class="nw">Weighted</th></tr></thead>
                     <tbody>
@@ -640,30 +640,30 @@ Q[u] = max(0, ref + quantile(res, u))                         # one value per qu
                 </figure>
                 <p>By quantile, boosting is lowest at all nine quantiles at the bottom. At the total, boosting is lowest at the median only (0.308 against 0.322 for the 4-week mean and 0.340 for seasonal naive) and highest in the tails.</p>
                 <p>The next table gives the mean absolute gap between observed share and nominal level over the nine quantiles. Smaller is closer to calibrated.</p>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:36%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:16%"></colgroup>
                     <thead><tr><th class="nw">Method</th><th class="nw">Item-store</th><th class="nw">Item</th><th class="nw">Store</th><th class="nw">Total</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Method">Seasonal naive + empirical quantiles</td><td data-label="Item-store">0.244 ± 0.025</td><td data-label="Item">0.070 ± 0.016</td><td data-label="Store"><strong>0.020 ± 0.006</strong></td><td data-label="Total"><strong>0.031 ± 0.016</strong></td></tr>
-                        <tr><td data-label="Method">4-week mean + empirical quantiles</td><td data-label="Item-store">0.216 ± 0.025</td><td data-label="Item">0.049 ± 0.010</td><td data-label="Store">0.023 ± 0.006</td><td data-label="Total">0.046 ± 0.011</td></tr>
-                        <tr><td data-label="Method">Quantile boosting</td><td data-label="Item-store"><strong>0.202 ± 0.027</strong></td><td data-label="Item"><strong>0.037 ± 0.006</strong></td><td data-label="Store">0.023 ± 0.008</td><td data-label="Total">0.081 ± 0.006</td></tr>
+                        <tr><td data-label="Method" class="nw">Seasonal naive + empirical quantiles</td><td data-label="Item-store" class="nw">0.244 ± 0.025</td><td data-label="Item" class="nw">0.070 ± 0.016</td><td data-label="Store" class="nw"><strong>0.020 ± 0.006</strong></td><td data-label="Total" class="nw"><strong>0.031 ± 0.016</strong></td></tr>
+                        <tr><td data-label="Method" class="nw">4-week mean + empirical quantiles</td><td data-label="Item-store" class="nw">0.216 ± 0.025</td><td data-label="Item" class="nw">0.049 ± 0.010</td><td data-label="Store" class="nw">0.023 ± 0.006</td><td data-label="Total" class="nw">0.046 ± 0.011</td></tr>
+                        <tr><td data-label="Method" class="nw">Quantile boosting</td><td data-label="Item-store" class="nw"><strong>0.202 ± 0.027</strong></td><td data-label="Item" class="nw"><strong>0.037 ± 0.006</strong></td><td data-label="Store" class="nw">0.023 ± 0.008</td><td data-label="Total" class="nw">0.081 ± 0.006</td></tr>
                     </tbody>
                 </table></div>
                 <p>Boosting was closest to nominal at item-store and item level (0.202 and 0.037, against 0.244 and 0.070 for seasonal naive). At store level the three were within 0.003 of each other. At the total it was furthest, 0.081 against 0.031: its total quantiles were too wide, with an observed share of 0.06 at the 0.25 quantile and 0.97 at 0.835. The item-store gaps are large for every method, mostly because of the zeros.</p>
                 <p>The last table sets the three methods side by side.</p>
-                <div class="post-table"><table>
+                <div class="post-table wide snug"><table>
                     <colgroup><col style="width:18%"><col style="width:26%"><col style="width:22%"><col style="width:34%"></colgroup>
                     <thead><tr><th class="nw">Method</th><th class="nw">Assumes</th><th class="nw">Cost</th><th class="nw">Did well in the lab</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Method">Seasonal naive + empirical quantiles</td><td data-label="Assumes">Next week repeats last week; same error spread every day</td><td data-label="Cost">No fitting beyond the error quantiles</td><td data-label="Did well in the lab">Closest coverage at store and total (gaps 0.020, 0.031)</td></tr>
-                        <tr><td data-label="Method">4-week mean + empirical quantiles</td><td data-label="Assumes">4-week weekday mean as centre; same error spread every day</td><td data-label="Cost">As above</td><td data-label="Did well in the lab">Lowest loss at the total (0.150)</td></tr>
-                        <tr><td data-label="Method">Quantile boosting</td><td data-label="Assumes">Series share patterns, so one model learns from all</td><td data-label="Cost">Nine models, 60,000 rows; 13 s a seed for the lab run</td><td data-label="Did well in the lab">Lowest loss except at the total; closest coverage at item-store and item</td></tr>
+                        <tr><td data-label="Method" class="nw">Seasonal naive + empirical quantiles</td><td data-label="Assumes">Next week repeats last week; same error spread every day</td><td data-label="Cost">No fitting beyond the error quantiles</td><td data-label="Did well in the lab">Closest coverage at store and total (gaps 0.020, 0.031)</td></tr>
+                        <tr><td data-label="Method" class="nw">4-week mean + empirical quantiles</td><td data-label="Assumes">4-week weekday mean as centre; same error spread every day</td><td data-label="Cost">As above</td><td data-label="Did well in the lab">Lowest loss at the total (0.150)</td></tr>
+                        <tr><td data-label="Method" class="nw">Quantile boosting</td><td data-label="Assumes">Series share patterns, so one model learns from all</td><td data-label="Cost">Nine models, 60,000 rows; 13 s a seed for the lab run</td><td data-label="Did well in the lab">Lowest loss except at the total; closest coverage at item-store and item</td></tr>
                     </tbody>
                 </table></div>
 
                 <h2 id="averaging-the-methods">Averaging the methods</h2>
                 <p>Our M5 submission was an equal-weight average (see above). The lab tests the same idea on three methods of unequal strength. For every series, quantile and day, the forecast is the mean of the seasonal naive, 4-week mean and quantile boosting forecasts. Nothing is fitted, and the average of ordered quantiles stays ordered. It is scored like the others, over the same five seeds.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <colgroup><col style="width:14%"><col style="width:18%"><col style="width:16%"><col style="width:14%"><col style="width:14%"><col style="width:12%"><col style="width:12%"></colgroup>
                     <thead><tr><th class="nw">Level</th><th class="nw">Equal-weight average</th><th class="nw">Quantile boosting</th><th class="nw">4-week mean</th><th class="nw">Seasonal naive</th><th class="nw">Seeds beating boosting</th><th class="nw">Seeds beating all three</th></tr></thead>
                     <tbody>

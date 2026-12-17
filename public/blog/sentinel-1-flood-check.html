@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -334,15 +334,15 @@
 
                 <h2 id="which-product-to-download">Which product to download</h2>
                 <p>Each pass produces several products. Their sizes for the 24 November pass over Monmouth show why the choice matters:</p>
-                <div class="post-table"><table>
+                <div class="post-table wide"><table>
                     <colgroup><col style="width:13%"><col style="width:8%"><col style="width:37%"><col style="width:11%"><col style="width:31%"></colgroup>
                     <thead><tr><th class="nw">Product</th><th class="nw">Level</th><th class="nw">What it holds</th><th class="nw">Size</th><th class="nw">Use for floods</th></tr></thead>
                     <tbody>
-                        <tr><td class="nw" data-label="Product">RAW</td><td class="nw" data-label="Level">0</td><td data-label="What it holds">Unprocessed radar echoes</td><td class="nw" data-label="Size">1.64 GB*</td><td data-label="Use for floods">Rarely: needs a full processing chain</td></tr>
-                        <tr><td class="nw" data-label="Product">SLC</td><td class="nw" data-label="Level">1</td><td data-label="What it holds">Complex image with phase</td><td class="nw" data-label="Size">7.99 GB</td><td data-label="Use for floods">Coherence and interferometry</td></tr>
-                        <tr><td class="nw" data-label="Product">GRDH</td><td class="nw" data-label="Level">1</td><td data-label="What it holds">Intensity on a ground-range grid; calibration not yet applied; ESA folder format</td><td class="nw" data-label="Size">1.75 GB</td><td data-label="Use for floods">Flood extent, after processing</td></tr>
-                        <tr><td class="nw" data-label="Product">GRDH COG</td><td class="nw" data-label="Level">1</td><td data-label="What it holds">The same as a cloud-optimised GeoTIFF</td><td class="nw" data-label="Size">1.14 GB</td><td data-label="Use for floods">Flood extent, after processing; easiest to read</td></tr>
-                        <tr><td class="nw" data-label="Product">OCN</td><td class="nw" data-label="Level">2</td><td data-label="What it holds">Wind and waves over the sea</td><td class="nw" data-label="Size">0.01 GB</td><td data-label="Use for floods">Not for land floods</td></tr>
+                        <tr><td class="nw" data-label="Product">RAW</td><td class="nw" data-label="Level">0</td><td data-label="What it holds">Unprocessed radar echoes</td><td class="nw" data-label="Size">1.64 GB*</td><td data-label="Use for floods" class="nw">Rarely: needs a full processing chain</td></tr>
+                        <tr><td class="nw" data-label="Product">SLC</td><td class="nw" data-label="Level">1</td><td data-label="What it holds">Complex image with phase</td><td class="nw" data-label="Size">7.99 GB</td><td data-label="Use for floods" class="nw">Coherence and interferometry</td></tr>
+                        <tr><td class="nw" data-label="Product">GRDH</td><td class="nw" data-label="Level">1</td><td data-label="What it holds">Intensity on a ground-range grid; calibration not yet applied; ESA folder format</td><td class="nw" data-label="Size">1.75 GB</td><td data-label="Use for floods" class="nw">Flood extent, after processing</td></tr>
+                        <tr><td class="nw" data-label="Product">GRDH COG</td><td class="nw" data-label="Level">1</td><td data-label="What it holds">The same as a cloud-optimised GeoTIFF</td><td class="nw" data-label="Size">1.14 GB</td><td data-label="Use for floods" class="nw">Flood extent, after processing; easiest to read</td></tr>
+                        <tr><td class="nw" data-label="Product">OCN</td><td class="nw" data-label="Level">2</td><td data-label="What it holds">Wind and waves over the sea</td><td class="nw" data-label="Size">0.01 GB</td><td data-label="Use for floods" class="nw">Not for land floods</td></tr>
                     </tbody>
                 </table></div>
                 <p>Sizes are from the catalogue for the 24 November pass. *That pass listed no raw product; the raw size is from the 21 November pass.</p>
@@ -1039,16 +1039,16 @@
 
                 <h2 id="where-radar-flood-maps-go-wrong">Where radar flood maps go wrong</h2>
                 <p>Each failure has a cause that can be named in advance, which means a comparison can exclude the areas where it applies and say so:</p>
-                <div class="post-table"><table>
+                <div class="post-table wide"><table>
                     <colgroup><col style="width:16%"><col style="width:43%"><col style="width:41%"></colgroup>
                     <thead><tr><th class="nw">Cause</th><th class="nw">What radar shows</th><th class="nw">What to do</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Cause">Buildings</td><td data-label="What radar shows">Bright double bounce, radar shadow and layover hide or fake water</td><td data-label="What to do">Mask built-up areas, or use methods built for towns and state it</td></tr>
-                        <tr><td data-label="Cause">Flooded trees and tall crops</td><td data-label="What radar shows">Bright, not dark: stems and water bounce the pulse back</td><td data-label="What to do">Mask, or treat as unknown</td></tr>
-                        <tr><td data-label="Cause">Steep terrain</td><td data-label="What radar shows">Shadow looks like water; slopes facing the radar are compressed</td><td data-label="What to do">Mask shadow and layover computed from the terrain</td></tr>
-                        <tr><td data-label="Cause">Wind on water</td><td data-label="What radar shows">Rough water is brighter and can be missed</td><td data-label="What to do">Check the wind at the pass time</td></tr>
-                        <tr><td data-label="Cause">Surfaces always dark</td><td data-label="What radar shows">Tarmac, dry sand and permanent water look like flooding</td><td data-label="What to do">Compare with an image before the flood</td></tr>
-                        <tr><td data-label="Cause">Timing</td><td data-label="What radar shows">Water drained before the pass is not there</td><td data-label="What to do">Compare the model at the pass time, not its maximum</td></tr>
+                        <tr><td data-label="Cause" class="nw">Buildings</td><td data-label="What radar shows">Bright double bounce, radar shadow and layover hide or fake water</td><td data-label="What to do">Mask built-up areas, or use methods built for towns and state it</td></tr>
+                        <tr><td data-label="Cause" class="nw">Flooded trees and tall crops</td><td data-label="What radar shows">Bright, not dark: stems and water bounce the pulse back</td><td data-label="What to do">Mask, or treat as unknown</td></tr>
+                        <tr><td data-label="Cause" class="nw">Steep terrain</td><td data-label="What radar shows">Shadow looks like water; slopes facing the radar are compressed</td><td data-label="What to do">Mask shadow and layover computed from the terrain</td></tr>
+                        <tr><td data-label="Cause" class="nw">Wind on water</td><td data-label="What radar shows">Rough water is brighter and can be missed</td><td data-label="What to do">Check the wind at the pass time</td></tr>
+                        <tr><td data-label="Cause" class="nw">Surfaces always dark</td><td data-label="What radar shows">Tarmac, dry sand and permanent water look like flooding</td><td data-label="What to do">Compare with an image before the flood</td></tr>
+                        <tr><td data-label="Cause" class="nw">Timing</td><td data-label="What radar shows">Water drained before the pass is not there</td><td data-label="What to do">Compare the model at the pass time, not its maximum</td></tr>
                     </tbody>
                 </table></div>
                 <p>Towns are the hardest case for radar, and many of the buildings at risk are in them. A benchmark built for exactly this problem, UrbanSARFloods (Zhao et al. 2024), concludes that "urban flood detection remains challenging". A radar comparison over a town centre is weak evidence in either direction; over open floodplain it is less ambiguous, though wind and timing still apply.</p>

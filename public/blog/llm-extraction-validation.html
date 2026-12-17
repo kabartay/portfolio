@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -723,7 +723,7 @@ if __name__ == "__main__":
     print("clean records (100):", dict(clean), "| clean with OCR slip (50):", dict(ocr))
     for k, (med, p95) in timings(docs).items():
         print(f"{k:28} median {med:8.1f} us  p95 {p95:8.1f} us")</code></pre>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <thead><tr><th>Error type</th><th>First flagged by (of 30)</th><th>Missed</th><th>Missed if pass 2 repeats it</th></tr></thead>
                     <tbody>
                     <tr><td data-label="Error type">truncated JSON</td><td data-label="First flagged by (of 30)">schema 30</td><td data-label="Missed">0</td><td data-label="Missed if pass 2 repeats it">0</td></tr>
@@ -824,15 +824,15 @@ if __name__ == "__main__":
                 </table></div>
                 <p>Medians over 400 documents with 5 repeats (100 for the fuzzy path), from one run on one machine. A second run differed by up to a third, so read these as indicative. The fuzzy scan is over a hundred times slower than an exact match and grows with page length times quote length (quadratic in the worst case, per the <code>difflib</code> documentation), so run it only after an exact match fails.</p>
                 <h3 id="when-to-use-what">When to use what</h3>
-                <div class="post-table"><table>
+                <div class="post-table snug tight"><table>
                     <thead><tr><th>Situation</th><th>Add</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Situation">Any extraction</td><td data-label="Add">Strict schema and sum, range and date rules</td></tr>
-                        <tr><td data-label="Situation">Traceable values</td><td data-label="Add">Quote and page per value, number next to its label</td></tr>
-                        <tr><td data-label="Situation">Rows can go missing</td><td data-label="Add">Count from the document, or a "list every row" pass</td></tr>
-                        <tr><td data-label="Situation">High stakes, or errors sums cannot see</td><td data-label="Add">Independent second pass comparing every field</td></tr>
-                        <tr><td data-label="Situation">Scans</td><td data-label="Add">Budget review time for approximate matches</td></tr>
-                        <tr><td data-label="Situation">Both passes misread alike</td><td data-label="Add">Sampled human audit</td></tr>
+                        <tr><td data-label="Situation" class="nw">Any extraction</td><td data-label="Add" class="nw">Strict schema and sum, range and date rules</td></tr>
+                        <tr><td data-label="Situation" class="nw">Traceable values</td><td data-label="Add" class="nw">Quote and page per value, number next to its label</td></tr>
+                        <tr><td data-label="Situation" class="nw">Rows can go missing</td><td data-label="Add" class="nw">Count from the document, or a "list every row" pass</td></tr>
+                        <tr><td data-label="Situation" class="nw">High stakes, or sums miss errors</td><td data-label="Add" class="nw">Independent second pass comparing every field</td></tr>
+                        <tr><td data-label="Situation" class="nw">Scans</td><td data-label="Add" class="nw">Budget review time for approximate matches</td></tr>
+                        <tr><td data-label="Situation" class="nw">Both passes misread alike</td><td data-label="Add" class="nw">Sampled human audit</td></tr>
                     </tbody>
                 </table></div>
 

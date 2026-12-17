@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -273,17 +273,17 @@
 
                 <h2 id="the-lab">The lab</h2>
                 <p><a href="/assets/blog/phd/thesis-practices-lab.zip">thesis-practices-lab.zip</a> holds standard-library Python (3.11 or later), seeded throughout, with 20 tests: <code>python3 -m pytest -q</code> runs in a few seconds, <code>python3 run_all.py</code> takes about 2 minutes and writes <code>out/results.json</code> (the shipped file came from Python 3.14.5), and <code>--skip-blocks</code> drops the Bayesian-blocks run for about 15 seconds. The numbers in this post are read from that file.</p>
-                <div class="post-table wide"><table>
-                    <thead><tr><th>Practice</th><th>Function</th><th>Synthetic setup</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Practice</th><th class="nw">Function</th><th class="nw">Synthetic setup</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Practice">1. Blinding</td><td data-label="Function"><code>blinding</code></td><td data-label="Synthetic setup">A score with no skill; the best of 21 thresholds picked on the test set or on a development set</td></tr>
-                        <tr><td data-label="Practice">2. Pseudo-experiments</td><td data-label="Function"><code>pseudo_experiments</code></td><td data-label="Synthetic setup">Poisson counting, 2.0 background events, 3 &times; 10<sup>5</sup> background and 3 &times; 10<sup>4</sup> per injected signal</td></tr>
-                        <tr><td data-label="Practice">3. Change-point prior</td><td data-label="Function"><code>bblocks.py</code></td><td data-label="Synthetic setup">Bayesian blocks on constant noise curves</td></tr>
-                        <tr><td data-label="Practice">4. Data against simulation</td><td data-label="Function"><code>data_vs_simulation</code></td><td data-label="Synthetic setup">One variable, an unmodelled 10 per cent population below a cut</td></tr>
-                        <tr><td data-label="Practice">5. Systematics</td><td data-label="Function"><code>systematics</code></td><td data-label="Synthetic setup">Point-spread width &plusmn;20 per cent, pointing offset 0.1&deg;</td></tr>
-                        <tr><td data-label="Practice">6. One change per run</td><td data-label="Function"><code>two_changes</code></td><td data-label="Synthetic setup">2 &times; 2 design: 40 or 160 training rows, 2 or 4 informative inputs, 300 seeds</td></tr>
-                        <tr><td data-label="Practice">7. Counting the trials</td><td data-label="Function"><code>best_of_k</code></td><td data-label="Synthetic setup">K models with no skill on 500 validation rows</td></tr>
-                        <tr><td data-label="Practice">8. What it could not see</td><td data-label="Function"><code>sensitivity</code>, <code>minimum_detectable_accuracy</code></td><td data-label="Synthetic setup">Classical Poisson upper limits; exact binomial power</td></tr>
+                        <tr><td data-label="Practice" class="nw">1. Blinding</td><td data-label="Function"><code>blinding</code></td><td data-label="Synthetic setup">A score with no skill; the best of 21 thresholds picked on the test set or on a development set</td></tr>
+                        <tr><td data-label="Practice" class="nw">2. Pseudo-experiments</td><td data-label="Function"><code>pseudo_experiments</code></td><td data-label="Synthetic setup">Poisson counting, 2.0 background events, 3 &times; 10<sup>5</sup> background and 3 &times; 10<sup>4</sup> per injected signal</td></tr>
+                        <tr><td data-label="Practice" class="nw">3. Change-point prior</td><td data-label="Function"><code>bblocks.py</code></td><td data-label="Synthetic setup">Bayesian blocks on constant noise curves</td></tr>
+                        <tr><td data-label="Practice" class="nw">4. Data against simulation</td><td data-label="Function"><code>data_vs_simulation</code></td><td data-label="Synthetic setup">One variable, an unmodelled 10 per cent population below a cut</td></tr>
+                        <tr><td data-label="Practice" class="nw">5. Systematics</td><td data-label="Function"><code>systematics</code></td><td data-label="Synthetic setup">Point-spread width &plusmn;20 per cent, pointing offset 0.1&deg;</td></tr>
+                        <tr><td data-label="Practice" class="nw">6. One change per run</td><td data-label="Function"><code>two_changes</code></td><td data-label="Synthetic setup">2 &times; 2 design: 40 or 160 training rows, 2 or 4 informative inputs, 300 seeds</td></tr>
+                        <tr><td data-label="Practice" class="nw">7. Counting the trials</td><td data-label="Function"><code>best_of_k</code></td><td data-label="Synthetic setup">K models with no skill on 500 validation rows</td></tr>
+                        <tr><td data-label="Practice" class="nw">8. What it could not see</td><td data-label="Function"><code>sensitivity</code>, <code>minimum_detectable_accuracy</code></td><td data-label="Synthetic setup">Classical Poisson upper limits; exact binomial power</td></tr>
                     </tbody>
                 </table></div>
 

@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -685,13 +685,13 @@ codegen-units = 1</code></pre>
                 <p>In my stock-research system the logic lives in plain Rust crates with no Python in them: domain types and pure planning logic, a store crate for file formats, and ingest and engine crates for the programs that run. The PyO3 crate on top is thin, is built by maturin and has no Rust tests. The Python test suite covers it through the module. Without PyO3 in them, the core crates run under <code>cargo test</code> with no interpreter. My genomics project keeps its Rust genotype code in one crate, built by maturin as its own package, with <code>opt-level = 3</code>, link-time optimisation and one codegen unit. That code is closed. Neither project's binding crate uses abi3 yet. The lab does.</p>
 
                 <h2 id="choosing-between-the-options">Choosing between the options</h2>
-                <div class="post-table"><table>
+                <div class="post-table snug"><table>
                     <colgroup><col style="width:20%"><col style="width:30%"><col style="width:50%"></colgroup>
                     <thead><tr><th class="nw">Option</th><th class="nw">What it needs</th><th class="nw">What the lab showed</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Option">Pure Python</td><td data-label="What it needs">Nothing</td><td data-label="What the lab showed">177 ms for 4,000 rows. It is the reference the other versions are tested against.</td></tr>
-                        <tr><td data-label="Option">numpy</td><td data-label="What it needs">A whole-array form of the loop</td><td data-label="What the lab showed">19.6 ms for the counting kernel on 100,000 rows. 23.5 ms for the stateful kernel on 4,000 rows, using a Python loop over columns.</td></tr>
-                        <tr><td data-label="Option">Rust through PyO3</td><td data-label="What it needs">A Rust toolchain, maturin, a wheel per platform</td><td data-label="What the lab showed">4.44 ms on one thread and 0.73 ms on eight for the same 4,000 rows. A fixed cost of about 230 ns per call.</td></tr>
+                        <tr><td data-label="Option" class="nw">Pure Python</td><td data-label="What it needs">Nothing</td><td data-label="What the lab showed">177 ms for 4,000 rows. It is the reference the other versions are tested against.</td></tr>
+                        <tr><td data-label="Option" class="nw">numpy</td><td data-label="What it needs">A whole-array form of the loop</td><td data-label="What the lab showed">19.6 ms for the counting kernel on 100,000 rows. 23.5 ms for the stateful kernel on 4,000 rows, using a Python loop over columns.</td></tr>
+                        <tr><td data-label="Option" class="nw">Rust through PyO3</td><td data-label="What it needs">A Rust toolchain, maturin, a wheel per platform</td><td data-label="What the lab showed">4.44 ms on one thread and 0.73 ms on eight for the same 4,000 rows. A fixed cost of about 230 ns per call.</td></tr>
                     </tbody>
                 </table></div>
 

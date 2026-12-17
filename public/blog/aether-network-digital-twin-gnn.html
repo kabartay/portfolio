@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -217,22 +217,22 @@
 
 <h2 id="decisions">The design decisions</h2>
 <p>Each row is a choice in the data path or the model path, with what it bought and what it cost. The sections below give the reasons. The toy figures come from the lab, and no row carries a measurement of the real system.</p>
-<div class="post-table"><table>
-    <thead><tr><th>Choice</th><th>What it bought</th><th>What it cost</th></tr></thead>
+<div class="post-table wide snug"><table>
+    <thead><tr><th class="nw">Choice</th><th class="nw">What it bought</th><th class="nw">What it cost</th></tr></thead>
     <tbody>
-        <tr><td data-label="Choice">Stable keys for devices and interfaces</td><td data-label="What it bought">A diff equal to the change (toy: 2 nodes, 2 edges)</td><td data-label="What it cost">Random ids elsewhere (toy: 3 false re-creations)</td></tr>
-        <tr><td data-label="Choice">A device-level twin of every CONNECT edge</td><td data-label="What it bought">Path questions use the coarse edge, debugging the fine one</td><td data-label="What it cost">Every adjacency is stored twice</td></tr>
-        <tr><td data-label="Choice">Measured or predicted flag on performance</td><td data-label="What it bought">Model output never read as a measurement</td><td data-label="What it cost">One more field to fill and filter on</td></tr>
-        <tr><td data-label="Choice">Demand and SLA nodes with no edges</td><td data-label="What it bought">Quick to ingest</td><td data-label="What it cost">Found by filter only, not from a device</td></tr>
-        <tr><td data-label="Choice">OpenConfig, not vendor schemas</td><td data-label="What it bought">One schema across vendors (the paper cites adoption)</td><td data-label="What it cost">Several paths per concept</td></tr>
-        <tr><td data-label="Choice">Schema-validated ingestion</td><td data-label="What it bought">Every object checked against the YANG models</td><td data-label="What it cost">Slow; a lighter path was added</td></tr>
-        <tr><td data-label="Choice">GNN, not simulation, for SLA checks</td><td data-label="What it bought">Faster inference (BNN reports 488 times)</td><td data-label="What it cost">Tied to training data; no error figure of mine</td></tr>
-        <tr><td data-label="Choice">Load per window, not one average</td><td data-label="What it bought">Overloaded windows stay visible (toy: 8.6 %)</td><td data-label="What it cost">A 100 s simulation before every prediction</td></tr>
-        <tr><td data-label="Choice">Flow-level inputs, not packets</td><td data-label="What it bought">100 s of traffic in 0.1 s windows, no packet simulation</td><td data-label="What it cost">Constant peak rate, no packet detail</td></tr>
-        <tr><td data-label="Choice">TensorFlow, not PyTorch</td><td data-label="What it bought">Released RouteNet code and weights, as published</td><td data-label="What it cost">Not my usual stack; two TensorFlow versions</td></tr>
-        <tr><td data-label="Choice">Input building outside the model server</td><td data-label="What it bought">GPU replicas do inference and nothing else</td><td data-label="What it cost">One more tier to deploy</td></tr>
-        <tr><td data-label="Choice">A job queue, not a synchronous call</td><td data-label="What it bought">A simulation plus a GPU call never holds a request open</td><td data-label="What it cost">Job state in memory, lost on restart</td></tr>
-        <tr><td data-label="Choice">Scale to zero</td><td data-label="What it bought">No GPU held between jobs</td><td data-label="What it cost">A cold start, which I did not measure</td></tr>
+        <tr><td data-label="Choice" class="nw">Stable keys for devices and interfaces</td><td data-label="What it bought">A diff equal to the change (toy: 2 nodes, 2 edges)</td><td data-label="What it cost">Random ids elsewhere (toy: 3 false re-creations)</td></tr>
+        <tr><td data-label="Choice" class="nw">A device-level twin of every CONNECT edge</td><td data-label="What it bought">Path questions use the coarse edge, debugging the fine one</td><td data-label="What it cost">Every adjacency is stored twice</td></tr>
+        <tr><td data-label="Choice" class="nw">Measured or predicted flag on performance</td><td data-label="What it bought">Model output never read as a measurement</td><td data-label="What it cost">One more field to fill and filter on</td></tr>
+        <tr><td data-label="Choice" class="nw">Demand and SLA nodes with no edges</td><td data-label="What it bought">Quick to ingest</td><td data-label="What it cost">Found by filter only, not from a device</td></tr>
+        <tr><td data-label="Choice" class="nw">OpenConfig, not vendor schemas</td><td data-label="What it bought">One schema across vendors (the paper cites adoption)</td><td data-label="What it cost">Several paths per concept</td></tr>
+        <tr><td data-label="Choice" class="nw">Schema-validated ingestion</td><td data-label="What it bought">Every object checked against the YANG models</td><td data-label="What it cost">Slow; a lighter path was added</td></tr>
+        <tr><td data-label="Choice" class="nw">GNN, not simulation, for SLA checks</td><td data-label="What it bought">Faster inference (BNN reports 488 times)</td><td data-label="What it cost">Tied to training data; no error figure of mine</td></tr>
+        <tr><td data-label="Choice" class="nw">Load per window, not one average</td><td data-label="What it bought">Overloaded windows stay visible (toy: 8.6 %)</td><td data-label="What it cost">A 100 s simulation before every prediction</td></tr>
+        <tr><td data-label="Choice" class="nw">Flow-level inputs, not packets</td><td data-label="What it bought">100 s of traffic in 0.1 s windows, no packet simulation</td><td data-label="What it cost">Constant peak rate, no packet detail</td></tr>
+        <tr><td data-label="Choice" class="nw">TensorFlow, not PyTorch</td><td data-label="What it bought">Released RouteNet code and weights, as published</td><td data-label="What it cost">Not my usual stack; two TensorFlow versions</td></tr>
+        <tr><td data-label="Choice" class="nw">Input building outside the model server</td><td data-label="What it bought">GPU replicas do inference and nothing else</td><td data-label="What it cost">One more tier to deploy</td></tr>
+        <tr><td data-label="Choice" class="nw">A job queue, not a synchronous call</td><td data-label="What it bought">A simulation plus a GPU call never holds a request open</td><td data-label="What it cost">Job state in memory, lost on restart</td></tr>
+        <tr><td data-label="Choice" class="nw">Scale to zero</td><td data-label="What it bought">No GPU held between jobs</td><td data-label="What it cost">A cold start, which I did not measure</td></tr>
     </tbody>
 </table></div>
 

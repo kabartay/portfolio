@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -164,14 +164,14 @@
                 <h2 id="what-makes-an-evaluation-irreproducible">What makes an evaluation irreproducible</h2>
                 <p>Reproducible here means that, given the recorded inputs, someone else gets the same score, or one within a measured spread. Six inputs break that, each with a different fix.</p>
                 <div class="post-table"><table>
-                    <thead><tr><th>Source of drift</th><th>What happens</th><th>How to pin it</th></tr></thead>
+                    <thead><tr><th class="nw">Source of drift</th><th class="nw">What happens</th><th class="nw">How to pin it</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Source of drift">Prompt</td><td data-label="What happens">Text is edited in code or a notebook, with no record of which text scored what</td><td data-label="How to pin it">Registry version, loaded by number</td></tr>
-                        <tr><td data-label="Source of drift">Model</td><td data-label="What happens">An alias is repointed to a newer snapshot, or serving infrastructure changes</td><td data-label="How to pin it">Snapshot ID logged as a parameter</td></tr>
-                        <tr><td data-label="Source of drift">Sampling</td><td data-label="What happens">Temperature, top-p, seed or max tokens differ between runs</td><td data-label="How to pin it">Explicit values, logged, and repeats to measure spread</td></tr>
-                        <tr><td data-label="Source of drift">Dataset</td><td data-label="What happens">Rows are added, fixed or reordered between runs</td><td data-label="How to pin it">Named, versioned dataset; a new name for a new set</td></tr>
-                        <tr><td data-label="Source of drift">Judge</td><td data-label="What happens">The judge model or its instructions change, moving every score</td><td data-label="How to pin it">Pinned judge model and instructions; calibration against human labels</td></tr>
-                        <tr><td data-label="Source of drift">Glue code</td><td data-label="What happens">Pre-processing, parsing or post-processing is changed and not recorded</td><td data-label="How to pin it">Code revision logged with the run; processing inside the traced function</td></tr>
+                        <tr><td data-label="Source of drift" class="nw">Prompt</td><td data-label="What happens">Text is edited in code or a notebook, with no record of which text scored what</td><td data-label="How to pin it">Registry version, loaded by number</td></tr>
+                        <tr><td data-label="Source of drift" class="nw">Model</td><td data-label="What happens">An alias is repointed to a newer snapshot, or serving infrastructure changes</td><td data-label="How to pin it">Snapshot ID logged as a parameter</td></tr>
+                        <tr><td data-label="Source of drift" class="nw">Sampling</td><td data-label="What happens">Temperature, top-p, seed or max tokens differ between runs</td><td data-label="How to pin it">Explicit values, logged, and repeats to measure spread</td></tr>
+                        <tr><td data-label="Source of drift" class="nw">Dataset</td><td data-label="What happens">Rows are added, fixed or reordered between runs</td><td data-label="How to pin it">Named, versioned dataset; a new name for a new set</td></tr>
+                        <tr><td data-label="Source of drift" class="nw">Judge</td><td data-label="What happens">The judge model or its instructions change, moving every score</td><td data-label="How to pin it">Pinned judge model and instructions; calibration against human labels</td></tr>
+                        <tr><td data-label="Source of drift" class="nw">Glue code</td><td data-label="What happens">Pre-processing, parsing or post-processing is changed and not recorded</td><td data-label="How to pin it">Code revision logged with the run; processing inside the traced function</td></tr>
                     </tbody>
                 </table></div>
                 <figure class="post-figure">
@@ -239,8 +239,8 @@ print(f"raw agreement {agree:.2f}, kappa {cohen_kappa(human, judge):.2f}")</code
                 <div class="post-table wide"><table>
                     <thead><tr><th>Setup</th><th>Votes</th><th>Agreement (95% interval)</th><th>Kappa (95% interval)</th><th>Always-majority agreement</th><th>Zheng et al. agreement</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Setup">S1: ties counted</td><td class="nw" data-label="Votes">3,355</td><td class="nw" data-label="Agreement (95% interval)">66.2% (64.2 to 68.1)</td><td class="nw" data-label="Kappa (95% interval)">0.48 (0.45 to 0.51)</td><td class="nw" data-label="Always-majority agreement">40.0%</td><td class="nw" data-label="Zheng et al. agreement">66%</td></tr>
-                        <tr><td data-label="Setup">S2: ties dropped</td><td class="nw" data-label="Votes">2,129</td><td class="nw" data-label="Agreement (95% interval)">85.6% (83.7 to 87.5)</td><td class="nw" data-label="Kappa (95% interval)">0.71 (0.67 to 0.75)</td><td class="nw" data-label="Always-majority agreement">52.3%</td><td class="nw" data-label="Zheng et al. agreement">85%</td></tr>
+                        <tr><td data-label="Setup" class="nw">S1: ties counted</td><td class="nw" data-label="Votes">3,355</td><td class="nw" data-label="Agreement (95% interval)">66.2% (64.2 to 68.1)</td><td class="nw" data-label="Kappa (95% interval)">0.48 (0.45 to 0.51)</td><td class="nw" data-label="Always-majority agreement">40.0%</td><td class="nw" data-label="Zheng et al. agreement">66%</td></tr>
+                        <tr><td data-label="Setup" class="nw">S2: ties dropped</td><td class="nw" data-label="Votes">2,129</td><td class="nw" data-label="Agreement (95% interval)">85.6% (83.7 to 87.5)</td><td class="nw" data-label="Kappa (95% interval)">0.71 (0.67 to 0.75)</td><td class="nw" data-label="Always-majority agreement">52.3%</td><td class="nw" data-label="Zheng et al. agreement">85%</td></tr>
                     </tbody>
                 </table></div>
                 <p>The agreement figures match the paper's Table 5, which gives 66 per cent for S1 and 85 per cent for S2 for the pairwise GPT-4 judge. The paper's "over 80 per cent" is the S2 number: with ties counted, agreement is 66 per cent. The same pooling for annotator pairs on one item gives 65.5 per cent (S1) and 82.7 per cent (S2), against 63 to 67 and 81 to 82 per cent in the paper. My vote counts differ from the paper's: its table lists 2,668 S1 votes for GPT-4 against humans over both turns, and 3,355 here, which is the full human split. The dataset card does not say what the paper excluded, so I cannot explain the gap. The paper reports agreement only; kappa and the intervals are mine.</p>
@@ -511,9 +511,9 @@ print(f"score {x.mean():.2f}, 95% bootstrap interval [{lo:.2f}, {hi:.2f}]")</cod
                 <div class="post-table"><table>
                     <thead><tr><th>True change</th><th>Unpaired: rows per arm</th><th>Simulated power</th><th>Paired (15% disagree): rows</th><th>Simulated power</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="True change">2 points (0.80 to 0.82)</td><td data-label="Unpaired: rows per arm">6,036</td><td data-label="Simulated power">0.795</td><td data-label="Paired (15% disagree): rows">2,941</td><td data-label="Simulated power">0.800</td></tr>
-                        <tr><td data-label="True change">5 points (0.80 to 0.85)</td><td data-label="Unpaired: rows per arm">903</td><td data-label="Simulated power">0.789</td><td data-label="Paired (15% disagree): rows">469</td><td data-label="Simulated power">0.816</td></tr>
-                        <tr><td data-label="True change">10 points (0.80 to 0.90)</td><td data-label="Unpaired: rows per arm">197</td><td data-label="Simulated power">0.795</td><td data-label="Paired (15% disagree): rows">116</td><td data-label="Simulated power">0.847</td></tr>
+                        <tr><td data-label="True change" class="nw">2 points (0.80 to 0.82)</td><td data-label="Unpaired: rows per arm" class="nw">6,036</td><td data-label="Simulated power" class="nw">0.795</td><td data-label="Paired (15% disagree): rows" class="nw">2,941</td><td data-label="Simulated power" class="nw">0.800</td></tr>
+                        <tr><td data-label="True change" class="nw">5 points (0.80 to 0.85)</td><td data-label="Unpaired: rows per arm" class="nw">903</td><td data-label="Simulated power" class="nw">0.789</td><td data-label="Paired (15% disagree): rows" class="nw">469</td><td data-label="Simulated power" class="nw">0.816</td></tr>
+                        <tr><td data-label="True change" class="nw">10 points (0.80 to 0.90)</td><td data-label="Unpaired: rows per arm" class="nw">197</td><td data-label="Simulated power" class="nw">0.795</td><td data-label="Paired (15% disagree): rows" class="nw">116</td><td data-label="Simulated power" class="nw">0.847</td></tr>
                     </tbody>
                 </table></div>
                 <p>Simulated power lies between 0.79 and 0.85 against the 0.80 target, so the formulas are adequate here; the paired formula is slightly conservative at 10 points. A two-point gain needs thousands of rows even when paired, so a few hundred rows cannot resolve most prompt tweaks. Running both prompts on the same rows needs 41 to 51 per cent fewer rows than the per-arm unpaired count at this disagreement rate. Miller's paper treats questions as a sample from a larger population and gives formulas for comparing two models and planning an evaluation (<a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener noreferrer">Miller, 2024</a>). Keeping the best of many variants also selects for luck, so confirm the winner on fresh rows. The core of the simulation (numpy only, seed 2026):</p>
@@ -526,12 +526,12 @@ np.percentile(repeats, [2.5, 97.5]), np.percentile(fresh, [2.5, 97.5])
 def n_unpaired(d, p=0.80, za=1.96, zb=0.8416):
     return math.ceil((za + zb) ** 2 * (p * (1 - p) + (p + d) * (1 - p - d)) / d ** 2)</code></pre>
                 <h3 id="what-to-use-when">What to use when</h3>
-                <div class="post-table"><table>
-                    <thead><tr><th>Situation</th><th>Use</th></tr></thead>
+                <div class="post-table snug"><table>
+                    <thead><tr><th class="nw">Situation</th><th class="nw">Use</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Situation">Frozen dataset, temperature 0, code scorer</td><td data-label="Use">Two or three repeats to confirm stability; bootstrap over rows for the interval</td></tr>
-                        <tr><td data-label="Situation">Sampled outputs or an LLM judge</td><td data-label="Use">Five or more repeats; bootstrap over the averaged per-row scores</td></tr>
-                        <tr><td data-label="Situation">Comparing two prompts</td><td data-label="Use">Same rows, paired test, planned row count</td></tr>
+                        <tr><td data-label="Situation" class="nw">Frozen dataset, temperature 0, code scorer</td><td data-label="Use" class="nw">Two or three repeats to confirm stability; bootstrap over rows for the interval</td></tr>
+                        <tr><td data-label="Situation" class="nw">Sampled outputs or an LLM judge</td><td data-label="Use" class="nw">Five or more repeats; bootstrap over the averaged per-row scores</td></tr>
+                        <tr><td data-label="Situation" class="nw">Comparing two prompts</td><td data-label="Use" class="nw">Same rows, paired test, planned row count</td></tr>
                     </tbody>
                 </table></div>
                 <p>Under 100 rows, treat a score as a smoke test. The repeat counts and the 100-row cut-off are rules of thumb, not derived from the simulation.</p>

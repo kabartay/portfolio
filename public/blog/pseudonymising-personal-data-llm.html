@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -213,18 +213,18 @@
                     </svg>
                     <figcaption>Figure 1. Where the GDPR, ISO/IEC 27001 Annex A and the PCI DSS touch one LLM call.</figcaption>
                 </figure>
-                <div class="post-table"><table>
-                    <thead><tr><th>Source</th><th>What it says</th><th>What it means here</th></tr></thead>
+                <div class="post-table wide"><table>
+                    <thead><tr><th class="nw">Source</th><th class="nw">What it says</th><th class="nw">What it means here</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Source">GDPR Art. 5(1)(c)</td><td data-label="What it says">Data must be "adequate, relevant and limited to what is necessary"</td><td data-label="What it means here">Send the model only the text the task needs. The cheapest data to protect is data never sent.</td></tr>
-                        <tr><td data-label="Source">GDPR Art. 25</td><td data-label="What it says">Data protection by design, through measures "such as pseudonymisation"</td><td data-label="What it means here">Masking belongs in the architecture, not added after an incident.</td></tr>
-                        <tr><td data-label="Source">GDPR Art. 32(1)(a)</td><td data-label="What it says">Security measures include "the pseudonymisation and encryption of personal data"</td><td data-label="What it means here">Tokens for the prompt, encryption for the token table.</td></tr>
-                        <tr><td data-label="Source">GDPR Art. 28</td><td data-label="What it says">Use "only processors providing sufficient guarantees"</td><td data-label="What it means here">The provider is a processor: get a data processing agreement with retention and security terms.</td></tr>
-                        <tr><td data-label="Source">GDPR Art. 44</td><td data-label="What it says">Transfers to third countries only under the conditions of Chapter V</td><td data-label="What it means here">Know where the provider processes the prompt.</td></tr>
-                        <tr><td data-label="Source">GDPR Art. 35</td><td data-label="What it says">An impact assessment for high-risk processing, "in particular using new technologies"</td><td data-label="What it means here">Sending customer documents to an LLM at scale is a likely candidate for one.</td></tr>
-                        <tr><td data-label="Source">ISO/IEC 27001:2022, Annex A</td><td data-label="What it says">8.11 Data masking, 8.12 Leakage prevention, 8.24 Cryptography, 8.10 Deletion, 8.15 Logging, 5.34 PII protection</td><td data-label="What it means here">The controls an auditor will ask about for this pipeline.</td></tr>
-                        <tr><td data-label="Source">ISO/IEC 27701 and 27018</td><td data-label="What it says">Privacy information management (stand-alone since 2025); PII in public clouds acting as processors</td><td data-label="What it means here">Privacy management above the controls; a yardstick for cloud providers.</td></tr>
-                        <tr><td data-label="Source">PCI DSS v4.x 3.4.1 (FAQ 1071)</td><td data-label="What it says">The card number must "be masked when it is displayed"</td><td data-label="What it means here">Show a restored card number masked; the demo below shows the last four digits.</td></tr>
+                        <tr><td data-label="Source" class="nw">GDPR Art. 5(1)(c)</td><td data-label="What it says">Data must be "adequate, relevant and limited to what is necessary"</td><td data-label="What it means here">Send the model only the text the task needs. The cheapest data to protect is data never sent.</td></tr>
+                        <tr><td data-label="Source" class="nw">GDPR Art. 25</td><td data-label="What it says">Data protection by design, through measures "such as pseudonymisation"</td><td data-label="What it means here">Masking belongs in the architecture, not added after an incident.</td></tr>
+                        <tr><td data-label="Source" class="nw">GDPR Art. 32(1)(a)</td><td data-label="What it says">Security measures include "the pseudonymisation and encryption of personal data"</td><td data-label="What it means here">Tokens for the prompt, encryption for the token table.</td></tr>
+                        <tr><td data-label="Source" class="nw">GDPR Art. 28</td><td data-label="What it says">Use "only processors providing sufficient guarantees"</td><td data-label="What it means here">The provider is a processor: get a data processing agreement with retention and security terms.</td></tr>
+                        <tr><td data-label="Source" class="nw">GDPR Art. 44</td><td data-label="What it says">Transfers to third countries only under the conditions of Chapter V</td><td data-label="What it means here">Know where the provider processes the prompt.</td></tr>
+                        <tr><td data-label="Source" class="nw">GDPR Art. 35</td><td data-label="What it says">An impact assessment for high-risk processing, "in particular using new technologies"</td><td data-label="What it means here">Sending customer documents to an LLM at scale is a likely candidate for one.</td></tr>
+                        <tr><td data-label="Source" class="nw">ISO/IEC 27001:2022, Annex A</td><td data-label="What it says">8.11 Data masking, 8.12 Leakage prevention, 8.24 Cryptography, 8.10 Deletion, 8.15 Logging, 5.34 PII protection</td><td data-label="What it means here">The controls an auditor will ask about for this pipeline.</td></tr>
+                        <tr><td data-label="Source" class="nw">ISO/IEC 27701 and 27018</td><td data-label="What it says">Privacy information management (stand-alone since 2025); PII in public clouds acting as processors</td><td data-label="What it means here">Privacy management above the controls; a yardstick for cloud providers.</td></tr>
+                        <tr><td data-label="Source" class="nw">PCI DSS v4.x 3.4.1 (FAQ 1071)</td><td data-label="What it says">The card number must "be masked when it is displayed"</td><td data-label="What it means here">Show a restored card number masked; the demo below shows the last four digits.</td></tr>
                     </tbody>
                 </table></div>
                 <p>The key legal point is in Recital 26: pseudonymised data "should be considered to be information on an identifiable natural person". The GDPR still applies, because whoever holds the token table can reverse it. Only anonymous information, which "does not relate to an identified or identifiable natural person", falls outside the regulation.</p>
@@ -256,7 +256,7 @@
                 </figure>
 
                 <h2 id="choosing-a-technique">Choosing a technique</h2>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <thead><tr><th>Technique</th><th>The model sees</th><th>Reversible</th><th>Good for</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Technique">Redaction</td><td data-label="The model sees">[REDACTED]</td><td data-label="Reversible">No</td><td data-label="Good for">Logs and exports nobody reads back</td></tr>
@@ -407,13 +407,13 @@ entities = model.predict_entities(text, labels, threshold=0.5)</code></pre>
                     <figcaption>Figure 4. Share of the 1,133 planted mentions fully covered by a mask on the messy invented set. Regexes alone cover no names. GLiNER covers every card, IBAN and phone, but no obfuscated emails and few one-word names or short company forms.</figcaption>
                 </figure>
                 <p>Cells show per cent with a 95 per cent Wilson interval, except the last column. The names list is a choice of the lab: it holds each message's account holder (full name and surname) and employer and nothing else, so it shows what a list adds, not what yours will.</p>
-                <div class="post-table"><table>
+                <div class="post-table snug tight"><table>
                     <thead><tr><th>Messy set, 1,133 mentions</th><th>Touched</th><th>Fully covered</th><th>Exact span</th><th>Masks touching nothing</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Layer">Regexes with checksums</td><td class="nw" data-label="Touched">26 (24 to 29)</td><td class="nw" data-label="Fully covered">26 (23 to 28)</td><td class="nw" data-label="Exact span">26 (23 to 28)</td><td class="nw" data-label="Masks touching nothing">0 of 296</td></tr>
-                        <tr><td data-label="Layer">Regexes + names list</td><td class="nw" data-label="Touched">66 (63 to 69)</td><td class="nw" data-label="Fully covered">58 (56 to 61)</td><td class="nw" data-label="Exact span">58 (56 to 61)</td><td class="nw" data-label="Masks touching nothing">0 of 748</td></tr>
-                        <tr><td data-label="Layer">Regexes + GLiNER PII</td><td class="nw" data-label="Touched">83 (81 to 85)</td><td class="nw" data-label="Fully covered">77 (74 to 79)</td><td class="nw" data-label="Exact span">76 (73 to 78)</td><td class="nw" data-label="Masks touching nothing">21 of 996</td></tr>
-                        <tr><td data-label="Layer">Regexes + GLiNER + names list</td><td class="nw" data-label="Touched">91 (89 to 93)</td><td class="nw" data-label="Fully covered">84 (82 to 86)</td><td class="nw" data-label="Exact span">83 (81 to 85)</td><td class="nw" data-label="Masks touching nothing">21 of 1126</td></tr>
+                        <tr><td data-label="Layer" class="nw">Regexes with checksums</td><td class="nw" data-label="Touched">26 (24 to 29)</td><td class="nw" data-label="Fully covered">26 (23 to 28)</td><td class="nw" data-label="Exact span">26 (23 to 28)</td><td class="nw" data-label="Masks touching nothing">0 of 296</td></tr>
+                        <tr><td data-label="Layer" class="nw">Regexes + names list</td><td class="nw" data-label="Touched">66 (63 to 69)</td><td class="nw" data-label="Fully covered">58 (56 to 61)</td><td class="nw" data-label="Exact span">58 (56 to 61)</td><td class="nw" data-label="Masks touching nothing">0 of 748</td></tr>
+                        <tr><td data-label="Layer" class="nw">Regexes + GLiNER PII</td><td class="nw" data-label="Touched">83 (81 to 85)</td><td class="nw" data-label="Fully covered">77 (74 to 79)</td><td class="nw" data-label="Exact span">76 (73 to 78)</td><td class="nw" data-label="Masks touching nothing">21 of 996</td></tr>
+                        <tr><td data-label="Layer" class="nw">Regexes + GLiNER + names list</td><td class="nw" data-label="Touched">91 (89 to 93)</td><td class="nw" data-label="Fully covered">84 (82 to 86)</td><td class="nw" data-label="Exact span">83 (81 to 85)</td><td class="nw" data-label="Masks touching nothing">21 of 1126</td></tr>
                     </tbody>
                 </table></div>
                 <p>Mentions fully covered, by written form. The 18 rows hold all 1,133 mentions, and each type's rows add up to its total:</p>
@@ -557,7 +557,7 @@ entities = model.predict_entities(text, labels, threshold=0.5)</code></pre>
 
                 <h2 id="score-your-own-detector">Score your own detector</h2>
                 <p>The lab is seeded, ships with its answer key and the stored GLiNER predictions, and scores any detector three ways, per type and per written form. The table gives full coverage per type for each layer, as per cent with a 95 per cent Wilson interval, on the messy set.</p>
-                <div class="post-table"><table>
+                <div class="post-table tight"><table>
                     <thead><tr><th>Type</th><th>n</th><th>Regexes</th><th>Names list</th><th>GLiNER</th><th>GLiNER + names list</th></tr></thead>
                     <tbody>
                         <tr><td data-label="Type">People</td><td class="nw" data-label="n">419</td><td class="nw" data-label="Regexes">0 (0 to 1)</td><td class="nw" data-label="Names list">59 (54 to 64)</td><td class="nw" data-label="GLiNER">67 (62 to 71)</td><td class="nw" data-label="GLiNER + names list">88 (84 to 90)</td></tr>
@@ -670,15 +670,15 @@ wrong key: InvalidTag</code></pre>
                 <p><strong>Masking can break the task.</strong> If the job is to extract amounts from an invoice, masking amounts defeats it. Masking has to be set per use case, and its effect on quality measured.</p>
 
                 <h2 id="what-masking-does-not-cover">What masking does not cover</h2>
-                <div class="post-table"><table>
-                    <thead><tr><th>Exposure</th><th>Does text masking help?</th><th>Main control</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Exposure</th><th class="nw">Does text masking help?</th><th class="nw">Main control</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Exposure">Prompt text sent to the provider</td><td data-label="Does text masking help?">Yes, for what it detects</td><td data-label="Main control">Processor terms, zero retention, region</td></tr>
-                        <tr><td data-label="Exposure">Page images and scans</td><td data-label="Does text masking help?">No; masking the text but not the image also confuses the model</td><td data-label="Main control">Image redaction, or not sending images</td></tr>
-                        <tr><td data-label="Exposure">Embeddings and vector databases</td><td data-label="Does text masking help?">Only if chunks pass through the masking layer</td><td data-label="Main control">Mask before embedding; access control</td></tr>
-                        <tr><td data-label="Exposure">Application logs and traces</td><td data-label="Does text masking help?">Only if masking happens before logging</td><td data-label="Main control">Log tokens, never values (A.8.15)</td></tr>
-                        <tr><td data-label="Exposure">Inference from context</td><td data-label="Does text masking help?">Little</td><td data-label="Main control">Data minimisation; send less text</td></tr>
-                        <tr><td data-label="Exposure">The token table</td><td data-label="Does text masking help?">It is the risk</td><td data-label="Main control">Encryption, key management, deletion</td></tr>
+                        <tr><td data-label="Exposure" class="nw">Prompt text sent to the provider</td><td data-label="Does text masking help?">Yes, for what it detects</td><td data-label="Main control" class="nw">Processor terms, zero retention, region</td></tr>
+                        <tr><td data-label="Exposure" class="nw">Page images and scans</td><td data-label="Does text masking help?">No; masking the text but not the image also confuses the model</td><td data-label="Main control" class="nw">Image redaction, or not sending images</td></tr>
+                        <tr><td data-label="Exposure" class="nw">Embeddings and vector databases</td><td data-label="Does text masking help?">Only if chunks pass through the masking layer</td><td data-label="Main control" class="nw">Mask before embedding; access control</td></tr>
+                        <tr><td data-label="Exposure" class="nw">Application logs and traces</td><td data-label="Does text masking help?">Only if masking happens before logging</td><td data-label="Main control" class="nw">Log tokens, never values (A.8.15)</td></tr>
+                        <tr><td data-label="Exposure" class="nw">Inference from context</td><td data-label="Does text masking help?">Little</td><td data-label="Main control" class="nw">Data minimisation; send less text</td></tr>
+                        <tr><td data-label="Exposure" class="nw">The token table</td><td data-label="Does text masking help?">It is the risk</td><td data-label="Main control" class="nw">Encryption, key management, deletion</td></tr>
                     </tbody>
                 </table></div>
                 <p>That is why contract terms and minimisation come first: they cover every byte, images included. Pseudonymisation limits what a provider, a log or a breach can expose when those are not enough. OWASP's Top 10 for LLM Applications says the same under sensitive information disclosure (LLM02:2025): "Implement tokenization to preprocess and sanitize sensitive information."</p>

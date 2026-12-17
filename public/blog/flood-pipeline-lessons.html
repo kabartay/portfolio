@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -626,35 +626,35 @@ if abs(clock - stepped) / stepped &gt; clock_tol:
                 <p>A check that cannot tell "water lost" from "the instrument's time base drifted" should not be allowed to say "water not conserved".</p>
 
                 <h2 id="what-the-eight-have-in-common">What the eight have in common</h2>
-                <div class="post-table"><table>
+                <div class="post-table wide"><table>
                     <colgroup><col style="width:22%"><col style="width:36%"><col style="width:42%"></colgroup>
                     <thead><tr><th class="nw">Mistake</th><th class="nw">Why it survived</th><th class="nw">The check that catches it</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Mistake">int() let a point in</td><td data-label="Why it survived">Wrong on two edges of four; the test used a point far away</td><td data-label="The check that catches it">floor(), and tests just outside every edge</td></tr>
-                        <tr><td data-label="Mistake">NaN passed a gate</td><td data-label="Why it survived">Every comparison with NaN is false</td><td data-label="The check that catches it">Check finite first; feed every gate NaN and infinity</td></tr>
-                        <tr><td data-label="Mistake">Level and threshold on two datums</td><td data-label="Why it survived">Right at most gauges</td><td data-label="The check that catches it">Carry the datum like a unit; refuse mixed comparisons</td></tr>
-                        <tr><td data-label="Mistake">Grid anchored at the wrong corner</td><td data-label="Why it survived">A shift smaller than a cell looks right; most boxes divided evenly</td><td data-label="The check that catches it">A round-trip test with a side that does not divide</td></tr>
-                        <tr><td data-label="Mistake">Tests that could not fail</td><td data-label="Why it survived">They passed</td><td data-label="The check that catches it">Mutation testing, and reading which mutations survive</td></tr>
-                        <tr><td data-label="Mistake">Full disk in paid cloud runs</td><td data-label="Why it survived">The machines kept working</td><td data-label="The check that catches it">Free space before launch; resume downloads; refuse to judge on missing evidence</td></tr>
-                        <tr><td data-label="Mistake">Input never uploaded</td><td data-label="Why it survived">The upload checked only each case's own files</td><td data-label="The check that catches it">List and confirm every input before any machine starts</td></tr>
-                        <tr><td data-label="Mistake">Budget over the wrong clock</td><td data-label="Why it survived">Small deficits look like lost water</td><td data-label="The check that catches it">Compare the clock with the step count; refuse to judge when they diverge</td></tr>
+                        <tr><td data-label="Mistake" class="nw">int() let a point in</td><td data-label="Why it survived">Wrong on two edges of four; the test used a point far away</td><td data-label="The check that catches it">floor(), and tests just outside every edge</td></tr>
+                        <tr><td data-label="Mistake" class="nw">NaN passed a gate</td><td data-label="Why it survived">Every comparison with NaN is false</td><td data-label="The check that catches it">Check finite first; feed every gate NaN and infinity</td></tr>
+                        <tr><td data-label="Mistake" class="nw">Level and threshold on two datums</td><td data-label="Why it survived">Right at most gauges</td><td data-label="The check that catches it">Carry the datum like a unit; refuse mixed comparisons</td></tr>
+                        <tr><td data-label="Mistake" class="nw">Grid anchored at the wrong corner</td><td data-label="Why it survived">A shift smaller than a cell looks right; most boxes divided evenly</td><td data-label="The check that catches it">A round-trip test with a side that does not divide</td></tr>
+                        <tr><td data-label="Mistake" class="nw">Tests that could not fail</td><td data-label="Why it survived">They passed</td><td data-label="The check that catches it">Mutation testing, and reading which mutations survive</td></tr>
+                        <tr><td data-label="Mistake" class="nw">Full disk in paid cloud runs</td><td data-label="Why it survived">The machines kept working</td><td data-label="The check that catches it">Free space before launch; resume downloads; refuse to judge on missing evidence</td></tr>
+                        <tr><td data-label="Mistake" class="nw">Input never uploaded</td><td data-label="Why it survived">The upload checked only each case's own files</td><td data-label="The check that catches it">List and confirm every input before any machine starts</td></tr>
+                        <tr><td data-label="Mistake" class="nw">Budget over the wrong clock</td><td data-label="Why it survived">Small deficits look like lost water</td><td data-label="The check that catches it">Compare the clock with the step count; refuse to judge when they diverge</td></tr>
                     </tbody>
                 </table></div>
                 <p>Every one produced a plausible result, and every fix is a check that can fail on the case that mattered: the edge, the NaN, the second datum, the odd-sized box, the missing file. The habit that would have caught most of them early is to show a check failing on purpose before trusting it.</p>
 
                 <h2 id="a-small-lab-you-can-run">A small lab you can run</h2>
                 <p>Each of the eight mechanisms has a toy version beside its fix, and <code>effects.py</code> measures each bug on seeded, synthetic inputs. <a href="/assets/blog/flood/pipeline-pitfalls.zip">Download the lab (zip)</a>, then run <code>python -m pytest -q</code>: 24 tests, 19 of them each showing the bug and then the fix and five checking the figure script, for example that <code>int(-0.5)</code> puts a point inside the grid and <code>math.floor(-0.5)</code> does not. <code>python effects.py</code> prints the numbers below.</p>
-                <div class="post-table wide"><table>
-                    <thead><tr><th class="nw">Bug</th><th>Synthetic input</th><th>Without the check</th><th>With the check</th></tr></thead>
+                <div class="post-table wide snug"><table>
+                    <thead><tr><th class="nw">Bug</th><th class="nw">Synthetic input</th><th class="nw">Without the check</th><th class="nw">With the check</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Bug">1. int() index</td><td data-label="Synthetic input">1,000 probes within 1 m outside each edge of a 100 × 100 grid</td><td data-label="Without the check">2,000 of 4,000 accepted (west, north)</td><td data-label="With the check">0 accepted</td></tr>
-                        <tr><td data-label="Bug">2. NaN gate</td><td data-label="Synthetic input">1,000 runs, 46 NaN</td><td data-label="Without the check">3 runs failed</td><td data-label="With the check">49 runs failed</td></tr>
-                        <tr><td data-label="Bug">3. Datums</td><td data-label="Synthetic input">365 daily peaks, threshold 2.90 m above gauge zero</td><td data-label="Without the check">79 exceedances</td><td data-label="With the check">7 exceedances</td></tr>
-                        <tr><td data-label="Bug">4. Grid shift</td><td data-label="Synthetic input">Basin, 1% slope, 3 m shift, 20,000 points</td><td data-label="Without the check">65 points flipped (0.33%)</td><td data-label="With the check">0 flipped</td></tr>
-                        <tr><td data-label="Bug">5. Weak test</td><td data-label="Synthetic input">7 mutants of the grid index</td><td data-label="Without the check">Far-away test catches 1</td><td data-label="With the check">Edge tests catch 7</td></tr>
-                        <tr><td data-label="Bug">6. Full disk</td><td data-label="Synthetic input">40 runs, 2 GB each, 30 GB free</td><td data-label="Without the check">65 runs paid, 25 twice</td><td data-label="With the check">14 started, 26 paused, none twice</td></tr>
-                        <tr><td data-label="Bug">7. Missing input</td><td data-label="Synthetic input">8 cases, one area not uploaded</td><td data-label="Without the check">8 machines booted</td><td data-label="With the check">0 booted</td></tr>
-                        <tr><td data-label="Bug">8. Clock</td><td data-label="Synthetic input">40% outflow, 1% clock shortfall</td><td data-label="Without the check">0.61% imbalance</td><td data-label="With the check">Refuses to judge; 0 on stepped time</td></tr>
+                        <tr><td data-label="Bug" class="nw">1. int() index</td><td data-label="Synthetic input">1,000 probes within 1 m outside each edge of a 100 × 100 grid</td><td data-label="Without the check">2,000 of 4,000 accepted (west, north)</td><td data-label="With the check">0 accepted</td></tr>
+                        <tr><td data-label="Bug" class="nw">2. NaN gate</td><td data-label="Synthetic input">1,000 runs, 46 NaN</td><td data-label="Without the check">3 runs failed</td><td data-label="With the check">49 runs failed</td></tr>
+                        <tr><td data-label="Bug" class="nw">3. Datums</td><td data-label="Synthetic input">365 daily peaks, threshold 2.90 m above gauge zero</td><td data-label="Without the check">79 exceedances</td><td data-label="With the check">7 exceedances</td></tr>
+                        <tr><td data-label="Bug" class="nw">4. Grid shift</td><td data-label="Synthetic input">Basin, 1% slope, 3 m shift, 20,000 points</td><td data-label="Without the check">65 points flipped (0.33%)</td><td data-label="With the check">0 flipped</td></tr>
+                        <tr><td data-label="Bug" class="nw">5. Weak test</td><td data-label="Synthetic input">7 mutants of the grid index</td><td data-label="Without the check">Far-away test catches 1</td><td data-label="With the check">Edge tests catch 7</td></tr>
+                        <tr><td data-label="Bug" class="nw">6. Full disk</td><td data-label="Synthetic input">40 runs, 2 GB each, 30 GB free</td><td data-label="Without the check">65 runs paid, 25 twice</td><td data-label="With the check">14 started, 26 paused, none twice</td></tr>
+                        <tr><td data-label="Bug" class="nw">7. Missing input</td><td data-label="Synthetic input">8 cases, one area not uploaded</td><td data-label="Without the check">8 machines booted</td><td data-label="With the check">0 booted</td></tr>
+                        <tr><td data-label="Bug" class="nw">8. Clock</td><td data-label="Synthetic input">40% outflow, 1% clock shortfall</td><td data-label="Without the check">0.61% imbalance</td><td data-label="With the check">Refuses to judge; 0 on stepped time</td></tr>
                     </tbody>
                 </table></div>
 

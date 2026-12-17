@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.54e28f58cd.css">
+    <link rel="stylesheet" href="/src/css/style.f2877180ae.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -495,16 +495,16 @@
 
                 <h2 id="what-validation-evidence-looks-like">What validation evidence looks like</h2>
                 <p>Validation needs observations, and every kind is partial:</p>
-                <div class="post-table"><table>
+                <div class="post-table wide"><table>
                     <colgroup><col style="width:24%"><col style="width:26%"><col style="width:14%"><col style="width:36%"></colgroup>
                     <thead><tr><th class="nw">Evidence</th><th class="nw">What it checks</th><th class="nw">Kind</th><th class="nw">What it misses</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Evidence">Held-out simulator runs</td><td data-label="What it checks">The fast model against its simulator</td><td class="nw" data-label="Kind">Verification</td><td data-label="What it misses">Everything the simulator gets wrong</td></tr>
-                        <tr><td data-label="Evidence">Benchmark tests of the simulator</td><td data-label="What it checks">The code against known solutions</td><td class="nw" data-label="Kind">Verification</td><td data-label="What it misses">Whether its inputs and physics fit a real place</td></tr>
-                        <tr><td data-label="Evidence">Recorded flood outlines</td><td data-label="What it checks">The extent of a past flood</td><td class="nw" data-label="Kind">Validation</td><td data-label="What it misses">Depth, timing, and areas nobody recorded</td></tr>
-                        <tr><td data-label="Evidence">Satellite radar extent</td><td data-label="What it checks">Open water at one moment</td><td class="nw" data-label="Kind">Validation</td><td data-label="What it misses">Water under trees and between buildings, and the peak if no pass caught it</td></tr>
-                        <tr><td data-label="Evidence">River and level gauges</td><td data-label="What it checks">Water level over time at a point</td><td class="nw" data-label="Kind">Validation</td><td data-label="What it misses">Everything away from the gauge; needs the same height reference</td></tr>
-                        <tr><td data-label="Evidence">Another model's flood map</td><td data-label="What it checks">Agreement in pattern</td><td class="nw" data-label="Kind">Neither</td><td data-label="What it misses">Its own errors: it is a model, not an observation</td></tr>
+                        <tr><td data-label="Evidence" class="nw">Held-out simulator runs</td><td data-label="What it checks" class="nw">The fast model against its simulator</td><td class="nw" data-label="Kind">Verification</td><td data-label="What it misses">Everything the simulator gets wrong</td></tr>
+                        <tr><td data-label="Evidence" class="nw">Benchmark tests of the simulator</td><td data-label="What it checks" class="nw">The code against known solutions</td><td class="nw" data-label="Kind">Verification</td><td data-label="What it misses">Whether its inputs and physics fit a real place</td></tr>
+                        <tr><td data-label="Evidence" class="nw">Recorded flood outlines</td><td data-label="What it checks" class="nw">The extent of a past flood</td><td class="nw" data-label="Kind">Validation</td><td data-label="What it misses">Depth, timing, and areas nobody recorded</td></tr>
+                        <tr><td data-label="Evidence" class="nw">Satellite radar extent</td><td data-label="What it checks" class="nw">Open water at one moment</td><td class="nw" data-label="Kind">Validation</td><td data-label="What it misses">Water under trees and between buildings, and the peak if no pass caught it</td></tr>
+                        <tr><td data-label="Evidence" class="nw">River and level gauges</td><td data-label="What it checks" class="nw">Water level over time at a point</td><td class="nw" data-label="Kind">Validation</td><td data-label="What it misses">Everything away from the gauge; needs the same height reference</td></tr>
+                        <tr><td data-label="Evidence" class="nw">Another model's flood map</td><td data-label="What it checks" class="nw">Agreement in pattern</td><td class="nw" data-label="Kind">Neither</td><td data-label="What it misses">Its own errors: it is a model, not an observation</td></tr>
                     </tbody>
                 </table></div>
                 <p>Partial evidence lowers the score even of a model that is exactly right. In the lab, a recorded outline that caught 70% of the flooded cells takes a perfect model from 1.0 to about 0.7 (ten-seed mean 0.699, range 0.691 to 0.704):</p>
@@ -546,8 +546,8 @@
                     <colgroup><col style="width:28%"><col style="width:52%"><col style="width:20%"></colgroup>
                     <thead><tr><th class="nw">Baseline</th><th class="nw">Rule</th><th class="nw">Source</th></tr></thead>
                     <tbody>
-                        <tr><td data-label="Baseline">Elevation threshold</td><td data-label="Rule">Mark the lowest cells wet, as many as the model marks wet</td><td class="nw" data-label="Source">None needed</td></tr>
-                        <tr><td data-label="Baseline">Height above nearest drainage</td><td data-label="Rule">Mark a cell wet when its height above the nearest stream is below a threshold</td><td class="nw" data-label="Source">Nobre et al. 2011</td></tr>
+                        <tr><td data-label="Baseline" class="nw">Elevation threshold</td><td data-label="Rule">Mark the lowest cells wet, as many as the model marks wet</td><td class="nw" data-label="Source">None needed</td></tr>
+                        <tr><td data-label="Baseline" class="nw">Height above nearest drainage</td><td data-label="Rule">Mark a cell wet when its height above the nearest stream is below a threshold</td><td class="nw" data-label="Source">Nobre et al. 2011</td></tr>
                     </tbody>
                 </table></div>
                 <p>Both need the same care as the model: match the wet area or the threshold the same way for every method, and say whether the threshold was fitted to the record being scored or set in advance. In the lab the elevation baseline scores 0.783 against reality, well below the fast model, because it wets the hollow behind the bank that no water reaches. In real terrain the gap can be much smaller, and in some places the baseline wins.</p>
@@ -615,7 +615,7 @@
 
                 <h2 id="a-small-lab-you-can-run">A small lab you can run</h2>
                 <p>The lab is synthetic: one-dimensional valleys, a storage model of water, no real terrain or rainfall. <a href="/assets/blog/flood/verification-lab.zip">Download the lab (zip)</a>, then run <code>python run_all.py</code> and <code>python -m pytest -q</code>. Its six experiments produce the figures above, and each of its tests checks a claim against the alternative it rejects, for example that reality and simulator agree exactly once the drains are removed. <code>python seeds.py</code> repeats experiments 1 to 5 over ten seeds (about two minutes); the coverage figure uses its means, and the table below shows how far each number moves. Its eight tests include a hand check of the seed summary.</p>
-                <div class="post-table"><table>
+                <div class="post-table oneline"><table>
                     <colgroup><col style="width:40%"><col style="width:18%"><col style="width:18%"><col style="width:24%"></colgroup>
                     <thead><tr><th class="nw">Quantity</th><th class="nw">One seed, in the figures</th><th class="nw">Ten seeds: mean</th><th class="nw">Lowest to highest</th></tr></thead>
                     <tbody>
