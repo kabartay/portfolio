@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -123,6 +123,12 @@
   <url>
     <loc>https://www.organokov.com/blog/humanitys-first-exam-tasks</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/rogii-wellbore-curve-tracing</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

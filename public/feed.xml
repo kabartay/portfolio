@@ -6,7 +6,18 @@
     <atom:link href="https://www.organokov.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Posts on production ML, MLOps, LLM serving, and my own projects.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Digitising Scanned Well Logs: ROGII on Kaggle</title>
+      <link>https://www.organokov.com/blog/rogii-wellbore-curve-tracing</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/rogii-wellbore-curve-tracing</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Turning scanned well logs into curves: the problem, the metric, a network that outputs curves and 54 measured decisions.</description>
+      <category>Kaggle</category>
+      <category>Computer Vision</category>
+      <category>Document AI</category>
+      <category>Evaluation</category>
+    </item>
     <item>
       <title>Google DeepMind’s Humanity’s First Exam on Kaggle</title>
       <link>https://www.organokov.com/blog/humanitys-first-exam-tasks</link>

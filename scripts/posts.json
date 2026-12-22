@@ -422,6 +422,14 @@
         "Computer Vision"
       ]
     },
+    "rogii-wellbore-curve-tracing": {
+      "tags": [
+        "Kaggle",
+        "Computer Vision",
+        "Document AI",
+        "Evaluation"
+      ]
+    },
     "understanding-clouds-segmentation": {
       "tags": [
         "Machine Learning",
