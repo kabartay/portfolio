@@ -52,6 +52,7 @@
   "render-in-practice": "70d5aee4a9243fd7a88a6d36eedcb70232240944a57ff6fcb172f817b5f6aeb4",
   "reproducible-llm-evaluation-mlflow": "b51c961ffea51082f979f9ebf92168005513190930fbdb4255042696cc5bba5d",
   "resilient-llm-client": "440c397c9b051286077a96d11e2bc4672c5a870e5e80828a61ff2621681eb103",
+  "rogii-wellbore-curve-tracing": "2afabe4f9f820210c97cc1d3493bedbd42b7c0be78c02ff7806c6f715f2a9439",
   "rust-inside-python-pipeline": "b4c3c7779f01282627080f7dbe845435aa93942c1d843d50e76e25d403921e3f",
   "sentinel-1-flood-check": "704c397bac32d4eabe5aaa42ceb25b2001d6717e8058ea419a1dd6ec0214e40f",
   "solar-filament-segmentation": "278f081a550418e3eb0ac081ae6041f604d7f27a75e6b550fce96fff0a94a275",
