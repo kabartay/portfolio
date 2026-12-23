@@ -2679,6 +2679,7 @@ body, .navbar, .skill-card, .timeline-content, .blog-card,
 .post-note > p:first-child { margin-bottom: 0.4rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary-color); }
 .post-note > p:last-child { margin-bottom: 0; }
 .post-equation { margin: 1.25rem 0; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-size: 1.2rem; color: var(--text-primary); }
+.post-equation .nw { white-space: nowrap; }   /* a formula breaks only between its parts on a narrow screen */
 [data-theme="dark"] .post-note { background: rgba(255,255,255,0.04); border-left-color: var(--accent-text); }
 [data-theme="dark"] .post-note > p:first-child { color: var(--accent-text); }
 /* Posts: a one-line control statement at the head of a section, and an optional details block */
@@ -2810,6 +2811,8 @@ main[tabindex="-1"]:focus { outline: none; }
 .start-here li p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
 @media (max-width: 900px) { .start-here ul { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .start-here li p { display: none; } .start-here ul { gap: 0.75rem; } }
+/* The home page loads blog.html into one long page, where every section is a full-height flex box; keep this box a plain block there. */
+.smooth-scroll-page section.start-here { display: block; min-height: 0; width: auto; margin: 1.5rem 0 2rem; padding: 1.5rem; }
 
 .post-toc {
     margin: 0 0 2rem;

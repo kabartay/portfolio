@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/src/css/theme.3480d4fde2.css">
-    <link rel="stylesheet" href="/src/css/style.8d1eede5f8.css">
+    <link rel="stylesheet" href="/src/css/style.1875284e05.css">
     <script>!function(){var t=localStorage.getItem('theme');t?document.documentElement.setAttribute('data-theme',t):window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.setAttribute('data-theme','dark')}();</script>
     <script src="/src/js/theme-config.b125626d92.js"></script>
     <script src="/src/js/menu.7e2c21e2be.js" defer></script>
@@ -376,9 +376,9 @@
 <figcaption>Figure 3. Curve-PQ in four steps.</figcaption>
 </figure>
 <p>For a predicted curve <i>p</i> and an annotated curve <i>g</i>, both resampled to one point per pixel:</p>
-<p class="post-equation"><i>P</i> = share of <i>p</i>&rsquo;s points within 4 px of <i>g</i>, &nbsp; <i>R</i> = share of <i>g</i>&rsquo;s points within 4 px of <i>p</i>, &nbsp; <i>F</i> = 2<i>PR</i> / (<i>P</i> + <i>R</i>)</p>
+<p class="post-equation"><span class="nw"><i>P</i> = share of <i>p</i>&rsquo;s points</span> <span class="nw">within 4 px of <i>g</i>,</span><br><span class="nw"><i>R</i> = share of <i>g</i>&rsquo;s points</span> <span class="nw">within 4 px of <i>p</i>,</span><br><span class="nw"><i>F</i> = 2<i>PR</i> / (<i>P</i> + <i>R</i>)</span></p>
 <p>Curves are matched one to one to maximise the sum of <i>F</i> (the Hungarian algorithm), and a match counts as a pair only if <i>F</i> &ge; 0.5. A window then scores</p>
-<p class="post-equation"><i>S</i> = &Sigma;<sub>pairs</sub> <i>F</i> / (pairs + 0.5 missed + 0.5 spurious).</p>
+<p class="post-equation"><span class="nw"><i>S</i> = &Sigma;<sub>pairs</sub> <i>F</i> /</span> <span class="nw">(pairs + 0.5 missed + 0.5 spurious).</span></p>
 <p>A well scores the mean of its windows that hold an annotated curve, and the leaderboard is the mean over wells. A worked example for one window with three annotated and four predicted curves:</p>
 <div class="post-table oneline"><table>
 <thead><tr><th>Case</th><th>Pairs (F)</th><th>Missed</th><th>Spurious</th><th>S</th></tr></thead>
@@ -610,7 +610,7 @@
 </figure>
 <p>The rule is conservative on purpose. Gains of about +0.002 are invisible to it, and some ideas recorded as ties may have been small real gains. In exchange, a stack of adopted steps is unlikely to hold a loss.</p>
 <p>One early surprise changed the method. A change that gained +0.029 on batch 12 gained only +0.006 in public. The cause was how the scans were stored, not their content: the test set holds far more palette and black-and-white TIFFs than batch 12, and the change lost on palette scans (Figure 6). From then on, every comparison was also reported with batch 12 weighted to the test mix. A well of storage kind <i>k</i> gets the weight</p>
-<p class="post-equation"><i>w</i><sub><i>k</i></sub> = (share of kind <i>k</i> in test) / (share of kind <i>k</i> in batch 12),</p>
+<p class="post-equation"><span class="nw"><i>w</i><sub><i>k</i></sub> = (share of kind <i>k</i> in test)</span> <span class="nw">/ (share of kind <i>k</i> in batch 12),</span></p>
 <p>so a palette scan counts 3.07 times and an RGB scan 0.72 times. Weighted, batch 12 came within 0.006 to 0.024 of the first three public scores, against 0.025 to 0.048 unweighted.</p>
 <figure class="post-figure">
 <svg viewBox="0 0 720 180" role="img" aria-labelledby="fig-scans-title">
@@ -788,7 +788,7 @@
 <figcaption>Figure 9. The per-row representation. With perfect outputs it scores 0.9761 on batch 12, so the form itself loses little.</figcaption>
 </figure>
 <p>In formulas: a small transformer decoder turns 32 learned queries into slot embeddings <i>q</i><sub><i>k</i></sub>, and the encoder gives a feature vector <i>f</i><sub><i>r,c</i></sub> for row <i>r</i> and column bin <i>c</i>. For slot <i>k</i> and row <i>r</i>,</p>
-<p class="post-equation">&#8467;<sub><i>k,r,c</i></sub> = &lang;<i>q</i><sub><i>k</i></sub>, <i>f</i><sub><i>r,c</i></sub>&rang; / &radic;<i>d</i>, &nbsp; <i>p</i><sub><i>k,r</i></sub> = softmax(&#8467;<sub><i>k,r</i>,1</sub>, &hellip;, &#8467;<sub><i>k,r,C</i></sub>, &#8467;<sub><i>k,r</i>,absent</sub>),</p>
+<p class="post-equation"><span class="nw">&#8467;<sub><i>k,r,c</i></sub> = &lang;<i>q</i><sub><i>k</i></sub>, <i>f</i><sub><i>r,c</i></sub>&rang; / &radic;<i>d</i>,</span> &nbsp; <span class="nw"><i>p</i><sub><i>k,r</i></sub> = softmax(&#8467;<sub><i>k,r</i>,1</sub>, &hellip;,</span> <span class="nw">&#8467;<sub><i>k,r,C</i></sub>, &#8467;<sub><i>k,r</i>,absent</sub>),</span></p>
 <p>with the absent logit computed from the row&rsquo;s pooled features. In training, each annotated curve of a crop is matched to one slot by the Hungarian algorithm on the summed row cross-entropy. A matched slot learns its curve&rsquo;s column on every row where the curve is present, and &ldquo;absent&rdquo; elsewhere; unmatched slots learn &ldquo;absent&rdquo;. Probability placed outside the evaluation zone counts as &ldquo;absent&rdquo;, so a slot that follows a real but unannotated curve there is not punished.</p>
 <p>Crops are joined into whole curves, and each scan is also read mirrored and the two results averaged. RowNet with its own classifier reached 0.7613 on batch 12, against 0.7038 for the best pixel pipeline. Pooling the candidates of both networks and removing duplicates added +0.023 more, because each finds curves the other misses.</p>
 
