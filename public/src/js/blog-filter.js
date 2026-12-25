@@ -1,11 +1,12 @@
-/* Tag filter for /blog. Builds the button row from the tag chips on the cards, so
-   with JavaScript off every card stays visible and no buttons appear.
+/* Tag filter for /blog. The button row is in the page (scripts/build_blog_grid.py writes it);
+   this file makes it work. With JavaScript off the page hides the row and shows every card.
    Deep link: /blog#tag=mlops (the tag name lower-cased, non-alphanumerics as hyphens). */
 (function () {
     'use strict';
 
-    var grid = document.querySelector('.blog-grid');
-    if (!grid) return;
+    var row = document.querySelector('.tag-filter');
+    var status = document.querySelector('.tag-filter-status');
+    if (!row || !status) return;
     var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-card'));
     var more = document.querySelector('.blog-more');
     var moreWasOpen = more ? more.open : false;
@@ -19,34 +20,11 @@
             return li.textContent.trim();
         });
     });
-    var names = [];
-    cardTags.forEach(function (list) {
-        list.forEach(function (t) { if (names.indexOf(t) === -1) names.push(t); });
+    var buttons = Array.prototype.map.call(row.querySelectorAll('.tag-filter-btn'), function (el, i) {
+        var value = i === 0 ? '' : slug(el.textContent);   // the first button is "All"
+        el.addEventListener('click', function () { select(value, true); });
+        return { el: el, value: value };
     });
-    if (!names.length) return;
-    names.sort(function (a, b) { return a.localeCompare(b); });
-
-    var row = document.createElement('div');
-    row.className = 'tag-filter';
-    row.setAttribute('role', 'group');
-    row.setAttribute('aria-label', 'Filter posts by tag');
-    var status = document.createElement('p');
-    status.className = 'tag-filter-status';
-    status.setAttribute('role', 'status');
-
-    var buttons = [];
-    function addButton(label, value) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'tag-filter-btn';
-        b.textContent = label;
-        b.setAttribute('aria-pressed', 'false');
-        b.addEventListener('click', function () { select(value, true); });
-        row.appendChild(b);
-        buttons.push({ el: b, value: value });
-    }
-    addButton('All', '');
-    names.forEach(function (n) { addButton(n, slug(n)); });
 
     function select(value, updateHash) {
         if (!buttons.some(function (b) { return b.value === value; })) value = '';
@@ -77,8 +55,6 @@
         select(m ? m[1] : '', false);
     }
 
-    grid.parentNode.insertBefore(row, grid);
-    grid.parentNode.insertBefore(status, grid);
     window.addEventListener('hashchange', fromHash);
     fromHash();
 })();

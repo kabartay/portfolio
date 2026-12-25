@@ -84,9 +84,10 @@ Pages do not link `style.css` or `main.js` directly. `scripts/build_asset_versio
 │       ├── css/style.css         Layout and components
 │       ├── js/                   aggregate.js, main.js, menu.js, contact-form.js,
 │       │                         blog-filter.js, theme-config.js
+│       ├── fonts/                Inter, one file per script, and its licence
 │       └── */<name>.<hash>.*     Generated copies that pages link; never edit them
 ├── scripts/                      Generators and checks (Python 3)
-│   ├── build_blog_grid.py        Newest posts in the grid, the rest behind "More posts"
+│   ├── build_blog_grid.py        Tag bar, newest posts in the grid, the rest behind "More posts"
 │   ├── build_post_extras.py      Tags, table of contents, related posts, pager
 │   ├── build_post_schema.py      BlogPosting and breadcrumb JSON-LD in each post
 │   ├── build_feed.py             public/feed.xml
