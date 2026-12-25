@@ -53,6 +53,9 @@ async function fetchSection({ id, url, title }) {
             }
         }
 
+        // The blog's tag bar works only on /blog, where blog-filter.js runs.
+        section.querySelectorAll('.tag-filter, .tag-filter-status').forEach((el) => el.remove());
+
         // Standalone pages start at <h1>; on the homepage the hero keeps the only h1, so every
         // heading of an injected page moves down one level (h1 to h2, h2 to h3, and so on).
         section.querySelectorAll('h1, h2, h3, h4, h5').forEach(h => {
