@@ -1,4 +1,4 @@
-/* Demos for /blog/programming-for-kids and its reference page. Without this script every figure still shows its first state. */
+/* Demos for /blog/programming-for-kids. Without this script every figure still shows its first state. */
 (function () {
     'use strict';
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -23,20 +23,21 @@
     var VIEW = {
         kid: { ids: ['step-0', 'step-1', 'tasks', 'safety', 'today'], go: ['step-0', 'шаг 0'], say: 'Робот выше был разминкой. Дальше' },
         py: { ids: ['step-0', 'step-2', 'ai', 'tasks', 'safety', 'today'], go: ['step-2', 'шаг 2'], say: 'Твоя дорога начинается здесь:' },
-        code: { ids: ['ai', 'tasks', 'step-3', 'step-4', 'step-5', 'today'], go: ['step-3', 'шаг 3'], say: 'Твоя дорога начинается здесь:' },
-        parent: { ids: ['parents', 'safety', 'ai', 'rhythm', 'free', 'myths'], go: ['parents', 'раздел для родителей'], say: 'Начните с этого:' }
+        code: { ids: ['ai', 'tasks', 'step-3', 'step-4', 'step-5', 'today', 'languages', 'tools', 'other'], go: ['step-3', 'шаг 3'], say: 'Твоя дорога начинается здесь:' },
+        parent: { ids: ['parents', 'safety', 'ai', 'rhythm', 'free', 'school', 'olympiads', 'calendar', 'paid', 'myths'], go: ['parents', 'раздел для родителей'], say: 'Начните с этого:' }
     };
     var minutes = parseInt((($('.post-meta') || body).textContent.match(/(\d{2})\s*мин/) || [0, 45])[1], 10);
     $$('h2', body).filter(function (h) { return h.parentNode === body; }).forEach(function (h) {
         var s = { id: h.id, head: h, parts: [], size: 0 };
-        for (var n = h.nextElementSibling; n && n.tagName !== 'H2'; n = n.nextElementSibling) { s.parts.push(n); s.size += n.textContent.length; }
+        for (var n = h.nextElementSibling; n && n.tagName !== 'H2' && !n.classList.contains('kg-part'); n = n.nextElementSibling) { s.parts.push(n); s.size += n.textContent.length; }
         total += s.size; sections.push(s);
     });
     var time = function (size) { return Math.max(1, Math.round(minutes * size / total)); };
-    var view = function () {};
+    var view = function () {}, now = 'all';
     demo('kg-view', function (root) {
         var say = $('.kg-say', root);
         view = function (name) {
+            now = name;
             var v = VIEW[name], keep = v && v.ids, size = 0, shown = 0;
             sections.forEach(function (s) {
                 var off = !!keep && s.id !== 'sources' && keep.indexOf(s.id) < 0;
@@ -44,11 +45,19 @@
                 var link = $('.post-toc a[href="#' + s.id + '"]'); if (link) link.parentNode.classList.toggle('kg-off', off);
                 if (!off) { shown++; size += s.size; }
             });
+            /* What leads only to hidden sections is hidden too */
+            $$('#kg-today a', body).forEach(function (a) { var t = document.getElementById(a.hash.slice(1)); a.classList.toggle('kg-off', !!keep && !!t && !!t.closest('.kg-off')); });
+            $$('#kg-fast, .kg-back', body).forEach(function (x) { x.classList.toggle('kg-off', !!keep); });
+            $$('.kg-part', body).forEach(function (p) {
+                for (var n = p.nextElementSibling, any = false; n && !n.classList.contains('kg-part'); n = n.nextElementSibling) if (n.tagName === 'H2' && n.id !== 'sources' && !n.classList.contains('kg-off')) any = true;
+                p.classList.toggle('kg-off', !any);
+            });
+            $$('.post-toc details').forEach(function (d) { d.classList.toggle('kg-off', !$('li:not(.kg-off)', d)); });
             $$('[data-view]', root).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === name); });
             say.textContent = '';
             if (!keep) return;
             var a = el('a', v.go[1]); a.href = '#' + v.go[0];
-            say.append(v.say + ' ', a, '. Разделов на странице: ' + shown + ' из ' + sections.length + ', читать около ' + time(size) + ' минут.' + (name === 'parent' ? '' : ' Игры и задания займут больше, растяни их на несколько дней.'));
+            say.append(v.say + ' ', a, '. Разделов на странице: ' + shown + ' из ' + sections.length + ', читать около ' + time(size) + (time(size) % 10 === 1 && time(size) % 100 !== 11 ? ' минуты.' : ' минут.') + (name === 'parent' ? '' : ' Игры и задания займут больше, растяни их на несколько дней.'));
         };
         on(root, 'click', function (e) { var b = e.target.closest('[data-view]'); if (b) view(b.dataset.view); });
     });
@@ -57,7 +66,7 @@
         var t = id && document.getElementById(id); if (!t) return false;
         sections.forEach(function (s) {
             if (s.head !== t && !s.parts.some(function (p) { return p === t || p.contains(t); })) return;
-            if (s.head.classList.contains('kg-off')) view('all');
+            if (s.head.classList.contains('kg-off')) view(now === 'kid' && VIEW.py.ids.indexOf(s.id) >= 0 ? 'py' : 'all');
         });
         for (var d = t.closest('details'); d; d = d.parentNode.closest('details')) d.open = true;
         return t;
@@ -66,12 +75,9 @@
     /* A switched-off control keeps the keyboard focus, it only stops reacting */
     var off = function (x, yes) { x.setAttribute('aria-disabled', String(yes)); };
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.kg [aria-disabled="true"], .kg label:has([aria-disabled="true"])')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-    /* Sections that moved to the reference keep working for old links */
-    var MOVED = { tools: 1, languages: 1, olympiads: 1, paid: 1, money: 1, glossary: 1, school: 1, 'year-plan': 1, 'kg-langs': 1, 'kg-rgb': 1, 'kg-sql': 1, 'kg-bigo': 1, 'kg-csmap': 1 };
     if (location.hash) {
         var id = decodeURIComponent(location.hash.slice(1)), first = reveal(id);
         if (first) first.scrollIntoView();
-        else if (MOVED[id] && !/-reference/.test(location.pathname)) location.replace('/blog/programming-for-kids-reference#' + id);
     }
 
     /* Compass: each answer adds a point to one or two directions, the best two are shown */
@@ -99,7 +105,7 @@
         var P = JSON.parse(root.dataset.puzzles), at = 0, mine = [], pool = $('.kg-pool', root), prog = $('.kg-mine', root), say = $('.kg-say', root);
         var order = function (n) { var a = []; for (var i = 0; i < n; i++) a.push((i * 2 + 1) % n); return new Set(a).size === n && a.join() !== a.slice().sort().join() ? a : a.map(function (_, i) { return n - 1 - i; }); };
         function row(text, title, fn) {
-            var li = el('li'), b = el('button', text); b.type = 'button'; b.title = title; on(b, 'click', fn); li.append(b); return li;
+            var li = el('li'), b = el('button', text); b.type = 'button'; b.title = title; if (/^\s/.test(text)) b.setAttribute('aria-label', 'с отступом: ' + text.trim()); on(b, 'click', fn); li.append(b); return li;
         }
         function draw(focus) {
             var lines = P[at].lines;
@@ -172,7 +178,7 @@
         push(0, 'Создали список из четырёх оценок.');
         v.total = 0; push(1, 'Сумма пока ноль.');
         grades.forEach(function (g, i) {
-            v.grade = g; push(2, 'Цикл взял оценку номер ' + (i + 1) + '.');
+            v.grade = g; push(2, 'Цикл взял оценку номер ' + (i + 1) + ', это ' + g + '.');
             total += g; v.total = total; push(3, 'Прибавили ' + g + ', теперь total равно ' + total + '.');
         });
         v.average = total / grades.length; push(4, 'Оценки кончились. Делим ' + total + ' на ' + grades.length + '.');
@@ -180,10 +186,10 @@
         var at = 0, lines = $$('.kg-code', root), dl = $('.kg-vars', root), next = $('[data-go="1"]', root), prev = $('[data-go="-1"]', root);
         function draw() {
             var f = frames[at];
-            lines.forEach(function (l, i) { l.classList.toggle('is-now', i === f[0]); });
+            lines.forEach(function (l, i) { l.classList.toggle('is-now', i === f[0]); if (i === f[0]) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current'); });
             dl.textContent = '';
             ['grades', 'total', 'grade', 'average'].forEach(function (k) { dl.append(el('dt', k), el('dd', k in f[1] ? String(f[1][k]) : 'пусто')); });
-            $('.kg-say', root).textContent = f[3];
+            $('.kg-say', root).textContent = (f[0] < 0 ? '' : 'Строка ' + (f[0] + 1) + '. ') + f[3];
             $('.kg-out', root).textContent = f[2] || 'пока ничего';
             off(prev, at === 0); off(next, at === frames.length - 1);
         }
@@ -443,7 +449,7 @@
         /* One question at a time */
         var right = 0, done = 0, list = $$('.kg-q', root), total = list.length, next = $('[data-next]', root), at = 0;
         function show() { list.forEach(function (q, i) { q.hidden = i !== at; }); next.hidden = true; }
-        on(next, 'click', function () { at++; show(); $('input', list[at]).focus({ preventScroll: true }); if (list[at].getBoundingClientRect().top < 70) list[at].scrollIntoView({ block: 'center' }); });
+        on(next, 'click', function () { at++; show(); $('.kg-title', list[at]).focus({ preventScroll: true }); if (list[at].getBoundingClientRect().top < 70) list[at].scrollIntoView({ block: 'center' }); });
         show();
         on(root, 'change', function (e) {
             var q = e.target.closest('.kg-q');
@@ -507,7 +513,7 @@
             var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
             if (d.c) { if (timer) return; if (prog.length < 30) prog.push(d.c); home(); show(); voice.textContent = N[d.c] + ', команд: ' + prog.length; }
             else if ('go' in d) run();
-            else if ('undo' in d) { prog.pop(); home(); show(); }
+            else if ('undo' in d) { if (timer) return; var gone = prog.pop(); home(); show(); voice.textContent = gone ? 'Удалено: ' + N[gone] + ', команд: ' + prog.length : 'Программа уже пустая'; }
             else if ('clear' in d) load();
             else if ('next' in d) { level = (level + 1) % L.length; load(); }
         });
