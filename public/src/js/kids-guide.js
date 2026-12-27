@@ -1,4 +1,4 @@
-/* Demos for /blog/programming-for-kids. Without this script every figure still shows its first state. */
+/* Demos for /blog/programming-for-kids and its reference page. Without this script every figure still shows its first state. */
 (function () {
     'use strict';
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -17,39 +17,107 @@
         return e;
     };
 
-    /* Route picker */
-    demo('kg-picker', function (root) {
-        var box = $('.kg-answer', root);
-        var LINKS = {
-            minecraft: ['«Приключение с Minecraft»', 'https://studio.code.org/ru/courses/mc/units/1'],
-            scratch: ['Scratch', 'https://scratch.mit.edu/'],
-            python: ['«Поколение Python»', 'https://stepik.org/course/58852']
+    /* Sections: a heading and everything up to the next one. A reader can keep only their own,
+       without this script the whole article is visible. */
+    var body = $('.post-body'), sections = [], total = 0;
+    var VIEW = {
+        kid: { ids: ['step-0', 'step-1', 'tasks', 'safety', 'today'], go: ['step-0', 'шаг 0'], say: 'Робот выше был разминкой. Дальше' },
+        py: { ids: ['step-0', 'step-2', 'ai', 'tasks', 'safety', 'today'], go: ['step-2', 'шаг 2'], say: 'Твоя дорога начинается здесь:' },
+        code: { ids: ['ai', 'tasks', 'step-3', 'step-4', 'step-5', 'today'], go: ['step-3', 'шаг 3'], say: 'Твоя дорога начинается здесь:' },
+        parent: { ids: ['parents', 'safety', 'ai', 'rhythm', 'free', 'myths'], go: ['parents', 'раздел для родителей'], say: 'Начните с этого:' }
+    };
+    var minutes = parseInt((($('.post-meta') || body).textContent.match(/(\d{2})\s*мин/) || [0, 45])[1], 10);
+    $$('h2', body).filter(function (h) { return h.parentNode === body; }).forEach(function (h) {
+        var s = { id: h.id, head: h, parts: [], size: 0 };
+        for (var n = h.nextElementSibling; n && n.tagName !== 'H2'; n = n.nextElementSibling) { s.parts.push(n); s.size += n.textContent.length; }
+        total += s.size; sections.push(s);
+    });
+    var time = function (size) { return Math.max(1, Math.round(minutes * size / total)); };
+    var view = function () {};
+    demo('kg-view', function (root) {
+        var say = $('.kg-say', root);
+        view = function (name) {
+            var v = VIEW[name], keep = v && v.ids, size = 0, shown = 0;
+            sections.forEach(function (s) {
+                var off = !!keep && s.id !== 'sources' && keep.indexOf(s.id) < 0;
+                s.parts.concat(s.head).forEach(function (p) { p.classList.toggle('kg-off', off); });
+                var link = $('.post-toc a[href="#' + s.id + '"]'); if (link) link.parentNode.classList.toggle('kg-off', off);
+                if (!off) { shown++; size += s.size; }
+            });
+            $$('[data-view]', root).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === name); });
+            say.textContent = '';
+            if (!keep) return;
+            var a = el('a', v.go[1]); a.href = '#' + v.go[0];
+            say.append(v.say + ' ', a, '. Разделов на странице: ' + shown + ' из ' + sections.length + ', читать около ' + time(size) + ' минут.' + (name === 'parent' ? '' : ' Игры и задания займут больше, растяни их на несколько дней.'));
         };
-        function route(age, exp) {
-            if (exp === 'code') return [3, 'Выбери один проект и доведи до конца.', null, age === '9' ? 'Код пока храни в папках: GitHub разрешён с 13 лет.' : 'С 13 лет выкладывай код на GitHub.'];
-            if (exp === 'blocks') return age === '9'
-                ? [1, 'Сделай в Scratch игру по своей идее.', 'scratch', 'Когда в игре появятся счёт, цикл и условие, переходи к Python.']
-                : [2, 'Блоки ты уже знаешь, пора писать код.', 'python', 'Проходи курс целиком, по 40-60 минут несколько раз в неделю.'];
-            return age === '9'
-                ? [0, 'Попробуй один вечер, без установки и регистрации.', 'minecraft', 'Понравилось? Дальше шаг 1, Scratch.']
-                : [0, 'Реши первые задачи прямо в браузере.', 'python', age === '14' ? 'Понравилось? Иди на шаг 2 и двигайся быстрее, Scratch можно пропустить.' : 'Понравилось? Сразу иди на шаг 2, Scratch можно пропустить.'];
+        on(root, 'click', function (e) { var b = e.target.closest('[data-view]'); if (b) view(b.dataset.view); });
+    });
+    /* A link may lead into a hidden or folded place: open it before the browser scrolls */
+    var reveal = function (id) {
+        var t = id && document.getElementById(id); if (!t) return false;
+        sections.forEach(function (s) {
+            if (s.head !== t && !s.parts.some(function (p) { return p === t || p.contains(t); })) return;
+            if (s.head.classList.contains('kg-off')) view('all');
+        });
+        for (var d = t.closest('details'); d; d = d.parentNode.closest('details')) d.open = true;
+        return t;
+    };
+    on(document, 'click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) reveal(decodeURIComponent(a.hash.slice(1))); });
+    /* A switched-off control keeps the keyboard focus, it only stops reacting */
+    var off = function (x, yes) { x.setAttribute('aria-disabled', String(yes)); };
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.kg [aria-disabled="true"], .kg label:has([aria-disabled="true"])')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    /* Sections that moved to the reference keep working for old links */
+    var MOVED = { tools: 1, languages: 1, olympiads: 1, paid: 1, money: 1, glossary: 1, school: 1, 'year-plan': 1, 'kg-langs': 1, 'kg-rgb': 1, 'kg-sql': 1, 'kg-bigo': 1, 'kg-csmap': 1 };
+    if (location.hash) {
+        var id = decodeURIComponent(location.hash.slice(1)), first = reveal(id);
+        if (first) first.scrollIntoView();
+        else if (MOVED[id] && !/-reference/.test(location.pathname)) location.replace('/blog/programming-for-kids-reference#' + id);
+    }
+
+    /* Compass: each answer adds a point to one or two directions, the best two are shown */
+    demo('kg-compass', function (root) {
+        var WAY = {
+            web: ['Сайты', 'сделай страницу о питомце с одной кнопкой', '#web'], server: ['Серверы', 'запусти сервер, который здоровается', '#backend'],
+            game: ['Игры', 'сделай круг, который ходит по экрану', '#games'], data: ['Данные', 'построй график погоды за неделю', '#data'],
+            ai: ['ИИ', 'обучи маленькую модель на своём тексте', '#kg-lm'], sec: ['Безопасность', 'напиши программу, которая сама разгадывает шифр', '#kg-cipher']
+        };
+        var box = $('.kg-answer', root);
+        on(root, 'change', function () {
+            var score = {}, picked = $$('input:checked', root), left = 4 - picked.length;
+            if (left) { box.textContent = ''; box.append(el('p', 'Осталось вопросов: ' + left + '.')); return; }
+            picked.forEach(function (i) { i.value.split(' ').forEach(function (k) { score[k] = (score[k] || 0) + 1; }); });
+            var best = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; }).slice(0, 2);
+            box.textContent = ''; box.append(el('p', 'Попробуй два вечера:', 'kg-title'));
+            var list = el('ul');
+            best.forEach(function (k) { var li = el('li'), a = el('a', WAY[k][0]); a.href = WAY[k][2]; li.append(a, ': ' + WAY[k][1] + '.'); list.append(li); });
+            box.append(list, el('p', 'Какой проект не хотелось закрывать, с тем и продолжай.', 'kg-mute'));
+        });
+    });
+
+    /* Put the lines in order: click a line to add it to the program, click it there to take it back */
+    demo('kg-parsons', function (root) {
+        var P = JSON.parse(root.dataset.puzzles), at = 0, mine = [], pool = $('.kg-pool', root), prog = $('.kg-mine', root), say = $('.kg-say', root);
+        var order = function (n) { var a = []; for (var i = 0; i < n; i++) a.push((i * 2 + 1) % n); return new Set(a).size === n && a.join() !== a.slice().sort().join() ? a : a.map(function (_, i) { return n - 1 - i; }); };
+        function row(text, title, fn) {
+            var li = el('li'), b = el('button', text); b.type = 'button'; b.title = title; on(b, 'click', fn); li.append(b); return li;
         }
-        function show() {
-            var r = route($('input[name=kg-age]:checked', root).value, $('input[name=kg-exp]:checked', root).value);
-            box.className = 'kg-answer c' + r[0];
-            box.textContent = '';
-            var p = el('p'), a = el('a', 'Шаг ' + r[0]);
-            a.href = '#step-' + r[0];
-            p.append(el('strong', 'Твой старт: '), a, '. ' + r[1]);
-            box.append(p);
-            if (r[2]) {
-                var q = el('p', 'Открой сегодня: '), b = el('a', LINKS[r[2]][0]);
-                b.href = LINKS[r[2]][1]; b.target = '_blank'; b.rel = 'noopener noreferrer';
-                q.append(b); box.append(q);
-            }
-            box.append(el('p', r[3], 'kg-mute'));
+        function draw(focus) {
+            var lines = P[at].lines;
+            $('.kg-goal', root).textContent = 'Головоломка ' + (at + 1) + ' из ' + P.length + '. Программа должна напечатать: ' + P[at].goal;
+            pool.textContent = ''; prog.textContent = '';
+            order(lines.length).forEach(function (i) { if (mine.indexOf(i) < 0) pool.append(row(lines[i], 'Добавить в программу', function () { mine.push(i); check(); draw(pool); })); });
+            mine.forEach(function (i, n) { prog.append(row(lines[i], 'Вернуть обратно', function () { mine.splice(n, 1); say.textContent = 'Строка вернулась в запас.'; draw(prog); })); });
+            if (!mine.length) prog.append(el('li', 'Нажимай на строки выше, и программа соберётся здесь.', 'kg-mute'));
+            if (focus) { var b = $('button', focus) || $('[data-next]', root); b.focus({ preventScroll: true }); }
         }
-        on(root, 'change', show); show();
+        function check() {
+            var good = 0; while (good < mine.length && mine[good] === good) good++;
+            if (mine.length < P[at].lines.length) { say.textContent = 'Строк в программе: ' + mine.length + ' из ' + P[at].lines.length + '.'; return; }
+            say.textContent = good === mine.length ? 'Работает! ' + P[at].why : 'Пока не так. Первая неверная строка стоит под номером ' + (good + 1) + ': ' + P[at].hint;
+        }
+        on($('[data-clear]', root), 'click', function () { mine = []; say.textContent = 'Начнём сначала.'; draw(); });
+        on($('[data-next]', root), 'click', function () { at = (at + 1) % P.length; mine = []; say.textContent = 'Новая головоломка.'; draw(); });
+        say.textContent = 'С какой строки начнём?'; draw();
     });
 
     /* Checklists, saved in this browser only */
@@ -91,8 +159,10 @@
     /* Blocks and code: light the matching pair */
     demo('kg-blocks', function (root) {
         function light(k) { $$('[data-k]', root).forEach(function (e) { e.classList.toggle('is-lit', e.dataset.k === k); }); }
-        ['mouseover', 'click'].forEach(function (n) { on(root, n, function (ev) { var t = ev.target.closest('[data-k]'); light(t ? t.dataset.k : ''); }); });
+        ['mouseover', 'click', 'focusin'].forEach(function (n) { on(root, n, function (ev) { var t = ev.target.closest('[data-k]'); light(t ? t.dataset.k : ''); }); });
         on(root, 'mouseleave', function () { light(''); });
+        var voice = el('p', '', 'visually-hidden'); voice.setAttribute('aria-live', 'polite'); root.append(voice);
+        on(root, 'focusin', function (ev) { var b = ev.target.closest('.kg-block'); if (b) voice.textContent = 'На Python: ' + $('.kg-code[data-k="' + b.dataset.k + '"]', root).textContent; });
     });
 
     /* Line-by-line run */
@@ -103,10 +173,10 @@
         v.total = 0; push(1, 'Сумма пока ноль.');
         grades.forEach(function (g, i) {
             v.grade = g; push(2, 'Цикл взял оценку номер ' + (i + 1) + '.');
-            total += g; v.total = total; push(3, 'Прибавили ' + g + ' к сумме.');
+            total += g; v.total = total; push(3, 'Прибавили ' + g + ', теперь total равно ' + total + '.');
         });
         v.average = total / grades.length; push(4, 'Оценки кончились. Делим ' + total + ' на ' + grades.length + '.');
-        push(5, 'Печатаем ответ.', String(v.average));
+        push(5, 'Печатаем ответ: ' + v.average + '.', String(v.average));
         var at = 0, lines = $$('.kg-code', root), dl = $('.kg-vars', root), next = $('[data-go="1"]', root), prev = $('[data-go="-1"]', root);
         function draw() {
             var f = frames[at];
@@ -115,7 +185,7 @@
             ['grades', 'total', 'grade', 'average'].forEach(function (k) { dl.append(el('dt', k), el('dd', k in f[1] ? String(f[1][k]) : 'пусто')); });
             $('.kg-say', root).textContent = f[3];
             $('.kg-out', root).textContent = f[2] || 'пока ничего';
-            prev.disabled = at === 0; next.disabled = at === frames.length - 1;
+            off(prev, at === 0); off(next, at === frames.length - 1);
         }
         $$('[data-go]', root).forEach(function (b) { on(b, 'click', function () { at = Math.max(0, Math.min(frames.length - 1, at + +b.dataset.go)); draw(); }); });
         on($('[data-reset]', root), 'click', function () { at = 0; draw(); });
@@ -155,18 +225,20 @@
 
     /* Request steps */
     demo('kg-request', function (root) {
-        var at = 0, order = [0, 1, 2, 1, 0], nodes = $$('.kg-node', root), steps = $$('.kg-steps li', root);
+        var at = 0, order = [0, 1, 2, 1, 0], nodes = $$('.kg-node', root), steps = $$('.kg-steps li', root), voice = el('p', '', 'visually-hidden');
+        voice.setAttribute('aria-live', 'polite'); root.append(voice);
         function draw() {
             nodes.forEach(function (x, i) { x.classList.toggle('is-now', i === order[at]); });
             steps.forEach(function (x, i) { x.classList.toggle('is-now', i === at); });
         }
-        on($('button', root), 'click', function () { at = (at + 1) % order.length; draw(); });
+        on($('button', root), 'click', function () { at = (at + 1) % order.length; draw(); voice.textContent = steps[at].textContent; });
         draw();
     });
 
     /* The Pygame example on a canvas: it draws only while something moves */
     demo('kg-game', function (root) {
-        var c = $('canvas', root), g = c.getContext('2d'), x = 200, dir = 0, speed = 3, raf = 0, last = 0, score = 0, star = 320, r = $('input', root);
+        var c = $('canvas', root), g = c.getContext('2d'), x = 200, dir = 0, speed = 3, raf = 0, last = 0, score = 0, star = 320, r = $('input', root), voice = el('p', '', 'visually-hidden');
+        voice.setAttribute('aria-live', 'polite'); root.append(voice);
         function draw() {
             g.clearRect(0, 0, 400, 180);
             g.fillStyle = '#4cc36b'; g.fillRect(star - 8, 82, 16, 16);
@@ -176,7 +248,7 @@
         function tick(t) {
             var dt = last ? Math.min(3, (t - last) / 16.7) : 1; last = t;
             x = Math.max(20, Math.min(380, x + dir * speed * dt));
-            if (Math.abs(x - star) < 28) { score++; do { star = 30 + Math.random() * 340; } while (Math.abs(star - x) < 80); }
+            if (Math.abs(x - star) < 28) { score++; voice.textContent = 'Счёт: ' + score; do { star = 30 + Math.random() * 340; } while (Math.abs(star - x) < 80); }
             draw();
             raf = dir ? requestAnimationFrame(tick) : 0;
         }
@@ -187,9 +259,11 @@
         on(c, 'blur', function () { go(0); });
         on(c, 'click', function () { c.focus(); });
         $$('[data-d]', root).forEach(function (b) {
-            on(b, 'pointerdown', function () { go(+b.dataset.d); });
+            var held = false;  /* a click without a press comes from a screen reader or voice control: one short step */
+            on(b, 'pointerdown', function () { held = true; go(+b.dataset.d); });
+            on(b, 'click', function () { if (!held) { go(+b.dataset.d); setTimeout(function () { go(0); }, 250); } held = false; });
             ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (n) { on(b, n, function () { go(0); }); });
-            on(b, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(+b.dataset.d); });
+            on(b, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { held = true; go(+b.dataset.d); } });
             on(b, 'keyup', function () { go(0); });
         });
         new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
@@ -216,7 +290,7 @@
     demo('kg-iris', function (root) {
         var D = [[1.4,0.2,0],[1.4,0.2,0],[1.3,0.2,0],[1.5,0.2,0],[1.4,0.2,0],[1.7,0.4,0],[1.4,0.3,0],[1.5,0.2,0],[1.4,0.2,0],[1.5,0.1,0],[1.5,0.2,0],[1.6,0.2,0],[1.4,0.1,0],[1.1,0.1,0],[1.2,0.2,0],[1.5,0.4,0],[1.3,0.4,0],[1.4,0.3,0],[1.7,0.3,0],[1.5,0.3,0],[1.7,0.2,0],[1.5,0.4,0],[1.0,0.2,0],[1.7,0.5,0],[1.9,0.2,0],[1.6,0.2,0],[1.6,0.4,0],[1.5,0.2,0],[1.4,0.2,0],[1.6,0.2,0],[1.6,0.2,0],[1.5,0.4,0],[1.5,0.1,0],[1.4,0.2,0],[1.5,0.2,0],[1.2,0.2,0],[1.3,0.2,0],[1.4,0.1,0],[1.3,0.2,0],[1.5,0.2,0],[1.3,0.3,0],[1.3,0.3,0],[1.3,0.2,0],[1.6,0.6,0],[1.9,0.4,0],[1.4,0.3,0],[1.6,0.2,0],[1.4,0.2,0],[1.5,0.2,0],[1.4,0.2,0],[4.7,1.4,1],[4.5,1.5,1],[4.9,1.5,1],[4.0,1.3,1],[4.6,1.5,1],[4.5,1.3,1],[4.7,1.6,1],[3.3,1.0,1],[4.6,1.3,1],[3.9,1.4,1],[3.5,1.0,1],[4.2,1.5,1],[4.0,1.0,1],[4.7,1.4,1],[3.6,1.3,1],[4.4,1.4,1],[4.5,1.5,1],[4.1,1.0,1],[4.5,1.5,1],[3.9,1.1,1],[4.8,1.8,1],[4.0,1.3,1],[4.9,1.5,1],[4.7,1.2,1],[4.3,1.3,1],[4.4,1.4,1],[4.8,1.4,1],[5.0,1.7,1],[4.5,1.5,1],[3.5,1.0,1],[3.8,1.1,1],[3.7,1.0,1],[3.9,1.2,1],[5.1,1.6,1],[4.5,1.5,1],[4.5,1.6,1],[4.7,1.5,1],[4.4,1.3,1],[4.1,1.3,1],[4.0,1.3,1],[4.4,1.2,1],[4.6,1.4,1],[4.0,1.2,1],[3.3,1.0,1],[4.2,1.3,1],[4.2,1.2,1],[4.2,1.3,1],[4.3,1.3,1],[3.0,1.1,1],[4.1,1.3,1],[6.0,2.5,2],[5.1,1.9,2],[5.9,2.1,2],[5.6,1.8,2],[5.8,2.2,2],[6.6,2.1,2],[4.5,1.7,2],[6.3,1.8,2],[5.8,1.8,2],[6.1,2.5,2],[5.1,2.0,2],[5.3,1.9,2],[5.5,2.1,2],[5.0,2.0,2],[5.1,2.4,2],[5.3,2.3,2],[5.5,1.8,2],[6.7,2.2,2],[6.9,2.3,2],[5.0,1.5,2],[5.7,2.3,2],[4.9,2.0,2],[6.7,2.0,2],[4.9,1.8,2],[5.7,2.1,2],[6.0,1.8,2],[4.8,1.8,2],[4.9,1.8,2],[5.6,2.1,2],[5.8,1.6,2],[6.1,1.9,2],[6.4,2.0,2],[5.6,2.2,2],[5.1,1.5,2],[5.6,1.4,2],[6.1,2.3,2],[5.6,2.4,2],[5.5,1.8,2],[4.8,1.8,2],[5.4,2.1,2],[5.6,2.4,2],[5.1,2.3,2],[5.1,1.9,2],[5.9,2.3,2],[5.7,2.5,2],[5.2,2.3,2],[5.0,1.9,2],[5.2,2.0,2],[5.4,2.3,2],[5.1,1.8,2]];
         var X = function (v) { return 50 + (v - 0.5) * 540 / 6.7; }, Y = function (v) { return 330 - v * 300 / 2.7; };
-        var a = $('[data-t=len]', root), b = $('[data-t=wid]', root), dots = $$('circle', root), best = 0;
+        var a = $('[data-t=len]', root), b = $('[data-t=wid]', root), dots = $$('path.dot', root), best = 0;
         function run() {
             var l = +a.value, w = +b.value, ok = 0;
             D.forEach(function (d, i) { var good = (d[0] < l ? 0 : d[1] < w ? 1 : 2) === d[2]; ok += good; dots[i].classList.toggle('bad', !good); });
@@ -248,7 +322,7 @@
             var word = sent[sent.length - 1];
             line.textContent = sent.join(' ').replace(/ \./g, '.');
             bars.textContent = '';
-            step.disabled = ended();
+            off(step, ended());
             if (ended()) { bars.append(el('p', 'Предложение закончено. Начни новое.', 'kg-mute')); return; }
             var list = next.get(word), count = new Map();
             list.forEach(function (x) { count.set(x, (count.get(x) || 0) + 1); });
@@ -289,13 +363,15 @@
     demo('kg-sort', function (root) {
         var box = $('.kg-sort', root), say = $('.kg-say', root), one = $('[data-one]', root), run = $('[data-run]', root);
         var a = [5, 2, 8, 1, 6, 3, 7, 4], i, end, comps, swaps, swapped, timer = 0;
-        function reset() { clearInterval(timer); timer = 0; i = 0; end = a.length - 1; comps = swaps = 0; swapped = false; draw(-1); say.textContent = 'Восемь чисел стоят вперемешку.'; }
+        /* While it runs by itself a screen reader hears only the last line */
+        function live(yes) { say.setAttribute('aria-live', yes ? 'polite' : 'off'); }
+        function reset() { clearInterval(timer); timer = 0; live(true); i = 0; end = a.length - 1; comps = swaps = 0; swapped = false; draw(-1); say.textContent = 'Восемь чисел стоят вперемешку.'; }
         function draw(at) {
             $$('div', box).forEach(function (d, n) {
                 d.firstChild.data = a[n]; $('i', d).style.setProperty('--v', a[n] / 8);
                 d.className = n === at || (at >= 0 && n === at + 1) ? 'cmp' : n > end || end <= 0 ? 'ok' : '';
             });
-            one.disabled = run.disabled = end <= 0;
+            off(one, end <= 0); off(run, end <= 0);
         }
         function step() {
             if (end <= 0) return;
@@ -304,12 +380,13 @@
             comps++; i++;
             if (i >= end) { end = swapped ? end - 1 : 0; i = 0; swapped = false; }
             draw(end <= 0 ? -1 : at);
+            if (end <= 0) live(true);
             say.textContent = end <= 0 ? 'Готово. Сравнений: ' + comps + ', обменов: ' + swaps + '.'
                 : 'Сравнили ' + x + ' и ' + y + ': ' + (sw ? 'поменяли местами.' : 'порядок верный.') + ' Сравнений: ' + comps + '.';
             if (end <= 0) { clearInterval(timer); timer = 0; }
         }
-        on(one, 'click', function () { clearInterval(timer); timer = 0; step(); });
-        on(run, 'click', function () { if (!timer) timer = setInterval(step, 220); });
+        on(one, 'click', function () { clearInterval(timer); timer = 0; live(true); step(); });
+        on(run, 'click', function () { if (!timer) { live(false); timer = setInterval(step, 220); } });
         on($('[data-mix]', root), 'click', function () {
             for (var n = a.length - 1; n > 0; n--) { var j = Math.floor(Math.random() * (n + 1)), t = a[n]; a[n] = a[j]; a[j] = t; }
             reset();
@@ -342,7 +419,7 @@
     demo('kg-bigo', function (root) {
         var r = $('input', root);
         on(r, 'input', function () {
-            var n = +r.value, x = 60 + n * 26;
+            var n = +r.value, x = 40 + n * 17;
             $('output', root).textContent = n;
             $('.now', root).setAttribute('d', 'M' + x + ' 30 V270');
             $('.kg-say', root).textContent = 'Двоичный поиск: ' + n.toString(2).length + '. Перебор: ' + n + '. Каждый с каждым: ' + n * (n - 1) / 2 + '.';
@@ -350,13 +427,30 @@
     });
 
     /* Quiz: the first answer to each question counts */
-    ['kg-quiz1', 'kg-quiz2', 'kg-quiz3', 'kg-quizai'].forEach(function (id) { demo(id, function (root) {
-        var right = 0, done = 0, total = $$('.kg-q', root).length;
+    ['kg-quiz1', 'kg-quiz2', 'kg-quizhard', 'kg-quiz3', 'kg-quizai', 'kg-quizsafe'].forEach(function (id) { demo(id, function (root) {
+        /* The explanation is hidden until the answer, so a separate live region reads it aloud */
+        var voice = el('p', '', 'visually-hidden'); voice.setAttribute('aria-live', 'polite'); root.append(voice);
+        root.prepend(el('p', 'Стрелки переводят к другому ответу, Enter выбирает его.', 'visually-hidden'));
+        /* Arrows only move the focus: a native radio group would answer at once */
+        on(root, 'keydown', function (e) {
+            var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+            if (e.target.type !== 'radio') return;
+            if (e.key === 'Enter') { e.preventDefault(); e.target.click(); return; }
+            if (!step) return;
+            var all = $$('input', e.target.closest('fieldset'));
+            e.preventDefault(); all[(all.indexOf(e.target) + step + all.length) % all.length].focus();
+        });
+        /* One question at a time */
+        var right = 0, done = 0, list = $$('.kg-q', root), total = list.length, next = $('[data-next]', root), at = 0;
+        function show() { list.forEach(function (q, i) { q.hidden = i !== at; }); next.hidden = true; }
+        on(next, 'click', function () { at++; show(); $('input', list[at]).focus({ preventScroll: true }); if (list[at].getBoundingClientRect().top < 70) list[at].scrollIntoView({ block: 'center' }); });
+        show();
         on(root, 'change', function (e) {
             var q = e.target.closest('.kg-q');
             if (!q || q.classList.contains('done')) return;
-            q.classList.add('done'); done++; right += +e.target.value;
-            $$('input', q).forEach(function (i) { i.disabled = true; if (i.checked || i.value === '1') i.dataset.r = i.value; });
+            q.classList.add('done'); done++; right += +e.target.value; next.hidden = done === total;
+            voice.textContent = (e.target.value === '1' ? 'Верно. ' : 'Неверно. ') + $('.kg-why', q).textContent;
+            $$('input', q).forEach(function (i) { off(i, true); if (i.checked || i.value === '1') i.dataset.r = i.value; });
             $('.kg-score', root).textContent = 'Верно: ' + right + ' из ' + done + (done === total ? right === total ? '. Отлично, всё правильно!' : id === 'kg-quiz2' ? '. Запусти программы, где ответ не совпал, и проверь.' : '. Перечитай пояснения и попробуй ещё раз завтра.' : '.');
         });
     }); });
@@ -375,20 +469,26 @@
     demo('kg-robot', function (root) {
         var box = $('.kg-board', root), list = $('.kg-prog-list', root), say = $('.kg-say', root), go = $('[data-go]', root);
         var L = box.dataset.levels.split('|'), T = box.dataset.tips.split('|'), D = [[1, 0], [0, 1], [-1, 0], [0, -1]], A = '▶▼◀▲', N = { f: 'вперёд', l: 'налево', r: 'направо' };
-        var level = 0, map, me, prog = [], timer = 0;
+        var level = 0, map, me, prog = [], timer = 0, voice = el('p', '', 'visually-hidden');
+        voice.setAttribute('aria-live', 'polite'); root.append(voice);
         function draw(hit) {
             box.textContent = ''; box.style.setProperty('--w', map[0].length);
             map.forEach(function (row, y) { row.split('').forEach(function (ch, x) {
                 var here = me.x === x && me.y === y;
                 box.append(el('i', here ? A[me.d] : ch === 'F' ? '⚑' : '', here ? hit ? 'hit' : 'me' : ch === '#' ? 'w' : ch === 'F' ? 'f' : ''));
             }); });
+            var flag = map.join('').indexOf('F'), w = map[0].length, walls = [];
+            map.forEach(function (row, y) { row.split('').forEach(function (ch, x) { if (ch === '#') walls.push((x + 1) + ':' + (y + 1)); }); });
+            box.setAttribute('role', 'img');
+            box.setAttribute('aria-label', 'Поле ' + w + ' на ' + map.length + '. Робот: столбец ' + (me.x + 1) + ', ряд ' + (me.y + 1) + ', смотрит ' + ['вправо', 'вниз', 'влево', 'вверх'][me.d]
+                + '. Флажок: столбец ' + (flag % w + 1) + ', ряд ' + (Math.floor(flag / w) + 1) + '. Стены (столбец:ряд): ' + (walls.join(', ') || 'нет') + '.');
         }
         function show() { list.textContent = ''; prog.forEach(function (c) { list.append(el('li', N[c])); }); }
-        function home() { clearInterval(timer); timer = 0; map = L[level].split('/'); me = { x: 0, y: 0, d: 0 }; go.disabled = false; draw(); }
+        function home() { clearInterval(timer); timer = 0; map = L[level].split('/'); me = { x: 0, y: 0, d: 0 }; off(go, false); draw(); }
         function load() { prog = []; home(); show(); say.textContent = 'Уровень ' + (level + 1) + ' из ' + L.length + '. ' + T[level]; }
         function run() {
             home(); if (!prog.length) { say.textContent = 'Программа пустая. Добавь первую команду.'; return; }
-            var i = 0; go.disabled = true;
+            var i = 0; off(go, true);
             timer = setInterval(function () {
                 $$('li', list).forEach(function (li, n) { li.classList.toggle('on', n === i); });
                 var c = prog[i++];
@@ -402,10 +502,10 @@
                 if (i >= prog.length) { say.textContent = 'Команды закончились, а флажок ещё не рядом. Добавь недостающие.'; stop(); }
             }, 320);
         }
-        function stop() { clearInterval(timer); timer = 0; go.disabled = false; }
+        function stop() { clearInterval(timer); timer = 0; off(go, false); }
         on(root, 'click', function (e) {
             var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
-            if (d.c) { if (timer) return; if (prog.length < 30) prog.push(d.c); home(); show(); }
+            if (d.c) { if (timer) return; if (prog.length < 30) prog.push(d.c); home(); show(); voice.textContent = N[d.c] + ', команд: ' + prog.length; }
             else if ('go' in d) run();
             else if ('undo' in d) { prog.pop(); home(); show(); }
             else if ('clear' in d) load();
@@ -461,6 +561,7 @@
             lv = b.dataset.f; F.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
             all.forEach(function (t) { t.hidden = !!lv && t.dataset.lv !== lv; });
         }); });
+        F[1].click();
         on($('[data-rand]', root), 'click', function () {
             var L = all.filter(function (t) { return !t.hidden && !t.open; }), t = L[Math.floor(Math.random() * L.length)];
             all.forEach(function (x) { x.open = x === t; });
