@@ -385,8 +385,8 @@
 @media (max-width: 420px) { .kg-week > div { font-size: 0.6rem; } }
 
 /* ---- Line fit: balanced short texts, no lone last words, columns sized to their content ---- */
-.post-body p, .post-body li, .post-body dd { text-wrap: pretty; }
-.post-body h2, .post-body h3, .post-body figcaption, .post-body summary, .post-body th, .post-body td, .kg strong, .kg small, .kg-title, .kg-val, .kg-bar > span, .kg-range > span, .post-body .kg-pins li, .kg-check label span, .kg-stairs span { text-wrap: balance; }
+.post-body p, .post-body li, .post-body dd { text-wrap: wrap; }
+.post-body h2, .post-body h3, .post-body figcaption, .post-body summary, .post-body th, .post-body td, .kg strong, .kg small, .kg-title, .kg-val, .kg-bar > span, .kg-range > span, .kg-stairs span { text-wrap: balance; }
 .kg.post-figure figcaption { margin-inline: auto; }
 @media (min-width: 601px) {
     .post-table.fit table { table-layout: fixed; font-size: 0.92rem; }
@@ -489,3 +489,18 @@
 .kg-task summary:focus-visible { outline: 3px solid var(--primary-color); outline-offset: -3px; border-radius: 8px; }
 .post-body .kg .kg-prog-list { align-items: flex-start; align-content: flex-start; }
 .kg small, .kg-card strong, .kg .kg-val { text-wrap: balance; }
+
+/* ---- Keyboard, range, project folder ---- */
+.kg-range-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.3rem 0.8rem; align-items: center; padding: 0.45rem 0; } .kg-range-row + .kg-range-row { border-top: 1.5px dotted var(--kg-dot); }
+.kg-range-row > div { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; } .kg-range-row i { display: grid; place-items: center; height: 2rem; border-radius: 6px; border: 1.5px dotted var(--kg-dot); font-style: normal; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.kg-range-row i.on { background: var(--s2); border: 1.5px solid var(--s2); color: var(--kg-ink); font-weight: 700; }
+.post-body .kg .kg-tree { list-style: none; margin: 0.4rem 0 0 0.7rem; padding: 0; border-left: 2px dotted var(--kg-dot); } .post-body .kg .kg-tree li { display: grid; grid-template-columns: 10rem 1fr auto; gap: 0.2rem 0.8rem; align-items: center; margin: 0; padding: 0.4rem 0 0.4rem 0.9rem; font-size: 0.92rem; }
+.kg-tree code { justify-self: start; } .kg-tree b { padding: 0.1rem 0.6rem; border-radius: 99px; background: var(--s2); color: var(--kg-ink); font-size: 0.78rem; } .kg-tree .no b { background: var(--s0); }
+@media (max-width: 640px) { .kg-range-row { grid-template-columns: 1fr; } .post-body .kg .kg-tree li { grid-template-columns: 1fr auto; } .kg-tree span { grid-column: 1 / -1; grid-row: 2; color: var(--text-secondary); } }
+.kg-range-row code { justify-self: start; }
+
+/* ---- Closing section: the way ahead ---- */
+.post-body .kg .kg-road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; list-style: none; margin: 0; padding: 0; } .post-body .kg .kg-road li { position: relative; display: grid; gap: 0.25rem; align-content: start; margin: 0; padding: 1.3rem 0 0; border-top: 3px dotted var(--kg-dot); font-size: 0.88rem; line-height: 1.45; }
+.kg-road li::before { content: ""; position: absolute; top: -11px; left: 0; width: 19px; height: 19px; border-radius: 50%; background: var(--c); } .kg-road strong { font-size: 1rem; } .kg-road small { color: var(--text-secondary); }
+@media (max-width: 640px) { .post-body .kg .kg-road { grid-template-columns: 1fr; gap: 0; } .post-body .kg .kg-road li { padding: 0 0 1.1rem 1.5rem; margin-left: 9px; border-top: 0; border-left: 3px dotted var(--kg-dot); } .kg-road li::before { top: 2px; left: -11px; } }
+#kg-csmap .kg-card a { display: block; margin-top: 0.35rem; font-size: 0.86rem; }
