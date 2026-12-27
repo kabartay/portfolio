@@ -168,10 +168,10 @@
     demo('kg-game', function (root) {
         var c = $('canvas', root), g = c.getContext('2d'), x = 200, dir = 0, speed = 3, raf = 0, last = 0, score = 0, star = 320, r = $('input', root);
         function draw() {
-            g.fillStyle = '#000'; g.fillRect(0, 0, 400, 180);
+            g.clearRect(0, 0, 400, 180);
             g.fillStyle = '#4cc36b'; g.fillRect(star - 8, 82, 16, 16);
             g.fillStyle = '#ffc800'; g.beginPath(); g.arc(x, 90, 20, 0, 7); g.fill();
-            g.fillStyle = '#fff'; g.font = '16px sans-serif'; g.fillText('Счёт: ' + score, 12, 24);
+            g.fillStyle = getComputedStyle(c).color; g.font = '16px sans-serif'; g.fillText('Счёт: ' + score, 12, 24);
         }
         function tick(t) {
             var dt = last ? Math.min(3, (t - last) / 16.7) : 1; last = t;
@@ -192,6 +192,7 @@
             on(b, 'keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(+b.dataset.d); });
             on(b, 'keyup', function () { go(0); });
         });
+        new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
         on(r, 'input', function () { speed = +r.value; $$('.kg-speed', root).forEach(function (s) { s.textContent = speed; }); });
         draw();
     });
@@ -349,14 +350,121 @@
     });
 
     /* Quiz: the first answer to each question counts */
-    demo('kg-quiz', function (root) {
+    ['kg-quiz1', 'kg-quiz2', 'kg-quiz3', 'kg-quizai'].forEach(function (id) { demo(id, function (root) {
         var right = 0, done = 0, total = $$('.kg-q', root).length;
         on(root, 'change', function (e) {
             var q = e.target.closest('.kg-q');
             if (!q || q.classList.contains('done')) return;
             q.classList.add('done'); done++; right += +e.target.value;
             $$('input', q).forEach(function (i) { i.disabled = true; if (i.checked || i.value === '1') i.dataset.r = i.value; });
-            $('.kg-score', root).textContent = 'Верно: ' + right + ' из ' + done + (done === total ? right === total ? '. Отлично, всё правильно!' : '. Запусти программы, в которых ошибся, и проверь.' : '.');
+            $('.kg-score', root).textContent = 'Верно: ' + right + ' из ' + done + (done === total ? right === total ? '. Отлично, всё правильно!' : id === 'kg-quiz2' ? '. Запусти программы, где ответ не совпал, и проверь.' : '. Перечитай пояснения и попробуй ещё раз завтра.' : '.');
+        });
+    }); });
+
+    /* Colour mixer */
+    demo('kg-rgb', function (root) {
+        var r = $$('input', root);
+        on(root, 'input', function () {
+            var c = 'rgb(' + r.map(function (i) { return i.value; }).join(', ') + ')';
+            r.forEach(function (i) { $('output', i.parentNode).textContent = i.value; });
+            $('.kg-swatch', root).style.background = c; $('.kg-css', root).textContent = c;
+        });
+    });
+
+    /* Robot: write the whole program first, then run it */
+    demo('kg-robot', function (root) {
+        var box = $('.kg-board', root), list = $('.kg-prog-list', root), say = $('.kg-say', root), go = $('[data-go]', root);
+        var L = box.dataset.levels.split('|'), T = box.dataset.tips.split('|'), D = [[1, 0], [0, 1], [-1, 0], [0, -1]], A = '▶▼◀▲', N = { f: 'вперёд', l: 'налево', r: 'направо' };
+        var level = 0, map, me, prog = [], timer = 0;
+        function draw(hit) {
+            box.textContent = ''; box.style.setProperty('--w', map[0].length);
+            map.forEach(function (row, y) { row.split('').forEach(function (ch, x) {
+                var here = me.x === x && me.y === y;
+                box.append(el('i', here ? A[me.d] : ch === 'F' ? '⚑' : '', here ? hit ? 'hit' : 'me' : ch === '#' ? 'w' : ch === 'F' ? 'f' : ''));
+            }); });
+        }
+        function show() { list.textContent = ''; prog.forEach(function (c) { list.append(el('li', N[c])); }); }
+        function home() { clearInterval(timer); timer = 0; map = L[level].split('/'); me = { x: 0, y: 0, d: 0 }; go.disabled = false; draw(); }
+        function load() { prog = []; home(); show(); say.textContent = 'Уровень ' + (level + 1) + ' из ' + L.length + '. ' + T[level]; }
+        function run() {
+            home(); if (!prog.length) { say.textContent = 'Программа пустая. Добавь первую команду.'; return; }
+            var i = 0; go.disabled = true;
+            timer = setInterval(function () {
+                $$('li', list).forEach(function (li, n) { li.classList.toggle('on', n === i); });
+                var c = prog[i++];
+                if (c === 'f') {
+                    var x = me.x + D[me.d][0], y = me.y + D[me.d][1], ch = (map[y] || '')[x];
+                    if (!ch || ch === '#') { draw(true); say.textContent = 'Команда ' + i + ' привела в стену. Исправь программу и запусти снова.'; return stop(); }
+                    me.x = x; me.y = y;
+                } else me.d = (me.d + (c === 'r' ? 1 : 3)) % 4;
+                draw();
+                if (map[me.y][me.x] === 'F') { say.textContent = 'Готово! Команд: ' + prog.length + '.' + (level < L.length - 1 ? ' Попробуй следующий уровень.' : ' Все уровни пройдены.'); return stop(); }
+                if (i >= prog.length) { say.textContent = 'Команды закончились, а флажок ещё не рядом. Добавь недостающие.'; stop(); }
+            }, 320);
+        }
+        function stop() { clearInterval(timer); timer = 0; go.disabled = false; }
+        on(root, 'click', function (e) {
+            var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
+            if (d.c) { if (timer) return; if (prog.length < 30) prog.push(d.c); home(); show(); }
+            else if ('go' in d) run();
+            else if ('undo' in d) { prog.pop(); home(); show(); }
+            else if ('clear' in d) load();
+            else if ('next' in d) { level = (level + 1) % L.length; load(); }
+        });
+        load();
+    });
+
+    /* Eight lamps are one byte */
+    demo('kg-lamps', function (root) {
+        var B = $$('.kg-lamps button', root), say = $('.kg-say', root), goal = 0;
+        function show() {
+            var n = 0, bits = ''; B.forEach(function (b) { var o = b.getAttribute('aria-pressed') === 'true'; n += o ? +b.dataset.v : 0; bits += o ? 1 : 0; });
+            say.textContent = goal ? n === goal ? 'Верно, это ' + goal + '! Запись: ' + bits + '.' : 'Собери ' + goal + '. Сейчас горит ' + n + (n < goal ? ', нужно больше.' : ', нужно меньше.') : 'Сейчас горит ' + n + '. Компьютер запишет ' + bits + '.';
+            if (goal && n === goal) goal = 0;
+        }
+        B.forEach(function (b) { on(b, 'click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); show(); }); });
+        function off() { B.forEach(function (b) { b.setAttribute('aria-pressed', false); }); show(); }
+        on($('[data-new]', root), 'click', function () { goal = 1 + Math.floor(Math.random() * 255); off(); });
+        on($('[data-off]', root), 'click', off);
+    });
+
+    /* Turtle: the figure is scaled so that every pattern fits the frame */
+    demo('kg-turtle', function (root) {
+        var an = $('#kg-an', root), st = $('#kg-st', root), path = $('path', root);
+        function draw() {
+            var a = 0, x = 0, y = 0, P = [[0, 0]], n = +st.value;
+            for (var i = 0; i < n; i++) { x += i * 4 * Math.cos(a); y -= i * 4 * Math.sin(a); a += an.value * Math.PI / 180; P.push([x, y]); }
+            var X = P.map(function (p) { return p[0]; }), Y = P.map(function (p) { return p[1]; }), x0 = Math.min.apply(0, X), x1 = Math.max.apply(0, X), y0 = Math.min.apply(0, Y), y1 = Math.max.apply(0, Y);
+            var k = Math.min(3, 370 / Math.max(1, x1 - x0), 270 / Math.max(1, y1 - y0));
+            path.setAttribute('d', 'M' + P.map(function (p) { return (200 + (p[0] - (x0 + x1) / 2) * k).toFixed(1) + ' ' + (150 + (p[1] - (y0 + y1) / 2) * k).toFixed(1); }).join(' L'));
+            an.parentNode.querySelector('output').textContent = $('.an', root).textContent = an.value;
+            st.parentNode.querySelector('output').textContent = $('.st', root).textContent = st.value;
+        }
+        on(root, 'input', draw);
+        on(root, 'click', function (e) { var b = e.target.closest('[data-a]'); if (b) { an.value = b.dataset.a; draw(); } });
+        draw();
+    });
+
+    /* Caesar cipher */
+    demo('kg-cipher', function (root) {
+        var A = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя', m = $('#kg-msg', root), s = $('#kg-sh', root);
+        on(root, 'input', function () {
+            $('output', root).textContent = s.value;
+            $('.kg-sent', root).textContent = m.value.toLowerCase().replace(/[а-яё]/g, function (c) { return A[(A.indexOf(c) + +s.value) % 33]; });
+        });
+    });
+
+    /* Task bank */
+    demo('kg-tasks', function (root) {
+        var all = $$('.kg-task', root), F = $$('[data-f]', root), lv = '';
+        F.forEach(function (b) { on(b, 'click', function () {
+            lv = b.dataset.f; F.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+            all.forEach(function (t) { t.hidden = !!lv && t.dataset.lv !== lv; });
+        }); });
+        on($('[data-rand]', root), 'click', function () {
+            var L = all.filter(function (t) { return !t.hidden && !t.open; }), t = L[Math.floor(Math.random() * L.length)];
+            all.forEach(function (x) { x.open = x === t; });
+            if (t) { t.scrollIntoView({ block: 'nearest' }); $('summary', t).focus({ preventScroll: true }); }
         });
     });
 })();
