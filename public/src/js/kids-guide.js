@@ -1,4 +1,4 @@
-/* Demos for /blog/programming-for-kids and its reference page. Without this script every figure still shows its first state. */
+/* Demos for /blog/programming-for-kids. Without this script every figure still shows its first state. */
 (function () {
     'use strict';
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -23,8 +23,8 @@
     var VIEW = {
         kid: { ids: ['step-0', 'step-1', 'tasks', 'safety', 'today'], go: ['step-0', 'шаг 0'], say: 'Робот выше был разминкой. Дальше' },
         py: { ids: ['step-0', 'step-2', 'ai', 'tasks', 'safety', 'today'], go: ['step-2', 'шаг 2'], say: 'Твоя дорога начинается здесь:' },
-        code: { ids: ['ai', 'tasks', 'step-3', 'step-4', 'step-5', 'today'], go: ['step-3', 'шаг 3'], say: 'Твоя дорога начинается здесь:' },
-        parent: { ids: ['parents', 'safety', 'ai', 'rhythm', 'free', 'myths'], go: ['parents', 'раздел для родителей'], say: 'Начните с этого:' }
+        code: { ids: ['ai', 'tasks', 'step-3', 'tools', 'step-4', 'other', 'languages', 'step-5', 'algorithms', 'agent', 'today'], go: ['step-3', 'шаг 3'], say: 'Твоя дорога начинается здесь:' },
+        parent: { ids: ['parents', 'safety', 'ai', 'rhythm', 'free', 'school', 'olympiads', 'calendar', 'paid', 'myths'], go: ['parents', 'раздел для родителей'], say: 'Начните с этого:' }
     };
     var minutes = parseInt((($('.post-meta') || body).textContent.match(/(\d{2})\s*мин/) || [0, 45])[1], 10);
     $$('h2', body).filter(function (h) { return h.parentNode === body; }).forEach(function (h) {
@@ -66,12 +66,9 @@
     /* A switched-off control keeps the keyboard focus, it only stops reacting */
     var off = function (x, yes) { x.setAttribute('aria-disabled', String(yes)); };
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.kg [aria-disabled="true"], .kg label:has([aria-disabled="true"])')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-    /* Sections that moved to the reference keep working for old links */
-    var MOVED = { tools: 1, languages: 1, olympiads: 1, paid: 1, money: 1, glossary: 1, school: 1, 'year-plan': 1, 'kg-langs': 1, 'kg-rgb': 1, 'kg-sql': 1, 'kg-bigo': 1, 'kg-csmap': 1 };
     if (location.hash) {
         var id = decodeURIComponent(location.hash.slice(1)), first = reveal(id);
         if (first) first.scrollIntoView();
-        else if (MOVED[id] && !/-reference/.test(location.pathname)) location.replace('/blog/programming-for-kids-reference#' + id);
     }
 
     /* Compass: each answer adds a point to one or two directions, the best two are shown */
