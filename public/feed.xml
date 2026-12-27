@@ -6,7 +6,16 @@
     <atom:link href="https://www.organokov.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Posts on production ML, MLOps, LLM serving, and my own projects.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Как начать программировать: карта для школьников 9-15 лет</title>
+      <link>https://www.organokov.com/blog/programming-for-kids</link>
+      <guid isPermaLink="true">https://www.organokov.com/blog/programming-for-kids</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Шесть шагов от Scratch до своих проектов, с живыми примерами: цикл, сервер, график, нейросеть. In Russian.</description>
+      <category>Projects</category>
+      <category>Tools</category>
+    </item>
     <item>
       <title>Digitising Scanned Well Logs: ROGII on Kaggle</title>
       <link>https://www.organokov.com/blog/rogii-wellbore-curve-tracing</link>

@@ -14,6 +14,8 @@ import json
 from pathlib import Path
 import re
 
+from post_language import page_language, parse_date
+
 SITE = "https://www.organokov.com"
 PERSON_ID = f"{SITE}/#person"
 ROOT = Path(__file__).resolve().parent.parent / "public"
@@ -37,7 +39,7 @@ def find(pattern: str, html: str, name: str, path: Path) -> str:
 
 def iso(date: str) -> str:
     """Convert a visible date such as "Aug 31, 2025" to "2025-08-31"."""
-    return datetime.strptime(date.strip(), "%b %d, %Y").date().isoformat()
+    return parse_date(date).date().isoformat()
 
 
 def schema_block(path: Path, html: str) -> str:
@@ -64,7 +66,7 @@ def schema_block(path: Path, html: str) -> str:
                 "image": image,
                 "datePublished": published,
                 "dateModified": updated,
-                "inLanguage": "en",
+                "inLanguage": page_language(html),
                 "author": {"@type": "Person", "@id": PERSON_ID, "name": "Mukharbek Organokov", "url": f"{SITE}/"},
             },
             {

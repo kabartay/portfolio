@@ -46,7 +46,7 @@ def read_post(path: Path, html: str) -> tuple[str, str]:
         raise SystemExit(f"{path.name}: no post title found")
     meta = re.search(r'<div class="post-meta">(.*?)</div>', html, re.S)
     spans = [text(s) for s in re.findall(r"<span>(.*?)</span>", meta.group(1))] if meta else []
-    minutes = next((s for s in spans if s.endswith("min read")), "")
+    minutes = next((s for s in spans if s.endswith(("min read", "мин чтения"))), "")
     return text(m.group(1)), minutes
 
 

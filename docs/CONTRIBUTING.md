@@ -151,6 +151,12 @@ Each post is a card in [blog.html](../public/blog.html) plus its own page in
    safe to rerun. Rerun `build_feed.py` afterwards, since the feed carries the tags as
    categories.
 
+A post in Russian has `<html lang="ru">`, a date such as `27 декабря 2026` and a `N мин чтения`
+span. The generators read the language from the page and take their labels from
+`scripts/post_language.py`; to add another language, add its labels and month names there.
+On the card in `blog.html`, keep the English date and read time and put `lang="ru"` on the
+title, excerpt and kicker.
+
 ### Add or change a colour palette
 
 Two files, in this order:
