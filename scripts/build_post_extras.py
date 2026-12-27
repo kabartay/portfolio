@@ -154,14 +154,30 @@ def add_heading_ids(body: str) -> str:
 
 def toc_block(body: str, indent: str, title: str) -> str:
     """Build the "Contents" nav linking to every h2 of `body`, or "" if there are none."""
-    heads = re.findall(r'<h2[^>]*\sid="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)
+    heads = re.findall(r'<h2[^>]*\sid="([^"]+)"[^>]*>(.*?)</h2>|data-toc-part="([^"]+)"', body, re.S)
     if not heads:
         return ""
+    # An element with data-toc-part="Name" starts a part, which folds in the contents
+    parts: list[tuple[str, list[tuple[str, str]]]] = [("", [])]
+    for ident, heading, name in heads:
+        if name:
+            parts.append((name, []))
+        else:
+            parts[-1][1].append((ident, heading))
     inner = indent + "    "
     lines = [f'{indent}<nav class="post-toc" aria-label="{title}">\n',
-             f'{inner}<p class="post-toc-title">{title}</p>\n', f"{inner}<ol>\n"]
-    lines += [f'{inner}    <li><a href="#{i}">{escape(text(t), quote=False)}</a></li>\n' for i, t in heads]
-    lines += [f"{inner}</ol>\n", f"{indent}</nav>\n"]
+             f'{inner}<p class="post-toc-title">{title}</p>\n']
+    start = 1
+    for name, items in parts:
+        if name:
+            lines.append(f"{inner}<details><summary>{name}</summary>\n")
+        lines.append(f"{inner}<ol>\n" if start == 1 else f'{inner}<ol start="{start}">\n')
+        lines += [f'{inner}    <li><a href="#{i}">{escape(text(t), quote=False)}</a></li>\n' for i, t in items]
+        lines.append(f"{inner}</ol>\n")
+        if name:
+            lines.append(f"{inner}</details>\n")
+        start += len(items)
+    lines.append(f"{indent}</nav>\n")
     return wrap("POST-TOC", indent, "".join(lines))
 
 
