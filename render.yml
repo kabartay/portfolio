@@ -219,6 +219,9 @@ services:
         source: /blog/kestrel
         destination: /blog/kestrel.html
       - type: rewrite
+        source: /blog/programming-for-kids
+        destination: /blog/programming-for-kids.html
+      - type: rewrite
         source: /blog/aava-game
         destination: /blog/aava-game.html
       - type: rewrite

@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://www.organokov.com/blog</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -429,6 +429,12 @@
   <url>
     <loc>https://www.organokov.com/blog/circassian-dna-chatbot</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.organokov.com/blog/programming-for-kids</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

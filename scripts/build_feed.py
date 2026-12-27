@@ -15,8 +15,8 @@ SITE = "https://www.organokov.com"
 ROOT = Path(__file__).resolve().parent.parent / "public"
 POSTS = json.loads((Path(__file__).resolve().parent / "posts.json").read_text())["posts"]
 CARD = re.compile(
-    r'<article class="blog-card.*?href="(?P<href>/blog/[^"]+)">(?P<title>.*?)</a>.*?'
-    r'<p class="blog-excerpt[^"]*">(?P<excerpt>.*?)</p>.*?'
+    r'<article class="blog-card.*?href="(?P<href>/blog/[^"]+)"[^>]*>(?P<title>.*?)</a>.*?'
+    r'<p class="blog-excerpt[^"]*"[^>]*>(?P<excerpt>.*?)</p>.*?'
     r'<div class="blog-meta">\s*<span>(?P<date>[^<]+)</span>',
     re.S,
 )
